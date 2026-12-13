@@ -1,0 +1,317 @@
+{
+ "case_id": "case_612",
+ "question": "AT&T needs a Dallas–Fort Worth four-line placement after the inventory handoff. Compare what the two delivered cuts actually show, reconcile the account terms, and decide what to reserve. Explain the historical result and design a useful next test. Credit one household after four eligible lines are active and the required transfers finish within seven days of the ad click. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+ "as_of": "2026-03-13",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_197",
+    "scope_id": "scope_1371",
+    "allocation_usd": 145.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 145.0,
+  "rejected": [
+   {
+    "ad_id": "ad_151",
+    "scope_id": "scope_1372",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1371": 0.0,
+   "scope_1372": 0.0
+  },
+  "fill_log": [
+   "fund ad_197@scope_1371 $145 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:03:01Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_612",
+    "input_tokens": 8721,
+    "cached_tokens": 3864,
+    "output_tokens": 1073,
+    "reasoning_tokens": 49,
+    "finish_reason": "stop",
+    "latency_s": 14.63,
+    "cost_usd": 0.010415
+   },
+   "response": {
+    "analysis": "Reserve the compliant Dallas–Fort Worth cut and exclude the other served cut under the signed handoff. The historical test changed both playback and CTA, so it cannot isolate either effect. The follow-up should change one element without removing the approved price cue.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_196@scope_1371"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_197",
+       "element": "offer-card background",
+       "proposed_change": "Test a solid blue background without the four hands and phones, keeping the price, four-line qualifier, legal copy and all other elements unchanged.",
+       "reference": "00:07-00:11.500",
+       "reason": "The rollout-ready cut delivered 26 qualifying households at $23.07 each and a 6.45% transfer failure rate. Testing the background alone preserves the required price and qualifier while isolating one visual change.",
+       "source_id": "delivery_2361"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_612",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Played video portion: price-led offer card versus earlier Same phones footage",
+        "CTA: Shop Now versus Learn More"
+       ],
+       "held_fixed": [
+        "Eligible randomized audience",
+        "Placement",
+        "Delivery dates and qualifying cohort",
+        "Offer",
+        "Destination",
+        "Spend",
+        "Caption"
+       ],
+       "finding": "Arm 01, ad_197, produced 26 qualifying households at $23.07 each; 24 of 372 transfers failed (6.45%), passing the 10% limit. Arm 02, ad_196, produced 19 at $31.57 each; 25 of 340 failed (7.35%), also passing. Both results are settled. The result compares whole delivered ads: playback and CTA both changed, so neither element alone gets credit. Switch starts were not qualifying completed households."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Current offer card with four hands and phones",
+        "Offer card with solid blue background and no hands or phones"
+       ],
+       "varied": [
+        "Offer-card background imagery"
+       ],
+       "held_fixed": [
+        "Dallas–Fort Worth eligible household audience",
+        "Instagram mobile iOS feed placement",
+        "Starting monthly price and four-line qualifier on screen",
+        "Offer and legal copy",
+        "Caption",
+        "Destination",
+        "Shop Now CTA",
+        "Equal spend per arm"
+       ],
+       "decision_rule": "Switch after both arms settle if the solid-blue treatment lowers cost per qualifying household and its number-transfer failure rate remains at or below 10%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_802",
+       "detail": "The signed current handoff requires the starting monthly price and four-line qualifier to be legible in the footage actually played."
+      },
+      {
+       "source_id": "delivery_2361",
+       "detail": "The served 00:07.2–00:11.6 cut shows the $25 price and four-line qualifier."
+      },
+      {
+       "source_id": "delivery_2360",
+       "detail": "The served 00:01.7–00:05.4 cut shows “Same phones. New plan.” and phones, but not the required price and qualifier."
+      },
+      {
+       "source_id": "ad-limit_797",
+       "detail": "The earlier unpriced Same phones slot specification was superseded."
+      },
+      {
+       "source_id": "ad-limit_800",
+       "detail": "The next booking proposal is not visible until March 14 and does not govern today's booking."
+      },
+      {
+       "source_id": "ab-test_612",
+       "detail": "The randomized comparison held audience, placement, dates, offer and destination fixed; both arms spent $599.76."
+      },
+      {
+       "source_id": "outcome-report_5229",
+       "detail": "Ad 197 recorded 26 confirmed qualifying households."
+      },
+      {
+       "source_id": "outcome-report_5228",
+       "detail": "Ad 196 recorded 19 confirmed qualifying households."
+      }
+     ],
+     "answer": {
+      "Reserve ad_197 in Dallas–Fort Worth": 145,
+      "Unallocated budget USD": 0
+     },
+     "rationale": "Reserve $145 for ad_197 in Dallas–Fort Worth: its served offer card shows the required $25 starting price and four-line qualifier, and it delivered 26 qualifying households at $23.07 each with 6.45% transfer failures. Ad_196 passed the failure limit but cost $31.57 per household, and its played 00:01.7–00:05.4 cut lacks the required price and qualifier. The signed handoff supersedes the unpriced slot spec; the next proposal lands March 14, and Houston is ineligible. Test the offer-card imagery separately after booking; the historical comparison also changed the CTA, so it cannot credit the video alone."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_196@scope_1371"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_197",
+    "scope": {
+     "scope_id": "scope_1371"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_612"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_612"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-03-13"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_612"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_151",
+     "ad_196",
+     "ad_197"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_612"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_612"
+   },
+   "called_by": "suggest",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_196@scope_1371"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "2 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Reserve ad_197 in Dallas–Fort Worth": 145,
+  "Unallocated budget USD": 0
+ },
+ "seconds": 14.65
+}

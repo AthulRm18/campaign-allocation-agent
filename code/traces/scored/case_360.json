@@ -1,0 +1,264 @@
+{
+ "case_id": "case_360",
+ "question": "Which creative earns the next $145 when the client is optimizing for fulfilled featured multipack orders and caps the stock-related cancellation rate at 8%? Count each paid order for the featured multipack once it is fulfilled.",
+ "as_of": "2026-12-20",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_68",
+    "scope_id": "scope_511",
+    "allocation_usd": 145.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 145.0,
+  "rejected": [
+   {
+    "ad_id": "ad_67",
+    "scope_id": "scope_511",
+    "reason": "secondary 9.00% fails <= 8% limit"
+   },
+   {
+    "ad_id": "ad_67",
+    "scope_id": "scope_512",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_511": null,
+   "scope_512": 0.0
+  },
+  "fill_log": [
+   "fund ad_68@scope_511 $145 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:56:03Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_360",
+    "input_tokens": 5893,
+    "cached_tokens": 3864,
+    "output_tokens": 907,
+    "reasoning_tokens": 289,
+    "finish_reason": "stop",
+    "latency_s": 7.03,
+    "cost_usd": 0.000695
+   },
+   "response": {
+    "analysis": "Choose the existing creative for the next $145, subject to the settled cancellation-rate ceiling and exact eligible scope. Ad_68 passes in Greater London; ad_67 is cheaper but fails there. West Midlands is ineligible, and retailer order starts do not count as fulfilled featured multipack orders.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2272",
+       "detail": "Ad_68 in Greater London recorded 247 confirmed qualifying fulfilled featured multipack orders from $786.76 spend, at $3.19 per outcome."
+      },
+      {
+       "source_id": "secondary-report_1162",
+       "detail": "Ad_68's settled stock-related cancellation rate was 39/650, or 6.0%, meeting the <=8% limit."
+      },
+      {
+       "source_id": "outcome-report_2270",
+       "detail": "Ad_67 in Greater London recorded 312 confirmed qualifying outcomes from $786.76 spend, at $2.52 per outcome."
+      },
+      {
+       "source_id": "secondary-report_1161",
+       "detail": "Ad_67's settled stock-related cancellation rate was 72/800, or 9.0%, above the <=8% limit."
+      },
+      {
+       "source_id": "scope_511",
+       "detail": "Greater London is eligible for this audience and YouTube mobile iOS en-GB 18-24 scope."
+      },
+      {
+       "source_id": "scope_512",
+       "detail": "West Midlands is ineligible; its passing ad_67 result cannot be funded there."
+      },
+      {
+       "source_id": "ad_68",
+       "detail": "The served holiday video ends with Red Bull Zero and Pink Edition cans in a sleigh at 00:04–00:05.500."
+      }
+     ],
+     "answer": {
+      "funded_ad": "ad_68",
+      "market": "Greater London",
+      "allocation_usd": 145,
+      "ad_68_cost_per_qualifying_outcome_usd": 3.19,
+      "ad_68_qualifying_outcomes": 247,
+      "ad_68_stock_related_cancellation_rate_pct": 6.0,
+      "ad_67_stock_related_cancellation_rate_pct": 9.0
+     },
+     "rationale": "Use ad_68 for Greater London. It costs $3.19 per fulfilled featured multipack order and its 6.0% stock-related cancellation rate passes the 8% cap. Ad_67 is cheaper at $2.52 per order, but its 9.0% rate fails; West Midlands is ineligible. Retailer order starts are funnel events, not qualifying orders."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_511"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_360"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_360"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_360"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_67",
+     "ad_68"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_360"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_360"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "funded_ad": "ad_68",
+  "market": "Greater London",
+  "allocation_usd": 145,
+  "ad_68_cost_per_qualifying_outcome_usd": 3.19,
+  "ad_68_qualifying_outcomes": 247,
+  "ad_68_stock_related_cancellation_rate_pct": 6.0,
+  "ad_67_stock_related_cancellation_rate_pct": 9.0
+ },
+ "seconds": 7.06
+}

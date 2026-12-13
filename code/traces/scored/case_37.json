@@ -1,0 +1,266 @@
+{
+ "case_id": "case_37",
+ "question": "The latest performance deck credits one creative for fulfilled first app orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+ "as_of": "2026-10-15",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_98",
+    "scope_id": "scope_655",
+    "allocation_usd": 65.0,
+    "bound_by": "scope_cap"
+   },
+   {
+    "ad_id": "ad_98",
+    "scope_id": "scope_656",
+    "allocation_usd": 35.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 30.0,
+  "budget_usd": 130.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_655": 0.0,
+   "scope_656": 0.0
+  },
+  "fill_log": [
+   "fund ad_98@scope_655 $65 (bound by scope_cap)",
+   "skip ad_97@scope_655: no room ({'budget': 65.0, 'scope_cap': 0.0, 'ad_limit': 65.0})",
+   "fund ad_98@scope_656 $35 (bound by scope_cap)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:43:32Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_37",
+    "input_tokens": 5755,
+    "cached_tokens": 3864,
+    "output_tokens": 839,
+    "reasoning_tokens": 202,
+    "finish_reason": "stop",
+    "latency_s": 5.82,
+    "cost_usd": 0.000647
+   },
+   "response": {
+    "analysis": "Fund the most efficient eligible campaign creative in each approved market, using only fulfilled first app orders after attributed new installs. Both ads pass the settled uninstall-rate ceiling in Colorado, but ad_98 has the lower cost per qualifying order; Texas has delivery evidence only for ad_98. The approved market caps leave part of the budget unsupported.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2768",
+       "detail": "ad_98 in Colorado had 154 confirmed qualifying orders from $1,045 spend, at $6.79 per order."
+      },
+      {
+       "source_id": "secondary-report_1383",
+       "detail": "ad_98 in Colorado had 88 uninstallations among 1,112 attributed installs (7.91%), meeting the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_2770",
+       "detail": "ad_97 in Colorado had 88 confirmed qualifying orders from $1,045 spend, at $11.88 per order."
+      },
+      {
+       "source_id": "secondary-report_1384",
+       "detail": "ad_97 in Colorado had 33 uninstallations among 561 attributed installs (5.88%), meeting the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_2772",
+       "detail": "ad_98 in Texas had 55 confirmed qualifying orders from $1,110.34 spend, at $20.19 per order."
+      },
+      {
+       "source_id": "secondary-report_1385",
+       "detail": "ad_98 in Texas had 22 uninstallations among 352 attributed installs (6.25%), meeting the 10% ceiling."
+      },
+      {
+       "source_id": "ad-limit_131",
+       "detail": "ad_98 is approved for the current Colorado placement with a $65 limit."
+      },
+      {
+       "source_id": "ad-limit_132",
+       "detail": "ad_97 is approved for the current Colorado placement with a $65 limit."
+      }
+     ],
+     "answer": {
+      "Colorado: ad_98 allocation (USD)": 65,
+      "Texas: ad_98 allocation (USD)": 35,
+      "Total allocation (USD)": 100,
+      "Unallocated budget (USD)": 30
+     },
+     "rationale": "Use ad_98 in Colorado for $65 and Texas for $35. It costs $6.79 per fulfilled first app order in Colorado and $20.19 in Texas; its uninstall rates are 7.91% and 6.25%, both within the 10% limit. Colorado ad_97 also passes at 5.88% but costs $11.88 per order, so ad_98 is more efficient. Leave $30 unallocated because the approved markets’ combined room is capped at $100."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_655"
+    },
+    "allocation_usd": 65
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_656"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 30
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_37"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_37"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-10-15"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_37"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_97",
+     "ad_98"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_37"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_37"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Colorado: ad_98 allocation (USD)": 65,
+  "Texas: ad_98 allocation (USD)": 35,
+  "Total allocation (USD)": 100,
+  "Unallocated budget (USD)": 30
+ },
+ "seconds": 5.86
+}

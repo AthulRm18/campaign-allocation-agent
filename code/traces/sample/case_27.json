@@ -1,0 +1,334 @@
+{
+ "case_id": "case_27",
+ "question": "Bose finance wants the Coastal Collection reservations justified after returns. Pick the funded New York and Massachusetts variants and give the observed net contribution for each at the stated unit value. Show the dollar impact if one credited order were reversed in each selected historical cohort. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+ "as_of": "2026-06-27",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_124",
+    "scope_id": "scope_26",
+    "allocation_usd": 84.0,
+    "bound_by": "scope_cap"
+   },
+   {
+    "ad_id": "ad_123",
+    "scope_id": "scope_07",
+    "allocation_usd": 86.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 27.0,
+  "budget_usd": 197.0,
+  "rejected": [
+   {
+    "ad_id": "ad_124",
+    "scope_id": "scope_07",
+    "reason": "secondary 18.18% fails <= 7% limit"
+   },
+   {
+    "ad_id": "ad_125",
+    "scope_id": "scope_07",
+    "reason": "secondary metric pending (settles 2026-06-28)"
+   },
+   {
+    "ad_id": "ad_126",
+    "scope_id": "scope_07",
+    "reason": "secondary 10.00% fails <= 7% limit"
+   },
+   {
+    "ad_id": "ad_124",
+    "scope_id": "scope_120",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_125",
+    "scope_id": "scope_120",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_126",
+    "scope_id": "scope_120",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_123",
+    "scope_id": "scope_120",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_126",
+    "scope_id": "scope_26",
+    "reason": "secondary 17.39% fails <= 7% limit"
+   },
+   {
+    "ad_id": "ad_125",
+    "scope_id": "scope_26",
+    "reason": "secondary 9.09% fails <= 7% limit"
+   },
+   {
+    "ad_id": "ad_123",
+    "scope_id": "scope_26",
+    "reason": "secondary metric pending (settles 2026-06-28)"
+   },
+   {
+    "ad_id": "ad_126",
+    "scope_id": "scope_49",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_125",
+    "scope_id": "scope_49",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_123",
+    "scope_id": "scope_49",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_124",
+    "scope_id": "scope_49",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_07": 0.0,
+   "scope_26": 0.0,
+   "scope_49": 0.0,
+   "scope_120": 0.0
+  },
+  "fill_log": [
+   "fund ad_124@scope_26 $84 (bound by scope_cap)",
+   "fund ad_123@scope_07 $86 (bound by scope_cap)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:42:44Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_27",
+    "input_tokens": 9905,
+    "cached_tokens": 3864,
+    "output_tokens": 930,
+    "reasoning_tokens": 391,
+    "finish_reason": "stop",
+    "latency_s": 6.51,
+    "cost_usd": 0.001108
+   },
+   "response": {
+    "analysis": "Fund the eligible New York and Massachusetts variants that pass the settled return-rate ceiling. Report each historical cohort’s net contribution at $42 per retained order and the effect of one fewer credited order; do not substitute placed-order funnel counts or pending reports.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_876",
+       "detail": "New York ad_124 recorded 16 confirmed retained eligible orders on $52 spend; reported net value is $620 at $42 per order."
+      },
+      {
+       "source_id": "secondary-report_489",
+       "detail": "New York ad_124 had a confirmed 1/17 return rate (5.88%), passing the <=7% limit."
+      },
+      {
+       "source_id": "outcome-report_892",
+       "detail": "Massachusetts ad_123 recorded 14 confirmed retained eligible orders on $52 spend; reported net value is $536 at $42 per order."
+      },
+      {
+       "source_id": "secondary-report_498",
+       "detail": "Massachusetts ad_123 had a confirmed 1/15 return rate (6.67%), passing the <=7% limit."
+      }
+     ],
+     "answer": {
+      "New York funded variant": "ad_124; $84 allocation",
+      "New York observed net contribution": 620,
+      "New York net contribution after one credited order is reversed": 578,
+      "New York impact of one reversal": -42,
+      "Massachusetts funded variant": "ad_123; $86 allocation",
+      "Massachusetts observed net contribution": 536,
+      "Massachusetts net contribution after one credited order is reversed": 494,
+      "Massachusetts impact of one reversal": -42,
+      "Unallocated budget": 27
+     },
+     "rationale": "Fund ad_124 in New York and ad_123 in Massachusetts; both pass the 7% return-rate limit at 5.88% and 6.67%, respectively. Their observed net contributions are $620 and $536 at $42 per retained order; reversing one credited order reduces each cohort’s net by $42. The plan allocates $84 and $86, leaving $27 unallocated."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_26"
+    },
+    "allocation_usd": 84
+   },
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_07"
+    },
+    "allocation_usd": 86
+   }
+  ],
+  "unallocated_budget_usd": 27
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_27"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_27"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-06-27"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "16 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_27"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_123",
+     "ad_124",
+     "ad_125",
+     "ad_126"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "orchestrator",
+   "result_summary": "8 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_27"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_27"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "writer",
+   "result_summary": "8 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "New York funded variant": "ad_124; $84 allocation",
+  "New York observed net contribution": 620,
+  "New York net contribution after one credited order is reversed": 578,
+  "New York impact of one reversal": -42,
+  "Massachusetts funded variant": "ad_123; $86 allocation",
+  "Massachusetts observed net contribution": 536,
+  "Massachusetts net contribution after one credited order is reversed": 494,
+  "Massachusetts impact of one reversal": -42,
+  "Unallocated budget": 27
+ },
+ "seconds": 6.52
+}

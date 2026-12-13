@@ -1,0 +1,263 @@
+{
+ "case_id": "case_142",
+ "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for retained orders containing a featured Creme Bar? Use delivery_2039 as the reference extract for this review. Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+ "as_of": "2026-05-09",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_127",
+    "scope_id": "scope_1136",
+    "allocation_usd": 160.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 160.0,
+  "rejected": [
+   {
+    "ad_id": "ad_127",
+    "scope_id": "scope_1135",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_128",
+    "scope_id": "scope_1137",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1135": 0.0,
+   "scope_1136": 0.0,
+   "scope_1137": 0.0
+  },
+  "fill_log": [
+   "fund ad_127@scope_1136 $160 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:48:00Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_142",
+    "input_tokens": 6645,
+    "cached_tokens": 3864,
+    "output_tokens": 555,
+    "reasoning_tokens": 47,
+    "finish_reason": "stop",
+    "latency_s": 18.28,
+    "cost_usd": 0.005749
+   },
+   "response": {
+    "analysis": "Assess whether the reference extract measures the same outcome, then allocate the request budget among eligible placements that pass the substitution limit. Clicks and placed orders are not retained orders; the cheaper Midwest placement is ineligible.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_2039",
+       "detail": "The reference extract records 3,345 clicks and $1,476.60 spend, but no retained-order or substitution report."
+      },
+      {
+       "source_id": "outcome-report_4285",
+       "detail": "The reference report counts outbound clicks, a funnel event, not qualifying retained orders."
+      },
+      {
+       "source_id": "outcome-report_4279",
+       "detail": "ad_127 recorded 330 confirmed qualifying retained orders in the eligible Northeast placement."
+      },
+      {
+       "source_id": "secondary-report_2095",
+       "detail": "ad_127 had 45 substitutions in 555 placed orders, or 8.11%."
+      },
+      {
+       "source_id": "outcome-report_4281",
+       "detail": "ad_128 recorded 270 confirmed qualifying retained orders in the eligible Northeast placement."
+      },
+      {
+       "source_id": "secondary-report_2096",
+       "detail": "ad_128 had 75 substitutions in 960 placed orders, or 7.81%."
+      },
+      {
+       "source_id": "delivery_2038",
+       "detail": "The Midwest placement is ineligible despite its $3.84 cost per retained order."
+      }
+     ],
+     "answer": {
+      "ad_127 eligible Northeast allocation_usd": 160,
+      "unallocated_budget_usd": 0
+     },
+     "rationale": "Fund ad_127 with $160 in the eligible Northeast Facebook mobile iOS placement: it costs $4.74 per retained order, with 330 confirmed orders and 8.11% substitutions against the 10% limit. Northeast ad_128 also passes at 7.81% but costs $5.79 per retained order; its cheaper Midwest result is ineligible. The reference extract is not a usable retained-order benchmark: its 3,345 outbound clicks are funnel events, and it has no retained-order or substitution report."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_1136"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_142"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_142"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-05-09"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_142"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_127",
+     "ad_128"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_142"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2039"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_142"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_127 eligible Northeast allocation_usd": 160,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 18.28
+}

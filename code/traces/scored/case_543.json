@@ -1,0 +1,277 @@
+{
+ "case_id": "case_543",
+ "question": "Where would the next spend be backed by the most efficient qualified delivery for first paid delivered eligible app orders? Explain which breakdown matters. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+ "as_of": "2026-11-20",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_85",
+    "scope_id": "scope_1003",
+    "allocation_usd": 120.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 120.0,
+  "rejected": [
+   {
+    "ad_id": "ad_85",
+    "scope_id": "scope_1004",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_86",
+    "scope_id": "scope_1004",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_85",
+    "scope_id": "scope_1005",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_86",
+    "scope_id": "scope_1005",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1003": 0.0,
+   "scope_1004": 0.0,
+   "scope_1005": 0.0
+  },
+  "fill_log": [
+   "fund ad_85@scope_1003 $120 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:01:12Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_543",
+    "input_tokens": 6027,
+    "cached_tokens": 3864,
+    "output_tokens": 799,
+    "reasoning_tokens": 125,
+    "finish_reason": "stop",
+    "latency_s": 5.57,
+    "cost_usd": 0.000654
+   },
+   "response": {
+    "analysis": "The client asks where the next $120 is best supported by confirmed paid, delivered, eligible first app orders. Compare ads within exact eligible scopes, not by market name alone: only Hyderabad iOS is eligible; Android and Pune are not. Use qualifying orders and delivery-failure rate, not order-start counts.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "scope_1003",
+       "detail": "Hyderabad Facebook app-acquisition for new app shoppers who saved an eligible clothing item on iOS, ages 25–44, en-IN is eligible and has a $120 scope cap."
+      },
+      {
+       "source_id": "scope_1004",
+       "detail": "The otherwise similar Hyderabad Android scope is ineligible."
+      },
+      {
+       "source_id": "scope_1005",
+       "detail": "Pune Facebook Feed Android scope is ineligible."
+      },
+      {
+       "source_id": "outcome-report_3870",
+       "detail": "Ad 85 in eligible Hyderabad iOS had 152 confirmed qualifying first paid, delivered, eligible app orders from $761.20 spend, or $5.01 per order."
+      },
+      {
+       "source_id": "secondary-report_1910",
+       "detail": "Ad 85's confirmed delivery-failure rate in eligible Hyderabad iOS was 72/976 (7.38%), meeting the <=10% limit."
+      },
+      {
+       "source_id": "outcome-report_3872",
+       "detail": "Ad 86 in eligible Hyderabad iOS had 88 confirmed qualifying orders from $761.20 spend, or $8.65 per order."
+      },
+      {
+       "source_id": "secondary-report_1911",
+       "detail": "Ad 86's confirmed delivery-failure rate in eligible Hyderabad iOS was 39/533 (7.32%), meeting the <=10% limit."
+      }
+     ],
+     "answer": {
+      "recommended_ad": "ad_85",
+      "market": "Hyderabad",
+      "eligible_breakdown": "iOS, Facebook app acquisition; new app shoppers who saved an eligible clothing item; ages 25–44; en-IN",
+      "allocation_usd": 120,
+      "ad_85_cost_per_qualifying_order_usd": 5.01,
+      "ad_86_cost_per_qualifying_order_usd": 8.65,
+      "ad_85_delivery_failure_rate_pct": 7.38,
+      "ad_86_delivery_failure_rate_pct": 7.32
+     },
+     "rationale": "Put the next $120 behind ad_85 in Hyderabad iOS. It delivered confirmed qualifying first orders at $5.01 each, versus $8.65 for ad_86, and its 7.38% delivery-failure rate passes the 10% ceiling. The exact audience, platform, OS, age and language breakdown matters: Hyderabad Android and Pune are ineligible, despite some attractive pooled results; order starts are funnel events, not qualifying orders."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1003"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_543"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_543"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-11-20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_543"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_85",
+     "ad_86"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_543"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_543"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "recommended_ad": "ad_85",
+  "market": "Hyderabad",
+  "eligible_breakdown": "iOS, Facebook app acquisition; new app shoppers who saved an eligible clothing item; ages 25–44; en-IN",
+  "allocation_usd": 120,
+  "ad_85_cost_per_qualifying_order_usd": 5.01,
+  "ad_86_cost_per_qualifying_order_usd": 8.65,
+  "ad_85_delivery_failure_rate_pct": 7.38,
+  "ad_86_delivery_failure_rate_pct": 7.32
+ },
+ "seconds": 5.58
+}

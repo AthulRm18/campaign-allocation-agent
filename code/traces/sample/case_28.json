@@ -1,0 +1,386 @@
+{
+ "case_id": "case_28",
+ "question": "Hershey's is checking whether the next Northeast and Midwest Creme Bar buys have enough room for a substitution error. Commit only to the strongest eligible placements. For each booked cohort, test whether a second substitution inside the same reviewed sample would still meet the limit. Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+ "as_of": "2026-05-18",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_127",
+    "scope_id": "scope_81",
+    "allocation_usd": 76.0,
+    "bound_by": "scope_cap"
+   },
+   {
+    "ad_id": "ad_128",
+    "scope_id": "scope_22",
+    "allocation_usd": 78.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 23.0,
+  "budget_usd": 177.0,
+  "rejected": [
+   {
+    "ad_id": "ad_127",
+    "scope_id": "scope_22",
+    "reason": "secondary 17.86% fails <= 9% limit"
+   },
+   {
+    "ad_id": "ad_130",
+    "scope_id": "scope_22",
+    "reason": "secondary metric pending (settles 2026-05-19)"
+   },
+   {
+    "ad_id": "ad_127",
+    "scope_id": "scope_62",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_129",
+    "scope_id": "scope_62",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_128",
+    "scope_id": "scope_62",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_130",
+    "scope_id": "scope_62",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_128",
+    "scope_id": "scope_81",
+    "reason": "secondary 18.52% fails <= 9% limit"
+   },
+   {
+    "ad_id": "ad_130",
+    "scope_id": "scope_81",
+    "reason": "secondary metric pending (settles 2026-05-19)"
+   },
+   {
+    "ad_id": "ad_127",
+    "scope_id": "scope_86",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_130",
+    "scope_id": "scope_86",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_129",
+    "scope_id": "scope_86",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_128",
+    "scope_id": "scope_86",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_22": 0.0,
+   "scope_62": 0.0,
+   "scope_81": 0.0,
+   "scope_86": 0.0
+  },
+  "fill_log": [
+   "fund ad_127@scope_81 $76 (bound by scope_cap)",
+   "fund ad_128@scope_22 $78 (bound by scope_cap)",
+   "skip ad_129@scope_22: no room ({'budget': 23.0, 'scope_cap': 0.0})",
+   "skip ad_129@scope_81: no room ({'budget': 23.0, 'scope_cap': 0.0})"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:42:46Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_28",
+    "input_tokens": 11792,
+    "cached_tokens": 3864,
+    "output_tokens": 247,
+    "reasoning_tokens": 82,
+    "finish_reason": "stop",
+    "latency_s": 6.39,
+    "cost_usd": 0.009356
+   },
+   "response": {
+    "analysis": "The draft funds the most efficient passing Facebook placements. Test a second substitution within each fixed 21-order reviewed sample; placed orders and ineligible Instagram results do not qualify. No creative experiment is requested.",
+    "tool_calls": [
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "round(2/21*100,2)"
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "round((2/21*100)-9,2)"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:42:55Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_28",
+    "input_tokens": 12039,
+    "cached_tokens": 11789,
+    "output_tokens": 600,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 9.32,
+    "cost_usd": 0.003839
+   },
+   "response": {
+    "analysis": "Both booked cohorts have one substitution in 21 reviewed orders. A second within the same sample would exceed the 9% limit. The draft allocation requires no additional constraints.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_908",
+       "detail": "Northeast ad_127 had 20 retained orders at $2.70 each."
+      },
+      {
+       "source_id": "secondary-report_507",
+       "detail": "Northeast ad_127 had one substitution in 21 reviewed orders, or 4.76%."
+      },
+      {
+       "source_id": "outcome-report_924",
+       "detail": "Midwest ad_128 had 20 retained orders at $4.10 each."
+      },
+      {
+       "source_id": "secondary-report_516",
+       "detail": "Midwest ad_128 had one substitution in 21 reviewed orders, or 4.76%."
+      },
+      {
+       "source_id": "secondary-report_515",
+       "detail": "Midwest ad_127 failed the limit with five substitutions in 28, or 17.86%."
+      },
+      {
+       "source_id": "secondary-report_508",
+       "detail": "Northeast ad_130's substitution report is pending until May 19."
+      },
+      {
+       "source_id": "secondary-report_517",
+       "detail": "Midwest ad_130's substitution report is pending until May 19."
+      }
+     ],
+     "answer": {
+      "Northeast ad_127 allocation USD": 76,
+      "Midwest ad_128 allocation USD": 78,
+      "Unallocated budget USD": 23,
+      "Northeast ad_127 substitution rate with two in the same sample, percent": 9.52,
+      "Midwest ad_128 substitution rate with two in the same sample, percent": 9.52,
+      "Excess over limit for either booked cohort, percentage points": 0.52
+     },
+     "rationale": "Book $76 for ad_127 in Northeast Facebook iOS and $78 for ad_128 in Midwest Facebook Android; both have one substitution in 21 and cost $2.70 and $4.10 per retained order, respectively. Neither has room for a second substitution in the same reviewed sample: two in 21 is 9.52%, above the 9% limit. The cheaper Midwest ad_127 fails at 17.86%; ad_130's reports land May 19 and can be reconsidered if they pass. Leave $23 unallocated because both eligible placement caps are full; placed orders do not count unless they retain a featured bar after returns and substitutions."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_81"
+    },
+    "allocation_usd": 76
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_22"
+    },
+    "allocation_usd": 78
+   }
+  ],
+  "unallocated_budget_usd": 23
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_28"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_28"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-05-18"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "16 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_28"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_127",
+     "ad_128",
+     "ad_129",
+     "ad_130"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "orchestrator",
+   "result_summary": "16 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_28"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_28"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "round(2/21*100,2)"
+   },
+   "called_by": "agent",
+   "result_summary": 9.52
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "round((2/21*100)-9,2)"
+   },
+   "called_by": "agent",
+   "result_summary": 0.52
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "writer",
+   "result_summary": "16 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Northeast ad_127 allocation USD": 76,
+  "Midwest ad_128 allocation USD": 78,
+  "Unallocated budget USD": 23,
+  "Northeast ad_127 substitution rate with two in the same sample, percent": 9.52,
+  "Midwest ad_128 substitution rate with two in the same sample, percent": 9.52,
+  "Excess over limit for either booked cohort, percentage points": 0.52
+ },
+ "seconds": 15.73
+}

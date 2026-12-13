@@ -1,0 +1,349 @@
+{
+ "case_id": "case_14",
+ "question": "Fanout's onboarding team sees a high number of scheduled announcements and wants to boost the prompts. Find the Pacific promo with the most confirmed two-channel publishes and check whether it qualifies. Reserve the new inventory for the prompts that actually clear the publication floor in the Eastern and Pacific audiences. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+ "as_of": "2026-04-01",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_59",
+    "scope_id": "scope_57",
+    "allocation_usd": 69.0,
+    "bound_by": "scope_cap"
+   },
+   {
+    "ad_id": "ad_60",
+    "scope_id": "scope_14",
+    "allocation_usd": 88.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 3.0,
+  "budget_usd": 160.0,
+  "rejected": [
+   {
+    "ad_id": "ad_62",
+    "scope_id": "scope_108",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_59",
+    "scope_id": "scope_108",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_58",
+    "scope_id": "scope_108",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_60",
+    "scope_id": "scope_108",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_61",
+    "scope_id": "scope_108",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_59",
+    "scope_id": "scope_14",
+    "reason": "secondary metric pending (settles 2026-04-02)"
+   },
+   {
+    "ad_id": "ad_61",
+    "scope_id": "scope_14",
+    "reason": "secondary 87.50% fails >= 89% limit"
+   },
+   {
+    "ad_id": "ad_58",
+    "scope_id": "scope_14",
+    "reason": "secondary 82.61% fails >= 89% limit"
+   },
+   {
+    "ad_id": "ad_62",
+    "scope_id": "scope_37",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_60",
+    "scope_id": "scope_37",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_61",
+    "scope_id": "scope_37",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_58",
+    "scope_id": "scope_37",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_59",
+    "scope_id": "scope_37",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_58",
+    "scope_id": "scope_57",
+    "reason": "secondary 80.00% fails >= 89% limit"
+   },
+   {
+    "ad_id": "ad_62",
+    "scope_id": "scope_57",
+    "reason": "secondary metric pending (settles 2026-04-02)"
+   },
+   {
+    "ad_id": "ad_61",
+    "scope_id": "scope_57",
+    "reason": "secondary 87.50% fails >= 89% limit"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_14": 0.0,
+   "scope_37": 0.0,
+   "scope_57": 0.0,
+   "scope_108": 0.0
+  },
+  "fill_log": [
+   "fund ad_59@scope_57 $69 (bound by scope_cap)",
+   "fund ad_60@scope_14 $88 (bound by scope_cap)",
+   "skip ad_62@scope_14: no room ({'budget': 3.0, 'scope_cap': 0.0})",
+   "skip ad_60@scope_57: no room ({'budget': 3.0, 'scope_cap': 0.0})"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:42:21Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_14",
+    "input_tokens": 8757,
+    "cached_tokens": 3864,
+    "output_tokens": 779,
+    "reasoning_tokens": 202,
+    "finish_reason": "stop",
+    "latency_s": 4.83,
+    "cost_usd": 0.000917
+   },
+   "response": {
+    "analysis": "Identify the Pacific promo with the most confirmed qualifying publishes, test its settled two-channel success rate against the 89% floor, then reserve budget only for eligible Eastern and Pacific prompts that pass. Scheduled announcements are funnel activity, not qualifying outcomes; pending secondary reports cannot qualify at the cutoff.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_454",
+       "detail": "In the eligible Pacific audience, ad_58 had the most confirmed first two-channel cross-posts: 20."
+      },
+      {
+       "source_id": "secondary-report_253",
+       "detail": "Pacific ad_58's settled two-channel publish success rate was 80.00%, below the 89% floor."
+      },
+      {
+       "source_id": "secondary-report_254",
+       "detail": "Pacific ad_59's settled two-channel publish success rate was 94.44%, above the 89% floor."
+      },
+      {
+       "source_id": "secondary-report_243",
+       "detail": "Eastern ad_60's settled two-channel publish success rate was 94.12%, above the 89% floor."
+      },
+      {
+       "source_id": "secondary-report_255",
+       "detail": "Pacific ad_62's secondary metric was pending at cutoff and scheduled to settle on 2026-04-02."
+      },
+      {
+       "source_id": "secondary-report_244",
+       "detail": "Eastern ad_59's secondary metric was pending at cutoff and scheduled to settle on 2026-04-02."
+      }
+     ],
+     "answer": {
+      "Pacific promo with most confirmed qualifying publishes": "ad_58: 20",
+      "Pacific ad_58 two-channel publish success rate": "80.00%",
+      "Pacific ad_58 floor": "89%",
+      "Eastern allocation": "ad_60: $88",
+      "Pacific allocation": "ad_59: $69",
+      "Unallocated budget": "$3"
+     },
+     "rationale": "The Pacific promo with the most confirmed two-channel publishes is ad_58, with 20, but its 80.00% success rate misses the 89% floor. Reserve $69 for Pacific ad_59 (94.44%) and $88 for Eastern ad_60 (94.12%); leave $3 unallocated. ad_62 in Pacific and ad_59 in Eastern remain pending until April 2, so they cannot qualify for this booking; scheduled announcements do not count as confirmed cross-posts."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_59",
+    "scope": {
+     "scope_id": "scope_57"
+    },
+    "allocation_usd": 69
+   },
+   {
+    "ad_variant_id": "ad_60",
+    "scope": {
+     "scope_id": "scope_14"
+    },
+    "allocation_usd": 88
+   }
+  ],
+  "unallocated_budget_usd": 3
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_14"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_14"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-04-01"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "20 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_14"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_58",
+     "ad_59",
+     "ad_60",
+     "ad_61",
+     "ad_62"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "5 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 20
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 20
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_14"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_14"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 20
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Pacific promo with most confirmed qualifying publishes": "ad_58: 20",
+  "Pacific ad_58 two-channel publish success rate": "80.00%",
+  "Pacific ad_58 floor": "89%",
+  "Eastern allocation": "ad_60: $88",
+  "Pacific allocation": "ad_59: $69",
+  "Unallocated budget": "$3"
+ },
+ "seconds": 4.84
+}

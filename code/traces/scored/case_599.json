@@ -1,0 +1,247 @@
+{
+ "case_id": "case_599",
+ "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the instruction point to the preview and both publishing statuses? Placement approval requires the shipped creative to use calendar-first text proof with no checklist. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+ "as_of": "2026-04-09",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_58",
+    "scope_id": "scope_1358",
+    "allocation_usd": 135.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 135.0,
+  "rejected": [
+   {
+    "ad_id": "ad_59",
+    "scope_id": "scope_1359",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1358": 0.0,
+   "scope_1359": 0.0
+  },
+  "fill_log": [
+   "fund ad_58@scope_1358 $135 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:02:29Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_599",
+    "input_tokens": 5194,
+    "cached_tokens": 3864,
+    "output_tokens": 1038,
+    "reasoning_tokens": 471,
+    "finish_reason": "stop",
+    "latency_s": 6.89,
+    "cost_usd": 0.000691
+   },
+   "response": {
+    "analysis": "Fund the eligible Eastern placement only. Ad_58 is the only existing creative that meets the placement rule: calendar-first text proof with no checklist. Ad_61 mentions the preview but includes a checklist; ad_59 also includes a checklist and is in an ineligible scope. The qualifying outcome is a confirmed two-channel cross-post, not a scheduled announcement.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_58",
+       "element": "text instruction",
+       "proposed_change": "Keep the calendar-first proof, then direct users to the preview and both publication statuses: “Open on the calendar preview and confirm both channel statuses show Published.” Do not add a checklist.",
+       "reference": "Open on the calendar",
+       "reason": "Ad_58 is the eligible placement’s fundable creative at $5.54 per confirmed two-channel cross-post, with a 9.68% publication-failure rate against the 12% ceiling. The preview-and-status instruction retains the required calendar-first text proof without the checklist found in the alternatives.",
+       "source_id": "ad_58"
+      }
+     ],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "ad_58",
+       "detail": "In the eligible US Eastern placement, ad_58 has 105 confirmed qualifying outcomes at $5.54 each and a confirmed 9.68% two-channel publication-failure rate, below the 12% limit; its copy says “Open on the calendar” and has no checklist."
+      },
+      {
+       "source_id": "ad_61",
+       "detail": "Its copy points to the scheduled post preview but includes “Scheduling checklist,” which fails the placement’s no-checklist requirement."
+      },
+      {
+       "source_id": "ad_59",
+       "detail": "Its copy includes “Scheduling checklist,” and its US Pacific scope is ineligible."
+      }
+     ],
+     "answer": {
+      "funded_ad": "ad_58",
+      "funded_market": "US Eastern",
+      "allocation_usd": 135,
+      "unallocated_budget_usd": 0
+     },
+     "rationale": "Use ad_58 in US Eastern: it costs $5.54 per confirmed two-channel cross-post and its 9.68% failure rate passes the 12% ceiling. Keep the calendar-first proof, with no checklist; the preview-and-both-status instruction can follow that proof. Ad_61 has preview wording but includes a checklist, and US Pacific is not eligible."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1358"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_599"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_599"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-04-09"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_599"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_58",
+     "ad_59",
+     "ad_61"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_599"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_599"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "funded_ad": "ad_58",
+  "funded_market": "US Eastern",
+  "allocation_usd": 135,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 6.9
+}

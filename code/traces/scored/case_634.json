@@ -1,0 +1,287 @@
+{
+ "case_id": "case_634",
+ "question": "Can we commit the last $155 today? The client needs first completed eligible trade-in estimates and wants a plan before the booking deadline. Require at least 8 confirmed outcomes before funding an unproven option. Count the first completed trade-in estimate for a supported device and condition.",
+ "as_of": "2026-11-04",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_37",
+    "scope_id": "scope_653",
+    "allocation_usd": 155.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 155.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_653": null
+  },
+  "fill_log": [
+   "fund ad_37@scope_653 $155 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:37:45Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_634",
+    "input_tokens": 5437,
+    "cached_tokens": 3949,
+    "output_tokens": 258,
+    "reasoning_tokens": 75,
+    "finish_reason": "stop",
+    "latency_s": 6.53,
+    "cost_usd": 0.002975
+   },
+   "response": {
+    "analysis": "The client asks whether to commit the remaining budget today. Both ads meet the eight-outcome minimum and invalid-rate ceiling; the cheaper ad has no stated cap. The requested minimum should be encoded, and booking must be completed before the deadline.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "min_outcomes": 8
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:37:52Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_634",
+    "input_tokens": 5723,
+    "cached_tokens": 5434,
+    "output_tokens": 434,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 7.85,
+    "cost_usd": 0.002731
+   },
+   "response": {
+    "analysis": "Both ads clear the eight-outcome minimum and invalid-estimate ceiling. Ad 37 is more efficient and can take the full remaining budget.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "min_outcomes": 8
+     },
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2761",
+       "detail": "Ad 37 has 19 confirmed qualifying estimates at $4.97 each."
+      },
+      {
+       "source_id": "secondary-report_1379",
+       "detail": "Ad 37 had 6 invalid estimates in 97 starts, a 6.19% rate."
+      },
+      {
+       "source_id": "outcome-report_2759",
+       "detail": "Ad 38 has 10 confirmed qualifying estimates at $9.44 each."
+      },
+      {
+       "source_id": "secondary-report_1380",
+       "detail": "Ad 38 had 5 invalid estimates in 91 starts, a 5.49% rate."
+      }
+     ],
+     "answer": {
+      "ad_37 allocation_usd": 155,
+      "unallocated_usd": 0
+     },
+     "sub_questions": [
+      {
+       "ask": "Can we commit the last $155 today?",
+       "answer": "Yes. Commit all $155 to ad 37 in the eligible California audience today, completing the booking before November 8, 2026."
+      }
+     ],
+     "rationale": "Commit the full $155 today to ad 37 in California and complete the booking before the November 8, 2026 deadline. It produced 19 confirmed first completed eligible estimates at $4.97 each, with 6 invalid estimates in 97 starts (6.19%), below the 8% ceiling. Ad 38 also passes with 10 confirmed outcomes and a 5.49% invalid rate, but costs $9.44 per estimate; starts are not qualifying completed estimates."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: The plan does not explicitly state that execution should occur today and be completed before the 2026-11-08 booking deadline."
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": 8,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_653"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_634"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_634"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-11-04"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_634"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_37",
+     "ad_38"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_634"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_634"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "min_outcomes": 8
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "min_outcomes": 8
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_37 allocation_usd": 155,
+  "unallocated_usd": 0
+ },
+ "seconds": 14.41
+}

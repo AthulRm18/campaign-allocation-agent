@@ -1,0 +1,352 @@
+{
+ "case_id": "case_588",
+ "question": "California has one Air Monarch IV placement under a retailer inventory reservation. Match the current handoff to the actual shoe still before choosing a budget plan. Explain the result of the completed test and propose a next edit that preserves the approved SKU presentation. Count one paid and fulfilled eligible Air Monarch IV order once it is retained after the returns window. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+ "as_of": "2026-09-25",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_219",
+    "scope_id": "scope_1353",
+    "allocation_usd": 125.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_173",
+    "scope_id": "scope_1354",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1353": 0.0,
+   "scope_1354": 0.0
+  },
+  "fill_log": [
+   "fund ad_219@scope_1353 $125 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:02:08Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_588",
+    "input_tokens": 7739,
+    "cached_tokens": 3864,
+    "output_tokens": 281,
+    "reasoning_tokens": 76,
+    "finish_reason": "stop",
+    "latency_s": 5.95,
+    "cost_usd": 0.005473
+   },
+   "response": {
+    "analysis": "The signed current handoff requires the all-black shoe, excluding the cheaper white-and-navy creative. The completed randomized test compares shoe presentations with copy and CTA fixed. A future copy-only test must preserve the approved black SKU and await approval; it does not change today's booking.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_219@scope_1353"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:02:20Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_588",
+    "input_tokens": 8112,
+    "cached_tokens": 7736,
+    "output_tokens": 850,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 11.69,
+    "cost_usd": 0.005013
+   },
+   "response": {
+    "analysis": "Fund the compliant black-shoe creative, not the cheaper white-shoe arm. The completed test isolates the served shoe presentation; the follow-up changes only copy and requires approval before launch.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_219@scope_1353"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_218",
+       "element": "caption",
+       "proposed_change": "Test replacing the caption with: \"Find your size in the Nike Air Monarch IV.\" Keep the all-black shoe still and Shop Now CTA unchanged; obtain approval before testing.",
+       "reference": "See available sizes for the Nike Air Monarch IV before ordering.",
+       "reason": "The approved black-shoe arm produced 69 retained orders at $7.51 each and a 7.14% return rate; a caption-only test can seek improvement while preserving the required SKU presentation.",
+       "source_id": "ad_218"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_588",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Shoe presentation: all-black versus white with navy accents"
+       ],
+       "held_fixed": [
+        "Eligible randomized audience",
+        "California placement",
+        "Delivery dates and qualifying cohort",
+        "Offer",
+        "Destination",
+        "Caption",
+        "Shop Now CTA",
+        "Spend"
+       ],
+       "finding": "The all-black ad_218 generated 69 retained orders at $7.51 each, with 23 returns in 322 eligible orders (7.14%). The white-and-navy ad_219 generated 93 retained orders at $5.57 each, with 28 returns in 399 (7.02%). Both passed the 10% return-rate ceiling and both results are settled. The test supports a difference between the served shoe presentations, not a caption or CTA effect; the white SKU is nevertheless prohibited in the current placement."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Current size-availability caption",
+        "Shorter find-your-size caption"
+       ],
+       "varied": [
+        "Caption"
+       ],
+       "held_fixed": [
+        "All-black Air Monarch IV still",
+        "California everyday-trainer audience",
+        "Google Display mobile iOS placement",
+        "Offer",
+        "Destination",
+        "Shop Now CTA",
+        "Equal spend per arm"
+       ],
+       "decision_rule": "After both arms settle, switch if the new caption lowers cost per retained eligible order and its return rate remains at or below 10%, subject to approval of the changed package."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_934",
+       "detail": "The signed handoff reserves the placement for the all-black shoe and prohibits the white SKU; the approved package includes the delivered asset, caption and CTA."
+      },
+      {
+       "source_id": "ad_218",
+       "detail": "The served still shows an entirely black sneaker against a white background."
+      },
+      {
+       "source_id": "ad_219",
+       "detail": "The served still shows a white upper with navy accents."
+      },
+      {
+       "source_id": "ab-test_588",
+       "detail": "The completed test used mutually exclusive randomized arms, equal spend and settled eligible outcomes."
+      },
+      {
+       "source_id": "ad-limit_932",
+       "detail": "The different white-SKU proposal is reported and effective September 26, after the cutoff."
+      }
+     ],
+     "answer": {
+      "ad_218 California allocation_usd": 125,
+      "unallocated_budget_usd": 0
+     },
+     "rationale": "Use ad_218 for $125 in the California placement: its all-black shoe matches the signed handoff, and its 69 retained orders cost $7.51 each with a 7.14% return rate. Ad_219 was cheaper at $5.57 per retained order, but its white-and-navy shoe is prohibited despite passing the 10% return ceiling. The different white-SKU proposal lands September 26 and cannot change today's booking; test the caption edit only after approval, with both arms settled before switching."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_219@scope_1353"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_218",
+    "scope": {
+     "scope_id": "scope_1353"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_588"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_588"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-09-25"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_588"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_173",
+     "ad_218",
+     "ad_219"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_588"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_588"
+   },
+   "called_by": "suggest",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_219@scope_1353"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_219@scope_1353"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_218 California allocation_usd": 125,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 17.66
+}

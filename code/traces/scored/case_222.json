@@ -1,0 +1,317 @@
+{
+ "case_id": "case_222",
+ "question": "Review the A/B report for net contribution from retained eligible playsets. Can the team apply the proposed creative edit in Northeast before the next flight? Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+ "as_of": "2026-12-19",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_50",
+    "scope_id": "scope_171",
+    "allocation_usd": 125.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_159",
+    "scope_id": "scope_171",
+    "reason": "secondary metric pending (settles 2026-12-23)"
+   },
+   {
+    "ad_id": "ad_51",
+    "scope_id": "scope_172",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_171": 0.0,
+   "scope_172": 0.0
+  },
+  "fill_log": [
+   "fund ad_50@scope_171 $125 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:33:55Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_222",
+    "input_tokens": 7466,
+    "cached_tokens": 3949,
+    "output_tokens": 1110,
+    "reasoning_tokens": 67,
+    "finish_reason": "stop",
+    "latency_s": 17.98,
+    "cost_usd": 0.009264
+   },
+   "response": {
+    "analysis": "The treatment improves retained-order net contribution, but its delivery-lateness result is pending until after the decision deadline. The eligible Northeast control passes; Midwest is ineligible. The proposed copy edit cannot be booked today.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_50",
+       "element": "opening line of copy",
+       "proposed_change": "For a confirmation test, add “Check when the Cozy Cottage playset can arrive before ordering.” before the existing copy.",
+       "reference": "“Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.”",
+       "reason": "The edited arm produced $2,845.38 net contribution from 138 retained orders versus $1,441.38 from 84 for the control, but its late-delivery rate remains pending.",
+       "source_id": "ab-test_222"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_222",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Added opening line about checking delivery before ordering"
+       ],
+       "held_fixed": [
+        "Northeast gift-shopper audience",
+        "Instagram feed placement",
+        "delivery date",
+        "video asset",
+        "offer",
+        "original body copy",
+        "Shop now CTA",
+        "$742.62 spend per arm"
+       ],
+       "finding": "The edited arm generated $2,845.38 net contribution from 138 retained orders; its late-delivery rate is pending until December 23 and does not yet pass. The control generated $1,441.38 from 84 retained orders and passed at 7.14% late deliveries, 18 of 252. The randomized test isolated the added opening line, but the edit cannot pass the booking gate until its secondary result settles."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Current opening",
+        "Delivery-check line first"
+       ],
+       "varied": [
+        "Opening line of copy"
+       ],
+       "held_fixed": [
+        "Northeast gift shoppers browsing Calico Critters playsets",
+        "Instagram mobile iOS feed",
+        "en-US, ages 35–44",
+        "video asset",
+        "original body copy",
+        "Shop now CTA",
+        "offer",
+        "equal spend per arm"
+       ],
+       "decision_rule": "After both arms settle, switch if the delivery-check line raises net contribution and its late-gift-delivery rate is at or below 8%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_222",
+       "detail": "The randomized arms differed by an added opening line and shared the audience, placement, offer, asset, body copy, CTA and arm spend."
+      },
+      {
+       "source_id": "outcome-report_1236",
+       "detail": "The control had 84 confirmed retained eligible playset orders."
+      },
+      {
+       "source_id": "outcome-report_1238",
+       "detail": "The edited arm had 138 confirmed retained eligible playset orders."
+      },
+      {
+       "source_id": "secondary-report_681",
+       "detail": "The control had 18 late deliveries out of 252, or 7.14%."
+      },
+      {
+       "source_id": "secondary-report_682",
+       "detail": "The edited arm's late-delivery result is pending and settles December 23."
+      },
+      {
+       "source_id": "delivery_592",
+       "detail": "The Midwest ad ran in an ineligible scope."
+      }
+     ],
+     "answer": {
+      "Northeast ad_50 allocation_usd": 125,
+      "unallocated_usd": 0
+     },
+     "sub_questions": [
+      {
+       "ask": "Review the A/B report for net contribution from retained eligible playsets.",
+       "answer": "The edited arm produced $2,845.38 from 138 retained orders; the control produced $1,441.38 from 84. Only the control has a settled passing late-delivery rate."
+      },
+      {
+       "ask": "Can the team apply the proposed creative edit in Northeast before the next flight?",
+       "answer": "No. Book $125 to ad_50 unchanged; reconsider the edit after its late-delivery report settles December 23, after the December 22 decision deadline."
+      }
+     ],
+     "rationale": "Use ad_50 unchanged for the $125 Northeast booking: it generated $1,441.38 net contribution from 84 retained orders and passed the 8% late-delivery limit at 7.14%, or 18 of 252. The added opening line produced $2,845.38 from 138 retained orders, but its late-delivery result is pending until December 23, after the December 22 decision deadline. Placed orders are not retained qualifying orders, and Midwest is ineligible. Reconsider the edit when its result settles if it meets the 8% limit; a confirmation test can isolate the same line."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_171"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_222"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_222"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-19"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_222"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_159",
+     "ad_50",
+     "ad_51"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_222"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_222"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Northeast ad_50 allocation_usd": 125,
+  "unallocated_usd": 0
+ },
+ "seconds": 18.01
+}

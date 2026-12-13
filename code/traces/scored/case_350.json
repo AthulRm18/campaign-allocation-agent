@@ -1,0 +1,257 @@
+{
+ "case_id": "case_350",
+ "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for fulfilled first grocery orders? Use delivery_2195 as the reference extract for this review. Count one paid and fulfilled first grocery order per eligible customer.",
+ "as_of": "2026-07-05",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_81",
+    "scope_id": "scope_1249",
+    "allocation_usd": 160.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 160.0,
+  "rejected": [
+   {
+    "ad_id": "ad_81",
+    "scope_id": "scope_1248",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_82",
+    "scope_id": "scope_1250",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1248": 0.0,
+   "scope_1249": 0.0,
+   "scope_1250": 0.0
+  },
+  "fill_log": [
+   "fund ad_81@scope_1249 $160 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:55:51Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_350",
+    "input_tokens": 6438,
+    "cached_tokens": 3864,
+    "output_tokens": 722,
+    "reasoning_tokens": 201,
+    "finish_reason": "stop",
+    "latency_s": 6.13,
+    "cost_usd": 0.000657
+   },
+   "response": {
+    "analysis": "The referenced delivery cannot serve as a performance benchmark: its scope is ineligible and it reports outbound clicks, not fulfilled first grocery orders; it has no settled substitution rate. Fund the eligible Atlanta iOS scope using confirmed campaign results, applying the 10% substitution ceiling and counting only fulfilled eligible first orders.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_2195",
+       "detail": "The referenced Atlanta Facebook mobile iOS delivery spent $907.14 and recorded 3,770 outbound clicks; the extract contains no fulfilled-order outcome report or secondary report."
+      },
+      {
+       "source_id": "scope_1248",
+       "detail": "The exact Atlanta Facebook mobile iOS scope for delivery_2195 is marked ineligible."
+      },
+      {
+       "source_id": "scope_1249",
+       "detail": "Atlanta Facebook mobile iOS for the named audience and language is eligible, with a $160 scope cap."
+      },
+      {
+       "source_id": "outcome-report_4606",
+       "detail": "Ad_81 in eligible Atlanta had 273 confirmed fulfilled eligible first grocery orders at $3.52 each."
+      },
+      {
+       "source_id": "secondary-report_2227",
+       "detail": "Ad_81 in eligible Atlanta had 26 substitutions among 416 measured carts, a 6.25% settled rate that meets the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_4608",
+       "detail": "Ad_82 in eligible Atlanta had 221 confirmed qualifying orders at $4.35 each."
+      },
+      {
+       "source_id": "secondary-report_2228",
+       "detail": "Ad_82 in eligible Atlanta had a 7.94% substitution rate, which also meets the 10% ceiling."
+      }
+     ],
+     "answer": {},
+     "rationale": "Use ad_81 for Atlanta, spending the $160 available in the eligible scope. It delivered 273 fulfilled first orders at $3.52 each and a 6.25% substitution rate, below the 10% limit; ad_82 also passed the limit but cost $4.35 per order. Delivery_2195 is not a usable benchmark: its scope is ineligible, and its 3,770 outbound clicks are not fulfilled orders."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_1249"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_350"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_350"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-07-05"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_350"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_81",
+     "ad_82"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_350"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2195"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_350"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 6.17
+}

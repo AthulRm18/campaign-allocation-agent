@@ -1,0 +1,378 @@
+{
+ "case_id": "case_36",
+ "question": "We can run one more $125 block for Target. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-12-15 are $22 per qualifying unit for ad_09 and $25 for ad_11. These amounts already reflect returns and offer credits. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+ "as_of": "2026-12-16",
+ "draft_plan": {
+  "allocations": [],
+  "unallocated_budget_usd": 125.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_09",
+    "scope_id": "scope_1379",
+    "reason": "primary metric unavailable (no qualifying outcomes)"
+   },
+   {
+    "ad_id": "ad_11",
+    "scope_id": "scope_1379",
+    "reason": "primary metric unavailable (no qualifying outcomes)"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1379": 125.0
+  },
+  "fill_log": []
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:43:31Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_36",
+    "input_tokens": 5332,
+    "cached_tokens": 3864,
+    "output_tokens": 401,
+    "reasoning_tokens": 126,
+    "finish_reason": "stop",
+    "latency_s": 4.3,
+    "cost_usd": 0.000386
+   },
+   "response": {
+    "analysis": "The request is to choose one indivisible $125 Target block by net value, using confirmed fulfilled Apple units and the newly effective signed contribution terms. Both ads meet the 6% late-fulfillment ceiling, but the draft cannot value either without unit values. Have the allocator compare the two block options using their confirmed outcome rates and signed terms.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "max_blocks": 1,
+        "unit_values": {
+         "ad_09": 22,
+         "ad_11": 25
+        },
+        "blocks": [
+         {
+          "ad_id": "ad_09",
+          "scope_id": "scope_1379",
+          "price_usd": 125,
+          "unit_value_usd": 22
+         },
+         {
+          "ad_id": "ad_11",
+          "scope_id": "scope_1379",
+          "price_usd": 125,
+          "unit_value_usd": 25
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:43:34Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_36",
+    "input_tokens": 5872,
+    "cached_tokens": 5329,
+    "output_tokens": 564,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 3.67,
+    "cost_usd": 0.00039
+   },
+   "response": {
+    "analysis": "Choose the one indivisible $125 Target block by net contribution, using signed unit values and confirmed net fulfilled Apple units. Both ads meet the 6% late-fulfillment ceiling; the allocator projects greater net value for ad_09.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "max_blocks": 1,
+      "unit_values": {
+       "ad_09": 22,
+       "ad_11": 25
+      },
+      "blocks": [
+       {
+        "ad_id": "ad_09",
+        "scope_id": "scope_1379",
+        "price_usd": 125,
+        "unit_value_usd": 22
+       },
+       {
+        "ad_id": "ad_11",
+        "scope_id": "scope_1379",
+        "price_usd": 125,
+        "unit_value_usd": 25
+       }
+      ]
+     },
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "secondary-report_2383",
+       "detail": "ad_09 late-gift fulfillment rate is 42/1,162 (3.61%), below the 6% ceiling."
+      },
+      {
+       "source_id": "secondary-report_2384",
+       "detail": "ad_11 late-gift fulfillment rate is 28/728 (3.85%), below the 6% ceiling."
+      },
+      {
+       "source_id": "outcome-report_4980",
+       "detail": "ad_09 has 280 confirmed qualifying net fulfilled featured Apple units; signed contribution is $22 per unit."
+      },
+      {
+       "source_id": "outcome-report_4982",
+       "detail": "ad_11 has 224 confirmed qualifying net fulfilled featured Apple units; signed contribution is $25 per unit."
+      }
+     ],
+     "answer": {
+      "recommended_product": "ad_09 — Apple Watch Series 12",
+      "block_usd": 125,
+      "ad_09_projected_outcomes": 26,
+      "ad_09_projected_net_value_usd": 447,
+      "ad_11_projected_outcomes": 20,
+      "ad_11_projected_net_value_usd": 375,
+      "net_value_advantage_usd": 72
+     },
+     "rationale": "Use ad_09 for Target. Its $125 block projects 26 net fulfilled Apple units and $447 net value, versus 20 units and $375 for ad_11, using the signed $22 and $25 contributions per unit. Both pass the 6% late-gift fulfillment limit at 3.61% and 3.85%; ad_09 leads by $72 in projected net value."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {
+   "ad_09": 22,
+   "ad_11": 25
+  },
+  "budget_override": null,
+  "blocks": [
+   {
+    "ad_id": "ad_09",
+    "scope_id": "scope_1379",
+    "price_usd": 125,
+    "unit_value_usd": 22
+   },
+   {
+    "ad_id": "ad_11",
+    "scope_id": "scope_1379",
+    "price_usd": 125,
+    "unit_value_usd": 25
+   }
+  ],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1379"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_36"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_36"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_36"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_09",
+     "ad_11"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_36"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_36"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "max_blocks": 1,
+     "unit_values": {
+      "ad_09": 22,
+      "ad_11": 25
+     },
+     "blocks": [
+      {
+       "ad_id": "ad_09",
+       "scope_id": "scope_1379",
+       "price_usd": 125,
+       "unit_value_usd": 22
+      },
+      {
+       "ad_id": "ad_11",
+       "scope_id": "scope_1379",
+       "price_usd": 125,
+       "unit_value_usd": 25
+      }
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "max_blocks": 1,
+     "unit_values": {
+      "ad_09": 22,
+      "ad_11": 25
+     },
+     "blocks": [
+      {
+       "ad_id": "ad_09",
+       "scope_id": "scope_1379",
+       "price_usd": 125,
+       "unit_value_usd": 22
+      },
+      {
+       "ad_id": "ad_11",
+       "scope_id": "scope_1379",
+       "price_usd": 125,
+       "unit_value_usd": 25
+      }
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "recommended_product": "ad_09 — Apple Watch Series 12",
+  "block_usd": 125,
+  "ad_09_projected_outcomes": 26,
+  "ad_09_projected_net_value_usd": 447,
+  "ad_11_projected_outcomes": 20,
+  "ad_11_projected_net_value_usd": 375,
+  "net_value_advantage_usd": 72
+ },
+ "seconds": 8.04
+}

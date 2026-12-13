@@ -1,0 +1,287 @@
+{
+ "case_id": "case_190",
+ "question": "Can we use Gong cha Vietnam to set an engagement target for the next creative test? Which client spend still makes sense for fulfilled paid featured-drink orders? Use delivery_2071 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+ "as_of": "2026-07-26",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_102",
+    "scope_id": "scope_1159",
+    "allocation_usd": 135.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 135.0,
+  "rejected": [
+   {
+    "ad_id": "ad_102",
+    "scope_id": "scope_1158",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_101",
+    "scope_id": "scope_1160",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1158": 0.0,
+   "scope_1159": 0.0,
+   "scope_1160": 0.0
+  },
+  "fill_log": [
+   "fund ad_102@scope_1159 $135 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:50:34Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_190",
+    "input_tokens": 6376,
+    "cached_tokens": 3864,
+    "output_tokens": 1276,
+    "reasoning_tokens": 441,
+    "finish_reason": "stop",
+    "latency_s": 7.29,
+    "cost_usd": 0.000928
+   },
+   "response": {
+    "analysis": "The eligible Los Angeles Facebook-feed option is ad_102; the Orange County and mixed-placement scopes are ineligible. The referenced delivery is a Los Angeles client delivery, not Gong cha Vietnam, and its clicks/interactions are not fulfilled orders or a comparable peer engagement benchmark. The pack contains no Gong cha Vietnam creative, so a peer-inspired idea or numeric engagement target cannot be substantiated; propose a one-element creative test without inventing a target or price.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_102",
+       "element": "product image",
+       "proposed_change": "Test a larger close-up of the marbled drink texture as the lead image, keeping the current product and copy unchanged.",
+       "reference": "The smaller polaroid shows a close-up of the tea's marbled texture.",
+       "reason": "The supplied creative notes identify this close-up detail, but it is CHAGEE campaign creative, not a verified Gong cha Vietnam peer example. No peer evidence supports using it to set an engagement target.",
+       "source_id": "ad_102"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "current full-drink image",
+        "marbled-texture close-up lead image"
+       ],
+       "varied": [
+        "lead product image"
+       ],
+       "held_fixed": [
+        "Los Angeles Facebook feed, iOS, en-US, adults 18+",
+        "current copy",
+        "CTA",
+        "offer",
+        "spend per arm"
+       ],
+       "decision_rule": "Switch to the close-up treatment only if it improves the agreed engagement metric and its settled paid-pickup cancellation rate remains at or below 8% after both arms settle; set the engagement target from a comparable, verified benchmark before launch."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_2071",
+       "detail": "The referenced Los Angeles mixed-retail delivery had 912 clicks and 1,184 interactions; its extract reports outbound clicks, not fulfilled paid featured-drink orders, and the scope is ineligible."
+      },
+      {
+       "source_id": "outcome-report_4352",
+       "detail": "The 912 reported outcomes are outbound clicks, explicitly classified as funnel events rather than qualifying orders."
+      },
+      {
+       "source_id": "delivery_2068",
+       "detail": "Ad_102 in eligible Los Angeles Facebook feed had 152 confirmed qualifying orders from $657.76 spend, or $4.33 per order."
+      },
+      {
+       "source_id": "secondary-report_2122",
+       "detail": "Ad_102's paid-pickup cancellation rate was 10/230 (4.35%), confirmed and within the 8% ceiling."
+      },
+      {
+       "source_id": "ad_102",
+       "detail": "The available CHAGEE creative notes describe a smaller polaroid showing a close-up of the tea's marbled texture; no Gong cha Vietnam peer creative is included."
+      },
+      {
+       "source_id": "scope_1159",
+       "detail": "Los Angeles Facebook feed, mobile iOS, en-US, 18+ is eligible with a $135 scope cap."
+      }
+     ],
+     "answer": {
+      "client_spend_usd": 135,
+      "engagement_target_from_gong_cha_vietnam_supported": "No"
+     },
+     "rationale": "Use ad_102 for Los Angeles Facebook feed, capped at $135: it recorded 152 fulfilled paid featured-drink orders at $4.33 each, with a 4.35% cancellation rate against the 8% limit. Do not use delivery_2071 to set a Gong cha Vietnam engagement target: it is a CHAGEE mixed-placement extract, and its 912 clicks are funnel activity, not qualifying orders. The pack has no verified Gong cha Vietnam creative or comparable engagement benchmark; test the close-up treatment only after setting a benchmark from comparable peer evidence."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_1159"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_190"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_190"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-07-26"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_190"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_101",
+     "ad_102"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_190"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2071"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_190"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "client_spend_usd": 135,
+  "engagement_target_from_gong_cha_vietnam_supported": "No"
+ },
+ "seconds": 7.3
+}

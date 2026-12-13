@@ -1,0 +1,288 @@
+{
+ "case_id": "case_254",
+ "question": "Can we commit the last $160 today? The client needs retained orders containing a featured Creme Bar and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+ "as_of": "2026-05-05",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_128",
+    "scope_id": "scope_454",
+    "allocation_usd": 80.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 80.0,
+  "budget_usd": 160.0,
+  "rejected": [
+   {
+    "ad_id": "ad_127",
+    "scope_id": "scope_454",
+    "reason": "primary outcome pending"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_454": null
+  },
+  "fill_log": [
+   "fund ad_128@scope_454 $80 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:53:46Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_254",
+    "input_tokens": 5886,
+    "cached_tokens": 3864,
+    "output_tokens": 224,
+    "reasoning_tokens": 53,
+    "finish_reason": "stop",
+    "latency_s": 6.39,
+    "cost_usd": 0.003335
+   },
+   "response": {
+    "analysis": "The client asks whether the full $160 can be booked. Apply the 11-confirmed-outcome minimum; placed orders do not establish retained orders. The current $80 ad limit and the pending report constrain the decision.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "min_outcomes": 11
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:53:52Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_254",
+    "input_tokens": 6191,
+    "cached_tokens": 5883,
+    "output_tokens": 404,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 6.17,
+    "cost_usd": 0.002622
+   },
+   "response": {
+    "analysis": "The minimum-outcome constraint leaves the draft allocation unchanged. Only ad_128 has confirmed qualifying outcomes, and its current ceiling leaves $80 unsupported.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "min_outcomes": 11
+     },
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2069",
+       "detail": "Ad_128 has 13 confirmed retained featured-bar orders at $6.29 per outcome."
+      },
+      {
+       "source_id": "secondary-report_1075",
+       "detail": "Ad_128 has 6 substitutions in 74 placed orders, or 8.11%, below the 10% limit."
+      },
+      {
+       "source_id": "ad-limit_97",
+       "detail": "Ad_128's current approved ceiling is $80."
+      },
+      {
+       "source_id": "outcome-report_2071",
+       "detail": "Ad_127's retained-outcome report is due May 13, after the May 9 booking deadline."
+      },
+      {
+       "source_id": "secondary-report_1074",
+       "detail": "Ad_127 has 4 substitutions in 55 placed orders, or 7.27%."
+      }
+     ],
+     "answer": {
+      "Commit to ad_128 in Northeast": 80,
+      "Leave unallocated": 80
+     },
+     "rationale": "Commit $80 to ad_128 in the Northeast; its 13 confirmed retained orders cost $6.29 each, and its 8.11% substitution rate passes the 10% ceiling. Its approved limit prevents booking more, so leave $80 unallocated. Ad_127's 55 placed orders are not confirmed retained orders; its outcome report lands May 13, after the May 9 deadline."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": 11,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_454"
+    },
+    "allocation_usd": 80
+   }
+  ],
+  "unallocated_budget_usd": 80
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_254"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_254"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-05-05"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_254"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_127",
+     "ad_128"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_254"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_254"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "min_outcomes": 11
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "min_outcomes": 11
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Commit to ad_128 in Northeast": 80,
+  "Leave unallocated": 80
+ },
+ "seconds": 12.58
+}

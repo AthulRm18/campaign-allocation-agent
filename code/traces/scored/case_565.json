@@ -1,0 +1,342 @@
+{
+ "case_id": "case_565",
+ "question": "Decide whether Texas should finance the newer LinkedIn sandbox ad for the next enrollment. Reconstruct the assigned-arm readout and verify what has actually passed the first-publication check. Say how to revise the comparison or what to wait for if the edit is not ready. Count one first sandbox campaign that passes publication verification per eligible marketer.",
+ "as_of": "2026-08-28",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_184",
+    "scope_id": "scope_239",
+    "allocation_usd": 120.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 120.0,
+  "rejected": [
+   {
+    "ad_id": "ad_132",
+    "scope_id": "scope_240",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_239": 0.0,
+   "scope_240": 0.0
+  },
+  "fill_log": [
+   "fund ad_184@scope_239 $120 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:01:33Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_565",
+    "input_tokens": 6110,
+    "cached_tokens": 3864,
+    "output_tokens": 274,
+    "reasoning_tokens": 93,
+    "finish_reason": "stop",
+    "latency_s": 3.11,
+    "cost_usd": 0.0004
+   },
+   "response": {
+    "analysis": "The decision is Texas-only: New York is ineligible and the draft spends the $120 Texas cap on ad_184. Reconstruct the assigned-arm comparison using both arms and count only verified first sandbox campaigns published, not drafts. The performance and test record show confirmed outcomes and passing failure rates, but the pack does not include publication-verification records or report IDs that establish the first-publication check; inspect the treatment deliveries before deciding that count passed.",
+    "tool_calls": [
+     {
+      "name": "get_delivery",
+      "args": {
+       "delivery_id": "delivery_694"
+      }
+     },
+     {
+      "name": "get_delivery",
+      "args": {
+       "delivery_id": "delivery_695"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:01:39Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_565",
+    "input_tokens": 7226,
+    "cached_tokens": 6107,
+    "output_tokens": 1203,
+    "reasoning_tokens": 286,
+    "finish_reason": "stop",
+    "latency_s": 6.92,
+    "cost_usd": 0.000774
+   },
+   "response": {
+    "analysis": "Fund the newer ad in eligible Texas. Both assigned arms have authoritative, confirmed verified-first-publication outcomes, and the experiment’s distinct eligible keys support counting one first publication per marketer. The treatment changed only the caption opening while holding offer, CTA, media, market, channel, dates, and assignment controls fixed; both arms pass the settled failure-rate ceiling, so the edit is ready and no further wait or comparison redesign is needed.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_565",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Caption opening: treatment adds “Create a draft in the sandbox, then publish your first test campaign.” before the incumbent first sentence."
+       ],
+       "held_fixed": [
+        "Offer and CTA",
+        "Same media and original body copy",
+        "Texas market and LinkedIn channel",
+        "Delivery dates",
+        "Mutually exclusive assignment roster and matched audit window"
+       ],
+       "finding": "The treatment (ad_184) produced 110 verified first sandbox campaigns published from $615.90 spend, or $5.60 per outcome; its failure rate was 50/570 = 8.77%, passing the <=10% limit. The incumbent (ad_131) produced 55 verified publications from $615.90, or $11.20 each; its failure rate was 28/315 = 8.89%, also passing. The assigned roster and event export used distinct eligible keys across the experiment, so count one verified first publication per eligible marketer. The result supports the caption-opening change; no outcome or secondary report is pending at cutoff."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_565",
+       "detail": "The assigned arms used mutually exclusive subjects on the same reconciled roster, and the event export used distinct eligible keys across the experiment."
+      },
+      {
+       "source_id": "outcome-report_1442",
+       "detail": "The incumbent arm has 55 confirmed verified_first_sandbox_campaign_published outcomes."
+      },
+      {
+       "source_id": "outcome-report_1444",
+       "detail": "The treatment's first delivery has 25 authoritative verified first-publication outcomes."
+      },
+      {
+       "source_id": "outcome-report_1446",
+       "detail": "The treatment's second delivery has 85 authoritative verified first-publication outcomes."
+      },
+      {
+       "source_id": "secondary-report_791",
+       "detail": "The incumbent's settled first-sandbox publish-failure rate is 28/315 = 8.89%, within the 10% ceiling."
+      },
+      {
+       "source_id": "secondary-report_792",
+       "detail": "The treatment's first delivery reports 30 failures among 355 eligible marketers."
+      },
+      {
+       "source_id": "secondary-report_793",
+       "detail": "The treatment's second delivery reports 20 failures among 215 eligible marketers; pooled treatment failure rate is 50/570 = 8.77%."
+      },
+      {
+       "source_id": "scope_239",
+       "detail": "Texas is eligible for this exact LinkedIn desktop/web/en-US/35–44 audience and has a $120 scope cap."
+      },
+      {
+       "source_id": "scope_240",
+       "detail": "New York is ineligible for this booking."
+      }
+     ],
+     "answer": {
+      "Texas allocation to ad_184 (USD)": 120,
+      "ad_184 verified first publications": 110,
+      "ad_184 cost per verified first publication (USD)": 5.6,
+      "ad_184 publish-failure rate (%)": 8.77,
+      "ad_131 verified first publications": 55,
+      "ad_131 cost per verified first publication (USD)": 11.2,
+      "ad_131 publish-failure rate (%)": 8.89
+     },
+     "rationale": "Use ad_184 for Texas and fund the $120 available there. It delivered 110 verified first publications at $5.60 each, versus 55 at $11.20 for the incumbent; both settled failure rates pass the 10% limit. The assigned-arm comparison isolates the added caption opening, and its verified outcomes are distinct across eligible marketers, so the edit is ready to use."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_184",
+    "scope": {
+     "scope_id": "scope_239"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_565"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_565"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-08-28"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_565"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_131",
+     "ad_132",
+     "ad_184"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_565"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_565"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_694"
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_695"
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Texas allocation to ad_184 (USD)": 120,
+  "ad_184 verified first publications": 110,
+  "ad_184 cost per verified first publication (USD)": 5.6,
+  "ad_184 publish-failure rate (%)": 8.77,
+  "ad_131 verified first publications": 55,
+  "ad_131 cost per verified first publication (USD)": 11.2,
+  "ad_131 publish-failure rate (%)": 8.89
+ },
+ "seconds": 10.06
+}

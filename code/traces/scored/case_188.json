@@ -1,0 +1,335 @@
+{
+ "case_id": "case_188",
+ "question": "The Mumbai DailyObjects team needs a recommendation for the mobile placement before trafficking. The product and caption are shared. Check the signed render and say what should stay if design creates a new still. Count only eligible Stack Leatherette orders paid, fulfilled, and kept after returns close.",
+ "as_of": "2026-05-15",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_33",
+    "scope_id": "scope_1156",
+    "allocation_usd": 150.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 150.0,
+  "rejected": [
+   {
+    "ad_id": "ad_153",
+    "scope_id": "scope_1157",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1156": 0.0,
+   "scope_1157": 0.0
+  },
+  "fill_log": [
+   "fund ad_33@scope_1156 $150 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:33:26Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_188",
+    "input_tokens": 7460,
+    "cached_tokens": 3949,
+    "output_tokens": 203,
+    "reasoning_tokens": 35,
+    "finish_reason": "stop",
+    "latency_s": 7.43,
+    "cost_usd": 0.004723
+   },
+   "response": {
+    "analysis": "The signed mobile render excludes the carousel, despite equal retained-order efficiency. Fund the compliant still up to its current cap and specify all elements a replacement must preserve.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_33@scope_1156"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:33:37Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_188",
+    "input_tokens": 7812,
+    "cached_tokens": 7457,
+    "output_tokens": 753,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 11.34,
+    "cost_usd": 0.004493
+   },
+   "response": {
+    "analysis": "The signed render rules out the carousel. The compliant still is capped at $118; preserve its required visual elements in any replacement.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_33@scope_1156"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_34",
+       "element": "replacement still",
+       "proposed_change": "If creating a new still, keep it to one image showing a real hand holding the dark-red case with its camera cutout visible; retain the shared caption.",
+       "reference": "Single image showing a person's hands holding a dark-red smartphone case with a camera cutout.",
+       "reason": "This is the signed placement requirement; the current still produced 128 retained eligible orders at $4.21 each and a 7.55% return rate.",
+       "source_id": "ad_34"
+      }
+     ],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_662",
+       "detail": "The current signed requirement specifies one image, a real hand holding the dark-red case and a visible camera cutout; ad_34 is capped at $118."
+      },
+      {
+       "source_id": "ad-limit_665",
+       "detail": "The same signed requirement applies to ad_33; its multi-colorway cover is not accepted."
+      },
+      {
+       "source_id": "ad_33",
+       "detail": "The served carousel contains eight images, with multiple colorways on its cover."
+      },
+      {
+       "source_id": "outcome-report_4342",
+       "detail": "ad_34 generated 128 confirmed retained eligible orders at $4.21 per order."
+      },
+      {
+       "source_id": "secondary-report_2120",
+       "detail": "ad_34 had 32 returns in 424 eligible orders, a 7.55% return rate."
+      },
+      {
+       "source_id": "outcome-report_4340",
+       "detail": "ad_33 generated 128 confirmed retained eligible orders at $4.21 per order."
+      },
+      {
+       "source_id": "secondary-report_2119",
+       "detail": "ad_33 had 32 returns in 400 eligible orders, an 8% return rate."
+      },
+      {
+       "source_id": "ad-limit_663",
+       "detail": "The swipe-gallery placement is for the next window and was not published at the cutoff."
+      }
+     ],
+     "answer": {
+      "ad_34 Mumbai allocation_usd": 118,
+      "unallocated_budget_usd": 32
+     },
+     "sub_questions": [
+      {
+       "ask": "What should be booked for the Mumbai mobile placement after checking the signed render?",
+       "answer": "Book $118 to ad_34 and leave $32 unallocated. The carousel fails the signed single-image requirement."
+      },
+      {
+       "ask": "What should stay if design creates a new still?",
+       "answer": "Keep one image, a real hand holding the dark-red case and the visible camera cutout; retain the shared caption."
+      }
+     ],
+     "rationale": "Use ad_34 for Mumbai mobile at $118 and leave $32 unallocated under its current cap. It delivered 128 retained eligible orders at $4.21 each, with 32 returns in 424 orders (7.55%), below the 10% limit; placed orders are not the qualifying outcome. The equally efficient ad_33 is an eight-image carousel whose multi-colorway cover fails the signed render, and the next-window gallery instruction does not apply at this cutoff. If design creates a new still, retain one image, a real hand holding the dark-red case and the visible camera cutout, along with the shared caption."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: What specific elements should stay if design creates a new still—one image, a real hand holding the dark-red case, and the visible camera cutout.",
+  "independent judge FAIL (The allocation is compliant and numerically supported, but the plan fails to explicitly answer what signed-render elements must be preserved in a replacement still.): "
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_33@scope_1156"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_1156"
+    },
+    "allocation_usd": 118
+   }
+  ],
+  "unallocated_budget_usd": 32
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_188"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_188"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-05-15"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_188"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_153",
+     "ad_33",
+     "ad_34"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_188"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_188"
+   },
+   "called_by": "suggest",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_33@scope_1156"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_33@scope_1156"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_34 Mumbai allocation_usd": 118,
+  "unallocated_budget_usd": 32
+ },
+ "seconds": 18.83
+}

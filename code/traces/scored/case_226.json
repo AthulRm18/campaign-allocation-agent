@@ -1,0 +1,250 @@
+{
+ "case_id": "case_226",
+ "question": "Which creative earns the next $155 when the client is optimizing for attended eligible Kangoo E-Tech test drives and caps the dealer no-show rate at 18%? Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+ "as_of": "2026-04-26",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_76",
+    "scope_id": "scope_433",
+    "allocation_usd": 155.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 155.0,
+  "rejected": [
+   {
+    "ad_id": "ad_75",
+    "scope_id": "scope_433",
+    "reason": "secondary 19.00% fails <= 18% limit"
+   },
+   {
+    "ad_id": "ad_75",
+    "scope_id": "scope_434",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_433": 0.0,
+   "scope_434": 0.0
+  },
+  "fill_log": [
+   "fund ad_76@scope_433 $155 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:52:46Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_226",
+    "input_tokens": 5482,
+    "cached_tokens": 3864,
+    "output_tokens": 626,
+    "reasoning_tokens": 157,
+    "finish_reason": "stop",
+    "latency_s": 4.38,
+    "cost_usd": 0.000513
+   },
+   "response": {
+    "analysis": "Choose the eligible Greater London creative using confirmed attended eligible test drives and the settled dealer no-show cap. Ad_76 passes at 16%; ad_75 is cheaper but fails at 19%. West Midlands is ineligible, and booked test drives are not the qualifying attended outcome. No creative edit or test is requested.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_1994",
+       "detail": "Ad_76 recorded 85 confirmed attended eligible test drives in Greater London."
+      },
+      {
+       "source_id": "secondary-report_1042",
+       "detail": "Ad_76's settled dealer no-show rate was 16% (68 of 425), meeting the <=18% limit."
+      },
+      {
+       "source_id": "outcome-report_1992",
+       "detail": "Ad_75 recorded 110 confirmed qualifying outcomes in Greater London, but its settled no-show rate failed the limit."
+      },
+      {
+       "source_id": "secondary-report_1041",
+       "detail": "Ad_75's dealer no-show rate was 19% (95 of 500), above the <=18% cap."
+      }
+     ],
+     "answer": {
+      "funded_ad": "ad_76",
+      "market": "Greater London",
+      "allocation_usd": 155,
+      "confirmed_attended_eligible_test_drives": 85,
+      "cost_per_outcome_usd": 5.71,
+      "dealer_no_show_rate_pct": 16
+     },
+     "rationale": "Use ad_76 for Greater London: its Kangoo E-Tech Electric creative recorded 85 attended eligible test drives at $5.71 each, with a 16% dealer no-show rate against the 18% cap. Ad_75 was cheaper at $4.41 per outcome, but its 19% no-show rate fails the limit. The West Midlands scope is ineligible."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_433"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_226"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_226"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-04-26"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_226"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_75",
+     "ad_76"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_226"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_226"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "funded_ad": "ad_76",
+  "market": "Greater London",
+  "allocation_usd": 155,
+  "confirmed_attended_eligible_test_drives": 85,
+  "cost_per_outcome_usd": 5.71,
+  "dealer_no_show_rate_pct": 16
+ },
+ "seconds": 4.38
+}

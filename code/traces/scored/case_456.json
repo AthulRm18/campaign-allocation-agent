@@ -1,0 +1,357 @@
+{
+ "case_id": "case_456",
+ "question": "The California Fold8 team wants to renew one of the two edits actually shown to switchers. Check the video playback window and check the current brief for the placement. How much of the observed lift can the team use, and what should a follow-up isolate? Count one paid, fulfilled Fold8 switcher order per eligible household after the returns window. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+ "as_of": "2026-03-26",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_195",
+    "scope_id": "scope_1303",
+    "allocation_usd": 160.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 160.0,
+  "rejected": [
+   {
+    "ad_id": "ad_45",
+    "scope_id": "scope_1304",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1303": 0.0,
+   "scope_1304": 0.0
+  },
+  "fill_log": [
+   "fund ad_195@scope_1303 $160 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:59:03Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_456",
+    "input_tokens": 8757,
+    "cached_tokens": 3864,
+    "output_tokens": 372,
+    "reasoning_tokens": 138,
+    "finish_reason": "stop",
+    "latency_s": 8.48,
+    "cost_usd": 0.006946
+   },
+   "response": {
+    "analysis": "Both served edits fail the current placement requirement, despite passing the return-rate ceiling. The completed test compares different playback windows, not an isolated creative element. Hold the budget and propose a conditional test only after a compliant Fold8 creative is approved.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_194@scope_1303",
+         "ad_195@scope_1303"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:59:18Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_456",
+    "input_tokens": 9123,
+    "cached_tokens": 8754,
+    "output_tokens": 1099,
+    "reasoning_tokens": 87,
+    "finish_reason": "stop",
+    "latency_s": 14.3,
+    "cost_usd": 0.006302
+   },
+   "response": {
+    "analysis": "Both California edits fail the current placement requirement, so neither can go live. The completed test shows a whole-edit difference, not an isolated element effect. A follow-up requires a compliant creative first.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_194@scope_1303",
+       "ad_195@scope_1303"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_195",
+       "element": "video opening",
+       "proposed_change": "After a compliant package is approved, test the current couch-dialogue opening against an opening with a close-up of the switcher's reaction. Keep a Fold8 screen explicitly labeled Quick Share visible in both arms.",
+       "reference": "00:00–00:01.67",
+       "reason": "The served opening had 79% segment retention, but its played window did not show the required Fold8 Quick Share screen. The completed comparison cannot isolate the opening.",
+       "source_id": "video-segment_528"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_456",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Played video window and its scene, dialogue and product imagery: ad_194 played 00:07.8–00:12; ad_195 played 00:00–00:05.2."
+       ],
+       "held_fixed": [
+        "Eligible randomized California switcher audience",
+        "Facebook feed placement",
+        "Delivery dates and qualifying cohort",
+        "Offer",
+        "Destination",
+        "Spend",
+        "Caption",
+        "Learn More CTA",
+        "Underlying video asset"
+       ],
+       "finding": "ad_195 produced 93 retained orders at $8.34 each, with 28 returns in 427 orders (6.56%); ad_194 produced 69 at $11.24, with 40 returns in 536 (7.46%). Both return rates pass the 10% ceiling, and both arms are settled. The 24-order difference at equal spend applies to the whole played edits, not to any single opening or cue; neither edit meets the current placement requirement."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Approved compliant creative with current couch-dialogue opening",
+        "Approved compliant creative with switcher's reaction opening"
+       ],
+       "varied": [
+        "Video opening"
+       ],
+       "held_fixed": [
+        "Visible Fold8 screen explicitly labeled Quick Share",
+        "California iOS switchers aged 25–34, en-US",
+        "Facebook mobile feed placement",
+        "Caption",
+        "Learn More CTA",
+        "Offer",
+        "Destination",
+        "Spend per arm"
+       ],
+       "decision_rule": "After both arms settle, switch to the reaction opening if it lowers cost per retained eligible Fold8 switcher order and its eligible Fold8 return rate is at or below 10%; otherwise retain the current opening. Run only after a compliant package is approved."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_789",
+       "detail": "The current signed placement handoff requires a Fold8 screen explicitly labeled Quick Share in the footage actually played."
+      },
+      {
+       "source_id": "ad-limit_790",
+       "detail": "The same current requirement applies to ad_194."
+      },
+      {
+       "source_id": "delivery_2268",
+       "detail": "ad_195 played 00:00–00:05.2; the required screen was not visible in that window."
+      },
+      {
+       "source_id": "delivery_2269",
+       "detail": "ad_194 played 00:07.8–00:12; Quick Share appeared on a Fold6, not the required Fold8."
+      },
+      {
+       "source_id": "ab-test_456",
+       "detail": "Both arms were settled, randomized among eligible subjects and spent $775.44 each."
+      },
+      {
+       "source_id": "ad-limit_788",
+       "detail": "A different slot proposal is reported and effective March 27, after the cutoff."
+      }
+     ],
+     "answer": {
+      "funded_today_usd": 0,
+      "unallocated_budget_usd": 160,
+      "observed_retained_order_difference_at_equal_spend": 24
+     },
+     "rationale": "Hold the $160: neither California edit can run in the current placement. ad_195's 00:00–00:05.2 couch scene lacks the required Fold8 Quick Share screen; ad_194 shows Quick Share on a Fold6 at 00:07.8–00:12. ad_195 delivered 93 retained orders at $8.34 versus 69 at $11.24, but the lift belongs to the whole edits, not an isolated element; placed orders are not the qualifying outcome. A different slot proposal lands March 27; first obtain a compliant package, then test the opening while keeping the approved cue fixed."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_194@scope_1303",
+   "ad_195@scope_1303"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [],
+  "unallocated_budget_usd": 160
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_456"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_456"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-03-26"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_456"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_194",
+     "ad_195",
+     "ad_45"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_456"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_456"
+   },
+   "called_by": "suggest",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_194@scope_1303",
+      "ad_195@scope_1303"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_194@scope_1303",
+      "ad_195@scope_1303"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "2 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "funded_today_usd": 0,
+  "unallocated_budget_usd": 160,
+  "observed_retained_order_difference_at_equal_spend": 24
+ },
+ "seconds": 22.78
+}

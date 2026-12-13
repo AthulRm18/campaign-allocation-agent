@@ -1,0 +1,319 @@
+{
+ "case_id": "case_190",
+ "question": "Can we use Gong cha Vietnam to set an engagement target for the next creative test? Which client spend still makes sense for fulfilled paid featured-drink orders? Use delivery_2071 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+ "as_of": "2026-07-26",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_102",
+    "scope_id": "scope_1159",
+    "allocation_usd": 135.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 135.0,
+  "rejected": [
+   {
+    "ad_id": "ad_102",
+    "scope_id": "scope_1158",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_101",
+    "scope_id": "scope_1160",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1158": 0.0,
+   "scope_1159": 0.0,
+   "scope_1160": 0.0
+  },
+  "fill_log": [
+   "fund ad_102@scope_1159 $135 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:33:34Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_190",
+    "input_tokens": 6600,
+    "cached_tokens": 3949,
+    "output_tokens": 294,
+    "reasoning_tokens": 147,
+    "finish_reason": "stop",
+    "latency_s": 8.99,
+    "cost_usd": 0.004318
+   },
+   "response": {
+    "analysis": "Use the eligible Los Angeles feed results, not the ineligible reference extract or Orange County results. The extract supports an interaction rate, not fulfilled-order performance. No Gong cha Vietnam creative or comparable peer measurement is supplied, so neither a peer-derived target nor a peer-inspired idea can be substantiated.",
+    "tool_calls": [
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "1184/35968*100"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:33:48Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_190",
+    "input_tokens": 6771,
+    "cached_tokens": 6597,
+    "output_tokens": 787,
+    "reasoning_tokens": 64,
+    "finish_reason": "stop",
+    "latency_s": 13.88,
+    "cost_usd": 0.004439
+   },
+   "response": {
+    "analysis": "Fund the eligible Los Angeles feed winner. The reference extract measures interactions, not fulfilled orders, and no Gong cha Vietnam creative or comparable peer results are supplied. Count each fulfilled paid featured-drink order ID once.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_2071",
+       "detail": "The ineligible mixed-placement extract has 1,184 interactions and 35,968 impressions, a 3.29% interaction rate; it has no qualifying order report."
+      },
+      {
+       "source_id": "outcome-report_4346",
+       "detail": "Ad_102 recorded 152 confirmed qualifying orders in the eligible Los Angeles feed, at $4.33 per order."
+      },
+      {
+       "source_id": "secondary-report_2122",
+       "detail": "Ad_102 had 10 cancellations in 230 paid pickups, or 4.35%, below the 8% limit."
+      },
+      {
+       "source_id": "outcome-report_4348",
+       "detail": "Ad_101 recorded 120 confirmed qualifying orders in the eligible Los Angeles feed, at $5.48 per order."
+      },
+      {
+       "source_id": "secondary-report_2123",
+       "detail": "Ad_101 had 24 cancellations in 432 paid pickups, or 5.56%, below the 8% limit."
+      },
+      {
+       "source_id": "outcome-report_4350",
+       "detail": "The Orange County result was $3.34 per qualifying order, but its exact scope is ineligible."
+      }
+     ],
+     "answer": {
+      "Los Angeles feed allocation to ad_102 (USD)": 135,
+      "Unallocated budget (USD)": 0,
+      "Reference extract interaction rate (%)": 3.29
+     },
+     "sub_questions": [
+      {
+       "ask": "Can Gong cha Vietnam set an engagement target for the next creative test?",
+       "answer": "No. No Gong cha Vietnam measurement or comparable audience and window are provided; the reference extract's 3.29% interaction rate is a client result, not a peer benchmark."
+      },
+      {
+       "ask": "Which client spend makes sense for fulfilled paid featured-drink orders?",
+       "answer": "Allocate $135 to ad_102 in the eligible Los Angeles Facebook feed. Count each paid featured-drink order once, by fulfilled order ID."
+      },
+      {
+       "ask": "Suggest one idea from the peer creative and cite the inspiring detail.",
+       "answer": "The peer creative is not in the evidence pack, so an idea and its inspiring detail cannot be substantiated. Obtain the Gong cha creative before making that recommendation."
+      }
+     ],
+     "rationale": "Use $135 on ad_102 in the eligible Los Angeles Facebook feed: it costs $4.33 per fulfilled order and its 4.35% cancellation rate passes the 8% limit; ad_101 costs $5.48. Count each paid featured-drink order once, by fulfilled order ID; the cheaper Orange County result is ineligible. Do not set a Gong cha Vietnam engagement target: no comparable peer results are supplied, and delivery_2071's 3.29% interaction rate is a client extract, not a peer benchmark. The peer creative is also absent, so obtain it before suggesting an idea or citing an inspiring detail."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Suggest one idea from a peer creative and cite the detail that inspired it. | Explicitly confirm that each paid order is counted once by fulfilled order ID.",
+  "independent judge FAIL (The allocation and benchmark conclusion are supported, but the plan fails the explicit peer-creative request and does not explicitly address order-ID deduplication.): "
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_1159"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_190"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_190"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-07-26"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_190"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_101",
+     "ad_102"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_190"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2071"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_190"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "1184/35968*100"
+   },
+   "called_by": "agent",
+   "result_summary": 3.291815
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Los Angeles feed allocation to ad_102 (USD)": 135,
+  "Unallocated budget (USD)": 0,
+  "Reference extract interaction rate (%)": 3.29
+ },
+ "seconds": 22.95
+}

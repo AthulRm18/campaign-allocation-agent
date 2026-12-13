@@ -1,0 +1,357 @@
+{
+ "case_id": "case_229",
+ "question": "Can we use Lindt to set an engagement target for the next creative test? Which client spend still makes sense for confirmed free-gift claims? Use delivery_2096 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+ "as_of": "2026-12-13",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_21",
+    "scope_id": "scope_1177",
+    "allocation_usd": 135.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 135.0,
+  "rejected": [
+   {
+    "ad_id": "ad_23",
+    "scope_id": "scope_1178",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1177": 0.0,
+   "scope_1178": 0.0
+  },
+  "fill_log": [
+   "fund ad_21@scope_1177 $135 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:33:53Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_229",
+    "input_tokens": 6881,
+    "cached_tokens": 3949,
+    "output_tokens": 217,
+    "reasoning_tokens": 101,
+    "finish_reason": "stop",
+    "latency_s": 7.62,
+    "cost_usd": 0.004214
+   },
+   "response": {
+    "analysis": "Allocate to the eligible London ad with the lowest cost per confirmed claim. Lindt’s interaction-based engagement is a diagnostic benchmark, not a target for confirmed claims; its creative can inspire a single-element visual test.",
+    "tool_calls": [
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "1710/59260*100"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:34:09Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_229",
+    "input_tokens": 7035,
+    "cached_tokens": 6878,
+    "output_tokens": 1115,
+    "reasoning_tokens": 94,
+    "finish_reason": "stop",
+    "latency_s": 15.68,
+    "cost_usd": 0.006076
+   },
+   "response": {
+    "analysis": "Fund the most efficient eligible client ad using confirmed claims, not claim starts. Lindt’s interaction rate is descriptive only: its paid-order goal and measurement do not match the client’s confirmed free-gift claims. Its image can inspire a future opening-shot test.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_21",
+       "element": "video opening",
+       "proposed_change": "Test replacing the opening booth shot with a festive Christmas tree surrounded by wrapped Cadbury gifts.",
+       "reference": "Christmas tree surrounded by wrapped Lindt chocolate gift boxes against a red background",
+       "reason": "Lindt’s festive gift presentation supplies a visual idea, but its 1,710 interactions do not establish an effect on confirmed Cadbury claims.",
+       "source_id": "ad_20"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "current booth opening",
+        "Christmas tree and wrapped gifts opening"
+       ],
+       "varied": [
+        "opening shot"
+       ],
+       "held_fixed": [
+        "Greater London Christmas gift shoppers",
+        "Facebook mobile iOS placement",
+        "en-GB language and age 18+",
+        "remaining video",
+        "copy",
+        "Learn More CTA",
+        "free-gift offer",
+        "equal media spend per arm"
+       ],
+       "decision_rule": "Switch to the new opening if it lowers cost per confirmed eligible gift claim and its rejected eligible-area claim rate is at or below 8% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_2096",
+       "detail": "Lindt recorded 1,710 interactions across 59,260 impressions."
+      },
+      {
+       "source_id": "outcome-report_4403",
+       "detail": "Lindt interactions include clicks and reactions, measured from 2026-11-19 through 2026-12-02."
+      },
+      {
+       "source_id": "outcome-report_4404",
+       "detail": "Lindt’s qualifying campaign outcome was a fulfilled paid chocolate gift order, not a confirmed free-gift claim."
+      },
+      {
+       "source_id": "ad_20",
+       "detail": "The peer image shows a Christmas tree surrounded by wrapped chocolate gift boxes."
+      },
+      {
+       "source_id": "delivery_2093",
+       "detail": "London ad_21 spent $1,011.24 for 126 confirmed claims, or $8.03 per claim."
+      },
+      {
+       "source_id": "secondary-report_2143",
+       "detail": "London ad_21 had 16 rejected claims among 400 starts, a 4% rate."
+      },
+      {
+       "source_id": "delivery_2094",
+       "detail": "London ad_23 cost $11.24 per confirmed claim, with 90 confirmed claims."
+      },
+      {
+       "source_id": "secondary-report_2144",
+       "detail": "London ad_23 had 27 rejected claims among 468 starts, a 5.77% rate."
+      },
+      {
+       "source_id": "delivery_2095",
+       "detail": "West Midlands ad_23 cost $5.51 per confirmed claim, but its exact scope is ineligible."
+      }
+     ],
+     "answer": {
+      "Lindt interactions per impression (%)": 2.89,
+      "ad_21 Greater London allocation (USD)": 135,
+      "Unallocated budget (USD)": 0
+     },
+     "sub_questions": [
+      {
+       "ask": "Can Lindt set an engagement target for the next creative test?",
+       "answer": "No. Its 2.89% interactions-per-impression rate is descriptive only: interactions include clicks and reactions, and its paid-order goal and measurement do not match confirmed free-gift claims."
+      },
+      {
+       "ask": "Which client spend still makes sense for confirmed free-gift claims?",
+       "answer": "Allocate $135 to ad_21 in eligible Greater London. It cost $8.03 per confirmed claim and passed the 8% rejection ceiling at 4%."
+      },
+      {
+       "ask": "Suggest one idea from the peer creative and cite the detail that inspired it.",
+       "answer": "Test a Christmas tree surrounded by wrapped Cadbury gifts as ad_21’s opening, inspired by Lindt’s tree surrounded by wrapped chocolate gift boxes."
+      }
+     ],
+     "rationale": "Use the full $135 for ad_21 in Greater London: it cost $8.03 per confirmed claim, with 16 rejections in 400 starts, or 4% against the 8% ceiling. London ad_23 cost $11.24 per claim, while its cheaper West Midlands placement is ineligible. Do not set an engagement target from Lindt’s 2.89% interaction rate: its interaction measure and paid-order goal differ from confirmed free-gift claims. For a future test, try an opening with a Christmas tree surrounded by wrapped Cadbury gifts, inspired by the wrapped gift boxes around the tree in Lindt’s image; no budget remains for that test today."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Can Lindt be used to set an engagement target for the next creative test? | Suggest one idea from the peer creative and cite the detail that inspired it.",
+  "independent judge FAIL (The allocation and supporting arithmetic are valid, but the plan fails to answer the requested Lindt engagement-target question and provide a cited idea from the peer creative.): decision: The $135 ad_21 allocation is eligible, within the $135 scope cap, within the $320 testing allowance, and satisfies the secondary limit based on the available historical evidence. However, the decision does not answer the engagement-target question and omits the required peer-creative suggestion and cited inspiration, so it is incomplete."
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_1177"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_229"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_229"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-13"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_229"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_20",
+     "ad_21",
+     "ad_23"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_229"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2096"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_229"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "1710/59260*100"
+   },
+   "called_by": "agent",
+   "result_summary": 2.885589
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Lindt interactions per impression (%)": 2.89,
+  "ad_21 Greater London allocation (USD)": 135,
+  "Unallocated budget (USD)": 0
+ },
+ "seconds": 23.37
+}

@@ -1,0 +1,31 @@
+{
+ "case_01": {
+  "notes": [
+   "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Explain why the pending Seattle text result cannot change today's booking"
+  ],
+  "original": {
+   "verdict": "WARN/judge fail, 1 unanswered ask(s)",
+   "rank": [
+    1,
+    0,
+    2,
+    1,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ }
+}

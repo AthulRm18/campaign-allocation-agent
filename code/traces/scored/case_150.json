@@ -1,0 +1,260 @@
+{
+ "case_id": "case_150",
+ "question": "The latest performance deck credits one creative for net contribution from retained eligible playsets. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+ "as_of": "2026-12-17",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_50",
+    "scope_id": "scope_723",
+    "allocation_usd": 62.0,
+    "bound_by": "scope_cap"
+   },
+   {
+    "ad_id": "ad_51",
+    "scope_id": "scope_724",
+    "allocation_usd": 35.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 28.0,
+  "budget_usd": 125.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_723": 0.0,
+   "scope_724": 0.0
+  },
+  "fill_log": [
+   "fund ad_50@scope_723 $62 (bound by scope_cap)",
+   "skip ad_51@scope_723: no room ({'budget': 63.0, 'scope_cap': 0.0, 'ad_limit': 62.0})",
+   "fund ad_51@scope_724 $35 (bound by scope_cap)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:48:06Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_150",
+    "input_tokens": 6817,
+    "cached_tokens": 3864,
+    "output_tokens": 896,
+    "reasoning_tokens": 355,
+    "finish_reason": "stop",
+    "latency_s": 5.85,
+    "cost_usd": 0.000782
+   },
+   "response": {
+    "analysis": "Fund the eligible ad-and-market pairs supported by confirmed retained playset orders and settled late-delivery rates. Do not treat playset orders placed as qualifying outcomes: the request requires paid, fulfilled orders kept through the return window. The draft uses each market’s available scope cap; no creative edit or test is requested.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2977",
+       "detail": "ad_50 in the Northeast has 184 confirmed retained eligible playset orders."
+      },
+      {
+       "source_id": "secondary-report_1483",
+       "detail": "ad_50 in the Northeast has a confirmed 5.88% late-gift-delivery rate, below the 8% ceiling."
+      },
+      {
+       "source_id": "ad-limit_184",
+       "detail": "ad_50 is approved for the Northeast placement with a $62 maximum spend."
+      },
+      {
+       "source_id": "outcome-report_2981",
+       "detail": "ad_51 in the Midwest has 112 confirmed retained eligible playset orders."
+      },
+      {
+       "source_id": "secondary-report_1485",
+       "detail": "ad_51 in the Midwest has a confirmed 5.43% late-gift-delivery rate, below the 8% ceiling."
+      },
+      {
+       "source_id": "scope_724",
+       "detail": "The eligible Midwest scope has a $35 spending cap."
+      },
+      {
+       "source_id": "outcome-report_2979",
+       "detail": "ad_51 in the Northeast has 136 confirmed retained eligible playset orders, but the draft directs spend to the stronger available Northeast option."
+      }
+     ],
+     "answer": {
+      "Northeast allocation (ad_50)": 62,
+      "Midwest allocation (ad_51)": 35,
+      "Unallocated budget": 28
+     },
+     "rationale": "Use ad_50 in the Northeast for $62 and ad_51 in the Midwest for $35, filling each approved market’s available room; leave $28 unallocated. Both pass the 8% late-delivery ceiling, at 5.88% and 5.43%, respectively, and their confirmed retained-order counts support net contribution. Do not count the larger order-placed funnel totals as outcomes: only paid, fulfilled orders retained through the return window qualify."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_723"
+    },
+    "allocation_usd": 62
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_724"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 28
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_150"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_150"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-17"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_150"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_50",
+     "ad_51"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_150"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_150"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Northeast allocation (ad_50)": 62,
+  "Midwest allocation (ad_51)": 35,
+  "Unallocated budget": 28
+ },
+ "seconds": 5.86
+}

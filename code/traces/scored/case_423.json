@@ -1,0 +1,245 @@
+{
+ "case_id": "case_423",
+ "question": "Which additional spend can we actually use for eligible attributed first app opens before the next operating cutoff? Count one eligible first app open following a new install attributed to the ad.",
+ "as_of": "2026-09-16",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_64",
+    "scope_id": "scope_909",
+    "allocation_usd": 70.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 70.0,
+  "budget_usd": 140.0,
+  "rejected": [
+   {
+    "ad_id": "ad_63",
+    "scope_id": "scope_908",
+    "reason": "ad-specific limit ad-limit_335 is $0"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_908": null,
+   "scope_909": 70.0
+  },
+  "fill_log": [
+   "fund ad_64@scope_909 $70 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:58:05Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_423",
+    "input_tokens": 6022,
+    "cached_tokens": 3864,
+    "output_tokens": 630,
+    "reasoning_tokens": 118,
+    "finish_reason": "stop",
+    "latency_s": 4.18,
+    "cost_usd": 0.000569
+   },
+   "response": {
+    "analysis": "Determine usable additional spend by the Sep 18 deadline, applying settled install-eligibility rejection limits and current local ad limits. ad_63 is more efficient historically but its current limit is $0; its next release is not effective until Sep 19. ad_64 passes the secondary limit and has $70 of approved local capacity, leaving the rest unsupported.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "secondary-report_1774",
+       "detail": "ad_63's settled install-eligibility rejection rate is 2.54%, below the 5% ceiling."
+      },
+      {
+       "source_id": "ad-limit_335",
+       "detail": "ad_63 has a current $0 spend limit in designated area A."
+      },
+      {
+       "source_id": "ad-limit_336",
+       "detail": "ad_63's $140 next-release limit is effective Sep 19, after the Sep 18 decision deadline."
+      },
+      {
+       "source_id": "secondary-report_1775",
+       "detail": "ad_64's settled install-eligibility rejection rate is 1.92%, below the 5% ceiling."
+      },
+      {
+       "source_id": "ad-limit_337",
+       "detail": "ad_64 has $70 of approved local backup capacity in designated area B."
+      },
+      {
+       "source_id": "outcome-report_3586",
+       "detail": "ad_64 has 90 confirmed eligible attributed first app opens on $486 spend, at $5.40 per qualifying open."
+      }
+     ],
+     "answer": {
+      "additional_spend_available_usd": 70,
+      "budget_unallocated_usd": 70
+     },
+     "rationale": "Use ad_64 in designated area B for $70; its settled rejection rate is 1.92%, within the 5% limit, and its historical cost is $5.40 per eligible first app open across 90 opens. ad_63 is cheaper at $3.86 across 126 opens and also passes the secondary limit, but its current local limit is $0. Its $140 next release begins Sep 19, after the Sep 18 cutoff, so $70 remains unallocated."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_909"
+    },
+    "allocation_usd": 70
+   }
+  ],
+  "unallocated_budget_usd": 70
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_423"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_423"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-09-16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_423"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_63",
+     "ad_64"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_423"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_423"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "additional_spend_available_usd": 70,
+  "budget_unallocated_usd": 70
+ },
+ "seconds": 4.18
+}

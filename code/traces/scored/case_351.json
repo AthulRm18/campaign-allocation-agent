@@ -1,0 +1,279 @@
+{
+ "case_id": "case_351",
+ "question": "Where would the next spend be backed by the most efficient qualified delivery for first completed eligible trade-in estimates? Explain which breakdown matters. Count the first completed trade-in estimate for a supported device and condition.",
+ "as_of": "2026-11-07",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_38",
+    "scope_id": "scope_865",
+    "allocation_usd": 155.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 155.0,
+  "rejected": [
+   {
+    "ad_id": "ad_37",
+    "scope_id": "scope_864",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_38",
+    "scope_id": "scope_864",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_37",
+    "scope_id": "scope_866",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_38",
+    "scope_id": "scope_866",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_864": 0.0,
+   "scope_865": 0.0,
+   "scope_866": 0.0
+  },
+  "fill_log": [
+   "fund ad_38@scope_865 $155 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:55:51Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_351",
+    "input_tokens": 6067,
+    "cached_tokens": 3864,
+    "output_tokens": 765,
+    "reasoning_tokens": 116,
+    "finish_reason": "stop",
+    "latency_s": 6.34,
+    "cost_usd": 0.000641
+   },
+   "response": {
+    "analysis": "The question asks where the $155 next spend should go, based on confirmed first completed eligible trade-in estimates and the settled invalid-estimate limit. The decisive breakdown is the exact eligible scope: California, Facebook Feed, desktop/web, English, ages 25–34. California mobile/iOS and New York mobile/Android are ineligible; started estimates are funnel activity, not qualifying outcomes.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "scope_865",
+       "detail": "California Facebook Feed desktop/web, English, ages 25–34 is eligible and has a $155 scope cap."
+      },
+      {
+       "source_id": "outcome-report_3454",
+       "detail": "ad_38 recorded 190 confirmed qualifying first completed eligible trade-in estimates in California desktop/web."
+      },
+      {
+       "source_id": "secondary-report_1711",
+       "detail": "ad_38's invalid-estimate rate was 6.06% (28/462), below the 8% ceiling."
+      },
+      {
+       "source_id": "outcome-report_3452",
+       "detail": "ad_37 recorded 60 confirmed qualifying estimates in the same eligible California desktop/web scope."
+      },
+      {
+       "source_id": "secondary-report_1710",
+       "detail": "ad_37's invalid-estimate rate was 5.3% (49/924), also below the 8% ceiling."
+      },
+      {
+       "source_id": "scope_864",
+       "detail": "California Facebook Feed mobile/iOS is ineligible."
+      },
+      {
+       "source_id": "scope_866",
+       "detail": "New York Facebook Feed mobile/Android is ineligible."
+      }
+     ],
+     "answer": {
+      "next_spend_usd": 155,
+      "market": "California",
+      "platform_and_device_breakdown": "Facebook Feed, desktop/web (not mobile)",
+      "selected_ad": "ad_38",
+      "ad_38_cost_per_qualifying_outcome_usd": 3.91,
+      "ad_38_qualifying_outcomes": 190,
+      "ad_38_invalid_estimate_rate_pct": 6.06,
+      "ad_37_cost_per_qualifying_outcome_usd": 12.39,
+      "ad_37_qualifying_outcomes": 60
+     },
+     "rationale": "Put the next $155 behind ad_38 in California desktop/web. It delivered 190 confirmed qualifying estimates at $3.91 each, and its 6.06% invalid-estimate rate passes the 8% ceiling; ad_37 also passes at 5.3% but cost $12.39 per estimate. The exact platform and device breakdown matters: California mobile/iOS and New York mobile/Android are ineligible, regardless of their results. Count completed eligible estimates, not estimate starts."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_865"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_351"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_351"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-11-07"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_351"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_37",
+     "ad_38"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_351"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_351"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "next_spend_usd": 155,
+  "market": "California",
+  "platform_and_device_breakdown": "Facebook Feed, desktop/web (not mobile)",
+  "selected_ad": "ad_38",
+  "ad_38_cost_per_qualifying_outcome_usd": 3.91,
+  "ad_38_qualifying_outcomes": 190,
+  "ad_38_invalid_estimate_rate_pct": 6.06,
+  "ad_37_cost_per_qualifying_outcome_usd": 12.39,
+  "ad_37_qualifying_outcomes": 60
+ },
+ "seconds": 6.38
+}

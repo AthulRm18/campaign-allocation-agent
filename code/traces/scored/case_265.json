@@ -1,0 +1,256 @@
+{
+ "case_id": "case_265",
+ "question": "The latest performance deck credits one creative for retained eligible case orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+ "as_of": "2026-05-14",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_33",
+    "scope_id": "scope_808",
+    "allocation_usd": 75.0,
+    "bound_by": "scope_cap"
+   },
+   {
+    "ad_id": "ad_34",
+    "scope_id": "scope_809",
+    "allocation_usd": 35.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 40.0,
+  "budget_usd": 150.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_808": 0.0,
+   "scope_809": 0.0
+  },
+  "fill_log": [
+   "fund ad_33@scope_808 $75 (bound by scope_cap)",
+   "skip ad_34@scope_808: no room ({'budget': 75.0, 'scope_cap': 0.0, 'ad_limit': 75.0})",
+   "fund ad_34@scope_809 $35 (bound by scope_cap)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:54:01Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_265",
+    "input_tokens": 5981,
+    "cached_tokens": 3864,
+    "output_tokens": 762,
+    "reasoning_tokens": 216,
+    "finish_reason": "stop",
+    "latency_s": 5.36,
+    "cost_usd": 0.000631
+   },
+   "response": {
+    "analysis": "Choose the eligible campaign ad/scope pairs using confirmed retained eligible orders, not placed-order funnel counts or the deck’s creative credit alone. Both settled return rates meet the 10% ceiling; ad_33 is more efficient in Mumbai. The draft fills approved scope room and leaves $40 unallocated because both market caps are exhausted.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_3278",
+       "detail": "ad_33 in Mumbai recorded 180 confirmed qualifying retained eligible orders on $554.58 spend, or $3.08 per order."
+      },
+      {
+       "source_id": "secondary-report_1627",
+       "detail": "ad_33 in Mumbai had 108 eligible returns among 1,431 placed orders (7.55%), below the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_3280",
+       "detail": "ad_34 in Delhi NCR recorded 99 confirmed qualifying retained eligible orders on $589.23 spend, or $5.95 per order."
+      },
+      {
+       "source_id": "secondary-report_1628",
+       "detail": "ad_34 in Delhi NCR had 162 eligible returns among 2,088 placed orders (7.76%), below the 10% ceiling."
+      },
+      {
+       "source_id": "ad-limit_239",
+       "detail": "ad_33 is approved for the current Mumbai placement/segment with a $75 limit."
+      },
+      {
+       "source_id": "ad-limit_238",
+       "detail": "ad_34 is approved for the current Mumbai placement/segment with a $75 limit."
+      }
+     ],
+     "answer": {
+      "Mumbai allocation to ad_33 (USD)": 75,
+      "Delhi NCR allocation to ad_34 (USD)": 35,
+      "unallocated budget (USD)": 40
+     },
+     "rationale": "Use ad_33 in Mumbai for $75 and ad_34 in Delhi NCR for $35; both confirmed retained-order results meet the 10% return-rate ceiling. ad_33 is more efficient in Mumbai at $3.08 per retained order, versus ad_34’s $5.95 in Delhi NCR. The approved market room is exhausted, leaving $40 unallocated; placed orders are funnel counts, not qualifying retained orders."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_808"
+    },
+    "allocation_usd": 75
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_809"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 40
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_265"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_265"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-05-14"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_265"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_33",
+     "ad_34"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_265"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_265"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Mumbai allocation to ad_33 (USD)": 75,
+  "Delhi NCR allocation to ad_34 (USD)": 35,
+  "unallocated budget (USD)": 40
+ },
+ "seconds": 5.38
+}

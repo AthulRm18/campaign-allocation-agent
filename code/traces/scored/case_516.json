@@ -1,0 +1,324 @@
+{
+ "case_id": "case_516",
+ "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should holiday pickup availability lead the ad? Placement approval requires the shipped creative to use AirPods Max 2 creative. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+ "as_of": "2026-12-18",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_09",
+    "scope_id": "scope_1325",
+    "allocation_usd": 125.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_145",
+    "scope_id": "scope_1326",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1325": 0.0,
+   "scope_1326": 0.0
+  },
+  "fill_log": [
+   "fund ad_09@scope_1325 $125 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:36:42Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_516",
+    "input_tokens": 5836,
+    "cached_tokens": 3949,
+    "output_tokens": 318,
+    "reasoning_tokens": 117,
+    "finish_reason": "stop",
+    "latency_s": 8.88,
+    "cost_usd": 0.003674
+   },
+   "response": {
+    "analysis": "The placement requires AirPods Max 2 creative, so the draft’s Apple Watch ad cannot run. The eligible AirPods ad ties it on confirmed units and spend and passes the late-fulfillment limit. The Chicago pickup-led watch ad is ineligible and does not isolate the pickup message.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_09@scope_1325"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:36:53Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_516",
+    "input_tokens": 6212,
+    "cached_tokens": 5833,
+    "output_tokens": 688,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 10.23,
+    "cost_usd": 0.004111
+   },
+   "response": {
+    "analysis": "The placement requires AirPods Max 2 creative. Excluding the watch creative changes the draft allocation to ad_11; the pickup-led watch ad is in an ineligible scope and does not establish that pickup should lead.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_09@scope_1325"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_11",
+       "element": "product image and headline",
+       "proposed_change": "Keep the five nested AirPods Max headphones and the “AirPods Max 2” label visible; retain “Listening. Remastered.” as the lead.",
+       "reference": "Five pairs of headphones nested in a rainbow-like arc, with “AirPods Max 2” at the top center.",
+       "reason": "The placement requires AirPods Max 2 creative; the ad delivered 170 confirmed net fulfilled units on $721.80 and a 2.94% late-fulfillment rate.",
+       "source_id": "ad_11"
+      }
+     ],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_4829",
+       "detail": "ad_11 delivered 170 confirmed net fulfilled featured Apple units."
+      },
+      {
+       "source_id": "secondary-report_2318",
+       "detail": "ad_11 had 15 late fulfillments in 510 ordered units, a 2.94% rate."
+      },
+      {
+       "source_id": "outcome-report_4827",
+       "detail": "ad_09 delivered 170 confirmed net fulfilled units."
+      },
+      {
+       "source_id": "ad_09",
+       "detail": "The served image features Apple Watch Series 12, not AirPods Max 2."
+      },
+      {
+       "source_id": "ad_11",
+       "detail": "The image shows five nested headphones with “AirPods Max 2” at the top center."
+      },
+      {
+       "source_id": "scope_1326",
+       "detail": "The Chicago Android placement is not eligible."
+      },
+      {
+       "source_id": "ad_145",
+       "detail": "The Chicago watch ad leads with holiday pickup availability."
+      }
+     ],
+     "answer": {},
+     "sub_questions": [
+      {
+       "ask": "Which existing ad can we fund under the placement review, and what exactly should we keep visible?",
+       "answer": "Fund ad_11 for $125 in the eligible Twin Cities placement. Keep the five nested AirPods Max headphones and the “AirPods Max 2” label visible."
+      },
+      {
+       "ask": "Should holiday pickup availability lead the ad?",
+       "answer": "No change is supported: retain the current lead. The pickup-led watch ad ran in ineligible Chicago and does not isolate the pickup message."
+      }
+     ],
+     "rationale": "Fund ad_11 for $125 in Twin Cities and keep the nested headphones and “AirPods Max 2” label visible. It produced 170 paid, fulfilled net units on $721.80, with 15 late fulfillments in 510 orders, or 2.94% against the 6% limit. The draft’s ad_09 matched its unit count and spend but features a watch, so it fails the AirPods placement requirement. Keep the current lead rather than leading with pickup: the pickup-led watch ad ran in ineligible Chicago and does not isolate that message."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "the final plan differs from the deterministic draft (draft funds ad_09@scope_1325 $125): confirm every added constraint is required by the request or a record"
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_09@scope_1325"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_1325"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_516"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_516"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-18"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_516"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_09",
+     "ad_11",
+     "ad_145"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_516"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_516"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_09@scope_1325"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_09@scope_1325"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 19.15
+}

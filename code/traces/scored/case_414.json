@@ -1,0 +1,420 @@
+{
+ "case_id": "case_414",
+ "question": "Nike wants more first purchases to stay sold after the returns window. Propose a test that gives buyers a size cue earlier. Use the mature evidence to fund the approved rollout placements in California and New York up to their applicable caps. Assess a separate test slot in California using the balance after those rollout allocations. A useful comparison requires at least $27 of media per arm plus a one-time $6 setup fee. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.",
+ "as_of": "2026-09-23",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_92",
+    "scope_id": "scope_321",
+    "allocation_usd": 73.0,
+    "bound_by": "ad_limit"
+   },
+   {
+    "ad_id": "ad_93",
+    "scope_id": "scope_322",
+    "allocation_usd": 70.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 41.0,
+  "budget_usd": 184.0,
+  "rejected": [
+   {
+    "ad_id": "ad_93",
+    "scope_id": "scope_321",
+    "reason": "secondary 13.11% fails <= 10% limit"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_321": 18.0,
+   "scope_322": 0.0
+  },
+  "fill_log": [
+   "fund ad_92@scope_321 $73 (bound by ad_limit)",
+   "fund ad_93@scope_322 $70 (bound by scope_cap)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:57:52Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_414",
+    "input_tokens": 5803,
+    "cached_tokens": 3864,
+    "output_tokens": 347,
+    "reasoning_tokens": 98,
+    "finish_reason": "stop",
+    "latency_s": 7.4,
+    "cost_usd": 0.003867
+   },
+   "response": {
+    "analysis": "The rollout uses the in-force California ad limit and New York scope cap. The cheaper California alternative fails the return-rate ceiling. A separate size-cue test must be assessed against the remaining budget and the stated deadline.",
+    "tool_calls": [
+     {
+      "name": "test_feasibility",
+      "args": {
+       "quote": {
+        "per_arm_media_usd": 27,
+        "setup_fee_usd": 6,
+        "arms": 2,
+        "result_needed_by": "2026-09-26",
+        "source_id": "case_414"
+       }
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "27*2+6-41"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:58:03Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_414",
+    "input_tokens": 6156,
+    "cached_tokens": 5800,
+    "output_tokens": 884,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 11.58,
+    "cost_usd": 0.005066
+   },
+   "response": {
+    "analysis": "Fund the mature passing pairs at their current caps. The proposed single-element test costs more than the balance; no test timing is stated to establish deadline feasibility.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_92",
+       "element": "copy opening",
+       "proposed_change": "Move the existing sentence “See available sizes for the Nike Air Monarch IV.” before “A trainer for days on and off the field.”",
+       "reference": "A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.",
+       "reason": "The California control produced 26 retained orders at $3.54 each, with a 7.55% return rate; moving the existing size cue tests earlier visibility without changing its wording.",
+       "source_id": "ad_92"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "Current opening: trainer message first",
+        "Size cue first: existing size sentence moved to the opening"
+       ],
+       "varied": [
+        "Order of the two copy sentences"
+       ],
+       "held_fixed": [
+        "California eligible Air Monarch IV shoppers, 18+, en-US",
+        "Facebook mobile feed on iOS",
+        "White Air Monarch IV product image",
+        "Copy wording",
+        "Shop Now CTA",
+        "Offer",
+        "Equal media spend per arm"
+       ],
+       "decision_rule": "Switch if the size-cue-first arm has a lower cost per retained eligible Air Monarch IV order and a settled return rate at or below 10%, after both arms settle.",
+       "test_quote": {
+        "per_arm_media_usd": 27,
+        "setup_fee_usd": 6,
+        "arms": 2,
+        "result_needed_by": "2026-09-26",
+        "source_id": "case_414"
+       }
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_1601",
+       "detail": "California ad_92 had 26 retained orders at $3.54 per order."
+      },
+      {
+       "source_id": "secondary-report_870",
+       "detail": "California ad_92 had 4 returns in 53 orders, or 7.55%."
+      },
+      {
+       "source_id": "ad-limit_61",
+       "detail": "Current signed California clearance for ad_92 is $73."
+      },
+      {
+       "source_id": "outcome-report_1605",
+       "detail": "California ad_93 had 33 retained orders at $2.79 per order."
+      },
+      {
+       "source_id": "secondary-report_872",
+       "detail": "California ad_93 had 8 returns in 61 orders, or 13.11%, above the 10% limit."
+      },
+      {
+       "source_id": "outcome-report_1603",
+       "detail": "New York ad_93 had 19 retained orders at $4.84 per order."
+      },
+      {
+       "source_id": "secondary-report_871",
+       "detail": "New York ad_93 had 4 returns in 49 orders, or 8.16%."
+      },
+      {
+       "source_id": "case_414",
+       "detail": "The test requires at least $27 per arm and a $6 setup fee; the decision deadline is September 26."
+      }
+     ],
+     "answer": {
+      "California rollout: ad_92": 73,
+      "New York rollout: ad_93": 70,
+      "Unallocated balance": 41,
+      "Minimum test cost": 60,
+      "Test budget shortfall": 19
+     },
+     "rationale": "Use ad_92 for $73 in California and ad_93 for $70 in New York; both meet the 10% return limit at 7.55% and 8.16%, respectively. California ad_93 is cheaper at $2.79 per retained order but fails at 13.11% returns; placed orders are not retained orders. The proposed size-cue test costs at least $60, exceeding the $41 balance by $19, so do not book it today. No test start or review timing is stated, so readiness by September 26 cannot be established."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_321"
+    },
+    "allocation_usd": 73
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_322"
+    },
+    "allocation_usd": 70
+   }
+  ],
+  "unallocated_budget_usd": 41
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_414"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_414"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-09-23"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_414"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_92",
+     "ad_93"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_414"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_414"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "verify_quote",
+   "args": {
+    "dropped": [
+     "result_needed_by"
+    ]
+   },
+   "called_by": "verifier",
+   "result_summary": "dropped"
+  },
+  {
+   "tool": "test_feasibility",
+   "args": {
+    "quote": {
+     "per_arm_media_usd": 27,
+     "setup_fee_usd": 6,
+     "arms": 2,
+     "source_id": "case_414"
+    },
+    "available_usd": 41.0
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "27*2+6-41"
+   },
+   "called_by": "agent",
+   "result_summary": 19
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "verify_quote",
+   "args": {
+    "dropped": [
+     "result_needed_by"
+    ]
+   },
+   "called_by": "verifier",
+   "result_summary": "dropped"
+  },
+  {
+   "tool": "verify_quote",
+   "args": {
+    "dropped": [
+     "result_needed_by"
+    ]
+   },
+   "called_by": "verifier",
+   "result_summary": "dropped"
+  },
+  {
+   "tool": "test_feasibility",
+   "args": {
+    "quote": {
+     "per_arm_media_usd": 27,
+     "setup_fee_usd": 6,
+     "arms": 2,
+     "source_id": "case_414"
+    },
+    "available_usd": 41.0
+   },
+   "called_by": "writer",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "California rollout: ad_92": 73,
+  "New York rollout: ad_93": 70,
+  "Unallocated balance": 41,
+  "Minimum test cost": 60,
+  "Test budget shortfall": 19
+ },
+ "seconds": 18.98
+}

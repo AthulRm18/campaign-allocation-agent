@@ -1,0 +1,294 @@
+{
+ "case_id": "case_80",
+ "question": "The account team credits a single creative edit for the improvement in first completed assigned test-mode checkouts. What can we claim and where could we repeat it? Credit the merchant’s first completed checkout on the assigned Payment Link in test mode.",
+ "as_of": "2026-10-24",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_178",
+    "scope_id": "scope_221",
+    "allocation_usd": 140.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 140.0,
+  "rejected": [
+   {
+    "ad_id": "ad_108",
+    "scope_id": "scope_222",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_221": 0.0,
+   "scope_222": 0.0
+  },
+  "fill_log": [
+   "fund ad_178@scope_221 $140 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:44:42Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_80",
+    "input_tokens": 7114,
+    "cached_tokens": 3864,
+    "output_tokens": 1328,
+    "reasoning_tokens": 301,
+    "finish_reason": "stop",
+    "latency_s": 7.97,
+    "cost_usd": 0.001028
+   },
+   "response": {
+    "analysis": "The observed improvement is real for the full treatment ad, but it cannot be attributed to one creative edit: the opening line and CTA both changed. The treatment is eligible to repeat in US Eastern, not US Pacific. Propose an isolated opening-line test to determine whether that element caused the improvement; the current allocation already funds the best passing pair.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_178",
+       "element": "opening line",
+       "proposed_change": "Test the opening line “Open the assigned Payment Link in test mode before starting checkout.” against the current opening, keeping the CTA and all other elements identical.",
+       "reference": "Open the assigned Payment Link in test mode before starting checkout.",
+       "reason": "The treatment recorded 84 qualifying checkouts at $4.40 each versus 42 at $8.81 for the control, while both arms met the 2.0% misrouting limit. Because the CTA also changed, the opening line’s independent effect is unknown.",
+       "source_id": "ad_178"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_80",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Added opening line: “Open the assigned Payment Link in test mode before starting checkout.”",
+        "CTA changed from “Sign Up” to “Learn More”"
+       ],
+       "held_fixed": [
+        "Audience eligibility",
+        "LinkedIn feed placement",
+        "US Eastern market",
+        "Delivery date",
+        "Media asset",
+        "Offer",
+        "Original body copy",
+        "Arm spend ($369.90 each)"
+       ],
+       "finding": "Arm B (ad_178) had 84 confirmed first completed assigned test-mode checkouts from $369.90, or $4.40 per outcome, and a confirmed live-mode misrouting rate of 3/315 (0.95%), passing the <=2.0% limit. Arm A (ad_107) had 42 from $369.90, or $8.81 per outcome, and 3/303 (0.99%), also passing. Both primary outcomes and secondary reports were confirmed. Since the opening line and CTA both changed, the improvement can be credited only to the whole treatment ad as tested, not to the opening line alone."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "current opening with Learn More CTA",
+        "order-ahead opening with Learn More CTA"
+       ],
+       "varied": [
+        "Opening line only"
+       ],
+       "held_fixed": [
+        "US Eastern small merchants working through their assigned Payment Link exercise",
+        "LinkedIn feed placement on desktop/web, en-US, ages 35-44",
+        "Learn More CTA",
+        "Remaining copy, media asset, offer, delivery dates, and spend per arm"
+       ],
+       "decision_rule": "Switch to the order-ahead opening if it lowers cost per first completed assigned test-mode checkout and the settled live-mode misrouting rate remains at or below 2.0% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_80",
+       "detail": "Randomized US Eastern comparison; arms shared audience eligibility, placement, dates, media asset, offer, original body copy, and $369.90 arm spend, but both opening line and CTA changed."
+      },
+      {
+       "source_id": "outcome-report_1390",
+       "detail": "Ad_178 recorded 84 confirmed qualifying first completed assigned test-mode checkouts."
+      },
+      {
+       "source_id": "secondary-report_762",
+       "detail": "Ad_178's confirmed live-mode misrouting rate was 3/315 (0.95%), below the 2.0% ceiling."
+      },
+      {
+       "source_id": "outcome-report_1388",
+       "detail": "Ad_107 recorded 42 confirmed qualifying first completed assigned test-mode checkouts."
+      },
+      {
+       "source_id": "secondary-report_761",
+       "detail": "Ad_107's confirmed live-mode misrouting rate was 3/303 (0.99%), below the 2.0% ceiling."
+      },
+      {
+       "source_id": "scope_221",
+       "detail": "US Eastern LinkedIn feed scope is eligible and has a $140 cap."
+      },
+      {
+       "source_id": "scope_222",
+       "detail": "US Pacific scope is not eligible."
+      }
+     ],
+     "answer": {},
+     "rationale": "Repeat ad_178 in US Eastern: it produced 84 qualifying checkouts at $4.40 each versus 42 at $8.81 for the control, and its 0.95% misrouting rate passed the 2.0% limit. The test changed both the opening line and CTA, so the improvement belongs to the whole ad as tested, not a single edit. US Pacific is ineligible; isolate the opening line in a follow-up test before claiming it caused the gain."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_178",
+    "scope": {
+     "scope_id": "scope_221"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_80"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_80"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-10-24"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_80"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_107",
+     "ad_108",
+     "ad_178"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_80"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_80"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 7.98
+}

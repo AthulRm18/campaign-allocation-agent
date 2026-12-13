@@ -1,0 +1,299 @@
+{
+ "case_id": "case_440",
+ "question": "The Dallas–Fort Worth AT&T team has competing activation windows and wants the higher completed-household count for this booking. Use the fixed quotes from the live account note and check the transfer failure rate. Count one eligible household after four lines are active and required number transfers settle within seven days of the ad click. Book at most one complete block at its signed amount. No partial blocks. For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome. Use the settled historical secondary rate to check eligibility.",
+ "as_of": "2026-03-13",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_28",
+    "scope_id": "scope_556",
+    "allocation_usd": 65.0,
+    "bound_by": "ad_limit"
+   },
+   {
+    "ad_id": "ad_29",
+    "scope_id": "scope_556",
+    "allocation_usd": 80.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 145.0,
+  "rejected": [
+   {
+    "ad_id": "ad_28",
+    "scope_id": "scope_557",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_556": null,
+   "scope_557": 0.0
+  },
+  "fill_log": [
+   "fund ad_28@scope_556 $65 (bound by ad_limit)",
+   "fund ad_29@scope_556 $80 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:58:32Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_440",
+    "input_tokens": 6595,
+    "cached_tokens": 3864,
+    "output_tokens": 631,
+    "reasoning_tokens": 63,
+    "finish_reason": "stop",
+    "latency_s": 8.75,
+    "cost_usd": 0.006079
+   },
+   "response": {
+    "analysis": "Compare the signed indivisible blocks by projected completed households, not historical efficiency alone. Both Dallas–Fort Worth ads pass the settled transfer-failure limit; Monterrey is ineligible and the later report cannot affect this booking.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "max_blocks": 1,
+      "blocks": [
+       {
+        "ad_id": "ad_28",
+        "scope_id": "scope_556",
+        "price_usd": 65
+       },
+       {
+        "ad_id": "ad_29",
+        "scope_id": "scope_556",
+        "price_usd": 138
+       }
+      ]
+     },
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_710",
+       "detail": "The signed ad_28 block costs $65 and cannot be partially booked."
+      },
+      {
+       "source_id": "ad-limit_712",
+       "detail": "The signed ad_29 block costs $138 and cannot be partially booked."
+      },
+      {
+       "source_id": "delivery_1160",
+       "detail": "ad_28 spent $447.08 for 88 qualifying households; its $65 block projects 12 after rounding down."
+      },
+      {
+       "source_id": "delivery_1161",
+       "detail": "ad_29 spent $447.08 for 64 qualifying households; its $138 block projects 19 after rounding down."
+      },
+      {
+       "source_id": "secondary-report_1229",
+       "detail": "ad_28 had 36 transfer failures in 468 starts, or 7.69%."
+      },
+      {
+       "source_id": "secondary-report_1230",
+       "detail": "ad_29 had 20 transfer failures in 268 starts, or 7.46%."
+      },
+      {
+       "source_id": "outcome-report_2427",
+       "detail": "The additional ad_28 outcome report arrives March 14, after the cutoff."
+      }
+     ],
+     "answer": {
+      "ad_28 projected completed households": 12,
+      "ad_29 projected completed households": 19,
+      "ad_29 block booking USD": 138,
+      "unallocated budget USD": 7
+     },
+     "rationale": "Book the $138 ad_29 block in Dallas–Fort Worth and leave $7 unallocated. It projects 19 completed households versus 12 for the $65 ad_28 block, and both settled transfer-failure rates pass the 10% limit: 7.46% and 7.69%, respectively. Starts are not completed households, and the additional ad_28 report lands March 14, after the cutoff."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [
+   {
+    "ad_id": "ad_28",
+    "scope_id": "scope_556",
+    "price_usd": 65
+   },
+   {
+    "ad_id": "ad_29",
+    "scope_id": "scope_556",
+    "price_usd": 138
+   }
+  ],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_556"
+    },
+    "allocation_usd": 138
+   }
+  ],
+  "unallocated_budget_usd": 7
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_440"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_440"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-03-13"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_440"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_28",
+     "ad_29"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_440"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_440"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "max_blocks": 1,
+     "blocks": [
+      {
+       "ad_id": "ad_28",
+       "scope_id": "scope_556",
+       "price_usd": 65
+      },
+      {
+       "ad_id": "ad_29",
+       "scope_id": "scope_556",
+       "price_usd": 138
+      }
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_28 projected completed households": 12,
+  "ad_29 projected completed households": 19,
+  "ad_29 block booking USD": 138,
+  "unallocated budget USD": 7
+ },
+ "seconds": 8.77
+}

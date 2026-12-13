@@ -1,0 +1,413 @@
+{
+ "case_id": "case_528",
+ "question": "Review the A/B report for fulfilled first app orders. Can the team apply the proposed creative edit in Colorado before the next flight? Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+ "as_of": "2026-10-17",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_174",
+    "scope_id": "scope_211",
+    "allocation_usd": 130.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 130.0,
+  "rejected": [
+   {
+    "ad_id": "ad_98",
+    "scope_id": "scope_212",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_211": 0.0,
+   "scope_212": 0.0
+  },
+  "fill_log": [
+   "fund ad_174@scope_211 $130 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:00:48Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_528",
+    "input_tokens": 6176,
+    "cached_tokens": 3864,
+    "output_tokens": 1218,
+    "reasoning_tokens": 322,
+    "finish_reason": "stop",
+    "latency_s": 7.35,
+    "cost_usd": 0.000879
+   },
+   "response": {
+    "analysis": "The client asks whether to apply the tested Colorado copy-opening edit before the deadline. The settled A/B compares fulfilled first app orders and uninstall rates; both arms meet the uninstall ceiling, while the treatment has lower cost per order. Installs are funnel counts, not qualifying outcomes. The eligible Colorado scope and $130 budget support the treatment.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_174",
+       "element": "opening line of the copy",
+       "proposed_change": "Use the tested opening line: “Check the PUMA app for products you can order during the drop.”",
+       "reference": "“Check the PUMA app for products you can order during the drop.”",
+       "reason": "The treatment generated 147 fulfilled first app orders at $3.31 each, versus 84 at $5.80 for control; its 8.85% seven-day uninstall rate also meets the 10% ceiling.",
+       "source_id": "ad_174"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_528",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Opening line of the copy"
+       ],
+       "held_fixed": [
+        "Audience eligibility",
+        "Platform and placement",
+        "Delivery dates",
+        "Media asset",
+        "Offer",
+        "Original body copy",
+        "CTA label",
+        "Total arm spend"
+       ],
+       "finding": "Control (ad_97) recorded 84 confirmed fulfilled first app orders from $486.92 spend, or $5.80 per order; its confirmed seven-day uninstall rate was 9.47% (63/665), meeting the <=10% limit. Treatment (ad_174) recorded 147 confirmed fulfilled first app orders from $486.92, or $3.31 per order; its confirmed uninstall rate was 8.85% (70/791), also meeting the limit. The opening line was isolated, and both primary and secondary results are settled; attributed installs are not qualifying orders."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_528",
+       "detail": "The Colorado arms shared audience eligibility, placement, media asset, offer, original body copy, CTA, dates, and spend; the opening line changed."
+      },
+      {
+       "source_id": "outcome-report_1360",
+       "detail": "Treatment ad_174 had 147 confirmed qualifying fulfilled first app orders."
+      },
+      {
+       "source_id": "secondary-report_746",
+       "detail": "Treatment ad_174 had a confirmed seven-day uninstall rate of 8.85% (70/791), within the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_1358",
+       "detail": "Control ad_97 had 84 confirmed qualifying fulfilled first app orders."
+      },
+      {
+       "source_id": "secondary-report_745",
+       "detail": "Control ad_97 had a confirmed seven-day uninstall rate of 9.47% (63/665), within the 10% ceiling."
+      },
+      {
+       "source_id": "scope_211",
+       "detail": "Colorado Instagram-feed iOS scope is eligible and has a $130 cap."
+      }
+     ],
+     "answer": {
+      "treatment_cost_per_fulfilled_first_app_order_usd": 3.31,
+      "control_cost_per_fulfilled_first_app_order_usd": 5.8,
+      "treatment_confirmed_fulfilled_first_app_orders": 147,
+      "control_confirmed_fulfilled_first_app_orders": 84,
+      "treatment_seven_day_uninstall_rate_pct": 8.85,
+      "control_seven_day_uninstall_rate_pct": 9.47
+     },
+     "rationale": "Apply ad_174’s tested opening line in Colorado before the next flight. It delivered 147 fulfilled first app orders at $3.31 each, versus 84 at $5.80 for control, and its 8.85% uninstall rate passes the 10% ceiling; control also passes at 9.47%. The $130 Colorado booking can fund the treatment, and the reported order results are settled before the October 21 deadline."
+    }
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:00:55Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_528",
+    "input_tokens": 7103,
+    "cached_tokens": 6173,
+    "output_tokens": 1382,
+    "reasoning_tokens": 297,
+    "finish_reason": "stop",
+    "latency_s": 7.34,
+    "cost_usd": 0.000846
+   },
+   "response": {
+    "analysis": "The settled Colorado A/B supports applying the tested copy opening: treatment had lower cost per fulfilled first app order and both arms met the uninstall ceiling. The reviewer also requires a proposed creative test. Propose a follow-up test varying only the opening line, with no test quote because no price or timing terms are stated; the test does not change today’s allocation.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_174",
+       "element": "opening line of the copy",
+       "proposed_change": "For the proposed follow-up test’s treatment, replace the current opening with: “Your first PUMA app order starts here—shop the drop.”",
+       "reference": "“Check the PUMA app for products you can order during the drop.”",
+       "reason": "The tested treatment achieved 147 fulfilled first app orders at $3.31 each and an 8.85% uninstall rate, compared with control’s 84 orders at $5.80 each and 9.47%; both rates meet the 10% ceiling. A follow-up should test a distinct opening against the winning one.",
+       "source_id": "ad_174"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_528",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Opening line of the copy"
+       ],
+       "held_fixed": [
+        "Audience eligibility",
+        "Platform and placement",
+        "Delivery dates",
+        "Media asset",
+        "Offer",
+        "Original body copy",
+        "CTA label",
+        "Total arm spend"
+       ],
+       "finding": "Control (ad_97) recorded 84 confirmed fulfilled first app orders from $486.92 spend, or $5.80 per order; its confirmed seven-day uninstall rate was 9.47% (63/665), meeting the <=10% limit. Treatment (ad_174) recorded 147 confirmed fulfilled first app orders from $486.92, or $3.31 per order; its confirmed uninstall rate was 8.85% (70/791), also meeting the limit. The opening line was isolated, and both primary and secondary results are settled. Attributed installs are funnel counts, not qualifying orders."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "winning opening: “Check the PUMA app for products you can order during the drop.”",
+        "new opening: “Your first PUMA app order starts here—shop the drop.”"
+       ],
+       "varied": [
+        "Opening line of the copy"
+       ],
+       "held_fixed": [
+        "Colorado mobile shoppers checking early access in the PUMA app",
+        "Instagram feed on iOS",
+        "Original body copy",
+        "CTA label: Install Now",
+        "Offer",
+        "Media asset",
+        "Spend per arm"
+       ],
+       "decision_rule": "Switch to the new opening only if, after both arms settle, it lowers cost per fulfilled first app order and its seven-day uninstall rate is at or below 10%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_528",
+       "detail": "The Colorado arms shared audience eligibility, placement, media asset, offer, original body copy, CTA, dates, and spend; only the opening line changed."
+      },
+      {
+       "source_id": "outcome-report_1360",
+       "detail": "Treatment ad_174 had 147 confirmed qualifying fulfilled first app orders."
+      },
+      {
+       "source_id": "secondary-report_746",
+       "detail": "Treatment ad_174 had a confirmed seven-day uninstall rate of 8.85% (70/791), within the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_1358",
+       "detail": "Control ad_97 had 84 confirmed qualifying fulfilled first app orders."
+      },
+      {
+       "source_id": "secondary-report_745",
+       "detail": "Control ad_97 had a confirmed seven-day uninstall rate of 9.47% (63/665), within the 10% ceiling."
+      },
+      {
+       "source_id": "scope_211",
+       "detail": "Colorado Instagram-feed iOS scope is eligible and has a $130 cap."
+      }
+     ],
+     "answer": {
+      "treatment_cost_per_fulfilled_first_app_order_usd": 3.31,
+      "control_cost_per_fulfilled_first_app_order_usd": 5.8,
+      "treatment_confirmed_fulfilled_first_app_orders": 147,
+      "control_confirmed_fulfilled_first_app_orders": 84,
+      "treatment_seven_day_uninstall_rate_pct": 8.85,
+      "control_seven_day_uninstall_rate_pct": 9.47
+     },
+     "rationale": "Apply ad_174’s tested opening in Colorado before the next flight. It delivered 147 fulfilled first app orders at $3.31 each, versus 84 at $5.80 for control, and its 8.85% uninstall rate passes the 10% ceiling; control also passes at 9.47%. A follow-up test can compare the winning opening with the proposed alternate line, changing only the opening; test terms were not provided."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "repair_request": [
+  "the question asks for a proposed test but comparisons has no status=proposed entry"
+ ],
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_174",
+    "scope": {
+     "scope_id": "scope_211"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_528"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_528"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-10-17"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_528"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_174",
+     "ad_97",
+     "ad_98"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_528"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_528"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "treatment_cost_per_fulfilled_first_app_order_usd": 3.31,
+  "control_cost_per_fulfilled_first_app_order_usd": 5.8,
+  "treatment_confirmed_fulfilled_first_app_orders": 147,
+  "control_confirmed_fulfilled_first_app_orders": 84,
+  "treatment_seven_day_uninstall_rate_pct": 8.85,
+  "control_seven_day_uninstall_rate_pct": 9.47
+ },
+ "seconds": 14.71
+}

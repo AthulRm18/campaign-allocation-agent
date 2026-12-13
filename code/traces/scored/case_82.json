@@ -1,0 +1,380 @@
+{
+ "case_id": "case_82",
+ "question": "The client has $125 left. How many dollars can go into next week’s budget to support first submitted reviews of passing agent changes, and how would you test the second variant later? The shared cap covers ad_135 and ad_136 together. The shared cap published and effective on 2026-09-29 was $133. The shared cap published and effective on 2026-10-05 is $110. The draft creative question is ‘should the ad show a passing test result before the demo preview?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+ "as_of": "2026-10-06",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_135",
+    "scope_id": "scope_1381",
+    "allocation_usd": 72.0,
+    "bound_by": "ad_limit"
+   },
+   {
+    "ad_id": "ad_136",
+    "scope_id": "scope_1382",
+    "allocation_usd": 53.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 125.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_1381": 53.0,
+   "scope_1382": 72.0
+  },
+  "fill_log": [
+   "fund ad_135@scope_1381 $72 (bound by ad_limit)",
+   "fund ad_136@scope_1382 $53 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:44:51Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_82",
+    "input_tokens": 6294,
+    "cached_tokens": 3864,
+    "output_tokens": 240,
+    "reasoning_tokens": 52,
+    "finish_reason": "stop",
+    "latency_s": 10.96,
+    "cost_usd": 0.003823
+   },
+   "response": {
+    "analysis": "Apply the current $110 shared cap, not the superseded $133 cap. Rank by cost per qualifying review, then propose an isolated test of showing a passing result before the demo preview.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "shared_caps": [
+         {
+          "ad_ids": [
+           "ad_135",
+           "ad_136"
+          ],
+          "scope_ids": null,
+          "cap_usd": 110
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:45:09Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_82",
+    "input_tokens": 6678,
+    "cached_tokens": 6291,
+    "output_tokens": 738,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 17.63,
+    "cost_usd": 0.004392
+   },
+   "response": {
+    "analysis": "The current shared cap limits rollout to $110. The proposed comparison isolates whether a passing test result appears before the demo preview; it is pending approval and does not alter the booking.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "shared_caps": [
+       {
+        "ad_ids": [
+         "ad_135",
+         "ad_136"
+        ],
+        "scope_ids": null,
+        "cap_usd": 110
+       }
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_136",
+       "element": "passing test result before demo preview",
+       "proposed_change": "Create a treatment that shows the assigned change passing the exercise tests immediately before the demo preview; otherwise keep the video unchanged.",
+       "reference": "00:15.0-00:23.5",
+       "reason": "The current video discusses working prototypes and demos in this window. Ad_136 produced 50 qualifying reviews at $8.15 each and a 10.47% failure rate; an isolated test can determine whether the added result improves performance.",
+       "source_id": "ad_136"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "current demo preview without a prior passing result",
+        "passing test result shown immediately before the demo preview"
+       ],
+       "varied": [
+        "presence of a passing test result before the demo preview"
+       ],
+       "held_fixed": [
+        "West Coast developer audience",
+        "LinkedIn desktop placement",
+        "copy",
+        "Sign Up CTA",
+        "starter repository offer",
+        "spend per arm",
+        "all other video content"
+       ],
+       "decision_rule": "After both arms settle, switch to the passing-result version if it lowers cost per first submitted review of a passing agent change and its first-exercise test failure rate is at or below 12%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_490",
+       "detail": "The current Northeast clearance for ad_135 is $72."
+      },
+      {
+       "source_id": "ad-limit_491",
+       "detail": "The current West Coast clearance for ad_136 is $53."
+      },
+      {
+       "source_id": "outcome-report_4988",
+       "detail": "Ad_135 had 80 qualifying reviews at $5.09 per review."
+      },
+      {
+       "source_id": "secondary-report_2387",
+       "detail": "Ad_135 had 60 failures in 660 exercises, a 9.09% failure rate."
+      },
+      {
+       "source_id": "outcome-report_4990",
+       "detail": "Ad_136 had 50 qualifying reviews at $8.15 per review."
+      },
+      {
+       "source_id": "secondary-report_2388",
+       "detail": "Ad_136 had 36 failures in 344 exercises, a 10.47% failure rate."
+      }
+     ],
+     "answer": {
+      "Total next-week rollout allocation USD": 110,
+      "Ad_135 Northeast allocation USD": 72,
+      "Ad_136 West Coast allocation USD": 38,
+      "Unallocated USD": 15
+     },
+     "rationale": "Allocate $72 to ad_135 in the Northeast and $38 to ad_136 on the West Coast; leave $15 unallocated under the current $110 shared cap. Both pass the 12% failure limit, but ad_135 is cheaper at $5.09 per qualifying review versus $8.15, and its current clearance is $72. Once approved, test showing a passing result before the demo preview; opened starter reviews do not count as submitted reviews of passing changes."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [
+   {
+    "ad_ids": [
+     "ad_135",
+     "ad_136"
+    ],
+    "scope_ids": null,
+    "cap_usd": 110
+   }
+  ],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1381"
+    },
+    "allocation_usd": 72
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_1382"
+    },
+    "allocation_usd": 38
+   }
+  ],
+  "unallocated_budget_usd": 15
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_82"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_82"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-10-06"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_82"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_135",
+     "ad_136"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_82"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_82"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "shared_caps": [
+      {
+       "ad_ids": [
+        "ad_135",
+        "ad_136"
+       ],
+       "scope_ids": null,
+       "cap_usd": 110
+      }
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "shared_caps": [
+      {
+       "ad_ids": [
+        "ad_135",
+        "ad_136"
+       ],
+       "scope_ids": null,
+       "cap_usd": 110
+      }
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Total next-week rollout allocation USD": 110,
+  "Ad_135 Northeast allocation USD": 72,
+  "Ad_136 West Coast allocation USD": 38,
+  "Unallocated USD": 15
+ },
+ "seconds": 28.62
+}

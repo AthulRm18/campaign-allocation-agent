@@ -1,0 +1,241 @@
+{
+ "case_id": "case_385",
+ "question": "Which additional spend can we actually use for fulfilled first app orders before the next operating cutoff? Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+ "as_of": "2026-10-15",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_98",
+    "scope_id": "scope_891",
+    "allocation_usd": 65.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 65.0,
+  "budget_usd": 130.0,
+  "rejected": [
+   {
+    "ad_id": "ad_97",
+    "scope_id": "scope_890",
+    "reason": "ad-specific limit ad-limit_315 is $0"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_890": null,
+   "scope_891": 50.0
+  },
+  "fill_log": [
+   "fund ad_98@scope_891 $65 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:56:48Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_385",
+    "input_tokens": 5708,
+    "cached_tokens": 3864,
+    "output_tokens": 637,
+    "reasoning_tokens": 154,
+    "finish_reason": "stop",
+    "latency_s": 5.68,
+    "cost_usd": 0.000542
+   },
+   "response": {
+    "analysis": "The request asks how much of the $130 can be booked before the October 19 deadline for fulfilled first app orders after an ad-attributed new install. Only the Texas ad has current spend capacity: its settled uninstall rate passes the 10% ceiling and its in-force limit is $65. Colorado is blocked by a current $0 limit; the next release takes effect after the deadline. Installs are funnel counts, not qualifying orders.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_315",
+       "detail": "Colorado ad_97 has an in-force $0 spend limit effective October 14."
+      },
+      {
+       "source_id": "ad-limit_316",
+       "detail": "Colorado ad_97's $130 next-release limit is not effective until October 20, after the October 19 decision deadline."
+      },
+      {
+       "source_id": "ad-limit_317",
+       "detail": "Texas ad_98 has $65 of approved local backup capacity in force."
+      },
+      {
+       "source_id": "outcome-report_3532",
+       "detail": "Texas ad_98 recorded 180 confirmed qualifying fulfilled first app orders."
+      },
+      {
+       "source_id": "secondary-report_1749",
+       "detail": "Texas ad_98's settled seven-day uninstall rate is 48/744, or 6.45%, below the 10% ceiling."
+      }
+     ],
+     "answer": {
+      "fundable_spend_usd": 65,
+      "unallocated_budget_usd": 65
+     },
+     "rationale": "Use ad_98 for Texas, up to $65, before the cutoff; its historical cost was $7.98 per fulfilled first app order across 180 confirmed orders, and its 6.45% uninstall rate passes the 10% ceiling. Leave $65 unallocated: Colorado ad_97 is blocked by its current $0 limit, and its next $130 release starts October 20, after the deadline. App installs are funnel counts, not qualifying fulfilled orders."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_891"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 65
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_385"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_385"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-10-15"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_385"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_97",
+     "ad_98"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_385"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_385"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "fundable_spend_usd": 65,
+  "unallocated_budget_usd": 65
+ },
+ "seconds": 5.71
+}

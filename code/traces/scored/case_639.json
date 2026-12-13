@@ -1,0 +1,344 @@
+{
+ "case_id": "case_639",
+ "question": "The Panchvati, Nashik Amul parlour needs a rollout decision. Both arms use the same storefront image. Check the address visible in the asset and the account’s production rule before authorizing spend. A rollout ad can use confirmed Panchvati copy with a creative that shows the correct location or displays no other store address. The storefront image must run in full because production is locked until after the deadline. No alternate artwork, crop, or text-only version is approved for this flight. What can go live, and what did the historical test isolate? Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+ "as_of": "2026-05-22",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_188",
+    "scope_id": "scope_1455",
+    "allocation_usd": 150.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 150.0,
+  "rejected": [
+   {
+    "ad_id": "ad_72",
+    "scope_id": "scope_1456",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1455": 0.0,
+   "scope_1456": 0.0,
+   "scope_1457": 0.0
+  },
+  "fill_log": [
+   "fund ad_188@scope_1455 $150 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:37:54Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_639",
+    "input_tokens": 6745,
+    "cached_tokens": 3949,
+    "output_tokens": 257,
+    "reasoning_tokens": 65,
+    "finish_reason": "stop",
+    "latency_s": 6.75,
+    "cost_usd": 0.004278
+   },
+   "response": {
+    "analysis": "Both Nashik ads use the same full image, which displays a Sambhajinagar address. The production rule blocks both despite passing historical performance. Rerun the allocator with those placement-specific exclusions; report the randomized copy-language comparison.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_71@scope_1455",
+         "ad_188@scope_1455"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:38:05Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_639",
+    "input_tokens": 7119,
+    "cached_tokens": 6742,
+    "output_tokens": 770,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 11.64,
+    "cost_usd": 0.004564
+   },
+   "response": {
+    "analysis": "The shared image shows another store’s address and must run in full, so neither Nashik arm can be funded. The randomized test isolates English versus Marathi primary copy for the same Marathi-preference audience; both arms passed the invalid-code limit.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_71@scope_1455",
+       "ad_188@scope_1455"
+      ]
+     },
+     "creative_recommendations": [],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_639",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Primary copy language: English versus Marathi"
+       ],
+       "held_fixed": [
+        "Randomized Nashik audience with Marathi language preference",
+        "Facebook feed placement",
+        "Delivery date",
+        "Storefront image",
+        "Offer",
+        "Destination",
+        "Learn more CTA",
+        "$115.62 spend per arm"
+       ],
+       "finding": "Marathi ad_188 cost $4.28 per verified purchase with 27 purchases and 9 invalid codes in 107 (8.41%); English ad_71 cost $7.23 with 16 purchases and 10 invalid codes in 109 (9.17%). Both passed the 10% limit and both results are confirmed. The test isolates primary copy language, not audience language or the shared image."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ad_188",
+       "detail": "The Marathi Panchvati copy uses a storefront image displaying the address at Mahaveer Nagar, CIDCO Waluj Mahanagar, Sambhajinagar, Maharashtra 431136."
+      },
+      {
+       "source_id": "ad_71",
+       "detail": "The English Panchvati copy uses the same storefront image."
+      },
+      {
+       "source_id": "ab-test_639",
+       "detail": "The randomized arms held audience, placement, image, offer, destination, CTA and spend fixed while changing primary copy language."
+      },
+      {
+       "source_id": "outcome-report_5180",
+       "detail": "The English arm recorded 16 confirmed qualifying purchases."
+      },
+      {
+       "source_id": "outcome-report_5182",
+       "detail": "The Marathi arm's confirmed outcome reports are pooled across its deliveries."
+      },
+      {
+       "source_id": "secondary-report_2483",
+       "detail": "The English arm had 10 invalid codes in 109, or 9.17%."
+      },
+      {
+       "source_id": "secondary-report_2484",
+       "detail": "The Marathi arm's pooled invalid-code result is 9 in 107, or 8.41%."
+      },
+      {
+       "source_id": "ad_72",
+       "detail": "The Parbhani ad belongs to an ineligible scope."
+      }
+     ],
+     "answer": {
+      "unallocated_budget_usd": 150
+     },
+     "sub_questions": [
+      {
+       "ask": "What can go live?",
+       "answer": "No ad can be authorized for this flight; leave the $150 budget unallocated."
+      },
+      {
+       "ask": "What did the historical test isolate?",
+       "answer": "Primary copy language, English versus Marathi, for the same Marathi-preference audience; the storefront image and other listed conditions were held fixed."
+      }
+     ],
+     "rationale": "Hold the $150: both Panchvati ads show the Sambhajinagar address on the shared storefront image, which must run in full, and no alternative artwork is approved. The Parbhani placement is ineligible. The historical test isolated copy language: Marathi cost $4.28 per verified purchase versus $7.23 for English, and both invalid-code rates passed the 10% limit. That performance does not override the location requirement; production remains locked until after the deadline."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "the final plan differs from the deterministic draft (draft funds ad_188@scope_1455 $150): confirm every added constraint is required by the request or a record"
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_71@scope_1455",
+   "ad_188@scope_1455"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [],
+  "unallocated_budget_usd": 150
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_639"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_639"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-05-22"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_639"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_188",
+     "ad_71",
+     "ad_72"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_639"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_639"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_71@scope_1455",
+      "ad_188@scope_1455"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_71@scope_1455",
+      "ad_188@scope_1455"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "unallocated_budget_usd": 150
+ },
+ "seconds": 18.43
+}

@@ -1,0 +1,336 @@
+{
+ "case_id": "case_23",
+ "question": "CHAGEE has run out of Los Angeles pickup slots. In Orange County, the apparent winner on fulfilled volume lost customers after ordering. Compare its cancellations with those of the ad you would actually buy and say how much of the $137 can go into the available pickup window. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+ "as_of": "2026-07-19",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_103",
+    "scope_id": "scope_59",
+    "allocation_usd": 77.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 60.0,
+  "budget_usd": 137.0,
+  "rejected": [
+   {
+    "ad_id": "ad_106",
+    "scope_id": "scope_06",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_101",
+    "scope_id": "scope_06",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_104",
+    "scope_id": "scope_06",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_102",
+    "scope_id": "scope_06",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_103",
+    "scope_id": "scope_06",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_102",
+    "scope_id": "scope_59",
+    "reason": "secondary 19.35% fails <= 9% limit"
+   },
+   {
+    "ad_id": "ad_104",
+    "scope_id": "scope_59",
+    "reason": "secondary metric pending (settles 2026-07-20)"
+   },
+   {
+    "ad_id": "ad_102",
+    "scope_id": "scope_79",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_101",
+    "scope_id": "scope_79",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_104",
+    "scope_id": "scope_79",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_106",
+    "scope_id": "scope_79",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_103",
+    "scope_id": "scope_79",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_106",
+    "scope_id": "scope_98",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_104",
+    "scope_id": "scope_98",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_103",
+    "scope_id": "scope_98",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_101",
+    "scope_id": "scope_98",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_102",
+    "scope_id": "scope_98",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_06": 0.0,
+   "scope_59": 0.0,
+   "scope_79": 0.0,
+   "scope_98": 0.0
+  },
+  "fill_log": [
+   "fund ad_103@scope_59 $77 (bound by scope_cap)",
+   "skip ad_106@scope_59: no room ({'budget': 60.0, 'scope_cap': 0.0})",
+   "skip ad_101@scope_59: no room ({'budget': 60.0, 'scope_cap': 0.0})"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:42:38Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_23",
+    "input_tokens": 10180,
+    "cached_tokens": 3864,
+    "output_tokens": 778,
+    "reasoning_tokens": 252,
+    "finish_reason": "stop",
+    "latency_s": 5.35,
+    "cost_usd": 0.001059
+   },
+   "response": {
+    "analysis": "The client asks which Orange County pickup ad to buy, how it compares on cancellations with the fulfilled-volume leader, and how much of $137 can be spent. Ad_102 leads Orange County on confirmed fulfilled orders but fails the settled 9% cancellation ceiling; ad_103 passes. The eligible Orange County scope has a $77 cap. Los Angeles has no spend room, and the other Orange County scope is ineligible.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_758",
+       "detail": "In eligible Orange County Facebook feed, ad_102 had 25 confirmed qualifying fulfilled paid featured-drink orders."
+      },
+      {
+       "source_id": "secondary-report_423",
+       "detail": "Ad_102 had 6 cancellations among 31 paid pickups (19.35%), above the 9% maximum."
+      },
+      {
+       "source_id": "outcome-report_760",
+       "detail": "In eligible Orange County Facebook feed, ad_103 had 21 confirmed qualifying fulfilled paid featured-drink orders."
+      },
+      {
+       "source_id": "secondary-report_424",
+       "detail": "Ad_103 had 1 cancellation among 22 paid pickups (4.55%), within the 9% maximum."
+      },
+      {
+       "source_id": "scope_59",
+       "detail": "Orange County Facebook feed is eligible and has a $77 scope cap."
+      },
+      {
+       "source_id": "scope_79",
+       "detail": "Los Angeles Facebook feed has a $0 cap, so it has no spend room."
+      },
+      {
+       "source_id": "scope_98",
+       "detail": "The Orange County Instagram Reels scope is ineligible."
+      }
+     ],
+     "answer": {
+      "Orange County allocation (USD)": 77,
+      "Unallocated budget (USD)": 60
+     },
+     "rationale": "Use ad_103 in Orange County pickup. Ad_102 led on fulfilled orders with 25, but 6 of 31 paid pickups were cancelled (19.35%), missing the 9% limit; ad_103 had 21 fulfilled orders and 1 cancellation in 22 (4.55%). The eligible pickup window is capped at $77, so $60 of the $137 remains unallocated; Los Angeles has no spend room."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_103",
+    "scope": {
+     "scope_id": "scope_59"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated_budget_usd": 60
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_23"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_23"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-07-19"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "20 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_23"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_101",
+     "ad_102",
+     "ad_103",
+     "ad_104",
+     "ad_106"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "5 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 20
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 20
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_23"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_23"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 20
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Orange County allocation (USD)": 77,
+  "Unallocated budget (USD)": 60
+ },
+ "seconds": 5.38
+}

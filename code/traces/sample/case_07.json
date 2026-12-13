@@ -1,0 +1,374 @@
+{
+ "case_id": "case_07",
+ "question": "The AT&T deck counts individual phone activity. Billing will credit a household after all four lines are active and the required ports are complete. Approve the Dallas–Fort Worth and Houston bookings from the $200 available. Give billing the combined historical household count for the booked ads and the transfer failure rate across their reviewed cohorts. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+ "as_of": "2026-03-10",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_31",
+    "scope_id": "scope_92",
+    "allocation_usd": 65.0,
+    "bound_by": "scope_cap"
+   },
+   {
+    "ad_id": "ad_28",
+    "scope_id": "scope_48",
+    "allocation_usd": 78.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 57.0,
+  "budget_usd": 200.0,
+  "rejected": [
+   {
+    "ad_id": "ad_31",
+    "scope_id": "scope_31",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_28",
+    "scope_id": "scope_31",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_30",
+    "scope_id": "scope_31",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_29",
+    "scope_id": "scope_31",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_29",
+    "scope_id": "scope_48",
+    "reason": "secondary 17.65% fails <= 14% limit"
+   },
+   {
+    "ad_id": "ad_30",
+    "scope_id": "scope_48",
+    "reason": "secondary 16.67% fails <= 14% limit"
+   },
+   {
+    "ad_id": "ad_31",
+    "scope_id": "scope_48",
+    "reason": "secondary metric pending (settles 2026-03-11)"
+   },
+   {
+    "ad_id": "ad_28",
+    "scope_id": "scope_52",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_29",
+    "scope_id": "scope_52",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_30",
+    "scope_id": "scope_52",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_31",
+    "scope_id": "scope_52",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_28",
+    "scope_id": "scope_92",
+    "reason": "secondary 17.65% fails <= 14% limit"
+   },
+   {
+    "ad_id": "ad_29",
+    "scope_id": "scope_92",
+    "reason": "secondary metric pending (settles 2026-03-11)"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_31": 0.0,
+   "scope_48": 0.0,
+   "scope_52": 0.0,
+   "scope_92": 0.0
+  },
+  "fill_log": [
+   "fund ad_31@scope_92 $65 (bound by scope_cap)",
+   "fund ad_28@scope_48 $78 (bound by scope_cap)",
+   "skip ad_30@scope_92: no room ({'budget': 57.0, 'scope_cap': 0.0})"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:42:06Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_07",
+    "input_tokens": 10087,
+    "cached_tokens": 3864,
+    "output_tokens": 211,
+    "reasoning_tokens": 87,
+    "finish_reason": "stop",
+    "latency_s": 2.85,
+    "cost_usd": 0.000766
+   },
+   "response": {
+    "analysis": "Book only eligible, settled ad-scope pairs that meet the 14% failure-rate ceiling; the draft plan already does this. The client also needs the combined qualifying household count and pooled failure rate for the booked ads, not the larger funnel-start counts. Calculate the pooled rate from both reviewed cohorts.",
+    "tool_calls": [
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "(1+1)/(14+14)*100"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:42:11Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_07",
+    "input_tokens": 10268,
+    "cached_tokens": 10084,
+    "output_tokens": 474,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 4.19,
+    "cost_usd": 0.000356
+   },
+   "response": {
+    "analysis": "Book the draft plan’s eligible, settled pairs within each market’s scope cap. The requested billing count is qualifying household outcomes, not household-switch starts; the combined failure rate must pool failures over reviewed-cohort denominators.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_204",
+       "detail": "Booked ad_31 in Dallas–Fort Worth had 13 qualifying household outcomes."
+      },
+      {
+       "source_id": "outcome-report_220",
+       "detail": "Booked ad_28 in Houston had 13 qualifying household outcomes."
+      },
+      {
+       "source_id": "secondary-report_113",
+       "detail": "Dallas–Fort Worth booked cohort had 1 transfer failure among 14 reviewed."
+      },
+      {
+       "source_id": "secondary-report_122",
+       "detail": "Houston booked cohort had 1 transfer failure among 14 reviewed."
+      },
+      {
+       "source_id": "scope_92",
+       "detail": "Dallas–Fort Worth is eligible with a $65 scope cap."
+      },
+      {
+       "source_id": "scope_48",
+       "detail": "Houston is eligible with a $78 scope cap."
+      }
+     ],
+     "answer": {
+      "Dallas–Fort Worth booking (ad_31)": 65,
+      "Houston booking (ad_28)": 78,
+      "Combined historical qualifying household count": 26,
+      "Transfer failures across reviewed cohorts": 2,
+      "Reviewed cohort denominator": 28,
+      "Combined transfer failure rate (%)": 7.14,
+      "Unallocated budget": 57
+     },
+     "rationale": "Book ad_31 in Dallas–Fort Worth for $65 and ad_28 in Houston for $78; both meet the 14% transfer-failure ceiling and each market’s cap. Together, the booked ads recorded 26 qualifying households, with 2 failures across 28 reviewed households (7.14%). The household-switch-start counts are funnel activity, not billing-credit outcomes; leave the remaining $57 unallocated."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_31",
+    "scope": {
+     "scope_id": "scope_92"
+    },
+    "allocation_usd": 65
+   },
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_48"
+    },
+    "allocation_usd": 78
+   }
+  ],
+  "unallocated_budget_usd": 57
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_07"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_07"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-03-10"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "16 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_07"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_28",
+     "ad_29",
+     "ad_30",
+     "ad_31"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "orchestrator",
+   "result_summary": "8 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_07"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_07"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "(1+1)/(14+14)*100"
+   },
+   "called_by": "agent",
+   "result_summary": 7.142857
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "writer",
+   "result_summary": "8 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Dallas–Fort Worth booking (ad_31)": 65,
+  "Houston booking (ad_28)": 78,
+  "Combined historical qualifying household count": 26,
+  "Transfer failures across reviewed cohorts": 2,
+  "Reviewed cohort denominator": 28,
+  "Combined transfer failure rate (%)": 7.14,
+  "Unallocated budget": 57
+ },
+ "seconds": 7.07
+}

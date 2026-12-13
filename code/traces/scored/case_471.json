@@ -1,0 +1,307 @@
+{
+ "case_id": "case_471",
+ "question": "Review the A/B report for retained eligible case orders. Can the team apply the proposed creative edit in Mumbai before the next flight? Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+ "as_of": "2026-05-16",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_153",
+    "scope_id": "scope_152",
+    "allocation_usd": 150.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 150.0,
+  "rejected": [
+   {
+    "ad_id": "ad_34",
+    "scope_id": "scope_153",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_152": 0.0,
+   "scope_153": 0.0
+  },
+  "fill_log": [
+   "fund ad_153@scope_152 $150 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:36:20Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_471",
+    "input_tokens": 6539,
+    "cached_tokens": 3949,
+    "output_tokens": 986,
+    "reasoning_tokens": 54,
+    "finish_reason": "stop",
+    "latency_s": 14.18,
+    "cost_usd": 0.007717
+   },
+   "response": {
+    "analysis": "The randomized Mumbai test isolates the opening line. Both arms meet the return-rate limit, and the edited arm has the lower cost per retained order. Fund the eligible Mumbai treatment; Delhi NCR is ineligible. A follow-up test can validate the opening without changing today's booking.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_153",
+       "element": "opening line of copy",
+       "proposed_change": "Use and test the opening: “Check your iPhone model before choosing a Stack Leatherette color.”",
+       "reference": "“Check your iPhone model before choosing a Stack Leatherette color.”",
+       "reason": "The edited arm produced 184 retained eligible orders at $5.33 each, versus 112 at $8.76 for the control; both passed the 10% return-rate ceiling.",
+       "source_id": "ab-test_471"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_471",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Opening line of copy"
+       ],
+       "held_fixed": [
+        "Mumbai audience eligibility",
+        "Instagram feed placement",
+        "delivery date",
+        "media asset",
+        "offer",
+        "original body copy",
+        "CTA label",
+        "arm spend"
+       ],
+       "finding": "The edited arm produced 184 retained orders at $5.33 each and a 9.2% return rate (64 of 696); the control produced 112 at $8.76 and an 8.74% return rate (72 of 824). Both pass the 10% ceiling and both results are settled. The isolated opening line can be credited for the observed difference."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Original opening",
+        "iPhone model-check opening"
+       ],
+       "varied": [
+        "Opening line of copy"
+       ],
+       "held_fixed": [
+        "Mumbai iPhone owners browsing Stack Leatherette colors",
+        "Instagram feed placement",
+        "carousel asset",
+        "original body copy",
+        "CTA label",
+        "offer",
+        "equal spend per arm"
+       ],
+       "decision_rule": "Keep the model-check opening if it lowers cost per retained eligible order and its eligible-case return rate remains at or below 10% after both arms settle; otherwise revert to the original opening."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_471",
+       "detail": "The randomized arms differed in their opening line while audience eligibility, placement, asset, offer, body copy, CTA label and spend were held fixed."
+      },
+      {
+       "source_id": "outcome-report_1178",
+       "detail": "The control recorded 112 confirmed retained eligible orders."
+      },
+      {
+       "source_id": "outcome-report_1180",
+       "detail": "The edited arm recorded 184 confirmed retained eligible orders."
+      },
+      {
+       "source_id": "secondary-report_651",
+       "detail": "The control had 72 returns among 824 eligible cases, or 8.74%."
+      },
+      {
+       "source_id": "secondary-report_652",
+       "detail": "The edited arm had 64 returns among 696 eligible cases, or 9.2%."
+      }
+     ],
+     "answer": {
+      "Mumbai ad_153 allocation_usd": 150,
+      "Unallocated budget_usd": 0
+     },
+     "sub_questions": [
+      {
+       "ask": "Review the A/B report for retained eligible case orders.",
+       "answer": "The edited arm achieved 184 retained orders at $5.33 each versus 112 at $8.76 for control; both met the return-rate limit. Placed orders are not qualifying retained orders."
+      },
+      {
+       "ask": "Can the team apply the proposed creative edit in Mumbai before the next flight?",
+       "answer": "Yes. Fund ad_153 with $150 in eligible Mumbai; its isolated opening-line edit won on cost and passed the return-rate ceiling."
+      }
+     ],
+     "rationale": "Apply the opening-line edit and allocate $150 to ad_153 in Mumbai. It delivered 184 retained eligible orders at $5.33 each with a 9.2% return rate, versus 112 at $8.76 and 8.74% for the control; both pass the 10% limit. Placed orders are not retained orders, and Delhi NCR is ineligible despite its lower cost. A follow-up test can validate the edit after both arms settle without changing today's booking."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_153",
+    "scope": {
+     "scope_id": "scope_152"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_471"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_471"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-05-16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_471"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_153",
+     "ad_33",
+     "ad_34"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_471"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_471"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Mumbai ad_153 allocation_usd": 150,
+  "Unallocated budget_usd": 0
+ },
+ "seconds": 14.22
+}

@@ -1,0 +1,393 @@
+{
+ "case_id": "case_273",
+ "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for net contribution from retained eligible playsets? Use delivery_2128 as the reference extract for this review. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+ "as_of": "2026-12-20",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_50",
+    "scope_id": "scope_1199",
+    "allocation_usd": 125.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_50",
+    "scope_id": "scope_1198",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_51",
+    "scope_id": "scope_1200",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1198": 0.0,
+   "scope_1199": 0.0,
+   "scope_1200": 0.0
+  },
+  "fill_log": [
+   "fund ad_50@scope_1199 $125 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:34:18Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_273",
+    "input_tokens": 7535,
+    "cached_tokens": 3949,
+    "output_tokens": 184,
+    "reasoning_tokens": 65,
+    "finish_reason": "stop",
+    "latency_s": 6.09,
+    "cost_usd": 0.004703
+   },
+   "response": {
+    "analysis": "The reference extract contains incomplete funnel data, not retained orders or a settled late-delivery rate. Both Northeast ads have eligible-scope results and pass the secondary limit; ad_50 has higher recorded net contribution at equal spend. The draft allocation needs no additional constraints.",
+    "tool_calls": [
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "2037.12/224"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:34:28Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_273",
+    "input_tokens": 7697,
+    "cached_tokens": 7532,
+    "output_tokens": 610,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 10.24,
+    "cost_usd": 0.003592
+   },
+   "response": {
+    "analysis": "The reference extract is an incomplete funnel report, not a retained-order benchmark. Both ads pass in the eligible Northeast scope, but ad_50 produces greater net contribution at equal spend. The draft allocation requires no additional constraints.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_2128",
+       "detail": "The reference extract has no retained-order or late-delivery results and belongs to an ineligible scope."
+      },
+      {
+       "source_id": "outcome-report_4469",
+       "detail": "The 512 engaged sessions are a funnel measure from a partial export, not retained eligible orders."
+      },
+      {
+       "source_id": "outcome-report_4463",
+       "detail": "ad_50 recorded 288 confirmed retained eligible orders in the eligible Northeast scope."
+      },
+      {
+       "source_id": "secondary-report_2173",
+       "detail": "ad_50 had 32 late deliveries in 720 orders, or 4.44%."
+      },
+      {
+       "source_id": "outcome-report_4465",
+       "detail": "ad_51 recorded 224 confirmed retained eligible orders in the eligible Northeast scope."
+      },
+      {
+       "source_id": "secondary-report_2174",
+       "detail": "ad_51 had 48 late deliveries in 736 orders, or 6.52%."
+      }
+     ],
+     "answer": {
+      "ad_50 Northeast allocation USD": 125,
+      "unallocated budget USD": 0
+     },
+     "sub_questions": [
+      {
+       "ask": "Does the past campaign report provide a usable benchmark for this client?",
+       "answer": "No. delivery_2128 contains partial, non-authoritative session data, not retained eligible orders or a settled late-delivery rate; its exact scope is also ineligible."
+      },
+      {
+       "ask": "Where should we spend for net contribution from retained eligible playsets?",
+       "answer": "Allocate $125 to ad_50 in the eligible Northeast Facebook mobile iOS audience. Its recorded net contribution was $5,450.88 versus $3,786.88 for ad_51 at the same spend; both pass the 8% late-delivery ceiling."
+      }
+     ],
+     "rationale": "Use ad_50 for the eligible Northeast audience and allocate the full $125. It produced 288 retained eligible orders and $5,450.88 in net contribution, with 32 late deliveries in 720 orders (4.44%). ad_51 is also eligible in the Northeast and passed at 6.52%, but produced 224 retained orders and $3,786.88 net at the same spend. The reference extract is not a usable benchmark: its partial session counts are funnel activity, not retained orders, and it has no settled late-delivery result."
+    }
+   }
+  },
+  {
+   "turn": 2,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:34:38Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_273",
+    "input_tokens": 8386,
+    "cached_tokens": 7694,
+    "output_tokens": 629,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 10.02,
+    "cost_usd": 0.004222
+   },
+   "response": {
+    "analysis": "The reference extract is not a usable benchmark because it measures partial funnel sessions, not retained orders, and lacks a settled late-delivery rate. Both Northeast ads pass, but ad_50 has greater recorded net contribution at equal spend.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_2128",
+       "detail": "The reference extract has no retained-order or late-delivery results and belongs to an ineligible scope."
+      },
+      {
+       "source_id": "outcome-report_4469",
+       "detail": "The 512 engaged sessions are a funnel measure from a partial export, not retained eligible orders."
+      },
+      {
+       "source_id": "outcome-report_4463",
+       "detail": "ad_50 recorded 288 confirmed retained eligible orders in the eligible Northeast scope."
+      },
+      {
+       "source_id": "secondary-report_2173",
+       "detail": "ad_50 had 32 late deliveries in 720 orders, or 4.44%."
+      },
+      {
+       "source_id": "outcome-report_4465",
+       "detail": "ad_51 recorded 224 confirmed retained eligible orders in the eligible Northeast scope."
+      },
+      {
+       "source_id": "secondary-report_2174",
+       "detail": "ad_51 had 48 late deliveries in 736 orders, or 6.52%."
+      }
+     ],
+     "answer": {
+      "ad_50 Northeast allocation USD": 125,
+      "unallocated budget USD": 0
+     },
+     "sub_questions": [
+      {
+       "ask": "Does the past campaign report provide a usable benchmark for this client?",
+       "answer": "No. delivery_2128 contains partial, non-authoritative session data, not retained eligible orders or a settled late-delivery rate; its exact scope is also ineligible."
+      },
+      {
+       "ask": "Where should we spend for net contribution from retained eligible playsets?",
+       "answer": "Allocate $125 to ad_50 in the eligible Northeast Facebook mobile iOS audience. Its recorded net contribution was $5,450.88 versus $3,786.88 for ad_51 at the same spend; both pass the 8% late-delivery ceiling."
+      }
+     ],
+     "rationale": "Allocate the full $125 to ad_50 in the eligible Northeast Facebook mobile iOS audience. It produced 288 retained eligible orders and $5,450.88 in net contribution, with 32 late deliveries in 720 orders (4.44%). ad_51 is also eligible in the Northeast and passed at 6.52%, but produced 224 retained orders and $3,786.88 net at the same spend. No, the past campaign report is not a usable benchmark: delivery_2128 contains partial, non-authoritative session counts rather than retained orders, has no settled late-delivery rate, and belongs to an ineligible scope."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "independent judge FAIL (The allocation and key ad_50 metrics are correct, but the plan materially misstates ad_51 as ineligible even though it ran in the eligible Northeast scope.): reasoning: The ad_50 calculations are correct: 2037.12 / 288 = $7.07 per qualifying outcome, and 288 × $26 − $2037.12 = $5450.88; its late-delivery rate is 32 / 720 = 4.44%, below 8%. However, the rationale incorrectly states that ad_51's Northeast results are in an ineligible scope: ad_51's scope_1199 is explicitly eligible. Both ad_50 and ad_51 therefore provide eligible-scope evidence, even though ad_50 has the stronger recorded net value and lower late-delivery rate."
+ ],
+ "model_route": "strong_first",
+ "repair_request": [
+  "the rationale does not answer the sub-question 'Does the past campaign report provide a usable benchmark for this client?' (your answer: 'No. delivery_2128 contains partial, non-authoritative session data, not retained eligible orders or a settled late-deliv'): add it to the rationale"
+ ],
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1199"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_273"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_273"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_273"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_50",
+     "ad_51"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_273"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2128"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_273"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "2037.12/224"
+   },
+   "called_by": "agent",
+   "result_summary": 9.094286
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_50 Northeast allocation USD": 125,
+  "unallocated budget USD": 0
+ },
+ "seconds": 26.4
+}

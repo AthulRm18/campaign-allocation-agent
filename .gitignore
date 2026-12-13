@@ -1,0 +1,15 @@
+# secrets
+.env
+*.env
+!.env.example
+
+# local / generated
+__pycache__/
+*.pyc
+.venv/
+venv/
+code/cache/
+*.zip
+
+# HackerRank challenge data (get it from the starter repo; not redistributed here)
+dataset/

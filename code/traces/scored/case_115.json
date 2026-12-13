@@ -1,0 +1,237 @@
+{
+ "case_id": "case_115",
+ "question": "Which additional spend can we actually use for net fulfilled featured Apple units before the next operating cutoff? Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+ "as_of": "2026-12-17",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_09",
+    "scope_id": "scope_704",
+    "allocation_usd": 125.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 125.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_704": null,
+   "scope_705": null
+  },
+  "fill_log": [
+   "fund ad_09@scope_704 $125 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:46:47Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_115",
+    "input_tokens": 5751,
+    "cached_tokens": 3864,
+    "output_tokens": 708,
+    "reasoning_tokens": 217,
+    "finish_reason": "stop",
+    "latency_s": 6.21,
+    "cost_usd": 0.000581
+   },
+   "response": {
+    "analysis": "The request asks how much of the $125 budget can be booked now toward net fulfilled featured Apple units. Both campaign ads pass the settled late-fulfillment ceiling, but ad_09 has more confirmed qualifying units on the same spend and its $125 local limit is in force. The ordered-unit funnel counts are not qualifying outcomes; use confirmed net fulfilled units only. No projection of additional units is supported.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2930",
+       "detail": "ad_09 in Twin Cities has 128 confirmed net fulfilled featured Apple units."
+      },
+      {
+       "source_id": "secondary-report_1460",
+       "detail": "ad_09 late gift fulfillment is 8/408 = 1.96%, below the 6% ceiling."
+      },
+      {
+       "source_id": "ad-limit_155",
+       "detail": "ad_09 has an in-force $125 local limit effective 2026-12-16."
+      },
+      {
+       "source_id": "outcome-report_2932",
+       "detail": "ad_11 in Chicago has 80 confirmed net fulfilled featured Apple units."
+      },
+      {
+       "source_id": "secondary-report_1461",
+       "detail": "ad_11 late gift fulfillment is 14/553 = 2.53%, below the 6% ceiling."
+      },
+      {
+       "source_id": "ad-limit_157",
+       "detail": "ad_11 has an in-force $62 local backup-capacity limit effective 2026-12-16."
+      }
+     ],
+     "answer": {
+      "additional_spend_usd": 125
+     },
+     "rationale": "Use ad_09 in Twin Cities for the additional $125 before the next operating cutoff. It has 128 confirmed net fulfilled units on $801.44, and its 1.96% late-fulfillment rate passes the 6% ceiling. ad_11 also passes at 2.53%, but has fewer confirmed units on the same spend and only $62 of local backup capacity; ordered-unit funnel counts are not qualifying outcomes."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_704"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_115"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_115"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-17"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_115"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_09",
+     "ad_11"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_115"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_115"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "additional_spend_usd": 125
+ },
+ "seconds": 6.28
+}

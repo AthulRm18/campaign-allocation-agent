@@ -1,0 +1,291 @@
+{
+ "case_id": "case_320",
+ "question": "How should we split $150 across the two approved markets for retained Soundgear Clips orders? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘can the first shot show the ear fit while holding the use case fixed?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+ "as_of": "2026-07-14",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_117",
+    "scope_id": "scope_1407",
+    "allocation_usd": 55.0,
+    "bound_by": "ad_limit"
+   },
+   {
+    "ad_id": "ad_118",
+    "scope_id": "scope_1408",
+    "allocation_usd": 85.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 10.0,
+  "budget_usd": 150.0,
+  "rejected": [
+   {
+    "ad_id": "ad_121",
+    "scope_id": "scope_1407",
+    "reason": "secondary 14.94% fails <= 10% limit"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1407": null,
+   "scope_1408": 45.0
+  },
+  "fill_log": [
+   "fund ad_117@scope_1407 $55 (bound by ad_limit)",
+   "fund ad_118@scope_1408 $85 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:55:13Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_320",
+    "input_tokens": 6839,
+    "cached_tokens": 3864,
+    "output_tokens": 1077,
+    "reasoning_tokens": 284,
+    "finish_reason": "stop",
+    "latency_s": 6.65,
+    "cost_usd": 0.000875
+   },
+   "response": {
+    "analysis": "Allocate the $150 only to campaign ads that pass the settled return-rate ceiling and current ad limits. ad_117 and ad_118 pass; ad_121 is cheaper but its 14.94% return rate fails the 10% ceiling. The proposed creative comparison is awaiting approval and has no stated test quote, so it cannot change today’s rollout.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_118",
+       "element": "video opening",
+       "proposed_change": "Replace the jogging-to-camera opening with a close shot that clearly shows JBL Soundgear Clips fitted on the ear, then continue into the same everyday 5K use case.",
+       "reference": "00:00-00:04.500",
+       "reason": "The current Florida ad costs $4.66 per retained order and passes the return-rate limit at 6.67%. Its opening is a jogging shot; the product is not visible until 00:20, so an ear-fit-first opening directly tests the requested change.",
+       "source_id": "ad_118"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "current jogging opening",
+        "Soundgear Clips ear-fit shot first"
+       ],
+       "varied": [
+        "video opening shot only"
+       ],
+       "held_fixed": [
+        "Florida market and audience",
+        "copy and CTA",
+        "offer",
+        "placement",
+        "spend per arm",
+        "remainder of the video and 5K use case"
+       ],
+       "decision_rule": "Switch to the ear-fit opening only if, after both arms settle, it lowers cost per retained Soundgear Clips order and the eligible Soundgear Clips return rate remains at or below 10%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "secondary-report_2421",
+       "detail": "ad_117's settled eligible Soundgear Clips return rate is 6.45%, below the 10% ceiling."
+      },
+      {
+       "source_id": "secondary-report_2422",
+       "detail": "ad_118's settled eligible Soundgear Clips return rate is 6.67%, below the 10% ceiling."
+      },
+      {
+       "source_id": "secondary-report_2423",
+       "detail": "ad_121's settled eligible Soundgear Clips return rate is 14.94%, above the 10% ceiling."
+      },
+      {
+       "source_id": "ad-limit_538",
+       "detail": "ad_117 has a current signed spend clearance of $55 in California."
+      },
+      {
+       "source_id": "ad-limit_539",
+       "detail": "ad_118 has a current signed spend clearance of $85 in Florida."
+      },
+      {
+       "source_id": "ad_118",
+       "detail": "The Florida creative opens on jogging and talking to camera; its media notes place the first product visibility at 00:20."
+      }
+     ],
+     "answer": {
+      "California allocation (ad_117)": 55,
+      "Florida allocation (ad_118)": 85,
+      "Unallocated budget": 10
+     },
+     "rationale": "Use ad_117 for California and ad_118 for Florida: their retained-order costs are $3.18 and $4.66, with return rates of 6.45% and 6.67%, both within the 10% limit. The cheaper California ad_121 is blocked because its return rate is 14.94%; current signed limits cap the funded ads at $55 and $85, leaving $10 unallocated. The creative comparison is awaiting approval, so it does not affect today’s spend; compare the current jogging opening with an ear-fit-first shot while holding the 5K use case fixed."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1407"
+    },
+    "allocation_usd": 55
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1408"
+    },
+    "allocation_usd": 85
+   }
+  ],
+  "unallocated_budget_usd": 10
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_320"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_320"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-07-14"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_320"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_117",
+     "ad_118",
+     "ad_121"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_320"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_320"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "California allocation (ad_117)": 55,
+  "Florida allocation (ad_118)": 85,
+  "Unallocated budget": 10
+ },
+ "seconds": 6.67
+}

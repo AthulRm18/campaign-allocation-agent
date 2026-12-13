@@ -1,0 +1,284 @@
+{
+ "case_id": "case_555",
+ "question": "Can we commit the last $140 today? The client needs eligible attributed first app opens and wants a plan before the booking deadline. Require at least 10 confirmed outcomes before funding an unproven option. Count one eligible first app open following a new install attributed to the ad.",
+ "as_of": "2026-09-15",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_64",
+    "scope_id": "scope_619",
+    "allocation_usd": 70.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 70.0,
+  "budget_usd": 140.0,
+  "rejected": [
+   {
+    "ad_id": "ad_63",
+    "scope_id": "scope_619",
+    "reason": "primary outcome pending"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_619": 70.0
+  },
+  "fill_log": [
+   "fund ad_64@scope_619 $70 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:01:25Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_555",
+    "input_tokens": 5670,
+    "cached_tokens": 3864,
+    "output_tokens": 319,
+    "reasoning_tokens": 122,
+    "finish_reason": "stop",
+    "latency_s": 3.57,
+    "cost_usd": 0.000379
+   },
+   "response": {
+    "analysis": "The question is whether the full $140 can be booked before the deadline. Only confirmed eligible first app opens count; ad_63’s outcome report is pending, so its installs cannot meet the minimum-confirmed-outcomes rule today. Ad_64 has 12 confirmed outcomes and passes the rejection-rate ceiling, but its current approved limit is $70.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "min_outcomes": 10
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:01:29Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_555",
+    "input_tokens": 6003,
+    "cached_tokens": 5667,
+    "output_tokens": 438,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 3.53,
+    "cost_usd": 0.000309
+   },
+   "response": {
+    "analysis": "The confirmed evidence supports booking only $70 today: ad_64 has 12 qualifying opens and a 2.0% rejection rate against the 5% ceiling, but its approved spend limit is $70. Ad_63 has 130 installs, not confirmed first opens; its outcome report is due September 19, after the September 17 booking deadline. The 10-outcome minimum therefore leaves $70 unallocated.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "min_outcomes": 10
+     },
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2638",
+       "detail": "Ad_64 has 12 confirmed eligible attributed first app opens."
+      },
+      {
+       "source_id": "secondary-report_1327",
+       "detail": "Ad_64's confirmed install-eligibility rejection rate is 2.0%, within the 5.0% maximum."
+      },
+      {
+       "source_id": "ad-limit_120",
+       "detail": "Ad_64 has a current approved spend ceiling of $70, effective September 14."
+      },
+      {
+       "source_id": "outcome-report_2639",
+       "detail": "Ad_63's eligible first app open result is pending at the cutoff; the later report is dated September 19."
+      }
+     ],
+     "answer": {
+      "today's_commit_usd": 70,
+      "unallocated_budget_usd": 70
+     },
+     "rationale": "Commit $70 to ad_64 in designated area A. It has 12 confirmed eligible first app opens at $9.24 each and a 2.0% rejection rate, below the 5% limit, but its current approved ceiling is $70. Do not commit the remaining $70 to ad_63: its 130 installs are not qualifying first opens, and its outcome report lands September 19, after the booking deadline."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": 10,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_619"
+    },
+    "allocation_usd": 70
+   }
+  ],
+  "unallocated_budget_usd": 70
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_555"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_555"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-09-15"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_555"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_63",
+     "ad_64"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_555"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_555"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "min_outcomes": 10
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "min_outcomes": 10
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "today's_commit_usd": 70,
+  "unallocated_budget_usd": 70
+ },
+ "seconds": 7.12
+}

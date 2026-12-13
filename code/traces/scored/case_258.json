@@ -1,0 +1,258 @@
+{
+ "case_id": "case_258",
+ "question": "The latest performance deck credits one creative for first completed assigned test-mode checkouts. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Credit the merchant’s first completed checkout on the assigned Payment Link in test mode.",
+ "as_of": "2026-10-22",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_108",
+    "scope_id": "scope_802",
+    "allocation_usd": 70.0,
+    "bound_by": "scope_cap"
+   },
+   {
+    "ad_id": "ad_108",
+    "scope_id": "scope_803",
+    "allocation_usd": 35.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 35.0,
+  "budget_usd": 140.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_802": 0.0,
+   "scope_803": 0.0
+  },
+  "fill_log": [
+   "fund ad_108@scope_802 $70 (bound by scope_cap)",
+   "skip ad_107@scope_802: no room ({'budget': 70.0, 'scope_cap': 0.0, 'ad_limit': 70.0})",
+   "fund ad_108@scope_803 $35 (bound by scope_cap)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:53:50Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_258",
+    "input_tokens": 6694,
+    "cached_tokens": 3864,
+    "output_tokens": 792,
+    "reasoning_tokens": 201,
+    "finish_reason": "stop",
+    "latency_s": 5.26,
+    "cost_usd": 0.000718
+   },
+   "response": {
+    "analysis": "Fund the eligible campaign version with the lowest confirmed cost per first completed assigned test-mode checkout, subject to the settled live-mode misrouting limit. Ad_108 is more efficient than ad_107 in Eastern and is the only version with eligible Pacific results. Both markets’ room is capped by scope limits; $35 remains unallocated. No A/B test is in the pack.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_3257",
+       "detail": "Ad_108 had 80 confirmed qualifying checkouts in US Eastern at $6.04 per outcome."
+      },
+      {
+       "source_id": "secondary-report_1618",
+       "detail": "Ad_108's settled Eastern live-mode misrouting rate was 0.0%, meeting the <=2.0% limit."
+      },
+      {
+       "source_id": "outcome-report_3259",
+       "detail": "Ad_108 had 35 confirmed qualifying checkouts in US Pacific at $14.67 per outcome."
+      },
+      {
+       "source_id": "secondary-report_1619",
+       "detail": "Ad_108's settled Pacific live-mode misrouting rate was 0.0%, meeting the <=2.0% limit."
+      },
+      {
+       "source_id": "outcome-report_3255",
+       "detail": "Ad_107 had 50 confirmed qualifying checkouts in US Eastern at $9.66 per outcome, so it is less efficient than ad_108 there."
+      },
+      {
+       "source_id": "ad_108",
+       "detail": "The video shows the Payment Link form being filled out at 00:09.500–00:13.500 and the “Create link” button being clicked at 00:13.500–00:15.500."
+      }
+     ],
+     "answer": {
+      "ad_108 US Eastern allocation (USD)": 70,
+      "ad_108 US Pacific allocation (USD)": 35,
+      "total allocated (USD)": 105,
+      "unallocated budget (USD)": 35
+     },
+     "rationale": "Use ad_108 in US Eastern and US Pacific: fund $70 in Eastern and $35 in Pacific, using each market’s approved room. It costs $6.04 per confirmed checkout in Eastern and $14.67 in Pacific; both settled misrouting rates are 0.0%, within the 2.0% limit. Ad_107 is less efficient in Eastern at $9.66 per checkout, and no Pacific result is available for it. Leave $35 unallocated."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_802"
+    },
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_803"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 35
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_258"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_258"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-10-22"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_258"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_107",
+     "ad_108"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_258"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_258"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_108 US Eastern allocation (USD)": 70,
+  "ad_108 US Pacific allocation (USD)": 35,
+  "total allocated (USD)": 105,
+  "unallocated budget (USD)": 35
+ },
+ "seconds": 5.27
+}

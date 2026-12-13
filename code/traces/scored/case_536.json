@@ -1,0 +1,350 @@
+{
+ "case_id": "case_536",
+ "question": "Stripe needs one US Eastern Payment Link placement. Compare the video viewers received with the current account clearance, then separate the A/B result from the effect of any single element. Give a controlled follow-up for the approved version. Credit the merchant’s first completed checkout on the assigned Payment Link in test mode. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+ "as_of": "2026-10-23",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_205",
+    "scope_id": "scope_1333",
+    "allocation_usd": 140.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 140.0,
+  "rejected": [
+   {
+    "ad_id": "ad_178",
+    "scope_id": "scope_1334",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1333": 0.0,
+   "scope_1334": 0.0
+  },
+  "fill_log": [
+   "fund ad_205@scope_1333 $140 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:01:05Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_536",
+    "input_tokens": 9603,
+    "cached_tokens": 3864,
+    "output_tokens": 290,
+    "reasoning_tokens": 90,
+    "finish_reason": "stop",
+    "latency_s": 6.57,
+    "cost_usd": 0.007382
+   },
+   "response": {
+    "analysis": "Both Eastern ads pass the settled misrouting limit but fail the current signed creative clearance in their served windows. The A/B changed both video presentation and CTA, so it cannot isolate either effect. Hold the budget and make the requested follow-up conditional on approval of a compliant version.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_204@scope_1333",
+         "ad_205@scope_1333"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:01:19Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_536",
+    "input_tokens": 9976,
+    "cached_tokens": 9600,
+    "output_tokens": 994,
+    "reasoning_tokens": 48,
+    "finish_reason": "stop",
+    "latency_s": 13.17,
+    "cost_usd": 0.005826
+   },
+   "response": {
+    "analysis": "Both Eastern ads pass the misrouting limit but fail the current clearance in the footage actually served. The completed experiment changed presentation and CTA, so it establishes a whole-ad comparison only. A follow-up requires a newly cleared version first.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_204@scope_1333",
+       "ad_205@scope_1333"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_204",
+       "element": "caption",
+       "proposed_change": "Once a version with the required readable purple Payment Links title card is cleared, test replacing the caption with: \"Complete your first test-mode checkout using your assigned Stripe Payment Link.\"",
+       "reference": "Use the assigned Stripe Payment Link to complete a test-mode checkout.",
+       "reason": "The existing ad produced 34 qualifying checkouts at $10.65 each and 0 misroutes in 275, but its served window lacked the required title card. The caption edit must be tested only after a compliant version is approved.",
+       "source_id": "ad_204"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_536",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "video presentation and served footage",
+        "CTA: Learn More versus Sign Up"
+       ],
+       "held_fixed": [
+        "eligible randomized US Eastern audience",
+        "LinkedIn desktop placement",
+        "delivery dates",
+        "qualifying cohort",
+        "offer",
+        "destination",
+        "spend"
+       ],
+       "finding": "Arm 01, ad_204, produced 34 completed assigned test-mode checkouts at $10.65 each, with 0 misroutes in 275 (0%). Arm 02, ad_205, produced 46 at $7.87 each, with 0 in 220 (0%). Both meet the 2% ceiling; both results are settled. Presentation and CTA both changed, so the result applies to the whole ads, not either element alone."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "cleared ad_204 version with current caption",
+        "same cleared version with first-checkout caption"
+       ],
+       "varied": [
+        "caption"
+       ],
+       "held_fixed": [
+        "readable purple Payment Links title card",
+        "US Eastern small-merchant audience",
+        "LinkedIn desktop feed placement",
+        "offer",
+        "assigned test-mode destination",
+        "Learn More CTA",
+        "video and served playback window",
+        "equal spend per arm"
+       ],
+       "decision_rule": "After both arms settle, switch to the revised caption if it lowers cost per first completed assigned test-mode checkout and its live-mode misrouting rate is at or below 2%. Run only after the base version is cleared for the placement."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_850",
+       "detail": "The current signed handoff requires a readable purple Payment Links title card; a checkout capture cannot fill the slot."
+      },
+      {
+       "source_id": "delivery_2310",
+       "detail": "At 00:20.7–00:24.5, ad_204 showed “Start selling in minutes with payment links” and the Stripe logo, not the required title card."
+      },
+      {
+       "source_id": "delivery_2309",
+       "detail": "At 00:21–00:25.8, ad_205 showed a checkout capture with payment methods and no required purple title card."
+      },
+      {
+       "source_id": "ad-limit_848",
+       "detail": "The alternative slot requirement is a next-booking proposal reported on October 24, after the cutoff."
+      },
+      {
+       "source_id": "ab-test_536",
+       "detail": "Both randomized arms are confirmed; the ads differed in presentation and CTA."
+      }
+     ],
+     "answer": {
+      "allocated_usd": 0,
+      "unallocated_usd": 140
+     },
+     "rationale": "Hold the $140: neither US Eastern ad’s served footage meets the signed title-card clearance, and US Pacific is ineligible. The cheaper ad_205 cost $7.87 per completed checkout versus $10.65 for ad_204, but its 00:21–00:25.8 checkout capture cannot fill this slot; ad_204’s 00:20.7–00:24.5 window also lacks the required title card. Obtain clearance for a compliant version before running the caption test; the different slot proposal lands October 24 and does not change today’s booking."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_204@scope_1333",
+   "ad_205@scope_1333"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [],
+  "unallocated_budget_usd": 140
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_536"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_536"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-10-23"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_536"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_178",
+     "ad_204",
+     "ad_205"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_536"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_536"
+   },
+   "called_by": "suggest",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_204@scope_1333",
+      "ad_205@scope_1333"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_204@scope_1333",
+      "ad_205@scope_1333"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "2 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "allocated_usd": 0,
+  "unallocated_usd": 140
+ },
+ "seconds": 19.77
+}

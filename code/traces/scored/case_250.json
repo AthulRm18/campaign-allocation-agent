@@ -1,0 +1,310 @@
+{
+ "case_id": "case_250",
+ "question": "The account team credits a single creative edit for the improvement in attended qualified demos. What can we claim and where could we repeat it? Count one attended Token Spend Management demo per qualifying company.",
+ "as_of": "2026-01-16",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_161",
+    "scope_id": "scope_175",
+    "allocation_usd": 130.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 130.0,
+  "rejected": [
+   {
+    "ad_id": "ad_55",
+    "scope_id": "scope_176",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_175": 0.0,
+   "scope_176": 0.0
+  },
+  "fill_log": [
+   "fund ad_161@scope_175 $130 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:53:39Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_250",
+    "input_tokens": 6241,
+    "cached_tokens": 3864,
+    "output_tokens": 1385,
+    "reasoning_tokens": 281,
+    "finish_reason": "stop",
+    "latency_s": 7.68,
+    "cost_usd": 0.000969
+   },
+   "response": {
+    "analysis": "The randomized Northeast comparison shows the treatment ad improved attended qualified demos per dollar and both arms met the no-show limit, but it changed both the opening line and CTA, so the result supports the whole ad—not a single edit. Only the Northeast scope is eligible; West Coast is not. The draft plan already funds the best qualifying option within the $130 budget.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_161",
+       "element": "opening line",
+       "proposed_change": "Test the existing opening line, “See which team owns a charge before your next AI-spend review.” against the current body copy with no added opening line; keep the CTA as “Learn More” in both arms.",
+       "reference": "See which team owns a charge before your next AI-spend review.",
+       "reason": "The tested ad delivered 75 attended qualified demos at $3.88 each versus 33 at $8.82 for the control, and both no-show rates passed the 20% ceiling (19.09% and 18.75%). The original comparison also changed the CTA, so this isolates the opening line in a follow-up.",
+       "source_id": "ad_161"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_250",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "opening copy line",
+        "CTA: “Learn More” versus “See Details”"
+       ],
+       "held_fixed": [
+        "audience eligibility",
+        "LinkedIn feed placement",
+        "delivery date",
+        "media asset",
+        "offer",
+        "original body copy",
+        "total arm spend"
+       ],
+       "finding": "Arm B (ad_161) produced 75 attended qualified demos on $291.06, or $3.88 per outcome, with a confirmed 19.09% no-show rate (21/110), passing the <=20% limit. Arm A (ad_54) produced 33 on $291.06, or $8.82 per outcome, with a confirmed 18.75% rate (39/208), also passing. The treatment improved the primary result, but because both the opening line and CTA changed, the improvement can only be attributed to the whole ad as tested. No pending result is reported."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "current body copy without an added opening line",
+        "same body copy with “See which team owns a charge before your next AI-spend review.” as the opening line"
+       ],
+       "varied": [
+        "opening line"
+       ],
+       "held_fixed": [
+        "Northeast audience",
+        "LinkedIn feed placement",
+        "CTA: “Learn More”",
+        "offer",
+        "media asset",
+        "remaining body copy",
+        "spend per arm"
+       ],
+       "decision_rule": "Switch to the opening-line version if it lowers cost per attended qualified demo and its settled qualified-demo no-show rate remains at or below 20% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_250",
+       "detail": "The Northeast randomized test changed both the opening line and CTA; both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend."
+      },
+      {
+       "source_id": "outcome-report_1250",
+       "detail": "The treatment recorded 75 confirmed attended qualified demos."
+      },
+      {
+       "source_id": "secondary-report_689",
+       "detail": "The treatment's confirmed no-show rate was 21/110, or 19.09%, within the 20% ceiling."
+      },
+      {
+       "source_id": "outcome-report_1248",
+       "detail": "The control recorded 33 confirmed attended qualified demos."
+      },
+      {
+       "source_id": "secondary-report_688",
+       "detail": "The control's confirmed no-show rate was 39/208, or 18.75%, within the 20% ceiling."
+      },
+      {
+       "source_id": "scope_175",
+       "detail": "The Northeast LinkedIn desktop web audience scope is eligible and has a $130 cap."
+      },
+      {
+       "source_id": "scope_176",
+       "detail": "The West Coast scope is ineligible."
+      }
+     ],
+     "answer": {
+      "Northeast allocation (USD)": 130,
+      "West Coast allocation (USD)": 0,
+      "treatment cost per attended qualified demo (USD)": 3.88,
+      "control cost per attended qualified demo (USD)": 8.82,
+      "treatment no-show rate (%)": 19.09,
+      "control no-show rate (%)": 18.75
+     },
+     "rationale": "Use ad_161 in Northeast; the $130 booking is within that eligible scope’s cap. It delivered 75 attended qualified demos at $3.88 each versus the control’s 33 at $8.82, and both settled no-show rates passed the 20% limit. The test changed both the opening line and CTA, so claim the improvement for the whole ad as tested, not either edit alone. West Coast is ineligible; repeat the opening alone with the CTA held fixed to learn whether that edit drives the improvement."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_161",
+    "scope": {
+     "scope_id": "scope_175"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_250"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_250"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-01-16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_250"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_161",
+     "ad_54",
+     "ad_55"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_250"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_250"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Northeast allocation (USD)": 130,
+  "West Coast allocation (USD)": 0,
+  "treatment cost per attended qualified demo (USD)": 3.88,
+  "control cost per attended qualified demo (USD)": 8.82,
+  "treatment no-show rate (%)": 19.09,
+  "control no-show rate (%)": 18.75
+ },
+ "seconds": 7.7
+}

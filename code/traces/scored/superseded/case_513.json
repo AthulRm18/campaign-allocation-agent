@@ -1,0 +1,310 @@
+{
+ "case_id": "case_513",
+ "question": "LA wants to fill a CHAGEE pickup slot with the inventory-approved product card. Identify the matching image, check the latest closed cancellation cohort, and say what we can actually reserve today. If the placement is blocked, tell the designer what to preserve for a later approved run. Credit each paid featured-drink order once after fulfillment.",
+ "as_of": "2026-07-24",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_102",
+    "scope_id": "scope_1323",
+    "allocation_usd": 135.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 135.0,
+  "rejected": [
+   {
+    "ad_id": "ad_101",
+    "scope_id": "scope_1323",
+    "reason": "secondary 8.91% fails <= 8% limit"
+   },
+   {
+    "ad_id": "ad_106",
+    "scope_id": "scope_1324",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1323": 0.0,
+   "scope_1324": 0.0
+  },
+  "fill_log": [
+   "fund ad_102@scope_1323 $135 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:00:24Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_513",
+    "input_tokens": 7656,
+    "cached_tokens": 3864,
+    "output_tokens": 210,
+    "reasoning_tokens": 46,
+    "finish_reason": "stop",
+    "latency_s": 4.56,
+    "cost_usd": 0.005035
+   },
+   "response": {
+    "analysis": "The matching image fails the closed cancellation ceiling; the passing ad violates the current placement requirement. Reallocate with that noncompliant pair excluded.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_102@scope_1323"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:00:32Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_513",
+    "input_tokens": 7986,
+    "cached_tokens": 7653,
+    "output_tokens": 599,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 8.42,
+    "cost_usd": 0.003711
+   },
+   "response": {
+    "analysis": "The inventory-approved image fails the settled cancellation limit; the passing alternative fails the placement requirement. No spend can be reserved today.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_102@scope_1323"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_101",
+       "element": "product card",
+       "proposed_change": "Preserve both matcha presentations together in the polaroid frame, including the green-topped cup, for a later approved run.",
+       "reference": "Two matcha drinks together in a polaroid-style frame, including the cup with a vibrant green matcha top.",
+       "reason": "The card matches the current inventory requirement, but its closed cohort has 31 cancellations in 348 paid pickups, or 8.91%, above the 8% limit.",
+       "source_id": "ad_101"
+      }
+     ],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_656",
+       "detail": "The current Los Angeles card must show both matcha presentations together, including the green-topped cup."
+      },
+      {
+       "source_id": "secondary-report_2499",
+       "detail": "ad_101 has 31 cancellations in 348 paid pickups, or 8.91%."
+      },
+      {
+       "source_id": "outcome-report_4823",
+       "detail": "ad_101 has 138 confirmed qualifying fulfilled orders at $5.33 per order."
+      },
+      {
+       "source_id": "ad-limit_659",
+       "detail": "The current placement excludes the single-oolong artwork served by ad_102."
+      },
+      {
+       "source_id": "secondary-report_2314",
+       "detail": "ad_102 has 18 cancellations in 306 paid pickups, or 5.88%."
+      },
+      {
+       "source_id": "ad-limit_660",
+       "detail": "A single-oolong slot is stated for the next pickup window on July 25, but was not published at the cutoff."
+      }
+     ],
+     "answer": {
+      "Amount reserved today (USD)": 0,
+      "Unallocated budget (USD)": 135
+     },
+     "rationale": "Reserve nothing today and leave $135 unallocated. The matching ad_101 shows both matcha drinks, but its latest closed cohort has 31 cancellations in 348 paid pickups, or 8.91%, above the 8% limit; its 138 fulfilled orders cost $5.33 each. Ad_102 passes at 5.88%, but its single-oolong image is excluded from this placement; the next-window change is dated July 25 and was not published at the cutoff. Preserve the two-drink matcha card for a later approved run and reconsider it when a settled cohort meets the limit."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_102@scope_1323"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [],
+  "unallocated_budget_usd": 135
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_513"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_513"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-07-24"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_513"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_101",
+     "ad_102",
+     "ad_106"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_513"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_513"
+   },
+   "called_by": "suggest",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_102@scope_1323"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_102@scope_1323"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Amount reserved today (USD)": 0,
+  "Unallocated budget (USD)": 135
+ },
+ "seconds": 12.99
+}

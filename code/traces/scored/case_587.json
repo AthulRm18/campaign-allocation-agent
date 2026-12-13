@@ -1,0 +1,267 @@
+{
+ "case_id": "case_587",
+ "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for first verified two-channel cross-posts? Use delivery_2335 as the reference extract for this review. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+ "as_of": "2026-04-11",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_58",
+    "scope_id": "scope_1351",
+    "allocation_usd": 135.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 135.0,
+  "rejected": [
+   {
+    "ad_id": "ad_58",
+    "scope_id": "scope_1350",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_61",
+    "scope_id": "scope_1352",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1350": 0.0,
+   "scope_1351": 0.0,
+   "scope_1352": 0.0
+  },
+  "fill_log": [
+   "fund ad_58@scope_1351 $135 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:02:06Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_587",
+    "input_tokens": 5774,
+    "cached_tokens": 3864,
+    "output_tokens": 764,
+    "reasoning_tokens": 134,
+    "finish_reason": "stop",
+    "latency_s": 5.23,
+    "cost_usd": 0.000612
+   },
+   "response": {
+    "analysis": "The client asks whether delivery_2335 is a valid benchmark for confirmed first two-channel cross-posts and where to book the $135 budget. Its report contains only non-authoritative funnel events, not the requested success event or settled secondary metric, and its scope is ineligible. In the eligible Eastern scope, ad_58 is cheaper than ad_61 and both pass the failure-rate limit.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_2335",
+       "detail": "The referenced extract is in US Eastern, but its scope is marked ineligible; it records spend, impressions and clicks, not confirmed two-channel cross-post outcomes."
+      },
+      {
+       "source_id": "outcome-report_4903",
+       "detail": "The extract reports 156 engaged sessions as a non-authoritative funnel event and notes the final day is a partial export."
+      },
+      {
+       "source_id": "outcome-report_4904",
+       "detail": "The extract reports 4,464 landing-page sessions as a funnel denominator; this is not the requested success event."
+      },
+      {
+       "source_id": "outcome-report_4897",
+       "detail": "In eligible US Eastern, ad_58 has 90 confirmed qualifying outcomes on $338.94 spend, or $3.77 per outcome."
+      },
+      {
+       "source_id": "secondary-report_2347",
+       "detail": "Ad_58's settled US Eastern publication-failure rate is 30/288, or 10.42%, meeting the <=12% limit."
+      },
+      {
+       "source_id": "outcome-report_4899",
+       "detail": "In eligible US Eastern, ad_61 has 66 confirmed qualifying outcomes on $338.94 spend, or $5.14 per outcome."
+      },
+      {
+       "source_id": "secondary-report_2348",
+       "detail": "Ad_61's settled US Eastern publication-failure rate is 30/306, or 9.8%, meeting the <=12% limit."
+      },
+      {
+       "source_id": "scope_1351",
+       "detail": "US Eastern's exact Fanout workspace-prompt scope is eligible and has a $135 cap."
+      }
+     ],
+     "answer": {
+      "allocation_ad_58_US_Eastern_usd": 135,
+      "unallocated_budget_usd": 0
+     },
+     "rationale": "Use ad_58 for US Eastern, booking the full $135. It costs $3.77 per confirmed two-channel cross-post and its 10.42% failure rate passes the 12% limit; ad_61 also passes but costs $5.14 per outcome. Delivery_2335 is not a usable benchmark for this success event: it is from an ineligible scope and reports only funnel sessions, with no confirmed cross-post or settled failure-rate result."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1351"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_587"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_587"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-04-11"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_587"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_58",
+     "ad_61"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_587"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2335"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_587"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "allocation_ad_58_US_Eastern_usd": 135,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 5.24
+}

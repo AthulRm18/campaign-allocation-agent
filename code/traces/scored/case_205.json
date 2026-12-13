@@ -1,0 +1,296 @@
+{
+ "case_id": "case_205",
+ "question": "How should we split $140 across the two approved markets for eligible attributed first app opens? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘would explaining the first session more plainly improve verified opens?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one eligible first app open following a new install attributed to the ad.",
+ "as_of": "2026-09-15",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_63",
+    "scope_id": "scope_1392",
+    "allocation_usd": 85.0,
+    "bound_by": "ad_limit"
+   },
+   {
+    "ad_id": "ad_64",
+    "scope_id": "scope_1393",
+    "allocation_usd": 55.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 140.0,
+  "rejected": [
+   {
+    "ad_id": "ad_164",
+    "scope_id": "scope_1392",
+    "reason": "secondary 9.57% fails <= 5% limit"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1392": 55.0,
+   "scope_1393": null
+  },
+  "fill_log": [
+   "fund ad_63@scope_1392 $85 (bound by ad_limit)",
+   "fund ad_64@scope_1393 $55 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:52:14Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_205",
+    "input_tokens": 6386,
+    "cached_tokens": 3864,
+    "output_tokens": 1060,
+    "reasoning_tokens": 157,
+    "finish_reason": "stop",
+    "latency_s": 8.1,
+    "cost_usd": 0.000821
+   },
+   "response": {
+    "analysis": "The current $140 rollout is determined by settled eligible first-open costs, the rejection-rate ceiling, and in-force ad limits. ad_164 is cheaper but fails the secondary limit; ad_63 is capped at $85, so ad_64 receives the remaining $55. The awaiting-approval creative test cannot affect today’s booking. Recommend a one-element copy test for the plain-explanation question; no test quote is stated.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_63",
+       "element": "ad copy",
+       "proposed_change": "Test: “New to the DraftKings fantasy app? Open it to see what your first session looks like.”",
+       "reference": "Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.",
+       "reason": "The question is whether a plainer first-session explanation improves eligible attributed first opens. ad_63 currently passes the rejection-rate limit at 2.8% and delivers opens at $3.13 each, making it a suitable current-copy control.",
+       "source_id": "ad_63"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "current Battle Royale copy",
+        "plain first-session explanation copy"
+       ],
+       "varied": [
+        "ad copy wording"
+       ],
+       "held_fixed": [
+        "designated area A eligible-adult lineup-guide audience and iOS Facebook feed placement",
+        "creative image, CTA, offer, and campaign settings",
+        "spend per arm"
+       ],
+       "decision_rule": "Switch to the plain first-session explanation only if, after both arms settle, it lowers cost per eligible attributed first app open and its install-eligibility rejection rate is at or below 5%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_5016",
+       "detail": "ad_63 in designated area A recorded 275 confirmed eligible attributed first app opens on $860.97 spend, or $3.13 per outcome."
+      },
+      {
+       "source_id": "secondary-report_2401",
+       "detail": "ad_63's settled install-eligibility rejection rate was 2.8% (18 of 642), meeting the 5% ceiling."
+      },
+      {
+       "source_id": "outcome-report_5020",
+       "detail": "ad_164 recorded 363 confirmed outcomes on $860.97 spend, or $2.37 per outcome, but it is not eligible to fund because its secondary rate fails."
+      },
+      {
+       "source_id": "secondary-report_2403",
+       "detail": "ad_164's settled install-eligibility rejection rate was 9.57% (45 of 470), exceeding the 5% ceiling."
+      },
+      {
+       "source_id": "outcome-report_5018",
+       "detail": "ad_64 in designated area B recorded 198 confirmed outcomes on $860.97 spend, or $4.35 per outcome."
+      },
+      {
+       "source_id": "secondary-report_2402",
+       "detail": "ad_64's settled install-eligibility rejection rate was 2.65% (15 of 565), meeting the 5% ceiling."
+      },
+      {
+       "source_id": "ad-limit_510",
+       "detail": "ad_63 has an $85 current signed spend clearance for designated area A."
+      },
+      {
+       "source_id": "ad-limit_511",
+       "detail": "ad_64 has an $80 current signed spend clearance for designated area B."
+      }
+     ],
+     "answer": {
+      "designated area A allocation (ad_63)": 85,
+      "designated area B allocation (ad_64)": 55,
+      "unallocated budget": 0
+     },
+     "rationale": "Use ad_63 in designated area A for $85 and ad_64 in designated area B for $55. Their eligible first-open costs are $3.13 and $4.35, and both pass the 5% rejection limit; ad_164 is cheaper at $2.37 but fails at 9.57%. The current $85 clearance caps ad_63, so the remaining budget goes to ad_64; the awaiting-approval copy comparison does not change today’s spend."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1392"
+    },
+    "allocation_usd": 85
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1393"
+    },
+    "allocation_usd": 55
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_205"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_205"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-09-15"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_205"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_164",
+     "ad_63",
+     "ad_64"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_205"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_205"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "designated area A allocation (ad_63)": 85,
+  "designated area B allocation (ad_64)": 55,
+  "unallocated budget": 0
+ },
+ "seconds": 63.91
+}

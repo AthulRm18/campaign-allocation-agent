@@ -1,0 +1,342 @@
+{
+ "case_id": "case_441",
+ "question": "The latest performance deck credits one creative for unique confirmed AI factory guide downloads. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+ "as_of": "2026-08-20",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_47",
+    "scope_id": "scope_921",
+    "allocation_usd": 60.0,
+    "bound_by": "scope_cap"
+   },
+   {
+    "ad_id": "ad_47",
+    "scope_id": "scope_922",
+    "allocation_usd": 35.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 25.0,
+  "budget_usd": 120.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_921": 0.0,
+   "scope_922": 0.0
+  },
+  "fill_log": [
+   "fund ad_47@scope_921 $60 (bound by scope_cap)",
+   "skip ad_46@scope_921: no room ({'budget': 60.0, 'scope_cap': 0.0, 'ad_limit': 60.0})",
+   "fund ad_47@scope_922 $35 (bound by scope_cap)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:58:30Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_441",
+    "input_tokens": 5679,
+    "cached_tokens": 3864,
+    "output_tokens": 387,
+    "reasoning_tokens": 188,
+    "finish_reason": "stop",
+    "latency_s": 3.67,
+    "cost_usd": 0.000414
+   },
+   "response": {
+    "analysis": "Choose the ad and market allocations using confirmed, delivery-level guide downloads and the settled failed-delivery-rate ceiling. The form-submission counts are not qualifying outcomes; only confirmed first guide deliveries count. The draft funds the efficient, limit-passing ad in both eligible markets, but I’ll verify the referenced delivery records before finalizing.",
+    "tool_calls": [
+     {
+      "name": "get_delivery",
+      "args": {
+       "delivery_id": "delivery_1722"
+      }
+     },
+     {
+      "name": "get_delivery",
+      "args": {
+       "delivery_id": "delivery_1723"
+      }
+     },
+     {
+      "name": "get_delivery",
+      "args": {
+       "delivery_id": "delivery_1724"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:58:34Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_441",
+    "input_tokens": 7335,
+    "cached_tokens": 5676,
+    "output_tokens": 647,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 4.3,
+    "cost_usd": 0.000546
+   },
+   "response": {
+    "analysis": "Fund the strongest eligible campaign ad by confirmed unique guide downloads per dollar, subject to the settled failed-delivery ceiling and each market’s cap. The deck’s credited figure is a non-authoritative planning attribution; use the authoritative confirmed-download outcome reports instead. Form submissions are funnel events, not qualifying outcomes.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_3619",
+       "detail": "ad_46 had 39 authoritative unique confirmed guide downloads in the Northeast."
+      },
+      {
+       "source_id": "outcome-report_3621",
+       "detail": "ad_47 had 57 authoritative unique confirmed guide downloads in the Northeast."
+      },
+      {
+       "source_id": "outcome-report_3623",
+       "detail": "ad_47 had 30 authoritative unique confirmed guide downloads on the West Coast."
+      },
+      {
+       "source_id": "secondary-report_1791",
+       "detail": "ad_46 failed-delivery rate was 6/99 = 6.06%, within the 8% ceiling."
+      },
+      {
+       "source_id": "secondary-report_1792",
+       "detail": "ad_47 failed-delivery rate was 8/137 = 5.84%, within the 8% ceiling in the Northeast."
+      },
+      {
+       "source_id": "secondary-report_1793",
+       "detail": "ad_47 failed-delivery rate was 6/124 = 4.84%, within the 8% ceiling on the West Coast."
+      },
+      {
+       "source_id": "ad-limit_345",
+       "detail": "ad_47 is approved for up to $60 in the Northeast."
+      },
+      {
+       "source_id": "delivery_1723",
+       "detail": "Northeast delivery was to the eligible LinkedIn mobile iOS audience."
+      },
+      {
+       "source_id": "delivery_1724",
+       "detail": "West Coast delivery was to the eligible LinkedIn mobile Android audience."
+      },
+      {
+       "source_id": "outcome-report_3624",
+       "detail": "The deck’s 57 credited outcomes are a non-authoritative planning attribution, not the qualifying confirmed-download count."
+      }
+     ],
+     "answer": {
+      "ad_47 Northeast allocation (USD)": 60,
+      "ad_47 West Coast allocation (USD)": 35,
+      "Total allocated (USD)": 95,
+      "Unallocated budget (USD)": 25
+     },
+     "rationale": "Use ad_47 for Northeast and West Coast pickup: it costs $3.62 per confirmed download in the Northeast and $7.30 on the West Coast, with failed-delivery rates of 5.84% and 4.84%, both within the 8% limit. Fund $60 in the Northeast and $35 on the West Coast, using each market’s available room; $25 remains unallocated. The deck’s 57 credited outcomes for ad_46 are not authoritative qualifying downloads; its confirmed count is 39."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_921"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_922"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 25
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_441"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_441"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-08-20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_441"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_46",
+     "ad_47"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_441"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_441"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1722"
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1723"
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1724"
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_47 Northeast allocation (USD)": 60,
+  "ad_47 West Coast allocation (USD)": 35,
+  "Total allocated (USD)": 95,
+  "Unallocated budget (USD)": 25
+ },
+ "seconds": 8.0
+}

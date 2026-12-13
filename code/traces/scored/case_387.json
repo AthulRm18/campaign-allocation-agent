@@ -1,0 +1,267 @@
+{
+ "case_id": "case_387",
+ "question": "Where would the next spend be backed by the most efficient qualified delivery for fulfilled first grocery orders? Explain which breakdown matters. Count one paid and fulfilled first grocery order per eligible customer.",
+ "as_of": "2026-07-04",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_81",
+    "scope_id": "scope_892",
+    "allocation_usd": 160.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 160.0,
+  "rejected": [
+   {
+    "ad_id": "ad_81",
+    "scope_id": "scope_893",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_82",
+    "scope_id": "scope_893",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_81",
+    "scope_id": "scope_894",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_82",
+    "scope_id": "scope_894",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_892": 0.0,
+   "scope_893": 0.0,
+   "scope_894": 0.0
+  },
+  "fill_log": [
+   "fund ad_81@scope_892 $160 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:56:53Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_387",
+    "input_tokens": 6482,
+    "cached_tokens": 3864,
+    "output_tokens": 554,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 5.99,
+    "cost_usd": 0.000577
+   },
+   "response": {
+    "analysis": "The request asks where to place $160 for the lowest cost per confirmed fulfilled first grocery order, subject to substitution rate at or below 10%. Only Atlanta iOS mobile Facebook feed is eligible and has room; Chicago Android and Atlanta desktop are explicitly ineligible. Compare confirmed fulfilled orders, not cart starts. The draft allocation already selects the most efficient qualifying pair.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_3534",
+       "detail": "ad_81 in eligible Atlanta mobile iOS delivery confirmed 152 fulfilled eligible first grocery orders from $694.16 spend, $4.57 per qualifying order."
+      },
+      {
+       "source_id": "secondary-report_1750",
+       "detail": "ad_81 substitution rate was 48/660, or 7.27%, meeting the <=10% limit."
+      },
+      {
+       "source_id": "outcome-report_3536",
+       "detail": "ad_82 in the same eligible scope confirmed 88 fulfilled eligible first grocery orders from $694.16 spend, $7.89 per qualifying order."
+      },
+      {
+       "source_id": "secondary-report_1751",
+       "detail": "ad_82 substitution rate was 60/756, or 7.94%, meeting the <=10% limit."
+      },
+      {
+       "source_id": "scope_892",
+       "detail": "Atlanta Facebook feed mobile iOS, age 35-54 and en-US is eligible and has a $160 scope cap."
+      },
+      {
+       "source_id": "scope_893",
+       "detail": "Atlanta Facebook feed desktop web is ineligible."
+      },
+      {
+       "source_id": "scope_894",
+       "detail": "Chicago Facebook feed mobile Android is ineligible."
+      }
+     ],
+     "answer": {
+      "allocation_usd": 160,
+      "fulfilled_first_orders_per_dollar_ad_81": 0.2188,
+      "fulfilled_first_orders_per_dollar_ad_82": 0.1267
+     },
+     "rationale": "Put the next $160 into ad_81 for Atlanta mobile iOS Facebook feed. Its confirmed fulfilled first-order cost is $4.57, versus $7.89 for ad_82, and its 7.27% substitution rate passes the 10% ceiling. Cart starts are not the success event; count fulfilled first orders only. Chicago Android and Atlanta desktop are ineligible, so the eligible Atlanta mobile breakdown is the one that matters."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_892"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_387"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_387"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-07-04"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_387"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_81",
+     "ad_82"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_387"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_387"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "allocation_usd": 160,
+  "fulfilled_first_orders_per_dollar_ad_81": 0.2188,
+  "fulfilled_first_orders_per_dollar_ad_82": 0.1267
+ },
+ "seconds": 6.02
+}

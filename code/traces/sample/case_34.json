@@ -1,0 +1,248 @@
+{
+ "case_id": "case_34",
+ "question": "Seattle has already assigned the Starbucks spend. Compare CTA clicks per 100 playbacks at the start of the current opening and the later pickup-time selector. Recommend a single opening edit for a future test, give its timestamp, and state how you would evaluate the result once fulfilled orders and uninstalls settle. Judge the edit on fulfilled first paid orders from new customers who installed after clicking the ad.",
+ "as_of": "2026-06-15",
+ "draft_plan": {
+  "allocations": [],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 0.0,
+  "rejected": [
+   {
+    "ad_id": "ad_13",
+    "scope_id": "scope_125",
+    "reason": "scope has no spend room ($0 cap)"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_125": 0.0
+  },
+  "fill_log": []
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:42:57Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_34",
+    "input_tokens": 5328,
+    "cached_tokens": 3864,
+    "output_tokens": 1056,
+    "reasoning_tokens": 342,
+    "finish_reason": "stop",
+    "latency_s": 6.14,
+    "cost_usd": 0.000713
+   },
+   "response": {
+    "analysis": "Compare CTA clicks per 100 playbacks at the current opening versus the later pickup-time selector, then propose a one-element opening test. Segment clicks are directional creative evidence, not qualifying outcomes; evaluate the test on settled fulfilled first orders from new post-click installers and the settled uninstall limit. Seattle’s spend is already assigned, so this does not change today’s booking.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_13",
+       "element": "video opening",
+       "proposed_change": "Open on the mobile app pickup-time selector, then retain the rest of the current ad unchanged.",
+       "reference": "00:04–00:07.8 (pickup-time selector visible at 00:05)",
+       "reason": "The selector segment produced 5.28 CTA clicks per 100 playbacks at start versus 0.71 for the current opening segment.",
+       "source_id": "video-segment_473"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "current opening",
+        "pickup-time selector first"
+       ],
+       "varied": [
+        "opening shot"
+       ],
+       "held_fixed": [
+        "Seattle new eligible iPhone customers",
+        "Facebook feed placement",
+        "copy",
+        "CTA",
+        "offer",
+        "spend per arm",
+        "all creative after the opening"
+       ],
+       "decision_rule": "After both arms settle, switch to the pickup-time-selector opening only if it lowers cost per fulfilled first paid order from a new customer who installed after clicking, and its seven-day uninstall rate is at or below 10%. Count only qualifying fulfilled orders; do not use CTA clicks or installs as outcomes."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "video-segment_443",
+       "detail": "The current 00:00–00:03 opening recorded 7 CTA clicks per 980 playbacks at start, or 0.71 per 100."
+      },
+      {
+       "source_id": "video-segment_473",
+       "detail": "The 00:04–00:07.8 segment, which includes the pickup-time selector visible at 00:05, recorded 29 CTA clicks per 549 playbacks at start, or 5.28 per 100."
+      },
+      {
+       "source_id": "outcome-report_1040",
+       "detail": "The settled Seattle ad delivery reported 9 qualifying fulfilled first orders."
+      },
+      {
+       "source_id": "secondary-report_581",
+       "detail": "The settled seven-day uninstall rate was 3 of 42 installs (7.14%), meeting the 10% ceiling."
+      }
+     ],
+     "answer": {
+      "current opening CTA clicks per 100 playbacks at start": 0.71,
+      "pickup-time-selector segment CTA clicks per 100 playbacks at start": 5.28
+     },
+     "rationale": "The pickup-time-selector segment drew 5.28 CTA clicks per 100 playbacks, versus 0.71 at the current opening. Test the selector as the opening while holding the rest of the ad and delivery conditions fixed; clicks are not qualifying outcomes. Judge the switch only after fulfilled first orders and seven-day uninstalls settle, requiring lower cost per qualifying order and an uninstall rate at or below 10%."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_34"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_34"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-06-15"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_34"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_13"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 1
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 1
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_34"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_34"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 1
+   },
+   "called_by": "writer",
+   "result_summary": "1 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "current opening CTA clicks per 100 playbacks at start": 0.71,
+  "pickup-time-selector segment CTA clicks per 100 playbacks at start": 5.28
+ },
+ "seconds": 6.16
+}

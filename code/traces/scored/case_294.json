@@ -1,0 +1,268 @@
+{
+ "case_id": "case_294",
+ "question": "The account team credits a single creative edit for the improvement in households with four active lines and completed ports. What can we claim and where could we repeat it? Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+ "as_of": "2026-03-14",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_152",
+    "scope_id": "scope_150",
+    "allocation_usd": 145.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 145.0,
+  "rejected": [
+   {
+    "ad_id": "ad_29",
+    "scope_id": "scope_151",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_150": 0.0,
+   "scope_151": 0.0
+  },
+  "fill_log": [
+   "fund ad_152@scope_150 $145 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:54:35Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_294",
+    "input_tokens": 6489,
+    "cached_tokens": 3864,
+    "output_tokens": 947,
+    "reasoning_tokens": 174,
+    "finish_reason": "stop",
+    "latency_s": 5.75,
+    "cost_usd": 0.000775
+   },
+   "response": {
+    "analysis": "The account asks whether the improvement can be attributed to one creative edit and where the winning creative can be repeated. The test changed both the opening line and CTA, so it supports a whole-ad comparison, not a single-element claim. Only Dallas–Fort Worth is eligible; Houston is ineligible. Fund the better-performing ad in the eligible scope and recommend an isolated follow-up test without inventing test terms.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_152",
+       "element": "opening line",
+       "proposed_change": "Test the opening line “Check all four devices before you start switching your household.” against the control opening, while keeping the CTA “Learn More” in both arms.",
+       "reference": "Check all four devices before you start switching your household.",
+       "reason": "The treatment delivered 162 confirmed qualifying households at $3.84 each versus 78 at $7.97 for the control, and both passed the 10% transfer-failure limit. Because the CTA also changed in the original test, the opening line's independent effect is unknown.",
+       "source_id": "ab-test_294"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_294",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "opening copy line",
+        "CTA"
+       ],
+       "held_fixed": [
+        "audience eligibility",
+        "platform and placement",
+        "delivery dates",
+        "media asset",
+        "offer",
+        "original body copy",
+        "total arm spend"
+       ],
+       "finding": "Arm B (ad_152) achieved 162 confirmed qualifying households at $3.84 per household; its transfer-failure rate was 33/381 (8.66%), passing the <=10% limit. Arm A (ad_28) achieved 78 at $7.97; its rate was 21/245 (8.57%), also passing. The result compares the whole ads as tested: both the opening line and CTA changed, so the improvement cannot be credited to the opening line alone. No result is pending in the supplied test record."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_294",
+       "detail": "The randomized DFW test changed both the opening line and CTA; arm spend was $621.54 each, with 162 versus 78 confirmed qualifying households and transfer-failure rates of 8.66% versus 8.57%."
+      },
+      {
+       "source_id": "scope_150",
+       "detail": "Dallas–Fort Worth Instagram-feed iOS scope is eligible and has a $145 cap."
+      },
+      {
+       "source_id": "scope_151",
+       "detail": "Houston scope is marked ineligible."
+      },
+      {
+       "source_id": "outcome-report_1174",
+       "detail": "Ad_152 has 162 confirmed qualifying households."
+      },
+      {
+       "source_id": "secondary-report_649",
+       "detail": "Ad_152 transfer-failure rate is 8.66%, below the 10% ceiling."
+      }
+     ],
+     "answer": {},
+     "rationale": "Use ad_152 in Dallas–Fort Worth, up to the $145 available budget. It produced 162 confirmed qualifying households at $3.84 each versus 78 at $7.97 for ad_28; both transfer-failure rates passed the 10% limit. The test changed both the opening line and CTA, so it supports the whole ad, not a claim for one edit; Houston is ineligible. Test the opening line separately with the CTA held fixed to identify its effect."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_152",
+    "scope": {
+     "scope_id": "scope_150"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_294"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_294"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-03-14"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_294"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_152",
+     "ad_28",
+     "ad_29"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_294"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_294"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 5.76
+}

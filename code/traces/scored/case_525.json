@@ -1,0 +1,330 @@
+{
+ "case_id": "case_525",
+ "question": "The client asks whether to revise the next creative after a disappointing launch for first completed assigned test-mode checkouts. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_107 only if the current cohort has a settled count of zero. Credit the merchant’s first completed checkout on the assigned Payment Link in test mode.",
+ "as_of": "2026-10-21",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_108",
+    "scope_id": "scope_601",
+    "allocation_usd": 70.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 70.0,
+  "budget_usd": 140.0,
+  "rejected": [
+   {
+    "ad_id": "ad_107",
+    "scope_id": "scope_601",
+    "reason": "primary outcome pending"
+   },
+   {
+    "ad_id": "ad_107",
+    "scope_id": "scope_602",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_601": 70.0,
+   "scope_602": 0.0
+  },
+  "fill_log": [
+   "fund ad_108@scope_601 $70 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:00:50Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_525",
+    "input_tokens": 6593,
+    "cached_tokens": 3864,
+    "output_tokens": 725,
+    "reasoning_tokens": 152,
+    "finish_reason": "stop",
+    "latency_s": 12.29,
+    "cost_usd": 0.006547
+   },
+   "response": {
+    "analysis": "The Eastern ad_107 cohort is pending, not a settled zero, so the condition for recommending its follow-up test is not met. Fund the confirmed Eastern alternative only to its current ceiling; the Pacific scope is ineligible. Checkout starts do not qualify as completed assigned test-mode checkouts.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_107",
+       "element": "video opening",
+       "proposed_change": "If the cohort settles at zero, consider opening with the Stripe dashboard payment-link creation shot instead of the talking-head introduction; do not commit the edit now.",
+       "reference": "00:05.5-00:13.0",
+       "reason": "The dashboard appears after the introduction, but the cohort's completed-checkout count is pending, so the opening cannot yet be judged by the primary outcome.",
+       "source_id": "ad_107"
+      }
+     ],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2574",
+       "detail": "ad_108 has 52 confirmed first completed assigned test-mode checkouts at $5.27 each in US Eastern."
+      },
+      {
+       "source_id": "secondary-report_1299",
+       "detail": "ad_108 recorded zero live-mode misroutes in 380 starts, a 0% rate against the 2% ceiling."
+      },
+      {
+       "source_id": "ad-limit_117",
+       "detail": "The current approved Eastern ceiling for ad_108 is $70."
+      },
+      {
+       "source_id": "outcome-report_2575",
+       "detail": "The Eastern ad_107 qualifying outcome count is pending; its 564 checkout starts are not completed checkouts."
+      },
+      {
+       "source_id": "outcome-report_2576",
+       "detail": "The later ad_107 outcome report is dated October 27, after the cutoff and decision deadline."
+      },
+      {
+       "source_id": "outcome-report_2578",
+       "detail": "ad_107 has eight confirmed outcomes in US Pacific, but that scope is ineligible."
+      }
+     ],
+     "answer": {},
+     "rationale": "Commit $70 to ad_108 in US Eastern and leave $70 unallocated; its 52 confirmed checkouts cost $5.27 each, and its 0% misrouting rate passes the 2% limit. ad_107's 564 starts are not qualifying completions, and its Eastern count is pending rather than settled at zero. Do not recommend the follow-up test or commit a revision now; revisit when the outcome report lands October 27, after the October 24 decision deadline."
+    }
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:00:59Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_525",
+    "input_tokens": 7197,
+    "cached_tokens": 6590,
+    "output_tokens": 633,
+    "reasoning_tokens": 62,
+    "finish_reason": "stop",
+    "latency_s": 9.25,
+    "cost_usd": 0.004102
+   },
+   "response": {
+    "analysis": "The account note permits a follow-up test only if ad_107's current cohort has a settled count of zero. Its count is pending, so a proposed test would violate that condition. The later report arrives after the decision deadline.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_107",
+       "element": "video opening",
+       "proposed_change": "If the cohort settles at zero, consider opening with the Stripe dashboard payment-link creation shot instead of the talking-head introduction; do not commit the edit now.",
+       "reference": "00:05.5-00:13.0",
+       "reason": "The dashboard follows the introduction, but the completed-checkout count is pending, so the opening cannot yet be judged by the primary outcome.",
+       "source_id": "ad_107"
+      }
+     ],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2574",
+       "detail": "ad_108 has 52 confirmed first completed assigned test-mode checkouts at $5.27 each in US Eastern."
+      },
+      {
+       "source_id": "secondary-report_1299",
+       "detail": "ad_108 recorded zero live-mode misroutes in 380 starts, a 0% rate against the 2% ceiling."
+      },
+      {
+       "source_id": "ad-limit_117",
+       "detail": "The current approved Eastern ceiling for ad_108 is $70."
+      },
+      {
+       "source_id": "outcome-report_2575",
+       "detail": "The Eastern ad_107 qualifying outcome count is pending; its 564 checkout starts are not completed checkouts."
+      },
+      {
+       "source_id": "outcome-report_2576",
+       "detail": "The later ad_107 outcome report is dated October 27, after the cutoff and decision deadline."
+      },
+      {
+       "source_id": "outcome-report_2578",
+       "detail": "ad_107 has eight confirmed outcomes in US Pacific, but that scope is ineligible."
+      }
+     ],
+     "answer": {},
+     "rationale": "Commit $70 to ad_108 in US Eastern and leave $70 unallocated; its 52 confirmed checkouts cost $5.27 each, and its 0% misrouting rate passes the 2% limit. ad_107's 564 starts are not qualifying completions, and its Eastern count is pending rather than settled at zero. Do not propose the follow-up test or commit a revision now: the account note permits that test only if the cohort settles at zero; revisit when the report lands October 27, after the October 24 decision deadline."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "repair_request": [
+  "the question asks for a proposed test but comparisons has no status=proposed entry"
+ ],
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_601"
+    },
+    "allocation_usd": 70
+   }
+  ],
+  "unallocated_budget_usd": 70
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_525"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_525"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-10-21"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_525"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_107",
+     "ad_108"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_525"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_525"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 21.54
+}

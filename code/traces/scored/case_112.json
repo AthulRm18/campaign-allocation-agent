@@ -1,0 +1,288 @@
+{
+ "case_id": "case_112",
+ "question": "The account team credits a single creative edit for the improvement in first paid delivered eligible app orders. What can we claim and where could we repeat it? A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+ "as_of": "2026-11-20",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_172",
+    "scope_id": "scope_204",
+    "allocation_usd": 120.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 120.0,
+  "rejected": [
+   {
+    "ad_id": "ad_86",
+    "scope_id": "scope_205",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_204": 0.0,
+   "scope_205": 0.0
+  },
+  "fill_log": [
+   "fund ad_172@scope_204 $120 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:46:44Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_112",
+    "input_tokens": 6079,
+    "cached_tokens": 3864,
+    "output_tokens": 1273,
+    "reasoning_tokens": 347,
+    "finish_reason": "stop",
+    "latency_s": 9.89,
+    "cost_usd": 0.000897
+   },
+   "response": {
+    "analysis": "The randomized Hyderabad comparison shows a better result for the treatment ad, but it changed both the opening line and CTA, so the improvement cannot be attributed to one edit. Both arms meet the delivery-failure limit. Repeat the stronger whole ad only in the eligible Hyderabad scope; Pune is ineligible. Recommend a follow-up that changes only the opening line.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_172",
+       "element": "opening line",
+       "proposed_change": "Test the opening line “Check delivery for your PIN code before browsing the first-order offer.” against the control opening, while keeping the CTA and all other elements identical.",
+       "reference": "Check delivery for your PIN code before browsing the first-order offer.",
+       "reason": "The treatment had 224 qualifying orders at $3.85 each versus 112 at $7.71 for the control, and both met the 10% delivery-failure limit. The existing test changed the CTA too, so it does not isolate the opening line.",
+       "source_id": "ab-test_112"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_112",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "opening copy line",
+        "CTA"
+       ],
+       "held_fixed": [
+        "audience eligibility",
+        "platform and placement",
+        "delivery dates",
+        "media asset",
+        "offer",
+        "original body copy",
+        "total arm spend"
+       ],
+       "finding": "Arm B (ad_172) produced 224 qualifying orders from $863.12, at $3.85 per order, versus Arm A (ad_85) with 112 from $863.12, at $7.71 per order. Delivery-failure rates were 8.85% (80/904) and 9.09% (55/605), respectively; both pass the <=10% limit. The test changed both the opening line and CTA, so the result supports the whole ad as tested, not a single creative edit. Results are confirmed; nothing is pending."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "control opening with Shop Now",
+        "PIN-code-check opening with Shop Now"
+       ],
+       "varied": [
+        "opening copy line"
+       ],
+       "held_fixed": [
+        "Hyderabad new Flipkart app shoppers checking PIN-code delivery",
+        "Google Ads display, mobile iOS, en-IN, ages 25-34",
+        "CTA: Shop Now",
+        "offer",
+        "body copy",
+        "media asset",
+        "spend per arm"
+       ],
+       "decision_rule": "Switch to the PIN-code-check opening if it lowers cost per first paid delivered eligible app order and its settled first-order delivery-failure rate remains at or below 10% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_112",
+       "detail": "The randomized Hyderabad arms had equal spend; ad_172 delivered 224 qualifying orders at $3.85 each versus ad_85's 112 at $7.71 each, while both the opening line and CTA changed."
+      },
+      {
+       "source_id": "secondary-report_735",
+       "detail": "Ad_172's settled first-order delivery-failure rate was 8.85% (80/904), below the 10% ceiling."
+      },
+      {
+       "source_id": "secondary-report_734",
+       "detail": "Ad_85's settled first-order delivery-failure rate was 9.09% (55/605), below the 10% ceiling."
+      },
+      {
+       "source_id": "scope_204",
+       "detail": "Hyderabad is eligible and has $120 of scope room."
+      },
+      {
+       "source_id": "scope_205",
+       "detail": "Pune is ineligible for this campaign scope."
+      }
+     ],
+     "answer": {},
+     "rationale": "Repeat ad_172 in Hyderabad: it produced 224 first paid delivered eligible app orders at $3.85 each, versus 112 at $7.71 for the control, and its 8.85% delivery-failure rate passes the 10% limit. The test changed both the opening line and CTA, so the gain belongs to the whole ad as tested—not to one edit alone. Pune is ineligible; isolate the opening in a follow-up test before claiming it caused the improvement."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_172",
+    "scope": {
+     "scope_id": "scope_204"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_112"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_112"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-11-20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_112"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_172",
+     "ad_85",
+     "ad_86"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_112"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_112"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 9.93
+}

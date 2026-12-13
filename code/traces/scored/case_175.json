@@ -1,0 +1,267 @@
+{
+ "case_id": "case_175",
+ "question": "Where would the next spend be backed by the most efficient qualified delivery for first verified assigned workflows after install? Explain which breakdown matters. Count the first assigned workflow after an attributed new install if its output matches the expected result.",
+ "as_of": "2026-11-14",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_140",
+    "scope_id": "scope_742",
+    "allocation_usd": 130.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 130.0,
+  "rejected": [
+   {
+    "ad_id": "ad_139",
+    "scope_id": "scope_741",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_140",
+    "scope_id": "scope_741",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_139",
+    "scope_id": "scope_743",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_140",
+    "scope_id": "scope_743",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_741": 0.0,
+   "scope_742": 0.0,
+   "scope_743": 0.0
+  },
+  "fill_log": [
+   "fund ad_140@scope_742 $130 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:50:02Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_175",
+    "input_tokens": 6826,
+    "cached_tokens": 3864,
+    "output_tokens": 682,
+    "reasoning_tokens": 127,
+    "finish_reason": "stop",
+    "latency_s": 4.68,
+    "cost_usd": 0.000676
+   },
+   "response": {
+    "analysis": "The decision is constrained by exact eligibility: only Northeast Android is eligible, despite results also appearing for Northeast iOS and West Coast. Compare qualified first verified assigned workflows—not installs or other funnel activity—and apply the settled workflow-verification failure limit of 12%. The draft already funds the most efficient passing ad in the eligible scope.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "scope_742",
+       "detail": "Northeast Android is eligible and has a $130 scope cap; Northeast iOS and West Coast scopes are ineligible."
+      },
+      {
+       "source_id": "outcome-report_3049",
+       "detail": "ad_140 recorded 182 qualifying first verified assigned workflows in Northeast Android from $604.10 spend, or $3.32 per outcome."
+      },
+      {
+       "source_id": "secondary-report_1518",
+       "detail": "ad_140's workflow verification failure rate in Northeast Android was 10.0% (56/560), below the 12% ceiling."
+      },
+      {
+       "source_id": "outcome-report_3047",
+       "detail": "ad_139 recorded 91 qualifying workflows in Northeast Android from $604.10 spend, or $6.64 per outcome."
+      },
+      {
+       "source_id": "secondary-report_1517",
+       "detail": "ad_139's workflow verification failure rate in Northeast Android was 10.08% (52/516), below the 12% ceiling."
+      }
+     ],
+     "answer": {
+      "recommended_ad": "ad_140",
+      "market": "Northeast",
+      "eligible_platform_and_os": "Facebook mobile Android",
+      "allocation_usd": 130,
+      "cost_per_qualified_outcome_usd": 3.32,
+      "confirmed_qualified_outcomes": 182,
+      "workflow_verification_failure_rate_pct": 10.0
+     },
+     "rationale": "Use ad_140 in Northeast Android: it delivered 182 first verified assigned workflows at $3.32 each, with a 10.0% verification-failure rate against the 12% ceiling. Ad_139 also passes at 10.08%, but costs $6.64 per workflow. The Northeast iOS and West Coast breakdowns do not support booking because those exact scopes are ineligible; installs are not the qualifying outcome."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_742"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_175"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_175"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-11-14"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_175"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_139",
+     "ad_140"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_175"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_175"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "recommended_ad": "ad_140",
+  "market": "Northeast",
+  "eligible_platform_and_os": "Facebook mobile Android",
+  "allocation_usd": 130,
+  "cost_per_qualified_outcome_usd": 3.32,
+  "confirmed_qualified_outcomes": 182,
+  "workflow_verification_failure_rate_pct": 10.0
+ },
+ "seconds": 4.7
+}

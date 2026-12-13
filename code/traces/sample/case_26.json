@@ -1,0 +1,343 @@
+{
+ "case_id": "case_26",
+ "question": "JBL's Florida stock note limits one Clips variant, and another buyer wants to move all the money to California. Show a spending order that uses the Florida ad cap once, fills the best California slot, then identifies the remaining Florida delivery that can actually take the balance. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+ "as_of": "2026-07-23",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_120",
+    "scope_id": "scope_70",
+    "allocation_usd": 25.0,
+    "bound_by": "ad_limit"
+   },
+   {
+    "ad_id": "ad_120",
+    "scope_id": "scope_113",
+    "allocation_usd": 87.0,
+    "bound_by": "scope_cap"
+   },
+   {
+    "ad_id": "ad_117",
+    "scope_id": "scope_70",
+    "allocation_usd": 50.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 162.0,
+  "rejected": [
+   {
+    "ad_id": "ad_117",
+    "scope_id": "scope_107",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_121",
+    "scope_id": "scope_107",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_118",
+    "scope_id": "scope_107",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_120",
+    "scope_id": "scope_107",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_117",
+    "scope_id": "scope_113",
+    "reason": "secondary metric pending (settles 2026-07-24)"
+   },
+   {
+    "ad_id": "ad_121",
+    "scope_id": "scope_113",
+    "reason": "secondary 18.18% fails <= 12% limit"
+   },
+   {
+    "ad_id": "ad_120",
+    "scope_id": "scope_56",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_118",
+    "scope_id": "scope_56",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_121",
+    "scope_id": "scope_56",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_117",
+    "scope_id": "scope_56",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_121",
+    "scope_id": "scope_70",
+    "reason": "secondary 17.39% fails <= 12% limit"
+   },
+   {
+    "ad_id": "ad_118",
+    "scope_id": "scope_70",
+    "reason": "secondary metric pending (settles 2026-07-24)"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_56": 0.0,
+   "scope_70": 30.0,
+   "scope_107": 0.0,
+   "scope_113": 0.0
+  },
+  "fill_log": [
+   "fund ad_120@scope_70 $25 (bound by ad_limit)",
+   "fund ad_120@scope_113 $87 (bound by scope_cap)",
+   "skip ad_118@scope_113: no room ({'budget': 50.0, 'scope_cap': 0.0})",
+   "fund ad_117@scope_70 $50 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:42:42Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_26",
+    "input_tokens": 12165,
+    "cached_tokens": 3864,
+    "output_tokens": 869,
+    "reasoning_tokens": 274,
+    "finish_reason": "stop",
+    "latency_s": 5.88,
+    "cost_usd": 0.001303
+   },
+   "response": {
+    "analysis": "Allocate the $162 across eligible California and Florida only, using confirmed retained Soundgear Clips orders and the settled return-rate ceiling. The Florida ad_120 stock limit is $25; California ad_120 is the best eligible California slot but capped by its $87 scope room. Florida ad_117 can take the remaining $50; pending secondary reports do not qualify today, and placed orders are not the success event.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_06",
+       "detail": "Florida ad_120 has an in-force stock limit of $25 additional spend."
+      },
+      {
+       "source_id": "delivery_430",
+       "detail": "Florida ad_120 has 16 confirmed retained orders at $4.50 each and a 5.88% return rate, passing the 12% ceiling."
+      },
+      {
+       "source_id": "delivery_422",
+       "detail": "California ad_120 has 17 confirmed retained orders at $4.82 each and a 5.56% return rate, passing the ceiling; California's scope cap is $87."
+      },
+      {
+       "source_id": "delivery_432",
+       "detail": "Florida ad_117 has 9 confirmed retained orders at $7.11 each and a 10.0% return rate, passing the ceiling."
+      },
+      {
+       "source_id": "secondary-report_481",
+       "detail": "Florida ad_118's secondary result is pending until 2026-07-24 and cannot qualify for today's booking."
+      },
+      {
+       "source_id": "scope_70",
+       "detail": "Florida is eligible with a $105 scope cap."
+      },
+      {
+       "source_id": "scope_113",
+       "detail": "California is eligible with an $87 scope cap."
+      }
+     ],
+     "answer": {
+      "Florida ad_120 allocation": 25,
+      "California ad_120 allocation": 87,
+      "Florida ad_117 allocation": 50,
+      "Total allocated": 162,
+      "Unallocated budget": 0
+     },
+     "rationale": "Use Florida ad_120 for $25, its in-force stock limit, then California ad_120 for $87, the best passing California slot and its full scope cap. Put the remaining $50 into Florida ad_117, whose 10.0% return rate passes the 12% limit; ad_120 is cheaper there at $4.50 per retained order but its stock limit is already used. Florida ad_118 remains blocked today because its return report lands July 24, and order placements do not count as retained orders."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_120",
+    "scope": {
+     "scope_id": "scope_70"
+    },
+    "allocation_usd": 25
+   },
+   {
+    "ad_variant_id": "ad_120",
+    "scope": {
+     "scope_id": "scope_113"
+    },
+    "allocation_usd": 87
+   },
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_70"
+    },
+    "allocation_usd": 50
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_26"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_26"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-07-23"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "16 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_26"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_117",
+     "ad_118",
+     "ad_120",
+     "ad_121"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "orchestrator",
+   "result_summary": "16 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_26"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_26"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "writer",
+   "result_summary": "16 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Florida ad_120 allocation": 25,
+  "California ad_120 allocation": 87,
+  "Florida ad_117 allocation": 50,
+  "Total allocated": 162,
+  "Unallocated budget": 0
+ },
+ "seconds": 5.9
+}

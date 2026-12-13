@@ -1,0 +1,308 @@
+{
+ "case_id": "case_123",
+ "question": "The account team credits a single creative edit for the improvement in fulfilled paid featured-drink orders. What can we claim and where could we repeat it? Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+ "as_of": "2026-07-25",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_176",
+    "scope_id": "scope_217",
+    "allocation_usd": 135.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 135.0,
+  "rejected": [
+   {
+    "ad_id": "ad_101",
+    "scope_id": "scope_218",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_217": 0.0,
+   "scope_218": 0.0
+  },
+  "fill_log": [
+   "fund ad_176@scope_217 $135 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:47:01Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_123",
+    "input_tokens": 6426,
+    "cached_tokens": 3864,
+    "output_tokens": 1505,
+    "reasoning_tokens": 375,
+    "finish_reason": "stop",
+    "latency_s": 10.41,
+    "cost_usd": 0.001047
+   },
+   "response": {
+    "analysis": "The test shows a better result for the treatment ad, but it changed both the opening line and CTA, so neither edit can be credited alone. Only Los Angeles is eligible; Orange County is not. The treatment’s confirmed fulfilled paid orders and settled cancellation rate meet the request’s primary and secondary criteria. Recommend repeating the tested ad in Los Angeles, not claiming a single-element effect.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_176",
+       "element": "opening line",
+       "proposed_change": "For a follow-up test, hold the “Learn More” CTA and all other copy fixed, and compare the current opening with: “Picking up one tiramisu tea? Check which drinks your shop has available.”",
+       "reference": "“Picking up one tiramisu tea? Check which drinks your shop has available.”",
+       "reason": "The tested treatment had a $3.74 cost per fulfilled order versus $7.77 for control, and 7.5% cancellations versus the 8% limit. Because the test also changed the CTA, an isolated opening-line test is needed to attribute any improvement to the opening.",
+       "source_id": "ad_176"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_123",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Opening line added to existing copy",
+        "CTA changed from no label to “Learn More”"
+       ],
+       "held_fixed": [
+        "Audience eligibility",
+        "Instagram feed placement",
+        "Delivery date",
+        "Media asset",
+        "Offer",
+        "Original body copy",
+        "Total arm spend"
+       ],
+       "finding": "Arm B (ad_176) had 162 confirmed fulfilled paid featured-drink orders from $606.06 spend, at $3.74 per order; its paid-pickup cancellation rate was 36/480 (7.5%), passing the <=8% limit. Arm A (ad_102) had 78 confirmed orders from $606.06, at $7.77 per order; its rate was 28/424 (6.6%), also passing. Both primary and secondary results are settled. Since the opening line and CTA both changed, the result supports the whole treatment ad, not a single edit."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "current opening: “Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.”",
+        "order-ahead opening: “Picking up one tiramisu tea? Check which drinks your shop has available.”"
+       ],
+       "varied": [
+        "Opening line only"
+       ],
+       "held_fixed": [
+        "Los Angeles audience",
+        "Instagram feed placement",
+        "CTA: “Learn More”",
+        "Offer",
+        "Media asset",
+        "Remaining body copy",
+        "Spend per arm"
+       ],
+       "decision_rule": "Switch to the order-ahead opening if it lowers cost per fulfilled paid featured-drink order and its settled paid-pickup cancellation rate remains at or below 8% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_123",
+       "detail": "The randomized Los Angeles arms ran on 2026-07-12 with equal $606.06 spend and the same audience eligibility, placement, delivery date, media asset, offer, and original body copy; the treatment added an opening line and changed the CTA."
+      },
+      {
+       "source_id": "outcome-report_1378",
+       "detail": "Ad_176 recorded 162 confirmed qualifying fulfilled paid featured-drink orders."
+      },
+      {
+       "source_id": "secondary-report_756",
+       "detail": "Ad_176 recorded 36 cancellations among 480 paid pickups (7.5%), below the 8% ceiling."
+      },
+      {
+       "source_id": "outcome-report_1376",
+       "detail": "Ad_102 recorded 78 confirmed qualifying fulfilled paid featured-drink orders."
+      },
+      {
+       "source_id": "secondary-report_755",
+       "detail": "Ad_102 recorded 28 cancellations among 424 paid pickups (6.6%), below the 8% ceiling."
+      },
+      {
+       "source_id": "scope_217",
+       "detail": "Los Angeles Instagram-feed iOS, English, ages 25–34 scope is eligible and has a $135 cap."
+      },
+      {
+       "source_id": "scope_218",
+       "detail": "Orange County Instagram-feed Android, English, ages 25–34 scope is ineligible."
+      },
+      {
+       "source_id": "ad_176",
+       "detail": "The treatment copy opens: “Picking up one tiramisu tea? Check which drinks your shop has available.”"
+      }
+     ],
+     "answer": {
+      "Los Angeles allocation USD": 135,
+      "Orange County allocation USD": 0,
+      "Unallocated budget USD": 0
+     },
+     "rationale": "Use ad_176 in Los Angeles: it delivered 162 confirmed fulfilled paid orders at $3.74 each, with a 7.5% cancellation rate under the 8% limit. The control cost $7.77 per order and also passed the cancellation limit, but the test changed both the opening and CTA, so the improvement belongs to the whole ad as tested—not one edit. Orange County is ineligible; isolate the opening in a follow-up test before claiming its individual effect."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_176",
+    "scope": {
+     "scope_id": "scope_217"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_123"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_123"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-07-25"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_123"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_101",
+     "ad_102",
+     "ad_176"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_123"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_123"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Los Angeles allocation USD": 135,
+  "Orange County allocation USD": 0,
+  "Unallocated budget USD": 0
+ },
+ "seconds": 10.48
+}

@@ -1,0 +1,240 @@
+{
+ "case_id": "case_139",
+ "question": "Can we commit the last $160 today? The client needs retained Fold8 switcher orders and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+ "as_of": "2026-03-24",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_42",
+    "scope_id": "scope_386",
+    "allocation_usd": 80.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 80.0,
+  "budget_usd": 160.0,
+  "rejected": [
+   {
+    "ad_id": "ad_41",
+    "scope_id": "scope_386",
+    "reason": "primary outcome pending"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_386": 80.0
+  },
+  "fill_log": [
+   "fund ad_42@scope_386 $80 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:47:45Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_139",
+    "input_tokens": 6001,
+    "cached_tokens": 3864,
+    "output_tokens": 618,
+    "reasoning_tokens": 162,
+    "finish_reason": "stop",
+    "latency_s": 6.26,
+    "cost_usd": 0.000561
+   },
+   "response": {
+    "analysis": "The client asks whether the remaining $160 can be committed today. Fund only settled retained Fold8 orders: ad_42 has 11 confirmed outcomes and passes the 10% return-rate ceiling, but its current limit is $80. ad_41’s qualifying outcomes are pending; its 28 placed orders are funnel activity, not confirmed retained orders, and its next report arrives after the deadline.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_85",
+       "detail": "ad_42 has an in-force approved spend ceiling of $80 in California."
+      },
+      {
+       "source_id": "outcome-report_1831",
+       "detail": "ad_42 has 11 confirmed qualifying retained Fold8 orders."
+      },
+      {
+       "source_id": "secondary-report_971",
+       "detail": "ad_42's settled eligible Fold8 return rate is 7.41%, below the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_1832",
+       "detail": "ad_41's qualifying outcome report is pending at the cutoff."
+      },
+      {
+       "source_id": "outcome-report_1833",
+       "detail": "ad_41's next outcome report is dated 2026-03-28, after the 2026-03-27 booking deadline."
+      }
+     ],
+     "answer": {
+      "funded_today_usd": 80,
+      "unallocated_usd": 80
+     },
+     "rationale": "Commit $80 to ad_42 in California: it has 11 confirmed retained orders at $6.62 each and a 7.41% return rate, within the 10% ceiling. The current approved limit is $80, so leave the other $80 unallocated. ad_41’s 28 placed orders are not confirmed retained outcomes; its outcome report lands March 28, after the booking deadline."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_386"
+    },
+    "allocation_usd": 80
+   }
+  ],
+  "unallocated_budget_usd": 80
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_139"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_139"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-03-24"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_139"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_41",
+     "ad_42"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_139"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_139"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "funded_today_usd": 80,
+  "unallocated_usd": 80
+ },
+ "seconds": 6.27
+}

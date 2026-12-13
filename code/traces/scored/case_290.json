@@ -1,0 +1,245 @@
+{
+ "case_id": "case_290",
+ "question": "Which additional spend can we actually use for retained orders containing a featured Creme Bar before the next operating cutoff? Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+ "as_of": "2026-05-06",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_128",
+    "scope_id": "scope_825",
+    "allocation_usd": 80.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 80.0,
+  "budget_usd": 160.0,
+  "rejected": [
+   {
+    "ad_id": "ad_127",
+    "scope_id": "scope_824",
+    "reason": "ad-specific limit ad-limit_253 is $0"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_824": 160.0,
+   "scope_825": 80.0
+  },
+  "fill_log": [
+   "fund ad_128@scope_825 $80 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:54:32Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_290",
+    "input_tokens": 6241,
+    "cached_tokens": 3864,
+    "output_tokens": 454,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 7.19,
+    "cost_usd": 0.00484
+   },
+   "response": {
+    "analysis": "Allocate only against confirmed retained orders and current local capacity. The cheaper Northeast ad is blocked until its next stock release; the Midwest backup passes the substitution limit but is capped at $80. Placed orders are not retained outcomes.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_3331",
+       "detail": "Midwest ad_128 recorded 162 confirmed retained orders at $7.21 each."
+      },
+      {
+       "source_id": "secondary-report_1652",
+       "detail": "Midwest substitutions were 88 of 1,160 placed orders, or 7.59%, within the 10% limit."
+      },
+      {
+       "source_id": "ad-limit_255",
+       "detail": "Midwest ad_128 has $80 of approved local backup capacity."
+      },
+      {
+       "source_id": "outcome-report_3329",
+       "detail": "Northeast ad_127 recorded 216 confirmed retained orders at $5.41 each."
+      },
+      {
+       "source_id": "ad-limit_253",
+       "detail": "The current Northeast stock clearance is $0 and cannot be transferred."
+      },
+      {
+       "source_id": "ad-limit_254",
+       "detail": "The next Northeast stock release is effective May 11, after the May 10 deadline."
+      }
+     ],
+     "answer": {
+      "Midwest ad_128 allocation_usd": 80,
+      "unallocated_budget_usd": 80
+     },
+     "rationale": "Use $80 for ad_128 in the Midwest; it generated 162 retained orders at $7.21 each, with substitutions at 7.59% against the 10% limit. Leave $80 unallocated: the cheaper Northeast ad is blocked by a $0 current stock clearance, and its next release starts May 11, after the deadline. Placed orders do not count as retained orders; revisit the Northeast only if current-window stock clearance changes."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_825"
+    },
+    "allocation_usd": 80
+   }
+  ],
+  "unallocated_budget_usd": 80
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_290"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_290"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-05-06"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_290"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_127",
+     "ad_128"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_290"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_290"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Midwest ad_128 allocation_usd": 80,
+  "unallocated_budget_usd": 80
+ },
+ "seconds": 7.2
+}

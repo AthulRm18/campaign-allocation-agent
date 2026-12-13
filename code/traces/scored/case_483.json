@@ -1,0 +1,277 @@
+{
+ "case_id": "case_483",
+ "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for fulfilled featured multipack orders? Use delivery_2282 as the reference extract for this review. Count each paid order for the featured multipack once it is fulfilled.",
+ "as_of": "2026-12-20",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_67",
+    "scope_id": "scope_1312",
+    "allocation_usd": 145.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 145.0,
+  "rejected": [
+   {
+    "ad_id": "ad_67",
+    "scope_id": "scope_1311",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_68",
+    "scope_id": "scope_1313",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1311": 0.0,
+   "scope_1312": 0.0,
+   "scope_1313": 0.0
+  },
+  "fill_log": [
+   "fund ad_67@scope_1312 $145 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:59:50Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_483",
+    "input_tokens": 6460,
+    "cached_tokens": 3864,
+    "output_tokens": 806,
+    "reasoning_tokens": 138,
+    "finish_reason": "stop",
+    "latency_s": 4.91,
+    "cost_usd": 0.000701
+   },
+   "response": {
+    "analysis": "The client asks whether delivery_2282 is a usable benchmark and how to allocate the $145 for fulfilled featured-multipack orders. Its extract reports outbound clicks, not fulfilled orders, and its iOS scope is ineligible; do not treat clicks as outcomes or transfer that result to the eligible Android scope. The eligible London comparison is ad_67 vs ad_68 on confirmed orders and settled cancellation rates.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_2282",
+       "detail": "The reference extract reports 2,400 outbound clicks, a funnel event, and no fulfilled featured-multipack orders or settled cancellation report."
+      },
+      {
+       "source_id": "scope_1311",
+       "detail": "The delivery_2282 Greater London Facebook/iOS scope is ineligible for this booking."
+      },
+      {
+       "source_id": "outcome-report_4787",
+       "detail": "Ad_67 in eligible Greater London confirmed 180 qualifying fulfilled orders."
+      },
+      {
+       "source_id": "secondary-report_2302",
+       "detail": "Ad_67's settled stock-related cancellation rate is 20/450 = 4.44%, within the 8% ceiling."
+      },
+      {
+       "source_id": "outcome-report_4789",
+       "detail": "Ad_68 in eligible Greater London confirmed 140 qualifying fulfilled orders."
+      },
+      {
+       "source_id": "secondary-report_2303",
+       "detail": "Ad_68's settled stock-related cancellation rate is 30/470 = 6.38%, within the 8% ceiling."
+      },
+      {
+       "source_id": "scope_1312",
+       "detail": "Greater London Facebook/mobile/iOS/en-GB/18+ is eligible and has a $145 scope cap."
+      },
+      {
+       "source_id": "scope_1313",
+       "detail": "The West Midlands Facebook/mobile/Android/en-GB/18+ scope is ineligible."
+      }
+     ],
+     "answer": {
+      "delivery_2282 usable fulfilled-order benchmark": "No",
+      "ad_67 eligible Greater London cost per fulfilled order (USD)": 5.55,
+      "ad_67 confirmed fulfilled orders": 180,
+      "ad_68 eligible Greater London cost per fulfilled order (USD)": 7.14,
+      "ad_68 confirmed fulfilled orders": 140,
+      "budget allocated (USD)": 145,
+      "unallocated budget (USD)": 0
+     },
+     "rationale": "Use ad_67 in Greater London and allocate the $145 there. Its eligible-scope record confirms 180 fulfilled orders at $5.55 each and a 4.44% stock-related cancellation rate, below the 8% ceiling; ad_68 also passes at 6.38% but costs $7.14 per order. Delivery_2282 is not a usable fulfilled-order benchmark: it reports outbound clicks, not fulfilled orders, and its iOS scope is ineligible."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1312"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_483"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_483"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_483"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_67",
+     "ad_68"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_483"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2282"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_483"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "delivery_2282 usable fulfilled-order benchmark": "No",
+  "ad_67 eligible Greater London cost per fulfilled order (USD)": 5.55,
+  "ad_67 confirmed fulfilled orders": 180,
+  "ad_68 eligible Greater London cost per fulfilled order (USD)": 7.14,
+  "ad_68 confirmed fulfilled orders": 140,
+  "budget allocated (USD)": 145,
+  "unallocated budget (USD)": 0
+ },
+ "seconds": 4.92
+}

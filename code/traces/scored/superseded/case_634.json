@@ -1,0 +1,236 @@
+{
+ "case_id": "case_634",
+ "question": "Can we commit the last $155 today? The client needs first completed eligible trade-in estimates and wants a plan before the booking deadline. Require at least 8 confirmed outcomes before funding an unproven option. Count the first completed trade-in estimate for a supported device and condition.",
+ "as_of": "2026-11-04",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_37",
+    "scope_id": "scope_653",
+    "allocation_usd": 155.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 155.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_653": null
+  },
+  "fill_log": [
+   "fund ad_37@scope_653 $155 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:03:23Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_634",
+    "input_tokens": 5250,
+    "cached_tokens": 3864,
+    "output_tokens": 616,
+    "reasoning_tokens": 148,
+    "finish_reason": "stop",
+    "latency_s": 5.32,
+    "cost_usd": 0.000485
+   },
+   "response": {
+    "analysis": "The client asks whether the remaining $155 can be booked by the deadline. Fund only confirmed first completed eligible trade-in estimates, not estimate starts; ad_37 clears the 8-outcome minimum and the settled invalid-estimate limit, and is more efficient than ad_38.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2761",
+       "detail": "ad_37 recorded 19 confirmed qualifying first completed eligible trade-in estimates."
+      },
+      {
+       "source_id": "secondary-report_1379",
+       "detail": "ad_37's confirmed invalid-estimate rate was 6.19% (6/97), below the 8% ceiling."
+      },
+      {
+       "source_id": "outcome-report_2759",
+       "detail": "ad_38 recorded 10 confirmed qualifying outcomes, meeting the 8-outcome minimum."
+      },
+      {
+       "source_id": "secondary-report_1380",
+       "detail": "ad_38's confirmed invalid-estimate rate was 5.49% (5/91), below the 8% ceiling."
+      },
+      {
+       "source_id": "ad-limit_129",
+       "detail": "ad_38's current approved spend ceiling in California is $77."
+      }
+     ],
+     "answer": {
+      "Commit to ad_37 in California": 155,
+      "ad_37 cost per qualifying outcome (USD)": 4.97,
+      "Unallocated budget (USD)": 0
+     },
+     "rationale": "Commit the last $155 to ad_37 for California. It delivered 19 confirmed completed eligible estimates at $4.97 each, and its 6.19% invalid-estimate rate passes the 8% limit. Ad_38 also passes with 10 outcomes and a 5.49% rate, but costs $9.44 per outcome and its current ceiling is $77. Estimate starts are funnel activity, not qualifying outcomes."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_653"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_634"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_634"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-11-04"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_634"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_37",
+     "ad_38"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_634"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_634"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Commit to ad_37 in California": 155,
+  "ad_37 cost per qualifying outcome (USD)": 4.97,
+  "Unallocated budget (USD)": 0
+ },
+ "seconds": 5.33
+}

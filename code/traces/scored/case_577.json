@@ -1,0 +1,250 @@
+{
+ "case_id": "case_577",
+ "question": "Which creative earns the next $125 when the client is optimizing for net contribution from retained eligible playsets and caps the late gift delivery rate at 8%? Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+ "as_of": "2026-12-20",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_51",
+    "scope_id": "scope_630",
+    "allocation_usd": 125.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_50",
+    "scope_id": "scope_630",
+    "reason": "secondary 9.00% fails <= 8% limit"
+   },
+   {
+    "ad_id": "ad_50",
+    "scope_id": "scope_631",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_630": 0.0,
+   "scope_631": 0.0
+  },
+  "fill_log": [
+   "fund ad_51@scope_630 $125 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:01:52Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_577",
+    "input_tokens": 6568,
+    "cached_tokens": 3864,
+    "output_tokens": 742,
+    "reasoning_tokens": 287,
+    "finish_reason": "stop",
+    "latency_s": 5.4,
+    "cost_usd": 0.00068
+   },
+   "response": {
+    "analysis": "Fund the eligible Northeast placement with the settled ad that passes the 8% late-delivery ceiling. The Midwest scope is ineligible, and the higher-net-value Northeast alternative fails the secondary limit. The order-placed funnel counts are not the requested retained, fulfilled outcomes.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2681",
+       "detail": "ad_51 recorded 168 confirmed retained eligible playset orders in the Northeast."
+      },
+      {
+       "source_id": "secondary-report_1345",
+       "detail": "ad_51's settled late gift delivery rate was 6% (72 of 1,200), below the 8% ceiling."
+      },
+      {
+       "source_id": "outcome-report_2679",
+       "detail": "ad_50 recorded 228 confirmed retained eligible playset orders in the Northeast."
+      },
+      {
+       "source_id": "secondary-report_1344",
+       "detail": "ad_50's settled late gift delivery rate was 9% (81 of 900), above the 8% ceiling."
+      },
+      {
+       "source_id": "ad_51",
+       "detail": "The funded creative is the Country Home ad; its video shows product packaging at 00:27.500–00:29.500."
+      }
+     ],
+     "answer": {
+      "funded_ad": "ad_51",
+      "market": "Northeast",
+      "allocation_usd": 125,
+      "unallocated_budget_usd": 0
+     },
+     "rationale": "Use ad_51 for Northeast. Its late gift delivery rate is 6%, within the 8% cap, and it has 168 confirmed retained eligible playset orders. Ad_50 produced more qualifying orders and higher net value historically, but its 9% late-delivery rate fails the cap; the Midwest scope is ineligible."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_630"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_577"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_577"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_577"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_50",
+     "ad_51"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_577"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_577"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "funded_ad": "ad_51",
+  "market": "Northeast",
+  "allocation_usd": 125,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 5.4
+}

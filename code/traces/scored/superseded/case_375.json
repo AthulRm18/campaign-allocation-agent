@@ -1,0 +1,384 @@
+{
+ "case_id": "case_375",
+ "question": "The client has $145 left. How many dollars can go into next week’s budget to support verified first published working projects, and how would you test the second variant later? The shared cap covers ad_113 and ad_114 together. The shared cap published and effective on 2026-01-28 was $153. The shared cap published and effective on 2026-02-03 is $130. The draft creative question is ‘when should the workflow check appear in the ad?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one first published project per builder after its URL and prescribed workflow are verified.",
+ "as_of": "2026-02-04",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_113",
+    "scope_id": "scope_1415",
+    "allocation_usd": 82.0,
+    "bound_by": "ad_limit"
+   },
+   {
+    "ad_id": "ad_114",
+    "scope_id": "scope_1416",
+    "allocation_usd": 63.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 145.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_1415": 28.0,
+   "scope_1416": 27.0
+  },
+  "fill_log": [
+   "fund ad_113@scope_1415 $82 (bound by ad_limit)",
+   "fund ad_114@scope_1416 $63 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:56:23Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_375",
+    "input_tokens": 5874,
+    "cached_tokens": 3864,
+    "output_tokens": 242,
+    "reasoning_tokens": 46,
+    "finish_reason": "stop",
+    "latency_s": 6.48,
+    "cost_usd": 0.003413
+   },
+   "response": {
+    "analysis": "Apply the current $130 shared cap, not the superseded $153 cap. Both ads pass the failure-rate limit, but their different markets prevent a causal creative comparison. Propose a one-element workflow-check timing test pending approval.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "shared_caps": [
+         {
+          "ad_ids": [
+           "ad_113",
+           "ad_114"
+          ],
+          "scope_ids": null,
+          "cap_usd": 130
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:56:34Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_375",
+    "input_tokens": 6266,
+    "cached_tokens": 5871,
+    "output_tokens": 770,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 11.85,
+    "cost_usd": 0.004539
+   },
+   "response": {
+    "analysis": "The current shared cap limits rollout to $130. Both ads pass the verification-failure ceiling, but their different markets cannot isolate workflow-check timing. A later controlled test can answer that question once approved.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "shared_caps": [
+       {
+        "ad_ids": [
+         "ad_113",
+         "ad_114"
+        ],
+        "scope_ids": null,
+        "cap_usd": 130
+       }
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_114",
+       "element": "workflow-check timing",
+       "proposed_change": "Test an earlier workflow check: show the shift-scheduling dashboard's prescribed workflow being checked before the current dashboard sequence, rather than showing that check after the sequence.",
+       "reference": "00:05-00:09.500 | The input field is replaced by a shift scheduling dashboard for 'Damson & Rye'.",
+       "reason": "The current West Coast ad produced 66 verified projects at $10.06 each, with a 7.45% verification-failure rate; a controlled timing test could show whether an earlier check improves the result.",
+       "source_id": "ad_114"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "Current workflow-check timing",
+        "Workflow check before the dashboard sequence"
+       ],
+       "varied": [
+        "Timing of the workflow check"
+       ],
+       "held_fixed": [
+        "West Coast new Lovable users with an unpublished draft",
+        "YouTube in-feed mobile Android placement",
+        "English-language audience",
+        "Copy",
+        "CTA",
+        "Offer",
+        "Spend per arm"
+       ],
+       "decision_rule": "After both arms settle, switch to the earlier check if it lowers cost per verified first published working project and its post-publish verification-failure rate is at or below 10%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_554",
+       "detail": "The current Northeast clearance for ad_113 is $82."
+      },
+      {
+       "source_id": "ad-limit_555",
+       "detail": "The current West Coast clearance for ad_114 is $63."
+      },
+      {
+       "source_id": "outcome-report_5076",
+       "detail": "ad_113 produced 102 verified first published projects at $6.51 each."
+      },
+      {
+       "source_id": "secondary-report_2431",
+       "detail": "ad_113 recorded 42 verification failures among 546, or 7.69%."
+      },
+      {
+       "source_id": "outcome-report_5078",
+       "detail": "ad_114 produced 66 verified first published projects at $10.06 each."
+      },
+      {
+       "source_id": "secondary-report_2432",
+       "detail": "ad_114 recorded 42 verification failures among 564, or 7.45%."
+      },
+      {
+       "source_id": "case_375",
+       "detail": "The shared cap effective February 3 is $130, and the proposed test is awaiting approval."
+      }
+     ],
+     "answer": {
+      "Next-week rollout dollars": 130,
+      "ad_113 Northeast allocation": 82,
+      "ad_114 West Coast allocation": 48,
+      "Unallocated dollars": 15
+     },
+     "rationale": "Allocate $82 to ad_113 in the Northeast and $48 to ad_114 on the West Coast; the current $130 shared cap leaves $15 unallocated. Both pass the 10% failure ceiling, but ad_113 is more efficient at $6.51 per verified project versus $10.06 for ad_114. Once approved, test workflow-check timing in one market with everything else held fixed; the existing ads ran in different markets, so their results cannot isolate timing."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [
+   {
+    "ad_ids": [
+     "ad_113",
+     "ad_114"
+    ],
+    "scope_ids": null,
+    "cap_usd": 130
+   }
+  ],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1415"
+    },
+    "allocation_usd": 82
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_1416"
+    },
+    "allocation_usd": 48
+   }
+  ],
+  "unallocated_budget_usd": 15
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_375"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_375"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-02-04"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_375"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_113",
+     "ad_114"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_375"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_375"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "shared_caps": [
+      {
+       "ad_ids": [
+        "ad_113",
+        "ad_114"
+       ],
+       "scope_ids": null,
+       "cap_usd": 130
+      }
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "shared_caps": [
+      {
+       "ad_ids": [
+        "ad_113",
+        "ad_114"
+       ],
+       "scope_ids": null,
+       "cap_usd": 130
+      }
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Next-week rollout dollars": 130,
+  "ad_113 Northeast allocation": 82,
+  "ad_114 West Coast allocation": 48,
+  "Unallocated dollars": 15
+ },
+ "seconds": 18.38
+}

@@ -1,0 +1,256 @@
+{
+ "case_id": "case_519",
+ "question": "Where would the next spend be backed by the most efficient qualified delivery for unique intended PDF downloads? Explain which breakdown matters. Credit one download per eligible person when delivery of the guide advertised to them is confirmed.",
+ "as_of": "2026-02-21",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_24",
+    "scope_id": "scope_984",
+    "allocation_usd": 140.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 140.0,
+  "rejected": [
+   {
+    "ad_id": "ad_24",
+    "scope_id": "scope_985",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_25",
+    "scope_id": "scope_987",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_984": 0.0,
+   "scope_985": 0.0,
+   "scope_986": 140.0,
+   "scope_987": 0.0
+  },
+  "fill_log": [
+   "fund ad_24@scope_984 $140 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:00:33Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_519",
+    "input_tokens": 5957,
+    "cached_tokens": 3864,
+    "output_tokens": 854,
+    "reasoning_tokens": 258,
+    "finish_reason": "stop",
+    "latency_s": 5.66,
+    "cost_usd": 0.000675
+   },
+   "response": {
+    "analysis": "Allocate the $140 to the eligible US mobile/iOS scope: ad_24 has the lowest cost per confirmed unique intended download and meets the failed-delivery ceiling. Compare exact eligible audience/platform/device/OS/language scopes, not just market-level or desktop rates: US desktop has no spend room and Canada desktop is ineligible. Use confirmed downloads, not guide form submissions.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_3811",
+       "detail": "ad_24 in the eligible US Facebook mobile/iOS scope recorded 138 confirmed qualifying downloads at $2.73 per download."
+      },
+      {
+       "source_id": "secondary-report_1883",
+       "detail": "The same US mobile/iOS delivery had a confirmed failed-guide-delivery rate of 6.35%, below the 8% ceiling."
+      },
+      {
+       "source_id": "outcome-report_3815",
+       "detail": "ad_25 in the eligible Canada Facebook mobile/Android scope recorded 108 confirmed qualifying downloads at $3.49 per download, less efficient than the US mobile option."
+      },
+      {
+       "source_id": "secondary-report_1885",
+       "detail": "The Canada mobile/Android delivery had a confirmed failed-guide-delivery rate of 5.77%, within the 8% ceiling."
+      },
+      {
+       "source_id": "outcome-report_3813",
+       "detail": "The US desktop delivery's $4.18 per confirmed download is not fundable because its scope cap is $0."
+      },
+      {
+       "source_id": "outcome-report_3817",
+       "detail": "The Canada desktop delivery's $2.99 per confirmed download cannot qualify for funding because that exact scope is ineligible."
+      }
+     ],
+     "answer": {
+      "allocation: ad_24, United States Facebook mobile/iOS": 140,
+      "cost_per_qualifying_download": 2.73,
+      "confirmed_qualifying_downloads_in_comparison_cohort": 138,
+      "failed_guide_delivery_rate_pct": 6.35
+     },
+     "rationale": "Use ad_24 for United States mobile/iOS, allocating $140. Its 138 confirmed unique intended downloads cost $2.73 each, and its 6.35% failed-delivery rate passes the 8% limit. Canada mobile/Android also passes but costs $3.49 per download; the cheaper-looking Canada desktop result is in an ineligible scope, while US desktop has no spend room. Compare the exact eligible scope and confirmed downloads—not form submissions or market-only breakdowns."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_984"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_519"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_519"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-02-21"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_519"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_24",
+     "ad_25"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_519"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_519"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "allocation: ad_24, United States Facebook mobile/iOS": 140,
+  "cost_per_qualifying_download": 2.73,
+  "confirmed_qualifying_downloads_in_comparison_cohort": 138,
+  "failed_guide_delivery_rate_pct": 6.35
+ },
+ "seconds": 5.67
+}

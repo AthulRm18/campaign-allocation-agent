@@ -1,0 +1,277 @@
+{
+ "case_id": "case_552",
+ "question": "The latest performance deck credits one creative for eligible attributed first app opens. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count one eligible first app open following a new install attributed to the ad.",
+ "as_of": "2026-09-16",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_63",
+    "scope_id": "scope_1013",
+    "allocation_usd": 70.0,
+    "bound_by": "scope_cap"
+   },
+   {
+    "ad_id": "ad_64",
+    "scope_id": "scope_1014",
+    "allocation_usd": 35.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 35.0,
+  "budget_usd": 140.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_1013": 0.0,
+   "scope_1014": 0.0
+  },
+  "fill_log": [
+   "fund ad_63@scope_1013 $70 (bound by scope_cap)",
+   "skip ad_64@scope_1013: no room ({'budget': 70.0, 'scope_cap': 0.0, 'ad_limit': 70.0})",
+   "fund ad_64@scope_1014 $35 (bound by scope_cap)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:37:14Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_552",
+    "input_tokens": 6383,
+    "cached_tokens": 3949,
+    "output_tokens": 765,
+    "reasoning_tokens": 50,
+    "finish_reason": "stop",
+    "latency_s": 11.95,
+    "cost_usd": 0.006456
+   },
+   "response": {
+    "analysis": "Rank eligible delivery results by cost per qualifying first open, subject to rejection-rate and market caps. The additional ad approval in area A does not increase its shared $70 scope cap; installs and deck credits are not first opens.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_3905",
+       "detail": "In area A, ad_63 recorded 210 qualifying first opens at $5.33 each."
+      },
+      {
+       "source_id": "secondary-report_1927",
+       "detail": "In area A, ad_63 had 14 rejections in 546 installs, or 2.56%."
+      },
+      {
+       "source_id": "outcome-report_3907",
+       "detail": "In area A, ad_64 recorded 126 qualifying first opens at $8.88 each, despite 1,150 eligible installs."
+      },
+      {
+       "source_id": "secondary-report_1928",
+       "detail": "In area A, ad_64 had 30 rejections in 1,150 installs, or 2.61%."
+      },
+      {
+       "source_id": "outcome-report_3909",
+       "detail": "In area B, ad_64 recorded 84 qualifying first opens at $14.15 each."
+      },
+      {
+       "source_id": "secondary-report_1929",
+       "detail": "In area B, ad_64 had 14 rejections in 742 installs, or 1.89%."
+      },
+      {
+       "source_id": "ad-limit_425",
+       "detail": "Ad_64 has a $70 placement approval in area A; this does not increase the area's scope cap."
+      },
+      {
+       "source_id": "ad_63",
+       "detail": "The funded area A creative says “INTRODUCING BATTLE ROYALE” on a dark graphic."
+      },
+      {
+       "source_id": "ad_64",
+       "detail": "The funded area B creative shows a winning lineup and the headline “THIS PLAYER WON $50,000”."
+      }
+     ],
+     "answer": {
+      "ad_63 area A allocation_usd": 70,
+      "ad_64 area B allocation_usd": 35,
+      "unallocated_budget_usd": 35
+     },
+     "sub_questions": [
+      {
+       "ask": "Which version should we fund, where, and how much?",
+       "answer": "Fund ad_63 with $70 in area A and ad_64 with $35 in area B; leave $35 unallocated."
+      }
+     ],
+     "rationale": "Use the Battle Royale graphic, ad_63, for $70 in area A: its 210 eligible first opens cost $5.33 each, and its 2.56% rejection rate passes the 5% limit. Use the winning-lineup graphic, ad_64, for $35 in area B: its 84 first opens cost $14.15 each, with 1.89% rejected. In area A, ad_64 also passes but costs $8.88 per first open; its 1,150 installs are not qualifying first opens. Leave $35 unallocated: ad_64's separate $70 approval does not add to area A's shared $70 market cap, and both approved markets are full."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "independent judge FAIL (The plan accurately reports the delivery metrics and limit compliance but fails to use or justify the additional supported approved room for ad_64 in area A and incorrectly says the remaining $35 is c): decision: The $35 unallocated claim is incorrect: the pack provides an additional approved $70 cap for ad_64 in designated area A, and its delivery results support eligibility and performance under the 5% secondary limit. Thus, after allocating $70 to ad_63 in area A and $35 to ad_64 in area B, the plan leaves supported approved room in area A unused, contrary to the account note. The plan also does not explain why the remaining area-A room should be rejected despite the explicit instruction to "
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1013"
+    },
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1014"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 35
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_552"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_552"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-09-16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_552"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_63",
+     "ad_64"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_552"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_552"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_63 area A allocation_usd": 70,
+  "ad_64 area B allocation_usd": 35,
+  "unallocated_budget_usd": 35
+ },
+ "seconds": 11.98
+}

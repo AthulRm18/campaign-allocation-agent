@@ -1,0 +1,245 @@
+{
+ "case_id": "case_276",
+ "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the sizing guide show its audience more explicitly? Placement approval requires the shipped creative to use AI factory build and infrastructure guide message. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+ "as_of": "2026-08-21",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_46",
+    "scope_id": "scope_1204",
+    "allocation_usd": 120.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 120.0,
+  "rejected": [
+   {
+    "ad_id": "ad_49",
+    "scope_id": "scope_1205",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1204": 0.0,
+   "scope_1205": 0.0
+  },
+  "fill_log": [
+   "fund ad_46@scope_1204 $120 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:54:19Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_276",
+    "input_tokens": 5484,
+    "cached_tokens": 3864,
+    "output_tokens": 1033,
+    "reasoning_tokens": 436,
+    "finish_reason": "stop",
+    "latency_s": 7.72,
+    "cost_usd": 0.000717
+   },
+   "response": {
+    "analysis": "Fund the eligible ad that meets the required AI factory and infrastructure-guide message, subject to the settled delivery-rate ceiling. West Coast is ineligible, and funnel form submissions are not the qualifying outcome. The sizing-guide question asks for a creative edit; recommend making the intended infrastructure audience explicit without changing today’s allocation.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_47",
+       "element": "copy",
+       "proposed_change": "Revise the opening to: “Sizing your next AI deployment? Download the NVIDIA DGX guide for infrastructure architects and engineering leaders to explore cost and capacity considerations.”",
+       "reference": "“Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.”",
+       "reason": "The existing copy names an infrastructure team but not the brief’s infrastructure architects and engineering leaders. This makes the intended audience explicit; ad_47 is not the selected placement creative because its copy does not state the required AI factory build message.",
+       "source_id": "ad_47"
+      }
+     ],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "secondary-report_2179",
+       "detail": "ad_46’s confirmed failed guide delivery rate is 5.0% (18/360), below the 8% ceiling."
+      },
+      {
+       "source_id": "outcome-report_4480",
+       "detail": "ad_46 has 90 confirmed qualifying guide deliveries."
+      },
+      {
+       "source_id": "ad_46",
+       "detail": "Its copy says “Planning an AI factory?” and refers to the DGX guide and systems and infrastructure choices; the image shows a woman adjusting server hardware in a data center."
+      },
+      {
+       "source_id": "scope_1204",
+       "detail": "Northeast Facebook Feed, iOS, ages 25–44 is eligible and has a $120 scope cap."
+      },
+      {
+       "source_id": "scope_1205",
+       "detail": "West Coast is ineligible, so ad_49 cannot be funded there despite its lower $3.60 cost per confirmed outcome."
+      }
+     ],
+     "answer": {},
+     "rationale": "Use ad_46 in the Northeast placement: its copy carries the AI factory and infrastructure-guide message, and its 90 confirmed deliveries cost $4.45 each with a 5.0% failed-delivery rate against the 8% limit. Keep the server-room image visible, including the NVIDIA logo on the hardware. The sizing guide’s audience can be stated more explicitly in a revised copy, but ad_47 is not selected for this placement because it does not state the required AI factory build message; West Coast is ineligible."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1204"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_276"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_276"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-08-21"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_276"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_46",
+     "ad_47",
+     "ad_49"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_276"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_276"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 7.74
+}

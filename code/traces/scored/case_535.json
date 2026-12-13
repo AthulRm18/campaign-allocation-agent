@@ -1,0 +1,234 @@
+{
+ "case_id": "case_535",
+ "question": "Can we commit the last $140 today? The client needs eligible attributed first app opens and wants a plan before the booking deadline. Require at least 10 confirmed outcomes before funding an unproven option. Count one eligible first app open following a new install attributed to the ad.",
+ "as_of": "2026-09-15",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_63",
+    "scope_id": "scope_605",
+    "allocation_usd": 140.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 140.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_605": 0.0
+  },
+  "fill_log": [
+   "fund ad_63@scope_605 $140 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:01:01Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_535",
+    "input_tokens": 5616,
+    "cached_tokens": 3864,
+    "output_tokens": 573,
+    "reasoning_tokens": 134,
+    "finish_reason": "stop",
+    "latency_s": 4.52,
+    "cost_usd": 0.0005
+   },
+   "response": {
+    "analysis": "The client can commit the remaining $140 in the eligible scope. Both ads have at least 10 confirmed qualifying first app opens and pass the settled rejection-rate ceiling; ad_63 is more efficient, so it takes the available budget. Eligible install counts are funnel metrics, not qualifying outcomes.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2591",
+       "detail": "ad_63 has 21 confirmed eligible attributed first app opens; cost per outcome is $4.72."
+      },
+      {
+       "source_id": "secondary-report_1304",
+       "detail": "ad_63's confirmed install eligibility rejection rate is 2.31%, below the 5% maximum."
+      },
+      {
+       "source_id": "outcome-report_2589",
+       "detail": "ad_64 has 12 confirmed eligible attributed first app opens; cost per outcome is $8.26."
+      },
+      {
+       "source_id": "secondary-report_1305",
+       "detail": "ad_64's confirmed install eligibility rejection rate is 2.0%, below the 5% maximum."
+      },
+      {
+       "source_id": "ad-limit_118",
+       "detail": "ad_64's current approved ceiling is $70 in this delivery line."
+      }
+     ],
+     "answer": {
+      "commit_today_usd": 140,
+      "unallocated_usd": 0
+     },
+     "rationale": "Commit the last $140 to ad_63 in designated area A. It has 21 confirmed first app opens at $4.72 each and a 2.31% rejection rate, within the 5% limit. Ad_64 also clears the outcome minimum and limit, but costs $8.26 per open and is capped at $70; eligible installs are not qualifying first app opens."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_605"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_535"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_535"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-09-15"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_535"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_63",
+     "ad_64"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_535"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_535"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "commit_today_usd": 140,
+  "unallocated_usd": 0
+ },
+ "seconds": 4.55
+}

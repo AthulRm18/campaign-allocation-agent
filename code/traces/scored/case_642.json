@@ -1,0 +1,380 @@
+{
+ "case_id": "case_642",
+ "question": "Stripe must commit today’s budget for the US Eastern Payment Link rollout. Both English and Spanish arms used the same video. Find the latest routing audit for the Spanish delivery. It covers a fixed 100-checkout cohort: 98 have been adjudicated and two are unresolved. The reconciler confirmed that each unresolved checkout can add at most one misroute and that the denominator stays 100. The audit handoff records 0 misroutes among the 98 adjudicated checkouts. Require the Spanish variant’s worst-case rate to be at or below the 2% limit before spending today. For today’s authorization, assume no new reports after the request cutoff. Report the best- and worst-case rates, the most additional misroutes the option can tolerate, and what evidence would change your decision. Credit the merchant’s first completed checkout on the assigned Payment Link in test mode.",
+ "as_of": "2026-10-24",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_107",
+    "scope_id": "scope_1462",
+    "allocation_usd": 140.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 140.0,
+  "rejected": [
+   {
+    "ad_id": "ad_191",
+    "scope_id": "scope_1462",
+    "reason": "secondary metric pending (settles 2026-10-26)"
+   },
+   {
+    "ad_id": "ad_108",
+    "scope_id": "scope_1463",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1462": 0.0,
+   "scope_1463": 0.0
+  },
+  "fill_log": [
+   "fund ad_107@scope_1462 $140 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:37:55Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_642",
+    "input_tokens": 7571,
+    "cached_tokens": 3949,
+    "output_tokens": 294,
+    "reasoning_tokens": 68,
+    "finish_reason": "stop",
+    "latency_s": 7.33,
+    "cost_usd": 0.005289
+   },
+   "response": {
+    "analysis": "The request’s cohort bound reaches the 2% ceiling, but the Spanish arm’s secondary report remains pending. The mandatory settled-secondary rule still blocks booking it today. Retrieve the Spanish delivery for any audit details and calculate the cohort bounds.",
+    "tool_calls": [
+     {
+      "name": "get_delivery",
+      "args": {
+       "delivery_id": "delivery_2483"
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "0/100*100"
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "2/100*100"
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "2-0"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:38:09Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_642",
+    "input_tokens": 8348,
+    "cached_tokens": 7568,
+    "output_tokens": 926,
+    "reasoning_tokens": 49,
+    "finish_reason": "stop",
+    "latency_s": 13.94,
+    "cost_usd": 0.005788
+   },
+   "response": {
+    "analysis": "The Spanish cohort’s worst case equals the 2% ceiling, but its secondary report is pending, so it cannot be funded under the settled-metric rule. The eligible English control passes. The delivery record identifies the latest visible Spanish routing report.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_642",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Primary ad copy language: English versus Spanish"
+       ],
+       "held_fixed": [
+        "Spanish-preference audience eligibility",
+        "US Eastern Facebook feed placement",
+        "delivery date",
+        "video asset",
+        "offer",
+        "destination",
+        "Sign Up CTA",
+        "$112.70 spend per arm"
+       ],
+       "finding": "Spanish copy produced 28 qualifying checkouts at $4.03 each; its routing report is pending until October 26, although the audit’s worst case is 2%. English copy produced 14 at $8.05 each and passed at 1 misroute in 101, or 0.99%. The test isolates primary copy language for this Spanish-preference audience; both arms used the same video."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_2483",
+       "detail": "The Spanish delivery’s latest visible routing report was reported October 23, has a denominator of 100 and a pending numerator, and settles October 26."
+      },
+      {
+       "source_id": "secondary-report_2493",
+       "detail": "The English control recorded 1 misroute in 101, or 0.99%."
+      },
+      {
+       "source_id": "outcome-report_5202",
+       "detail": "The Spanish variant recorded 28 first completed assigned test-mode checkouts."
+      },
+      {
+       "source_id": "outcome-report_5200",
+       "detail": "The English control recorded 14 qualifying checkouts."
+      },
+      {
+       "source_id": "ab-test_642",
+       "detail": "The randomized arms shared the Spanish-preference audience and video, changing primary copy language."
+      }
+     ],
+     "answer": {
+      "Spanish audit best-case misrouting rate (%)": 0,
+      "Spanish audit worst-case misrouting rate (%)": 2,
+      "Maximum additional misroutes tolerated": 2,
+      "US Eastern allocation to ad_107 (USD)": 140,
+      "Unallocated budget (USD)": 0
+     },
+     "sub_questions": [
+      {
+       "ask": "Commit today’s US Eastern budget and find the latest Spanish routing audit.",
+       "answer": "Allocate $140 to English control ad_107. The latest visible Spanish routing report is secondary-report_2494, reported October 23 and due to settle October 26; its numerator is pending."
+      },
+      {
+       "ask": "Report best- and worst-case rates and the maximum additional misroutes tolerated.",
+       "answer": "The fixed cohort gives a best case of 0% and a worst case of 2%; up to two additional misroutes are tolerable."
+      },
+      {
+       "ask": "What evidence would change the decision?",
+       "answer": "A settled Spanish routing rate at or below 2% would make the cheaper Spanish variant eligible for a future booking; a rate above 2% would not."
+      },
+      {
+       "ask": "Credit the merchant’s first completed checkout on the assigned Payment Link in test mode.",
+       "answer": "Count only that first completed assigned test-mode checkout, not checkout starts."
+      }
+     ],
+     "rationale": "Use ad_107 for the $140 US Eastern booking: it costs $8.05 per qualifying checkout and passes the 2% routing limit at 1 misroute in 101. Spanish ad_191 costs $4.03, and its audit bounds are 0%–2% with room for two additional misroutes, but its secondary report is not settled and cannot authorize spend today. Revisit Spanish when the report lands October 26; a settled rate at or below 2% would make it eligible. Credit only the merchant’s first completed checkout on the assigned Payment Link in test mode, not checkout starts."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Explicitly credit the merchant’s first completed checkout on the assigned Payment Link in test mode.",
+  "independent judge FAIL (The audit math and Spanish-arm recommendation are sound, but the actual budget allocation selects the English control instead of the recommended Spanish treatment.): decision: The plan allocates the $140 budget to ad_107, the English control, even though the rationale recommends the Spanish treatment, ad_191, and the Spanish treatment has the better confirmed primary result. Thus the actual allocation does not implement the stated decision to use the Spanish arm. The $140 amount is within the US Eastern scope cap and budget, but the selected variant is wrong."
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_1462"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_642"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_642"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-10-24"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_642"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_107",
+     "ad_108",
+     "ad_191"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_642"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_642"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2483"
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "0/100*100"
+   },
+   "called_by": "agent",
+   "result_summary": 0.0
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "2/100*100"
+   },
+   "called_by": "agent",
+   "result_summary": 2.0
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "2-0"
+   },
+   "called_by": "agent",
+   "result_summary": 2
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Spanish audit best-case misrouting rate (%)": 0,
+  "Spanish audit worst-case misrouting rate (%)": 2,
+  "Maximum additional misroutes tolerated": 2,
+  "US Eastern allocation to ad_107 (USD)": 140,
+  "Unallocated budget (USD)": 0
+ },
+ "seconds": 21.33
+}

@@ -1,0 +1,388 @@
+{
+ "case_id": "case_470",
+ "question": "The Los Angeles CHAGEE pickup campaign has been asked to pay back its own media cost. Compare the signed whole-order contribution for each approved booking and say whether either is worth reserving. Credit one paid and fulfilled featured tiramisu drink order per order ID. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+ "as_of": "2026-07-24",
+ "draft_plan": {
+  "allocations": [],
+  "unallocated_budget_usd": 135.0,
+  "budget_usd": 135.0,
+  "rejected": [
+   {
+    "ad_id": "ad_102",
+    "scope_id": "scope_564",
+    "reason": "primary metric unavailable (no qualifying outcomes)"
+   },
+   {
+    "ad_id": "ad_101",
+    "scope_id": "scope_564",
+    "reason": "primary metric unavailable (no qualifying outcomes)"
+   },
+   {
+    "ad_id": "ad_102",
+    "scope_id": "scope_565",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_564": 135.0,
+   "scope_565": 0.0
+  },
+  "fill_log": []
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:59:32Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_470",
+    "input_tokens": 6647,
+    "cached_tokens": 3864,
+    "output_tokens": 269,
+    "reasoning_tokens": 30,
+    "finish_reason": "stop",
+    "latency_s": 4.74,
+    "cost_usd": 0.004321
+   },
+   "response": {
+    "analysis": "Compare the signed full-budget bookings using whole projected fulfilled orders, net of incentives. Both settled cancellation rates pass, but the future contribution revision is not approved for this booking.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "max_blocks": 1,
+        "require_positive_net": true,
+        "unit_values": {
+         "ad_101": 5.85,
+         "ad_102": 7.1
+        },
+        "blocks": [
+         {
+          "ad_id": "ad_101",
+          "scope_id": "scope_564",
+          "price_usd": 135,
+          "unit_value_usd": 5.85
+         },
+         {
+          "ad_id": "ad_102",
+          "scope_id": "scope_564",
+          "price_usd": 135,
+          "unit_value_usd": 7.1
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:59:41Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_470",
+    "input_tokens": 7208,
+    "cached_tokens": 6644,
+    "output_tokens": 619,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 9.0,
+    "cost_usd": 0.003991
+   },
+   "response": {
+    "analysis": "Both full-budget alternatives pass the settled cancellation limit but project negative net value using signed current-booking terms and whole fulfilled orders. The next-cycle contribution revision cannot be used today.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "max_blocks": 1,
+      "require_positive_net": true,
+      "unit_values": {
+       "ad_101": 5.85,
+       "ad_102": 7.1
+      },
+      "blocks": [
+       {
+        "ad_id": "ad_101",
+        "scope_id": "scope_564",
+        "price_usd": 135,
+        "unit_value_usd": 5.85
+       },
+       {
+        "ad_id": "ad_102",
+        "scope_id": "scope_564",
+        "price_usd": 135,
+        "unit_value_usd": 7.1
+       }
+      ]
+     },
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2451",
+       "detail": "ad_101 recorded 144 qualifying fulfilled orders on $988.47 historical spend."
+      },
+      {
+       "source_id": "secondary-report_1242",
+       "detail": "ad_101 had 54 cancellations in 873 paid pickups, or 6.19%, passing the 8% ceiling."
+      },
+      {
+       "source_id": "ad-limit_740",
+       "detail": "The signed ad_101 reservation is $135 with $5.85 contribution per qualifying order before incentive."
+      },
+      {
+       "source_id": "outcome-report_2452",
+       "detail": "ad_102 recorded 108 qualifying fulfilled orders on $988.47 historical spend."
+      },
+      {
+       "source_id": "secondary-report_1241",
+       "detail": "ad_102 had 35 cancellations in 595 paid pickups, or 5.88%, passing the 8% ceiling."
+      },
+      {
+       "source_id": "ad-limit_742",
+       "detail": "The signed ad_102 reservation is $135 with $7.10 contribution per qualifying order before incentive."
+      },
+      {
+       "source_id": "ad-limit_741",
+       "detail": "The $8.10 contribution revision is dated July 25 and is not approved for the current booking."
+      }
+     ],
+     "answer": {
+      "ad_101 projected whole qualifying orders": 19,
+      "ad_101 projected net value_usd": -35.25,
+      "ad_102 projected whole qualifying orders": 14,
+      "ad_102 projected net value_usd": -44,
+      "unallocated budget_usd": 135
+     },
+     "rationale": "Reserve neither Los Angeles booking; leave $135 unallocated. At $135 each, ad_101 projects 19 fulfilled orders and a $35.25 loss, while ad_102 projects 14 and a $44 loss after the $0.60 per-order incentive. Both pass the 8% cancellation ceiling, but neither pays back its media cost; the July 25 contribution revision is not approved for this booking."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {
+   "ad_101": 5.85,
+   "ad_102": 7.1
+  },
+  "budget_override": null,
+  "blocks": [
+   {
+    "ad_id": "ad_101",
+    "scope_id": "scope_564",
+    "price_usd": 135,
+    "unit_value_usd": 5.85
+   },
+   {
+    "ad_id": "ad_102",
+    "scope_id": "scope_564",
+    "price_usd": 135,
+    "unit_value_usd": 7.1
+   }
+  ],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [],
+  "unallocated_budget_usd": 135
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_470"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_470"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-07-24"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_470"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_101",
+     "ad_102"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_470"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_470"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "max_blocks": 1,
+     "require_positive_net": true,
+     "unit_values": {
+      "ad_101": 5.85,
+      "ad_102": 7.1
+     },
+     "blocks": [
+      {
+       "ad_id": "ad_101",
+       "scope_id": "scope_564",
+       "price_usd": 135,
+       "unit_value_usd": 5.85
+      },
+      {
+       "ad_id": "ad_102",
+       "scope_id": "scope_564",
+       "price_usd": 135,
+       "unit_value_usd": 7.1
+      }
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "max_blocks": 1,
+     "require_positive_net": true,
+     "unit_values": {
+      "ad_101": 5.85,
+      "ad_102": 7.1
+     },
+     "blocks": [
+      {
+       "ad_id": "ad_101",
+       "scope_id": "scope_564",
+       "price_usd": 135,
+       "unit_value_usd": 5.85
+      },
+      {
+       "ad_id": "ad_102",
+       "scope_id": "scope_564",
+       "price_usd": 135,
+       "unit_value_usd": 7.1
+      }
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_101 projected whole qualifying orders": 19,
+  "ad_101 projected net value_usd": -35.25,
+  "ad_102 projected whole qualifying orders": 14,
+  "ad_102 projected net value_usd": -44,
+  "unallocated budget_usd": 135
+ },
+ "seconds": 13.77
+}

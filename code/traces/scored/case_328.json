@@ -1,0 +1,297 @@
+{
+ "case_id": "case_328",
+ "question": "How should we split $150 across the two approved markets for retained Soundgear Clips orders? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘can the first shot show the ear fit while holding the use case fixed?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+ "as_of": "2026-07-14",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_117",
+    "scope_id": "scope_1409",
+    "allocation_usd": 90.0,
+    "bound_by": "ad_limit"
+   },
+   {
+    "ad_id": "ad_118",
+    "scope_id": "scope_1410",
+    "allocation_usd": 60.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 150.0,
+  "rejected": [
+   {
+    "ad_id": "ad_121",
+    "scope_id": "scope_1409",
+    "reason": "secondary 14.94% fails <= 10% limit"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1409": null,
+   "scope_1410": 70.0
+  },
+  "fill_log": [
+   "fund ad_117@scope_1409 $90 (bound by ad_limit)",
+   "fund ad_118@scope_1410 $60 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:55:20Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_328",
+    "input_tokens": 6838,
+    "cached_tokens": 3864,
+    "output_tokens": 1172,
+    "reasoning_tokens": 266,
+    "finish_reason": "stop",
+    "latency_s": 6.71,
+    "cost_usd": 0.000922
+   },
+   "response": {
+    "analysis": "Split the $150 across the two eligible markets using confirmed retained orders and the settled return-rate ceiling. California ad_117 and Florida ad_118 pass; ad_121 fails the 10% ceiling. The proposed opening-shot comparison is awaiting approval, so it cannot change today’s allocation. Recommend a one-element test that changes only the opening shot while keeping the use case fixed; no test quote is stated.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_117",
+       "element": "video opening",
+       "proposed_change": "Replace the airport-hug opening with a close-up showing the Soundgear Clips being fitted on the ear; keep the existing trip-with-sister use case and the rest of the video unchanged.",
+       "reference": "00:14-00:18.500",
+       "reason": "The current California ad delivers 198 retained orders at $3.80 each and a 6.45% return rate, within the 10% limit. The cited segment already shows the Clips being put on, providing a reference for an ear-fit opening.",
+       "source_id": "ad_117"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "Current opening: airport-hug shot first",
+        "Treatment: ear-fit shot first"
+       ],
+       "varied": [
+        "Video opening shot: airport-hug shot versus close-up of the Clips being fitted on the ear"
+       ],
+       "held_fixed": [
+        "California audience and market",
+        "Copy, CTA, offer, and Instagram Feed placement",
+        "Trip-with-sister use case",
+        "Equal spend per arm"
+       ],
+       "decision_rule": "Switch to the ear-fit opening if it lowers cost per retained Soundgear Clips order and its settled eligible Soundgear Clips return rate is at or below 10% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_5062",
+       "detail": "California ad_117 had 198 confirmed retained eligible Soundgear Clips orders; its reported cost per outcome is $3.80."
+      },
+      {
+       "source_id": "secondary-report_2424",
+       "detail": "California ad_117 had 18 returns among 279 placed orders, a confirmed 6.45% return rate, passing the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_5064",
+       "detail": "Florida ad_118 had 135 confirmed retained eligible Soundgear Clips orders; its reported cost per outcome is $5.57."
+      },
+      {
+       "source_id": "secondary-report_2425",
+       "detail": "Florida ad_118 had 27 returns among 405 placed orders, a confirmed 6.67% return rate, passing the 10% ceiling."
+      },
+      {
+       "source_id": "secondary-report_2426",
+       "detail": "California ad_121 had 91 returns among 609 placed orders, a confirmed 14.94% return rate, exceeding the 10% ceiling."
+      },
+      {
+       "source_id": "ad-limit_542",
+       "detail": "California ad_117 has a current signed spend clearance of $90."
+      },
+      {
+       "source_id": "ad-limit_543",
+       "detail": "Florida ad_118 has a current signed spend clearance of $85."
+      },
+      {
+       "source_id": "ad_117",
+       "detail": "The served video timeline shows the Clips being put on in the 00:14-00:18.500 segment; this is the reference for the proposed ear-fit opening."
+      }
+     ],
+     "answer": {
+      "California allocation (USD)": 90,
+      "Florida allocation (USD)": 60,
+      "Unallocated budget (USD)": 0
+     },
+     "rationale": "Use ad_117 in California for $90 and ad_118 in Florida for $60; both pass the 10% return-rate limit at 6.45% and 6.67%, respectively. Ad_121 is cheaper at $2.78 per retained order but its 14.94% return rate fails the limit. The opening-shot comparison is awaiting approval, so it does not affect today’s spend; compare the current opening with an ear-fit shot first, holding the trip-with-sister use case fixed."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1409"
+    },
+    "allocation_usd": 90
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1410"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_328"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_328"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-07-14"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_328"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_117",
+     "ad_118",
+     "ad_121"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_328"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_328"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "California allocation (USD)": 90,
+  "Florida allocation (USD)": 60,
+  "Unallocated budget (USD)": 0
+ },
+ "seconds": 6.71
+}

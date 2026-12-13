@@ -1,0 +1,295 @@
+{
+ "case_id": "case_579",
+ "question": "Postman needs one guide placement for its US engineering audience. The two thumbnails look almost the same at a glance. Inspect their covers and the active handoff, explain the completed comparison, and propose a clean audience-message test. Credit the first successful delivery of the exact guide advertised to each eligible person. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+ "as_of": "2026-02-20",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_210",
+    "scope_id": "scope_1342",
+    "allocation_usd": 140.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 140.0,
+  "rejected": [
+   {
+    "ad_id": "ad_26",
+    "scope_id": "scope_1343",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1342": 0.0,
+   "scope_1343": 0.0
+  },
+  "fill_log": [
+   "fund ad_210@scope_1342 $140 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:02:05Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_579",
+    "input_tokens": 7696,
+    "cached_tokens": 3864,
+    "output_tokens": 967,
+    "reasoning_tokens": 52,
+    "finish_reason": "stop",
+    "latency_s": 14.05,
+    "cost_usd": 0.00886
+   },
+   "response": {
+    "analysis": "Fund the eligible US winner under the current signed handoff. Both completed arms pass the delivery-failure limit, but their edition and destination differed, so the comparison cannot isolate presentation. The follow-up changes only audience-message copy and does not alter today's booking.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_210",
+       "element": "caption audience message",
+       "proposed_change": "Test replacing the caption with: “Engineering managers: download the assigned Postman guide to managing API sprawl.” Keep the approved cover, destination and CTA unchanged.",
+       "reference": "Download the assigned Postman guide to managing API sprawl.",
+       "reason": "The rollout-ready ad delivered 92 confirmed intended-guide downloads at $6.07 each, with a 5.88% failed-delivery rate. A caption-only test can isolate an engineering-manager message.",
+       "source_id": "ad_210"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_579",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Presentation and cover",
+        "Advertised guide edition",
+        "Edition-matched destination"
+       ],
+       "held_fixed": [
+        "Eligible randomized audience",
+        "Placement",
+        "Delivery dates",
+        "Qualifying cohort",
+        "Spend"
+       ],
+       "finding": "ad_211 produced 68 confirmed intended-guide downloads at $8.21 each; 20 of 360 deliveries failed, or 5.56%, passing the 8% limit. ad_210 produced 92 at $6.07 each; 17 of 289 failed, or 5.88%, also passing. Both results are settled. The comparison applies to the whole packages, not presentation alone: the advertised editions and destinations differed."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Current assigned-guide caption",
+        "Engineering-manager caption"
+       ],
+       "varied": [
+        "Caption audience message"
+       ],
+       "held_fixed": [
+        "US engineering managers planning an API governance review, ages 25–44, en-US",
+        "LinkedIn mobile iOS feed placement",
+        "Approved financial-services cover and visible edition name",
+        "Guide offer",
+        "Destination",
+        "Download CTA",
+        "Spend per arm"
+       ],
+       "decision_rule": "After both arms settle, switch to the engineering-manager caption if it lowers cost per unique confirmed intended-guide download and its failed-guide-delivery rate is at or below 8%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_886",
+       "detail": "The current signed handoff clears the financial-services PDF and matching cover with the edition name visible; the approved package includes its delivered asset, caption and CTA."
+      },
+      {
+       "source_id": "ad_210",
+       "detail": "The served cover reads “Platform Engineering for Financial Services: From API Sprawl to Governed by Default” and passes the current creative check."
+      },
+      {
+       "source_id": "ad_211",
+       "detail": "The served cover reads “API Platform Engineering: From API Sprawl to Governed by Default” and shows a bank icon; it passes the current creative check."
+      },
+      {
+       "source_id": "ab-test_579",
+       "detail": "The completed randomized comparison held audience, placement, dates and cohort fixed, but the advertised edition and destination differed."
+      },
+      {
+       "source_id": "outcome-report_5257",
+       "detail": "ad_210 recorded 92 confirmed qualifying downloads."
+      },
+      {
+       "source_id": "secondary-report_2339",
+       "detail": "ad_210 had 17 failed deliveries in 289, or 5.88%."
+      },
+      {
+       "source_id": "ad-limit_884",
+       "detail": "The general-edition proposal is not visible at the cutoff and is dated February 21."
+      }
+     ],
+     "answer": {},
+     "rationale": "Use ad_210 for the $140 US placement: its served cover visibly names the financial-services edition cleared by the signed handoff. It delivered 92 confirmed intended-guide downloads at $6.07 each, versus ad_211’s 68 at $8.21; both passed the 8% failed-delivery limit. Form submissions are not confirmed guide deliveries, and Canada is ineligible. Test the caption separately after securing budget; the February 21 general-edition proposal does not change today’s booking."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_210",
+    "scope": {
+     "scope_id": "scope_1342"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_579"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_579"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-02-20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_579"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_210",
+     "ad_211",
+     "ad_26"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_579"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_579"
+   },
+   "called_by": "suggest",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 14.08
+}

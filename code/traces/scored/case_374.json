@@ -1,0 +1,437 @@
+{
+ "case_id": "case_374",
+ "question": "DailyObjects wants buyers to check their phone model before picking a colour. What A/B test would show whether leading with compatibility helps? Use the mature evidence to fund the approved rollout placements in Mumbai and Delhi NCR up to their applicable caps. Assess a separate test slot in Mumbai using the balance after those rollout allocations. A useful comparison requires at least $20 of media per arm plus a one-time $16 setup fee. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+ "as_of": "2026-05-13",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_33",
+    "scope_id": "scope_305",
+    "allocation_usd": 88.0,
+    "bound_by": "ad_limit"
+   },
+   {
+    "ad_id": "ad_34",
+    "scope_id": "scope_306",
+    "allocation_usd": 82.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 37.0,
+  "budget_usd": 207.0,
+  "rejected": [
+   {
+    "ad_id": "ad_34",
+    "scope_id": "scope_305",
+    "reason": "secondary 12.73% fails <= 10% limit"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_305": 18.0,
+   "scope_306": 0.0
+  },
+  "fill_log": [
+   "fund ad_33@scope_305 $88 (bound by ad_limit)",
+   "fund ad_34@scope_306 $82 (bound by scope_cap)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:56:22Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_374",
+    "input_tokens": 6117,
+    "cached_tokens": 3864,
+    "output_tokens": 339,
+    "reasoning_tokens": 103,
+    "finish_reason": "stop",
+    "latency_s": 7.65,
+    "cost_usd": 0.004141
+   },
+   "response": {
+    "analysis": "Fund the mature, passing rollout pairs under current caps. Assess a separate Mumbai compatibility-first test against the remaining budget; its timing cannot be established without a start date and review duration.",
+    "tool_calls": [
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "20*2+16"
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "20*2+16-37"
+      }
+     },
+     {
+      "name": "test_feasibility",
+      "args": {
+       "quote": {
+        "per_arm_media_usd": 20,
+        "setup_fee_usd": 16,
+        "arms": 2,
+        "result_needed_by": "2026-05-15",
+        "source_id": "case_374"
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:56:36Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_374",
+    "input_tokens": 6526,
+    "cached_tokens": 6114,
+    "output_tokens": 962,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 14.02,
+    "cost_usd": 0.005528
+   },
+   "response": {
+    "analysis": "The current signed Mumbai cap supersedes the provisional cap; the later revision is not yet available. Both funded pairs meet the return-rate limit. The separate test costs more than the rollout balance, and its review timing is unstated.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_33",
+       "element": "first carousel card",
+       "proposed_change": "Test replacing the first card’s colour-led headline with “Check your phone model first. Then pick your colour.” Keep the image and remaining cards unchanged.",
+       "reference": "First card: multiple smartphone cases in black, navy, red and beige, with “Stack Leatherette” and “A Finer Way To Stack”.",
+       "reason": "The current Mumbai carousel produced 20 retained orders at $5 each and a 6.38% return rate; the test would isolate whether a compatibility-first headline improves that result.",
+       "source_id": "ad_33"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "Current first-card headline",
+        "Compatibility-first first-card headline"
+       ],
+       "varied": [
+        "First-card headline"
+       ],
+       "held_fixed": [
+        "Mumbai shoppers with compatible iPhones, age 18+, en-IN",
+        "Facebook mobile iOS feed placement",
+        "First-card image and remaining carousel cards",
+        "Ad copy and CTA",
+        "Offer",
+        "$20 media per arm"
+       ],
+       "decision_rule": "Switch to the compatibility-first headline if it lowers cost per retained eligible order and its settled eligible-case return rate is at or below 10%, after both arms settle.",
+       "test_quote": {
+        "per_arm_media_usd": 20,
+        "setup_fee_usd": 16,
+        "arms": 2,
+        "result_needed_by": "2026-05-15",
+        "source_id": "case_374"
+       }
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_1553",
+       "detail": "Mumbai ad_33 recorded 20 retained eligible orders at $5 per order."
+      },
+      {
+       "source_id": "secondary-report_846",
+       "detail": "Mumbai ad_33 had 3 returns in 47 eligible cases, or 6.38%."
+      },
+      {
+       "source_id": "outcome-report_1557",
+       "detail": "Mumbai ad_34 recorded 27 retained eligible orders at $3.70 per order."
+      },
+      {
+       "source_id": "secondary-report_848",
+       "detail": "Mumbai ad_34 had 7 returns in 55 eligible cases, or 12.73%, above the 10% limit."
+      },
+      {
+       "source_id": "outcome-report_1555",
+       "detail": "Delhi NCR ad_34 recorded 14 retained eligible orders at $7.14 per order."
+      },
+      {
+       "source_id": "secondary-report_847",
+       "detail": "Delhi NCR ad_34 had 3 returns in 44 eligible cases, or 6.82%."
+      },
+      {
+       "source_id": "ad-limit_37",
+       "detail": "The current signed Mumbai rollout clearance for ad_33 is $88."
+      },
+      {
+       "source_id": "ad-limit_38",
+       "detail": "The revised Mumbai clearance is scheduled for May 14 and was not published at cutoff."
+      },
+      {
+       "source_id": "case_374",
+       "detail": "The separate test requires at least $20 per arm and a $16 one-time setup fee; the decision deadline is May 15."
+      }
+     ],
+     "answer": {
+      "Mumbai ad_33 rollout allocation USD": 88,
+      "Delhi NCR ad_34 rollout allocation USD": 82,
+      "Unallocated balance USD": 37,
+      "Minimum separate test cost USD": 56,
+      "Test budget shortfall USD": 19
+     },
+     "rationale": "Fund ad_33 in Mumbai for $88 and ad_34 in Delhi NCR for $82; they cost $5 and $7.14 per retained order, with return rates of 6.38% and 6.82%, respectively. The cheaper Mumbai ad_34 costs $3.70 per order but fails the 10% return limit at 12.73%; the revised Mumbai clearance lands May 14 and does not apply today. Test a compatibility-first first-card headline against the current headline only if additional funding is available: the $56 minimum exceeds the $37 balance by $19. No test start or review duration is stated, so readiness by May 15 cannot be established."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_305"
+    },
+    "allocation_usd": 88
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_306"
+    },
+    "allocation_usd": 82
+   }
+  ],
+  "unallocated_budget_usd": 37
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_374"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_374"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-05-13"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_374"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_33",
+     "ad_34"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_374"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_374"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "20*2+16"
+   },
+   "called_by": "agent",
+   "result_summary": 56
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "20*2+16-37"
+   },
+   "called_by": "agent",
+   "result_summary": 19
+  },
+  {
+   "tool": "verify_quote",
+   "args": {
+    "dropped": [
+     "result_needed_by"
+    ]
+   },
+   "called_by": "verifier",
+   "result_summary": "dropped"
+  },
+  {
+   "tool": "test_feasibility",
+   "args": {
+    "quote": {
+     "per_arm_media_usd": 20,
+     "setup_fee_usd": 16,
+     "arms": 2,
+     "source_id": "case_374"
+    },
+    "available_usd": 37.0
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "verify_quote",
+   "args": {
+    "dropped": [
+     "result_needed_by"
+    ]
+   },
+   "called_by": "verifier",
+   "result_summary": "dropped"
+  },
+  {
+   "tool": "verify_quote",
+   "args": {
+    "dropped": [
+     "result_needed_by"
+    ]
+   },
+   "called_by": "verifier",
+   "result_summary": "dropped"
+  },
+  {
+   "tool": "test_feasibility",
+   "args": {
+    "quote": {
+     "per_arm_media_usd": 20,
+     "setup_fee_usd": 16,
+     "arms": 2,
+     "source_id": "case_374"
+    },
+    "available_usd": 37.0
+   },
+   "called_by": "writer",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Mumbai ad_33 rollout allocation USD": 88,
+  "Delhi NCR ad_34 rollout allocation USD": 82,
+  "Unallocated balance USD": 37,
+  "Minimum separate test cost USD": 56,
+  "Test budget shortfall USD": 19
+ },
+ "seconds": 21.74
+}

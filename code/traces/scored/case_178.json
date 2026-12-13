@@ -1,0 +1,259 @@
+{
+ "case_id": "case_178",
+ "question": "Where would the next spend be backed by the most efficient qualified delivery for unique confirmed AI factory guide downloads? Explain which breakdown matters. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+ "as_of": "2026-08-22",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_46",
+    "scope_id": "scope_744",
+    "allocation_usd": 120.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 120.0,
+  "rejected": [
+   {
+    "ad_id": "ad_46",
+    "scope_id": "scope_745",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_47",
+    "scope_id": "scope_745",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_46",
+    "scope_id": "scope_746",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_47",
+    "scope_id": "scope_746",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_744": 0.0,
+   "scope_745": 0.0,
+   "scope_746": 0.0
+  },
+  "fill_log": [
+   "fund ad_46@scope_744 $120 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:50:07Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_178",
+    "input_tokens": 6046,
+    "cached_tokens": 3864,
+    "output_tokens": 656,
+    "reasoning_tokens": 154,
+    "finish_reason": "stop",
+    "latency_s": 4.7,
+    "cost_usd": 0.000585
+   },
+   "response": {
+    "analysis": "Fund the eligible Northeast mobile scope with the lowest cost per unique confirmed guide delivery among scopes with spend room. The desktop breakdown makes ad_47 look cheaper, but that scope has a $0 cap; the West Coast scope is ineligible. Form submissions are funnel counts, not the requested confirmed-delivery outcome.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_3055",
+       "detail": "ad_46 in Northeast mobile has 68 confirmed qualifying guide deliveries from $320.44 spend, or $4.71 per outcome."
+      },
+      {
+       "source_id": "secondary-report_1521",
+       "detail": "ad_46 in Northeast mobile has a confirmed 4.76% failed-delivery rate, below the 8% ceiling."
+      },
+      {
+       "source_id": "outcome-report_3061",
+       "detail": "ad_47 in Northeast desktop has 84 confirmed qualifying deliveries and a $3.81 cost per outcome, but that scope has no spend room."
+      },
+      {
+       "source_id": "secondary-report_1524",
+       "detail": "ad_47 in Northeast desktop has a confirmed 6.29% failed-delivery rate, below the 8% ceiling."
+      }
+     ],
+     "answer": {
+      "funded_market_and_breakdown": "Northeast — Facebook mobile, iOS, ages 45–54, English",
+      "allocation_usd": 120,
+      "cost_per_unique_confirmed_download_usd": 4.71,
+      "confirmed_downloads_in_evidence": 68,
+      "failed_guide_delivery_rate_pct": 4.76
+     },
+     "rationale": "Use ad_46 for Northeast mobile. It delivered 68 confirmed guide downloads at $4.71 each, with a 4.76% failed-delivery rate against the 8% limit. Ad_47 looks more efficient on desktop at $3.81 per download, but that scope has a $0 cap; West Coast is ineligible, so the mobile/desktop and eligibility breakdown matters."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_744"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_178"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_178"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-08-22"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_178"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_46",
+     "ad_47"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_178"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_178"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "funded_market_and_breakdown": "Northeast — Facebook mobile, iOS, ages 45–54, English",
+  "allocation_usd": 120,
+  "cost_per_unique_confirmed_download_usd": 4.71,
+  "confirmed_downloads_in_evidence": 68,
+  "failed_guide_delivery_rate_pct": 4.76
+ },
+ "seconds": 4.71
+}

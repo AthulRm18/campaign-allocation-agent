@@ -1,0 +1,296 @@
+{
+ "case_id": "case_533",
+ "question": "How should we split $160 across the two approved markets for retained Fold8 switcher orders? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘would showing the exact workflow earlier change qualified orders?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+ "as_of": "2026-03-24",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_41",
+    "scope_id": "scope_1442",
+    "allocation_usd": 60.0,
+    "bound_by": "ad_limit"
+   },
+   {
+    "ad_id": "ad_42",
+    "scope_id": "scope_1443",
+    "allocation_usd": 90.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 10.0,
+  "budget_usd": 160.0,
+  "rejected": [
+   {
+    "ad_id": "ad_45",
+    "scope_id": "scope_1442",
+    "reason": "secondary 15.00% fails <= 10% limit"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1442": null,
+   "scope_1443": 45.0
+  },
+  "fill_log": [
+   "fund ad_41@scope_1442 $60 (bound by ad_limit)",
+   "fund ad_42@scope_1443 $90 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:01:00Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_533",
+    "input_tokens": 6722,
+    "cached_tokens": 3864,
+    "output_tokens": 1084,
+    "reasoning_tokens": 274,
+    "finish_reason": "stop",
+    "latency_s": 6.68,
+    "cost_usd": 0.000866
+   },
+   "response": {
+    "analysis": "Allocate the $160 using only confirmed retained orders and settled return-rate eligibility. California ad_41 and Texas ad_42 pass the 10% ceiling but have current signed spend clearances of $60 and $90; ad_45 fails the ceiling. The comparison is awaiting approval, so it cannot change today’s booking. Recommend testing an earlier view of the chat workflow against the current opening, with other elements held fixed.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_41",
+       "element": "video opening",
+       "proposed_change": "Open on the phone demonstrating the typing indicator, then continue into the current support-group story.",
+       "reference": "00:10-00:11",
+       "reason": "The current California creative costs $4.63 per retained order and has a 5.56% return rate, below the 10% limit. Test whether bringing the chat workflow forward improves qualified orders.",
+       "source_id": "ad_41"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "current support-group opening",
+        "typing-indicator workflow first"
+       ],
+       "varied": [
+        "video opening sequence"
+       ],
+       "held_fixed": [
+        "California switcher audience and Instagram Stories placement",
+        "copy, CTA, offer, and remaining video content",
+        "spend per arm"
+       ],
+       "decision_rule": "Switch to the workflow-first opening if it lowers cost per retained eligible Fold8 switcher order and its eligible Fold8 return rate is at or below 10% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_5138",
+       "detail": "California ad_41 has 242 confirmed retained eligible Fold8 switcher orders at $4.63 per outcome."
+      },
+      {
+       "source_id": "secondary-report_2462",
+       "detail": "California ad_41 has 20 returns among 360 orders, a confirmed 5.56% rate that passes the <=10% limit."
+      },
+      {
+       "source_id": "ad-limit_606",
+       "detail": "California ad_41 has a current signed spend clearance of $60; the $160 limit effective March 28 is not yet effective for this booking."
+      },
+      {
+       "source_id": "outcome-report_5140",
+       "detail": "Texas ad_42 has 165 confirmed retained eligible Fold8 switcher orders at $6.79 per outcome."
+      },
+      {
+       "source_id": "secondary-report_2463",
+       "detail": "Texas ad_42 has 39 returns among 585 orders, a confirmed 6.67% rate that passes the <=10% limit."
+      },
+      {
+       "source_id": "ad-limit_607",
+       "detail": "Texas ad_42 has a current signed spend clearance of $90."
+      },
+      {
+       "source_id": "secondary-report_2464",
+       "detail": "California ad_45's confirmed 15.0% return rate fails the <=10% limit."
+      },
+      {
+       "source_id": "ad_41",
+       "detail": "The California video shows the typing indicator during 00:10-00:11."
+      }
+     ],
+     "answer": {
+      "California allocation (ad_41)": 60,
+      "Texas allocation (ad_42)": 90,
+      "Unallocated budget": 10
+     },
+     "rationale": "Use ad_41 for California and ad_42 for Texas, for $60 and $90 respectively; both settled return rates pass the 10% limit. Ad_45 is cheaper at $3.40 per retained order but its 15.0% return rate fails. Leave $10 unallocated because current signed clearances cap the passing ads; the proposed creative comparison is awaiting approval and does not affect today’s spend."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1442"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1443"
+    },
+    "allocation_usd": 90
+   }
+  ],
+  "unallocated_budget_usd": 10
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_533"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_533"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-03-24"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_533"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_41",
+     "ad_42",
+     "ad_45"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_533"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_533"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "California allocation (ad_41)": 60,
+  "Texas allocation (ad_42)": 90,
+  "Unallocated budget": 10
+ },
+ "seconds": 6.69
+}

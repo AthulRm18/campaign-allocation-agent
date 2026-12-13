@@ -1,0 +1,357 @@
+{
+ "case_id": "case_359",
+ "question": "Can we use Anker soundcore to set an engagement target for the next creative test? Which client spend still makes sense for retained Soundgear Clips orders? Use delivery_2203 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+ "as_of": "2026-07-18",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_117",
+    "scope_id": "scope_1255",
+    "allocation_usd": 150.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 150.0,
+  "rejected": [
+   {
+    "ad_id": "ad_118",
+    "scope_id": "scope_1256",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1255": 0.0,
+   "scope_1256": 0.0
+  },
+  "fill_log": [
+   "fund ad_117@scope_1255 $150 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:34:57Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_359",
+    "input_tokens": 7274,
+    "cached_tokens": 3949,
+    "output_tokens": 215,
+    "reasoning_tokens": 76,
+    "finish_reason": "stop",
+    "latency_s": 7.1,
+    "cost_usd": 0.004597
+   },
+   "response": {
+    "analysis": "The request budget is $150, and the draft allocation satisfies the eligibility and return-rate rules. Calculate the peer interaction rate, but distinguish it from a validated client target and from retained orders. Propose a one-element opening-shot test inspired by the peer image.",
+    "tool_calls": [
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "3036/77407*100"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:35:12Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_359",
+    "input_tokens": 7438,
+    "cached_tokens": 7271,
+    "output_tokens": 973,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 14.96,
+    "cost_usd": 0.005396
+   },
+   "response": {
+    "analysis": "Fund the draft's California allocation. The peer interaction rate is a directional reference, not a validated target for retained orders. Propose an opening-shot test without assuming a price or timing.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_117",
+       "element": "video opening",
+       "proposed_change": "Test opening with a close-up of JBL Soundgear Clips held between fingers near the lens, instead of the airport hug.",
+       "reference": "Earbuds held between fingers close to the lens, with the person and background blurred.",
+       "reason": "The peer image makes the product prominent; ad_117 currently produced 165 retained orders at $4.72 each, providing a client baseline for the test.",
+       "source_id": "ad_122"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "Current airport-hug opening",
+        "Soundgear Clips close-up opening"
+       ],
+       "varied": [
+        "video opening"
+       ],
+       "held_fixed": [
+        "California earbud-shopper audience",
+        "Facebook mobile iOS feed placement",
+        "en-US language and 18+ age band",
+        "remaining video",
+        "copy",
+        "Shop now CTA",
+        "offer",
+        "equal spend per arm"
+       ],
+       "decision_rule": "Switch the opening if the close-up lowers cost per retained Soundgear Clips order and the return rate remains at or below 10% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_2203",
+       "detail": "The peer extract recorded 3,036 interactions and 77,407 impressions."
+      },
+      {
+       "source_id": "outcome-report_4628",
+       "detail": "Interactions include clicks and reactions and are a funnel measure, not retained orders."
+      },
+      {
+       "source_id": "outcome-report_4629",
+       "detail": "The peer recorded 88 retained AeroClip orders, not Soundgear Clips orders."
+      },
+      {
+       "source_id": "outcome-report_4622",
+       "detail": "ad_117 recorded 165 confirmed retained Soundgear Clips orders in California."
+      },
+      {
+       "source_id": "secondary-report_2233",
+       "detail": "ad_117 had 33 returns among 396 eligible orders, an 8.33% return rate."
+      },
+      {
+       "source_id": "outcome-report_4624",
+       "detail": "ad_118 recorded 121 confirmed retained orders in California at $6.44 per order."
+      },
+      {
+       "source_id": "secondary-report_2234",
+       "detail": "ad_118 had 30 returns among 420 eligible orders in California, a 7.14% return rate."
+      },
+      {
+       "source_id": "delivery_2202",
+       "detail": "Florida's ad_118 cost $3.34 per retained order, but its exact scope is ineligible."
+      },
+      {
+       "source_id": "ad_122",
+       "detail": "The peer creative shows clip-on earbuds held between fingers close to the lens, with the person and background blurred."
+      }
+     ],
+     "answer": {
+      "Peer interactions per 100 impressions, directional reference only": 3.92,
+      "California ad_117 allocation USD": 150,
+      "Unallocated budget USD": 0
+     },
+     "sub_questions": [
+      {
+       "ask": "Can Anker soundcore set an engagement target for the next creative test?",
+       "answer": "No. Its 3.92 interactions per 100 impressions is a directional peer reference, not a validated client target; use retained-order cost and the 10% return ceiling as the test decision criteria."
+      },
+      {
+       "ask": "Which client spend makes sense for retained Soundgear Clips orders?",
+       "answer": "Allocate $150 to ad_117 in eligible California; do not fund the ineligible Florida placement."
+      },
+      {
+       "ask": "Suggest one idea from the peer creative and cite its inspiration.",
+       "answer": "Test an opening close-up of Soundgear Clips held between fingers near the lens, inspired by the peer image's sharply focused earbuds against a blurred person and background."
+      }
+     ],
+     "rationale": "Use $150 for ad_117 in California: its 165 retained orders cost $4.72 each and its 8.33% return rate passes the 10% ceiling. California ad_118 costs $6.44 per retained order; its cheaper Florida placement is ineligible. Anker's 3.92 interactions per 100 impressions is a directional reference, not an engagement target: interactions are a funnel measure for a different product, not retained Soundgear Clips orders. Test a close-up opening inspired by the peer's earbuds held near the lens, and switch only if retained-order cost falls while returns remain within the ceiling."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Can Anker soundcore's result be used to set an engagement target for the next creative test, and what engagement target or benchmark should be used?",
+  "independent judge FAIL (The allocation, eligibility decision, retained-order metrics, return-rate check, and peer-inspired creative idea are correct, but the plan fails to directly answer the requested Anker engagement-targe): decision: The $150 allocation to eligible California scope_1255 and the exclusion of ineligible Florida are correct, and the 8.33% return rate satisfies the <=10% limit. The peer-inspired close-up opening is responsive. But the plan does not fully answer the requested Anker engagement-target question, so the decision is incomplete."
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1255"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_359"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_359"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-07-18"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_359"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_117",
+     "ad_118",
+     "ad_122"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_359"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2203"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_359"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "3036/77407*100"
+   },
+   "called_by": "agent",
+   "result_summary": 3.922126
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Peer interactions per 100 impressions, directional reference only": 3.92,
+  "California ad_117 allocation USD": 150,
+  "Unallocated budget USD": 0
+ },
+ "seconds": 22.11
+}

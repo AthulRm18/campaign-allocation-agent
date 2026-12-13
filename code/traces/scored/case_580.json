@@ -1,0 +1,240 @@
+{
+ "case_id": "case_580",
+ "question": "Which creative earns the next $160 when the client is optimizing for fulfilled first grocery orders and caps the substitution rate at 10%? Count one paid and fulfilled first grocery order per eligible customer.",
+ "as_of": "2026-07-05",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_82",
+    "scope_id": "scope_634",
+    "allocation_usd": 160.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 160.0,
+  "rejected": [
+   {
+    "ad_id": "ad_81",
+    "scope_id": "scope_634",
+    "reason": "secondary 11.00% fails <= 10% limit"
+   },
+   {
+    "ad_id": "ad_81",
+    "scope_id": "scope_635",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_634": 0.0,
+   "scope_635": 0.0
+  },
+  "fill_log": [
+   "fund ad_82@scope_634 $160 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:01:55Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_580",
+    "input_tokens": 5883,
+    "cached_tokens": 3864,
+    "output_tokens": 559,
+    "reasoning_tokens": 135,
+    "finish_reason": "stop",
+    "latency_s": 4.19,
+    "cost_usd": 0.00052
+   },
+   "response": {
+    "analysis": "Fund the eligible Atlanta ad that passes the settled substitution-rate ceiling. Compare qualifying fulfilled first orders, not cart starts or clicks; the cheaper ad_81 fails the 10% limit. Chicago is ineligible, even though ad_81 passes there. The question asks which existing creative to fund, not for a creative edit or test.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "secondary-report_1350",
+       "detail": "ad_81 in Atlanta had a confirmed 11.0% substitution rate (121/1,100), above the 10% ceiling."
+      },
+      {
+       "source_id": "secondary-report_1351",
+       "detail": "ad_82 in Atlanta had a confirmed 8.0% substitution rate (96/1,200), within the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_2695",
+       "detail": "ad_82 in Atlanta generated 144 confirmed qualifying fulfilled first grocery orders on $1,198.68 spend, or $8.32 per outcome."
+      },
+      {
+       "source_id": "MEDIA_2",
+       "detail": "The served ad_82 video opens at 00:00-00:02.500 with Amazon Grocery bags on the doorstep."
+      },
+      {
+       "source_id": "scope_635",
+       "detail": "The Chicago scope is marked ineligible."
+      }
+     ],
+     "answer": {},
+     "rationale": "Use ad_82 in Atlanta: it costs $8.32 per fulfilled first grocery order and its confirmed substitution rate is 8.0%, below the 10% cap. Ad_81 is cheaper at $5.88 per order but fails the cap at 11.0%; Chicago is ineligible."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_634"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_580"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_580"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-07-05"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_580"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_81",
+     "ad_82"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_580"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_580"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 4.2
+}

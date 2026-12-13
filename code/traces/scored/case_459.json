@@ -1,0 +1,461 @@
+{
+ "case_id": "case_459",
+ "question": "Can the Postman team run a meaningful opening-copy test by the February 25 readout after funding the supported US general guide? Use the latest eligible enrollment roster and approved slot quotes. Preserve the PDF, CTA and placement. Choose the larger sample if both fit. Count one successfully delivered intended guide per eligible downloader.",
+ "as_of": "2026-02-22",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_24",
+    "scope_id": "scope_1306",
+    "allocation_usd": 110.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 30.0,
+  "budget_usd": 140.0,
+  "rejected": [
+   {
+    "ad_id": "ad_24",
+    "scope_id": "scope_1305",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_25",
+    "scope_id": "scope_1307",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1305": 0.0,
+   "scope_1306": 0.0,
+   "scope_1307": 0.0
+  },
+  "fill_log": [
+   "fund ad_24@scope_1306 $110 (bound by scope_cap)",
+   "skip ad_25@scope_1306: no room ({'budget': 30.0, 'scope_cap': 0.0})"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:36:08Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_459",
+    "input_tokens": 6706,
+    "cached_tokens": 3949,
+    "output_tokens": 395,
+    "reasoning_tokens": 168,
+    "finish_reason": "stop",
+    "latency_s": 9.71,
+    "cost_usd": 0.004929
+   },
+   "response": {
+    "analysis": "Fund the supported US general guide first, then assess both approved test slots against the remaining budget, roster minimums and deadline. The standard slot has the larger sample; the accelerated roster is too small. Count only each eligible downloader’s first successfully delivered intended guide.",
+    "tool_calls": [
+     {
+      "name": "test_feasibility",
+      "args": {
+       "quote": {
+        "setup_fee_usd": 28,
+        "arms": 2,
+        "sample_per_arm": 24,
+        "available_per_arm": 30,
+        "delivered_per_arm_per_day": 12,
+        "start_date": "2026-02-22",
+        "review_days": 2,
+        "result_needed_by": "2026-02-25",
+        "source_id": "ad-limit_701"
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:36:13Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_459",
+    "input_tokens": 7087,
+    "cached_tokens": 6703,
+    "output_tokens": 190,
+    "reasoning_tokens": 25,
+    "finish_reason": "stop",
+    "latency_s": 4.69,
+    "cost_usd": 0.001669
+   },
+   "response": {
+    "analysis": "The standard slot fits the remaining budget and roster but reports a day late. Check the accelerated slot’s timing and insufficient roster before recommending a test.",
+    "tool_calls": [
+     {
+      "name": "test_feasibility",
+      "args": {
+       "quote": {
+        "setup_fee_usd": 22,
+        "arms": 2,
+        "sample_per_arm": 16,
+        "available_per_arm": 13,
+        "delivered_per_arm_per_day": 16,
+        "start_date": "2026-02-22",
+        "review_days": 2,
+        "result_needed_by": "2026-02-25",
+        "source_id": "ad-limit_701"
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 2,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:36:28Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_459",
+    "input_tokens": 7445,
+    "cached_tokens": 7084,
+    "output_tokens": 1116,
+    "reasoning_tokens": 37,
+    "finish_reason": "stop",
+    "latency_s": 15.24,
+    "cost_usd": 0.006295
+   },
+   "response": {
+    "analysis": "The supported US general guide uses $110, leaving $30. The standard test has sufficient enrollment but reports after the deadline; the accelerated slot is timely but lacks its minimum sample. Count the first qualifying intended-guide delivery per eligible person across the campaign.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_24",
+       "element": "opening copy",
+       "proposed_change": "Test replacing the opening question with “Struggling to keep API ownership clear?” Keep the rest of the copy, PDF, CTA and placement unchanged.",
+       "reference": "Teams building the same API twice?",
+       "reason": "The current general-guide ad produced 14 confirmed downloads at $5.29 each and a 4.65% failed-delivery rate; the proposed edit isolates the opening for a later test.",
+       "source_id": "ad_24"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "Current opening: Teams building the same API twice?",
+        "Alternative opening: Struggling to keep API ownership clear?"
+       ],
+       "varied": [
+        "opening copy"
+       ],
+       "held_fixed": [
+        "US platform engineering leads audience",
+        "remaining copy",
+        "general guide PDF",
+        "Download CTA",
+        "Facebook mobile iOS feed placement",
+        "spend per arm"
+       ],
+       "decision_rule": "After both arms settle, switch to the alternative if it lowers cost per unique confirmed intended-guide download and its failed-guide delivery rate is at or below 8%. Defer this test for the February 25 decision because the standard slot reports February 26.",
+       "test_quote": {
+        "setup_fee_usd": 28,
+        "arms": 2,
+        "sample_per_arm": 24,
+        "available_per_arm": 30,
+        "delivered_per_arm_per_day": 12,
+        "start_date": "2026-02-22",
+        "review_days": 2,
+        "result_needed_by": "2026-02-25",
+        "source_id": "ad-limit_701"
+       }
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_4771",
+       "detail": "The US general-guide ad had 14 confirmed downloads at $5.29 per download."
+      },
+      {
+       "source_id": "secondary-report_2296",
+       "detail": "Two of 43 guide deliveries failed, a 4.65% failure rate."
+      },
+      {
+       "source_id": "outcome-report_4773",
+       "detail": "The US financial-services guide had 10 confirmed downloads at $7.40 per download."
+      },
+      {
+       "source_id": "secondary-report_2297",
+       "detail": "Three of 47 guide deliveries failed, a 6.38% failure rate."
+      },
+      {
+       "source_id": "ad-limit_701",
+       "detail": "The approved standard slot costs $28 total and requires 24 per arm; the $22 accelerated slot requires 16 per arm but has only 13 approved per arm."
+      },
+      {
+       "source_id": "ad-limit_700",
+       "detail": "The earlier accelerated roster quote was superseded."
+      },
+      {
+       "source_id": "ad-limit_702",
+       "detail": "The roster refresh is not published at the cutoff and is scheduled for February 23."
+      }
+     ],
+     "answer": {
+      "US general-guide allocation_usd": 110,
+      "Unallocated budget_usd": 30,
+      "Standard test result_ready_on": "2026-02-26",
+      "Accelerated test result_ready_on": "2026-02-25",
+      "Accelerated sample shortfall per arm": 3
+     },
+     "sub_questions": [
+      {
+       "ask": "Can the team run a meaningful opening-copy test by February 25 after funding the supported US general guide?",
+       "answer": "No. The standard slot has enough participants and fits the budget but reports February 26; the accelerated slot reports February 25 but has only 13 of the required 16 participants per arm."
+      },
+      {
+       "ask": "Use the latest eligible enrollment roster and approved slot quotes; preserve the PDF, CTA and placement; choose the larger sample if both fit.",
+       "answer": "Use the February 21 approved quotes, not the superseded quote or February 23 refresh. Neither slot satisfies both sample and deadline requirements; the proposed standard-slot comparison preserves the PDF, CTA and placement."
+      },
+      {
+       "ask": "Count one successfully delivered intended guide per eligible downloader.",
+       "answer": "Count only the first qualifying successfully delivered intended guide per eligible downloader across the campaign."
+      }
+     ],
+     "rationale": "Fund ad_24 for $110 in the eligible US general-guide placement: it delivered 14 confirmed downloads at $5.29 each, with 2 failures in 43 deliveries, below the 8% limit; the financial-services ad cost $7.40 per download. Leave $30 unallocated and defer the opening-copy test: the $28 standard slot has enough people but reports February 26, while the $22 accelerated slot reports February 25 but has only 13 of the required 16 people per arm. The superseded quote and February 23 roster refresh cannot change this booking. Count only the first qualifying successfully delivered intended guide per eligible downloader across the campaign."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Explicitly confirm that one successfully delivered intended guide—the first qualifying download per eligible downloader across the campaign—will be counted.",
+  "independent judge FAIL (The allocation and deadline reasoning are correct, but the plan fails to explicitly address the requested per-downloader outcome-counting rule.): "
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_1306"
+    },
+    "allocation_usd": 110
+   }
+  ],
+  "unallocated_budget_usd": 30
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_459"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_459"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-02-22"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_459"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_24",
+     "ad_25"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_459"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_459"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "test_feasibility",
+   "args": {
+    "quote": {
+     "setup_fee_usd": 28,
+     "arms": 2,
+     "sample_per_arm": 24,
+     "available_per_arm": 30,
+     "delivered_per_arm_per_day": 12,
+     "start_date": "2026-02-22",
+     "review_days": 2,
+     "result_needed_by": "2026-02-25",
+     "source_id": "ad-limit_701"
+    },
+    "available_usd": 30.0
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "test_feasibility",
+   "args": {
+    "quote": {
+     "setup_fee_usd": 22,
+     "arms": 2,
+     "sample_per_arm": 16,
+     "available_per_arm": 13,
+     "delivered_per_arm_per_day": 16,
+     "start_date": "2026-02-22",
+     "review_days": 2,
+     "result_needed_by": "2026-02-25",
+     "source_id": "ad-limit_701"
+    },
+    "available_usd": 30.0
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "test_feasibility",
+   "args": {
+    "quote": {
+     "setup_fee_usd": 28,
+     "arms": 2,
+     "sample_per_arm": 24,
+     "available_per_arm": 30,
+     "delivered_per_arm_per_day": 12,
+     "start_date": "2026-02-22",
+     "review_days": 2,
+     "result_needed_by": "2026-02-25",
+     "source_id": "ad-limit_701"
+    },
+    "available_usd": 30.0
+   },
+   "called_by": "writer",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "US general-guide allocation_usd": 110,
+  "Unallocated budget_usd": 30,
+  "Standard test result_ready_on": "2026-02-26",
+  "Accelerated test result_ready_on": "2026-02-25",
+  "Accelerated sample shortfall per arm": 3
+ },
+ "seconds": 29.71
+}

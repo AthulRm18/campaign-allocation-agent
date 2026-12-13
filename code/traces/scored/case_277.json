@@ -1,0 +1,273 @@
+{
+ "case_id": "case_277",
+ "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for first verified assigned workflows after install? Use delivery_2139 as the reference extract for this review. Count the first assigned workflow after an attributed new install if its output matches the expected result.",
+ "as_of": "2026-11-15",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_139",
+    "scope_id": "scope_1207",
+    "allocation_usd": 130.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 130.0,
+  "rejected": [
+   {
+    "ad_id": "ad_139",
+    "scope_id": "scope_1206",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_140",
+    "scope_id": "scope_1208",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1206": 0.0,
+   "scope_1207": 0.0,
+   "scope_1208": 0.0
+  },
+  "fill_log": [
+   "fund ad_139@scope_1207 $130 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:54:18Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_277",
+    "input_tokens": 6782,
+    "cached_tokens": 3864,
+    "output_tokens": 884,
+    "reasoning_tokens": 244,
+    "finish_reason": "stop",
+    "latency_s": 5.38,
+    "cost_usd": 0.000772
+   },
+   "response": {
+    "analysis": "The client asks whether delivery_2139 is a valid benchmark and how to allocate $130 for verified assigned workflows. Its extract reports clicks, not the requested success event, and its exact scope is ineligible. In the eligible Northeast scope, ad_139 has confirmed qualifying outcomes and passes the settled verification-failure limit; ad_140 is less efficient.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_2139",
+       "detail": "The Northeast iOS delivery spent $408.84 and reported 1,764 outbound clicks; the referenced extract has no confirmed qualifying workflow outcomes or secondary result, and its scope is marked ineligible."
+      },
+      {
+       "source_id": "outcome-report_4492",
+       "detail": "The extract's only visible outcome report is for outbound clicks, explicitly a funnel event rather than a qualifying workflow."
+      },
+      {
+       "source_id": "outcome-report_4486",
+       "detail": "In eligible Northeast delivery, ad_139 recorded 96 confirmed first verified assigned workflows."
+      },
+      {
+       "source_id": "secondary-report_2182",
+       "detail": "Ad_139's settled verification-failure rate was 10.53% (24 of 228 attributed installs), meeting the <=12% limit."
+      },
+      {
+       "source_id": "outcome-report_4488",
+       "detail": "In eligible Northeast delivery, ad_140 recorded 72 confirmed qualifying workflows at $6.01 per outcome."
+      },
+      {
+       "source_id": "secondary-report_2183",
+       "detail": "Ad_140's settled verification-failure rate was 9.38% (36 of 384 attributed installs), meeting the <=12% limit."
+      }
+     ],
+     "answer": {
+      "recommended_ad": "ad_139",
+      "recommended_market": "Northeast",
+      "allocation_usd": 130,
+      "unallocated_budget_usd": 0,
+      "ad_139_cost_per_qualifying_outcome_usd": 4.51,
+      "ad_139_qualifying_outcomes": 96,
+      "ad_139_verification_failure_rate_pct": 10.53,
+      "ad_140_cost_per_qualifying_outcome_usd": 6.01,
+      "ad_140_qualifying_outcomes": 72
+     },
+     "rationale": "Use ad_139 in Northeast and spend the $130 there. It delivered 96 verified assigned workflows at $4.51 each, and its 10.53% verification-failure rate passes the 12% limit; ad_140 also passes but costs $6.01 per workflow. Delivery_2139 is not a usable benchmark: it is from an ineligible iOS scope and reports clicks, not verified workflows."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_1207"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_277"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_277"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-11-15"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_277"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_139",
+     "ad_140"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_277"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2139"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_277"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "recommended_ad": "ad_139",
+  "recommended_market": "Northeast",
+  "allocation_usd": 130,
+  "unallocated_budget_usd": 0,
+  "ad_139_cost_per_qualifying_outcome_usd": 4.51,
+  "ad_139_qualifying_outcomes": 96,
+  "ad_139_verification_failure_rate_pct": 10.53,
+  "ad_140_cost_per_qualifying_outcome_usd": 6.01,
+  "ad_140_qualifying_outcomes": 72
+ },
+ "seconds": 5.39
+}

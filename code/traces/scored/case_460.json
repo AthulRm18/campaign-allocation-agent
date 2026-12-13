@@ -1,0 +1,267 @@
+{
+ "case_id": "case_460",
+ "question": "Where would the next spend be backed by the most efficient qualified delivery for net contribution from retained Coastal Collection orders? Explain which breakdown matters. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+ "as_of": "2026-06-20",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_123",
+    "scope_id": "scope_935",
+    "allocation_usd": 155.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 155.0,
+  "rejected": [
+   {
+    "ad_id": "ad_123",
+    "scope_id": "scope_936",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_124",
+    "scope_id": "scope_936",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_123",
+    "scope_id": "scope_937",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_124",
+    "scope_id": "scope_937",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_935": 0.0,
+   "scope_936": 0.0,
+   "scope_937": 0.0
+  },
+  "fill_log": [
+   "fund ad_123@scope_935 $155 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:59:20Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_460",
+    "input_tokens": 6290,
+    "cached_tokens": 3864,
+    "output_tokens": 860,
+    "reasoning_tokens": 283,
+    "finish_reason": "stop",
+    "latency_s": 5.46,
+    "cost_usd": 0.000711
+   },
+   "response": {
+    "analysis": "Fund the eligible, room-bearing ad-by-scope breakdown with the strongest settled net contribution from retained qualifying orders. The New York desktop scope has a zero cap and Massachusetts is ineligible; only New York mobile iOS can receive spend. Compare confirmed retained paid-and-fulfilled Coastal Collection orders, not order-placed funnel counts.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_3668",
+       "detail": "In eligible New York mobile iOS, ad_123 produced 286 confirmed retained eligible orders on $1,253.98 spend; net value was $10,758.02."
+      },
+      {
+       "source_id": "secondary-report_1814",
+       "detail": "Ad_123's settled return rate in that scope was 63/1,092 = 5.77%, within the 8% ceiling."
+      },
+      {
+       "source_id": "outcome-report_3670",
+       "detail": "In the same scope, ad_124 produced 182 confirmed retained eligible orders on $1,253.98 spend; net value was $6,390.02."
+      },
+      {
+       "source_id": "secondary-report_1815",
+       "detail": "Ad_124's settled return rate in that scope was 36/816 = 4.41%, within the 8% ceiling."
+      },
+      {
+       "source_id": "scope_935",
+       "detail": "New York mobile iOS is eligible and has a $155 scope cap."
+      },
+      {
+       "source_id": "scope_936",
+       "detail": "New York desktop is eligible but has a $0 scope cap."
+      },
+      {
+       "source_id": "scope_937",
+       "detail": "Massachusetts Android is ineligible."
+      }
+     ],
+     "answer": {
+      "next_spend_usd": 155,
+      "funded_ad": "ad_123",
+      "funded_market_and_placement": "New York, Facebook Feed, mobile iOS"
+     },
+     "rationale": "Put the $155 next spend behind ad_123 in New York mobile iOS. It delivered 286 retained qualifying orders and $10,758.02 net value on the same historical spend as ad_124, which delivered 182 orders and $6,390.02; both settled return rates pass the 8% ceiling. The relevant breakdown is ad × exact eligible scope, counting paid, fulfilled Coastal Collection orders after returns—not order-placed funnel counts or a market-wide total; desktop has no room and Massachusetts is ineligible."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_935"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_460"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_460"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-06-20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_460"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_123",
+     "ad_124"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_460"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_460"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "next_spend_usd": 155,
+  "funded_ad": "ad_123",
+  "funded_market_and_placement": "New York, Facebook Feed, mobile iOS"
+ },
+ "seconds": 5.48
+}

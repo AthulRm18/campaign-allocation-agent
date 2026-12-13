@@ -1,0 +1,276 @@
+{
+ "case_id": "case_539",
+ "question": "The account team credits a single creative edit for the improvement in verified eligible kit requests. What can we claim and where could we repeat it? Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+ "as_of": "2026-01-30",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_143",
+    "scope_id": "scope_127",
+    "allocation_usd": 120.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 120.0,
+  "rejected": [
+   {
+    "ad_id": "ad_05",
+    "scope_id": "scope_128",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_127": 0.0,
+   "scope_128": 0.0
+  },
+  "fill_log": [
+   "fund ad_143@scope_127 $120 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:01:07Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_539",
+    "input_tokens": 6136,
+    "cached_tokens": 3864,
+    "output_tokens": 1020,
+    "reasoning_tokens": 220,
+    "finish_reason": "stop",
+    "latency_s": 6.15,
+    "cost_usd": 0.000776
+   },
+   "response": {
+    "analysis": "The randomized NYC test changed only the opening copy line while holding audience, placement, dates, asset, offer, body copy, CTA, and spend fixed, so the improvement can be credited to that line in this test. Repeat only in an eligible scope: Chicago is explicitly ineligible, despite passing results there. The confirmed outcomes are fulfillment-verified eligible kit requests, not request starts.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_143",
+       "element": "opening line of the copy",
+       "proposed_change": "Open with “Check your dresser model before requesting the free anchoring kit.” Keep the existing body copy and CTA unchanged.",
+       "reference": "“Check your dresser model before requesting the free anchoring kit.”",
+       "reason": "In the randomized NYC test, this opening had 182 confirmed eligible requests at $3.67 each versus 84 at $7.95 for the control; both arms passed the 12% rejection-rate limit.",
+       "source_id": "ad_143"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_539",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Opening line of the existing ad copy"
+       ],
+       "held_fixed": [
+        "Audience eligibility",
+        "Instagram feed placement",
+        "Delivery date",
+        "Media asset",
+        "Offer",
+        "Original body copy",
+        "CTA label",
+        "Total spend per arm"
+       ],
+       "finding": "The treatment (arm_02) had 182 confirmed eligible kit requests at $3.67 per request and an 11.02% rejection rate (78/708), passing the <=12% limit. The control (arm_01) had 84 confirmed requests at $7.95 each and a 10.71% rejection rate (63/588), also passing. Both secondary reports were settled by the cutoff. Because the opening line was the sole change, the tested improvement can be credited to that line in this NYC test; kit-request starts are funnel counts, not qualifying outcomes."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_539",
+       "detail": "The randomized NYC arms changed the opening line and held audience eligibility, placement, date, media asset, offer, body copy, CTA, and total spend fixed."
+      },
+      {
+       "source_id": "outcome-report_1102",
+       "detail": "The control recorded 84 confirmed qualifying kit requests."
+      },
+      {
+       "source_id": "outcome-report_1104",
+       "detail": "The treatment recorded 182 confirmed qualifying kit requests."
+      },
+      {
+       "source_id": "secondary-report_612",
+       "detail": "The control rejection rate was 10.71% (63/588), below the 12% ceiling."
+      },
+      {
+       "source_id": "secondary-report_613",
+       "detail": "The treatment rejection rate was 11.02% (78/708), below the 12% ceiling."
+      },
+      {
+       "source_id": "scope_127",
+       "detail": "New York City is eligible and has a $120 scope cap."
+      },
+      {
+       "source_id": "scope_128",
+       "detail": "Chicago is marked ineligible, so its observed performance does not make it a repeatable scope for this booking."
+      }
+     ],
+     "answer": {},
+     "rationale": "Use ad_143 in New York City, up to the $120 scope cap. The tested opening line delivered 182 confirmed eligible requests at $3.67 each versus the control’s 84 at $7.95; both rejection rates passed the 12% limit. The randomized test isolated the opening line, so that is the change supported by the evidence. Do not repeat in Chicago: that scope is ineligible."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_143",
+    "scope": {
+     "scope_id": "scope_127"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_539"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_539"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-01-30"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_539"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_01",
+     "ad_05",
+     "ad_143"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_539"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_539"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 6.16
+}

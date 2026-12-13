@@ -1,0 +1,428 @@
+{
+ "case_id": "case_638",
+ "question": "The Panchvati, Nashik Amul parlour needs a rollout decision. Both arms use the same storefront image. Check the address visible in the asset and the account’s production rule before authorizing spend. A rollout ad can use confirmed Panchvati copy with a creative that shows the correct location or displays no other store address. The creative team can ship a signed placement crop before the deadline: display only the top 76% of the image, and keep the copy and CTA unchanged. No other asset changes are approved. What can go live, and what did the historical test isolate? Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+ "as_of": "2026-05-22",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_188",
+    "scope_id": "scope_1453",
+    "allocation_usd": 150.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 150.0,
+  "rejected": [
+   {
+    "ad_id": "ad_72",
+    "scope_id": "scope_1454",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1453": 0.0,
+   "scope_1454": 0.0
+  },
+  "fill_log": [
+   "fund ad_188@scope_1453 $150 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:03:22Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_638",
+    "input_tokens": 6494,
+    "cached_tokens": 3864,
+    "output_tokens": 222,
+    "reasoning_tokens": 59,
+    "finish_reason": "stop",
+    "latency_s": 2.81,
+    "cost_usd": 0.000413
+   },
+   "response": {
+    "analysis": "The request asks whether the Nashik rollout can use the signed top-76% crop, and what the historical A/B test isolated. The shared image shows a Sambhajinagar address, not Panchvati; the authorized crop can qualify only if it removes that address. Both historical arms used the same image and changed copy language, so compare whole copy-language treatments, not a broader creative change.",
+    "tool_calls": [
+     {
+      "name": "inspect_media",
+      "args": {
+       "ad_id": "ad_188",
+       "question": "Check the storefront image's address position and whether displaying only the top 76% hides all address text. Report exact visible image detail."
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:03:28Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_638",
+    "input_tokens": 6979,
+    "cached_tokens": 6491,
+    "output_tokens": 944,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 6.12,
+    "cost_usd": 0.000586
+   },
+   "response": {
+    "analysis": "The authorized crop is the only approved asset change; the address is in the bottom dark-blue section, so showing only the top 76% removes the incorrect Sambhajinagar address while preserving the storefront. The Nashik copy is confirmed Panchvati copy and both historical arms meet the invalid-code limit. The test changed copy language only; the image, audience, placement, offer, destination, CTA, dates, and spend were held fixed.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_188",
+       "element": "image crop",
+       "proposed_change": "Use the signed placement crop showing only the top 76% of the existing image; keep the Marathi Panchvati copy and Learn more CTA unchanged.",
+       "reference": "Bottom dark-blue section displays the address “PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR, SAMBHAJINAGAR, MAHARASHTRA-431136.”",
+       "reason": "That address is for Sambhajinagar, not Panchvati. The top-76% crop removes the bottom address, meeting the stated condition for a rollout creative.",
+       "source_id": "ad_188"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_638",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Primary ad copy language: English in the control versus Marathi in the treatment."
+       ],
+       "held_fixed": [
+        "Nashik audience eligibility and Facebook feed placement",
+        "Delivery date",
+        "Storefront image",
+        "Offer and destination",
+        "Learn more CTA",
+        "Total spend per arm: $115.62"
+       ],
+       "finding": "The English control recorded 16 verified eligible paid purchases at $7.23 each and 10/109 invalid codes (9.17%), passing the <=10% limit. The Marathi treatment recorded 27 purchases at $4.28 each and 9/107 invalid codes (8.41%), also passing. No result is pending. Because the copy language changed while other listed factors were held fixed, the test isolates the language change; it does not test the storefront image or crop."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "MEDIA_1",
+       "detail": "The shared storefront image places the Sambhajinagar address in the bottom dark-blue section; the authorized top-76% crop excludes that address."
+      },
+      {
+       "source_id": "ad_188",
+       "detail": "The Marathi campaign copy explicitly names Panchvati, Nashik; its CTA is Learn more."
+      },
+      {
+       "source_id": "scope_1453",
+       "detail": "Nashik Facebook feed, Android, Marathi-language audience is eligible, with a $150 scope cap."
+      },
+      {
+       "source_id": "secondary-report_2480",
+       "detail": "Marathi treatment invalid-code rate is 9/107, or 8.41%, within the <=10% limit."
+      },
+      {
+       "source_id": "outcome-report_5174",
+       "detail": "One of the reports supporting the Marathi treatment's 27 confirmed qualifying purchases."
+      },
+      {
+       "source_id": "ab-test_638",
+       "detail": "The historical two-arm test changed primary ad copy language and held the image, audience eligibility, placement, dates, offer, destination, CTA, and total arm spend fixed."
+      }
+     ],
+     "answer": {
+      "Nashik rollout allocation USD": 150,
+      "Marathi treatment cost per verified eligible in-store purchase USD": 4.28,
+      "Marathi treatment invalid campaign code rate percent": 8.41,
+      "English control cost per verified eligible in-store purchase USD": 7.23,
+      "English control invalid campaign code rate percent": 9.17
+     },
+     "rationale": "Use ad_188 for Nashik with the signed top-76% crop, retaining the Marathi Panchvati copy and Learn more CTA; the crop removes the image’s Sambhajinagar address. Allocate $150, the eligible Nashik scope’s full cap: the Marathi arm delivered 27 verified purchases at $4.28 each and an 8.41% invalid-code rate, below the 10% ceiling. The historical test changed copy language only; both arms passed, and the Marathi arm was cheaper than the English control at $7.23 per purchase."
+    }
+   }
+  },
+  {
+   "turn": 2,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:03:34Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_638",
+    "input_tokens": 7995,
+    "cached_tokens": 6976,
+    "output_tokens": 894,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 5.5,
+    "cost_usd": 0.000619
+   },
+   "response": {
+    "analysis": "Correct the creative recommendation’s reference: cite the exact address as recorded in the image notes, or describe its location in the image without truncating or altering it. Preserve the supported $150 Nashik allocation and historical test findings.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_188",
+       "element": "image crop",
+       "proposed_change": "Use the signed placement crop showing only the top 76% of the existing image; keep the Marathi Panchvati copy and Learn more CTA unchanged.",
+       "reference": "The address appears in the bottom dark-blue section of the image, below the storefront: “PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARAHTRA-431136”.",
+       "reason": "The image shows a Sambhajinagar address rather than the Panchvati location named in the ad copy. The authorized top-76% crop removes the bottom address while preserving the storefront.",
+       "source_id": "ad_188"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_638",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Primary ad copy language: English in the control versus Marathi in the treatment."
+       ],
+       "held_fixed": [
+        "Nashik audience eligibility and Facebook feed placement",
+        "Delivery date",
+        "Storefront image",
+        "Offer and destination",
+        "Learn more CTA",
+        "Total spend per arm: $115.62"
+       ],
+       "finding": "The English control recorded 16 verified eligible paid purchases at $7.23 each and 10/109 invalid codes (9.17%), passing the <=10% limit. The Marathi treatment recorded 27 purchases at $4.28 each and 9/107 invalid codes (8.41%), also passing. No result is pending. The test isolates primary ad copy language; it does not test the storefront image or crop."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "MEDIA_1",
+       "detail": "The image notes place the Sambhajinagar address in the bottom dark-blue section; the authorized top-76% crop excludes that section."
+      },
+      {
+       "source_id": "ad_188",
+       "detail": "The Marathi campaign copy names Panchvati, Nashik, and the CTA is Learn more."
+      },
+      {
+       "source_id": "scope_1453",
+       "detail": "The Nashik Facebook feed, Android, Marathi-language audience is eligible, with a $150 scope cap."
+      },
+      {
+       "source_id": "secondary-report_2480",
+       "detail": "The Marathi treatment has 9 invalid codes among 107, or 8.41%, within the <=10% limit."
+      },
+      {
+       "source_id": "outcome-report_5174",
+       "detail": "This report supports the Marathi treatment's confirmed qualifying purchase count."
+      },
+      {
+       "source_id": "ab-test_638",
+       "detail": "The test changed primary ad copy language and held audience eligibility, placement, dates, image, offer, destination, CTA, and total arm spend fixed."
+      }
+     ],
+     "answer": {
+      "Nashik rollout allocation USD": 150,
+      "Marathi treatment cost per verified eligible in-store purchase USD": 4.28,
+      "Marathi treatment invalid campaign code rate percent": 8.41,
+      "English control cost per verified eligible in-store purchase USD": 7.23,
+      "English control invalid campaign code rate percent": 9.17
+     },
+     "rationale": "Use ad_188 for Nashik with the signed top-76% crop, retaining the Marathi Panchvati copy and Learn more CTA; the crop removes the image’s Sambhajinagar address. Allocate $150, the eligible Nashik scope’s full cap: the Marathi arm delivered 27 verified purchases at $4.28 each and an 8.41% invalid-code rate, below the 10% ceiling. The historical test changed copy language only; both arms passed, and the Marathi arm was cheaper than the English control at $7.23 per purchase."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "repair_request": [
+  "reference quotes \"PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALU\" but that line is not in ad_188's copy or on-media text; quote it verbatim or describe the image detail"
+ ],
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_188",
+    "scope": {
+     "scope_id": "scope_1453"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_638"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_638"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-05-22"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_638"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_188",
+     "ad_71",
+     "ad_72"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_638"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_638"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "inspect_media",
+   "args": {
+    "ad_id": "ad_188",
+    "question": "Check the storefront image's address position and whether displaying only the top 76% hides all address text. Report exact visible image detail."
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Nashik rollout allocation USD": 150,
+  "Marathi treatment cost per verified eligible in-store purchase USD": 4.28,
+  "Marathi treatment invalid campaign code rate percent": 8.41,
+  "English control cost per verified eligible in-store purchase USD": 7.23,
+  "English control invalid campaign code rate percent": 9.17
+ },
+ "seconds": 14.46
+}

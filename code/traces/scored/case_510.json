@@ -1,0 +1,256 @@
+{
+ "case_id": "case_510",
+ "question": "Which creative earns the next $120 when the client is optimizing for verified first sandbox campaigns published and caps the first sandbox publish failure rate at 10%? Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+ "as_of": "2026-08-29",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_132",
+    "scope_id": "scope_590",
+    "allocation_usd": 120.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 120.0,
+  "rejected": [
+   {
+    "ad_id": "ad_131",
+    "scope_id": "scope_590",
+    "reason": "secondary 11.00% fails <= 10% limit"
+   },
+   {
+    "ad_id": "ad_131",
+    "scope_id": "scope_591",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_590": 0.0,
+   "scope_591": 0.0
+  },
+  "fill_log": [
+   "fund ad_132@scope_590 $120 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:00:20Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_510",
+    "input_tokens": 5475,
+    "cached_tokens": 3864,
+    "output_tokens": 655,
+    "reasoning_tokens": 135,
+    "finish_reason": "stop",
+    "latency_s": 4.42,
+    "cost_usd": 0.000527
+   },
+   "response": {
+    "analysis": "Fund the next $120 among eligible campaign ads, using verified first sandbox publishes as outcomes and enforcing the confirmed failure-rate ceiling. ad_131 is more efficient but fails the 10% limit in Texas; New York is ineligible. Draft allocation already follows these rules.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2538",
+       "detail": "ad_132 in Texas had 45 confirmed qualifying first sandbox publishes from $272.10 spend, or $6.05 per outcome."
+      },
+      {
+       "source_id": "secondary-report_1282",
+       "detail": "ad_132 in Texas had a confirmed 8% first sandbox publish failure rate (20/250), passing the <=10% limit."
+      },
+      {
+       "source_id": "secondary-report_1281",
+       "detail": "ad_131 in Texas had a confirmed 11% failure rate (11/100), above the <=10% limit."
+      },
+      {
+       "source_id": "scope_590",
+       "detail": "Texas is eligible and has a $120 scope cap."
+      },
+      {
+       "source_id": "scope_591",
+       "detail": "New York is ineligible."
+      },
+      {
+       "source_id": "ad_132",
+       "detail": "The funded creative copy begins, “3M+ views and no conversions? Smells a lot like bullspend.”"
+      }
+     ],
+     "answer": {
+      "funded_ad": "ad_132",
+      "allocation_usd": 120,
+      "cost_per_qualifying_outcome_usd": 6.05,
+      "confirmed_qualifying_outcomes": 45,
+      "first_sandbox_publish_failure_rate_pct": 8
+     },
+     "rationale": "Use ad_132 in Texas for the next $120; its image ad says, “3M+ views and no conversions? Smells a lot like bullspend.” It produced 45 verified first sandbox publishes at $6.05 each, and its confirmed failure rate was 8%, within the 10% cap. ad_131 was cheaper at $4.54 per publish but its 11% failure rate fails the cap; New York is not eligible."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_590"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_510"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_510"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-08-29"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_510"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_131",
+     "ad_132"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_510"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_510"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "funded_ad": "ad_132",
+  "allocation_usd": 120,
+  "cost_per_qualifying_outcome_usd": 6.05,
+  "confirmed_qualifying_outcomes": 45,
+  "first_sandbox_publish_failure_rate_pct": 8
+ },
+ "seconds": 4.42
+}

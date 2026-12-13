@@ -1,0 +1,385 @@
+{
+ "case_id": "case_433",
+ "question": "Postman needs its US general-guide rollout and an A/B design for a first line aimed at platform engineering leads. Keep the general PDF and current CTA. Use the signed test inventory, choose the largest feasible slot with a settled result by February 25, or explain what inventory or timing change would make a trial possible. Credit the first confirmed delivery of the advertised guide per eligible person.",
+ "as_of": "2026-02-22",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_24",
+    "scope_id": "scope_253",
+    "allocation_usd": 110.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 30.0,
+  "budget_usd": 140.0,
+  "rejected": [
+   {
+    "ad_id": "ad_25",
+    "scope_id": "scope_254",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_27",
+    "scope_id": "scope_255",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_24",
+    "scope_id": "scope_256",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_253": 0.0,
+   "scope_254": 0.0,
+   "scope_255": 0.0,
+   "scope_256": 0.0
+  },
+  "fill_log": [
+   "fund ad_24@scope_253 $110 (bound by scope_cap)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:58:16Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_433",
+    "input_tokens": 6611,
+    "cached_tokens": 3864,
+    "output_tokens": 523,
+    "reasoning_tokens": 291,
+    "finish_reason": "stop",
+    "latency_s": 4.33,
+    "cost_usd": 0.000575
+   },
+   "response": {
+    "analysis": "Fund the eligible US Facebook desktop audience with ad_24: it is the only eligible, settled option and passes the failed-delivery ceiling. The $110 scope cap leaves $30. Compare first-line variants while holding the general PDF and CTA fixed. The in-force accelerated slot is the largest slot that can settle by February 25; its signed quote gives a $22 setup fee but no media price, so test affordability needs deterministic feasibility checking. The standard slot settles too late.",
+    "tool_calls": [
+     {
+      "name": "test_feasibility",
+      "args": {
+       "quote": {
+        "setup_fee_usd": 22,
+        "arms": 2,
+        "sample_per_arm": 16,
+        "available_per_arm": 17,
+        "delivered_per_arm_per_day": 16,
+        "start_date": "2026-02-22",
+        "review_days": 2,
+        "result_needed_by": "2026-02-25",
+        "source_id": "ad-limit_698"
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:58:23Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_433",
+    "input_tokens": 7036,
+    "cached_tokens": 6608,
+    "output_tokens": 1326,
+    "reasoning_tokens": 352,
+    "finish_reason": "stop",
+    "latency_s": 7.63,
+    "cost_usd": 0.000772
+   },
+   "response": {
+    "analysis": "Allocate $110 to the only eligible, settled pair; its $5.29 cost per confirmed download and 5.56% failed-delivery rate meet the request. Propose the largest slot that meets the deadline: accelerated, with 16 users per arm. The settled quote makes it fit the $30 balance and delivers a result on February 25; the standard slot is not needed for this decision.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_24",
+       "element": "first line",
+       "proposed_change": "Test the first line “Platform engineering leads: ready to bring API sprawl under control?” Keep the rest of the copy, general PDF and current CTA unchanged.",
+       "reference": "Teams building the same API twice?",
+       "reason": "The current ad delivered 17 confirmed downloads at $5.29 each, with a 5.56% failed-delivery rate against the 8% ceiling. The test isolates whether a new first line improves cost per confirmed download while preserving the passing delivery rate.",
+       "source_id": "ad_24"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "current first line: “Teams building the same API twice?”",
+        "new first line: “Platform engineering leads: ready to bring API sprawl under control?”"
+       ],
+       "varied": [
+        "first line only"
+       ],
+       "held_fixed": [
+        "United States platform engineering leads on Facebook desktop, web, en-US, age 18+",
+        "general PDF",
+        "all remaining copy",
+        "Download CTA",
+        "offer",
+        "placement",
+        "$16 of media per arm, as the in-force slot specifies 16 assigned users per arm"
+       ],
+       "decision_rule": "Switch to the new first line only if its settled cost per unique confirmed intended-guide download is lower than the current first line’s and its failed-guide-delivery rate is at or below 8% after both arms settle.",
+       "test_quote": {
+        "setup_fee_usd": 22,
+        "arms": 2,
+        "sample_per_arm": 16,
+        "available_per_arm": 17,
+        "delivered_per_arm_per_day": 16,
+        "start_date": "2026-02-22",
+        "review_days": 2,
+        "result_needed_by": "2026-02-25",
+        "source_id": "ad-limit_698"
+       }
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_1486",
+       "detail": "ad_24 in the United States Facebook desktop scope has 17 confirmed qualifying downloads on $90 spend, or $5.29 per download."
+      },
+      {
+       "source_id": "secondary-report_813",
+       "detail": "ad_24 has 1 failed delivery among 18 attempts, a confirmed 5.56% rate that passes the 8% ceiling."
+      },
+      {
+       "source_id": "ad-limit_698",
+       "detail": "The in-force accelerated test quote starts February 22, needs 16 assigned users per arm, has 17 available per arm, delivers 16 per arm per day, charges a $22 total setup fee, and allows two review days."
+      },
+      {
+       "source_id": "ad_24",
+       "detail": "The current first line is “Teams building the same API twice?”; the ad promotes Postman’s platform engineering guide and uses the Download CTA."
+      }
+     ],
+     "answer": {
+      "rollout_allocation_usd": 110,
+      "rollout_cost_per_confirmed_download_usd": 5.29,
+      "rollout_confirmed_downloads": 17,
+      "rollout_failed_guide_delivery_rate_pct": 5.56,
+      "rollout_unallocated_budget_usd": 30,
+      "accelerated_test_estimated_cost_usd": 22,
+      "budget_left_after_test_usd": 8,
+      "accelerated_test_sample_per_arm": 16,
+      "accelerated_test_result_ready_on": "2026-02-25"
+     },
+     "rationale": "Use ad_24 for US platform engineering leads on Facebook desktop: it produced 17 confirmed downloads at $5.29 each, and its 5.56% failed-delivery rate passes the 8% limit. The $110 scope cap leaves $30; the accelerated first-line test costs $22, fits its 16-per-arm sample, and settles February 25, leaving $8. Test a new first line against the current one while keeping the general PDF, CTA and other campaign elements fixed."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_253"
+    },
+    "allocation_usd": 110
+   }
+  ],
+  "unallocated_budget_usd": 30
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_433"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_433"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-02-22"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_433"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_24",
+     "ad_25",
+     "ad_27"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_433"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_433"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "test_feasibility",
+   "args": {
+    "quote": {
+     "setup_fee_usd": 22,
+     "arms": 2,
+     "sample_per_arm": 16,
+     "available_per_arm": 17,
+     "delivered_per_arm_per_day": 16,
+     "start_date": "2026-02-22",
+     "review_days": 2,
+     "result_needed_by": "2026-02-25",
+     "source_id": "ad-limit_698"
+    },
+    "available_usd": 30.0
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "test_feasibility",
+   "args": {
+    "quote": {
+     "setup_fee_usd": 22,
+     "arms": 2,
+     "sample_per_arm": 16,
+     "available_per_arm": 17,
+     "delivered_per_arm_per_day": 16,
+     "start_date": "2026-02-22",
+     "review_days": 2,
+     "result_needed_by": "2026-02-25",
+     "source_id": "ad-limit_698"
+    },
+    "available_usd": 30.0
+   },
+   "called_by": "writer",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "rollout_allocation_usd": 110,
+  "rollout_cost_per_confirmed_download_usd": 5.29,
+  "rollout_confirmed_downloads": 17,
+  "rollout_failed_guide_delivery_rate_pct": 5.56,
+  "rollout_unallocated_budget_usd": 30,
+  "accelerated_test_estimated_cost_usd": 22,
+  "budget_left_after_test_usd": 8,
+  "accelerated_test_sample_per_arm": 16,
+  "accelerated_test_result_ready_on": "2026-02-25"
+ },
+ "seconds": 11.97
+}

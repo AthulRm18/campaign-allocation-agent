@@ -1,0 +1,425 @@
+{
+ "case_id": "case_532",
+ "question": "We can run one more $125 block for Target. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-12-15 are $18 per qualifying unit for ad_09 and $25 for ad_11. These amounts already reflect returns and offer credits. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+ "as_of": "2026-12-16",
+ "draft_plan": {
+  "allocations": [],
+  "unallocated_budget_usd": 125.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_09",
+    "scope_id": "scope_1441",
+    "reason": "primary metric unavailable (no qualifying outcomes)"
+   },
+   {
+    "ad_id": "ad_11",
+    "scope_id": "scope_1441",
+    "reason": "primary metric unavailable (no qualifying outcomes)"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1441": 125.0
+  },
+  "fill_log": []
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:37:01Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_532",
+    "input_tokens": 5494,
+    "cached_tokens": 3949,
+    "output_tokens": 420,
+    "reasoning_tokens": 46,
+    "finish_reason": "stop",
+    "latency_s": 8.25,
+    "cost_usd": 0.003842
+   },
+   "response": {
+    "analysis": "The signed contributions are required to value the two eligible products. Compare their projected net contribution for the single $125 block using confirmed net fulfilled units, not ordered units, and check the settled late-fulfillment limit.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "max_blocks": 1,
+        "unit_values": {
+         "ad_09": 18,
+         "ad_11": 25
+        },
+        "blocks": [
+         {
+          "ad_id": "ad_09",
+          "scope_id": "scope_1441",
+          "price_usd": 125,
+          "unit_value_usd": 18
+         },
+         {
+          "ad_id": "ad_11",
+          "scope_id": "scope_1441",
+          "price_usd": 125,
+          "unit_value_usd": 25
+         }
+        ]
+       }
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "125*240/1261.56*18-125"
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "125*192/1261.56*25-125"
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "125*(192*25-240*18)/1261.56"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:37:11Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_532",
+    "input_tokens": 6278,
+    "cached_tokens": 5491,
+    "output_tokens": 606,
+    "reasoning_tokens": 30,
+    "finish_reason": "stop",
+    "latency_s": 10.21,
+    "cost_usd": 0.004092
+   },
+   "response": {
+    "analysis": "The signed unit contributions make the net-value comparison possible. Both ads pass the service limit; the allocator projects higher net contribution for AirPods Max 2 from the single $125 block.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "max_blocks": 1,
+      "unit_values": {
+       "ad_09": 18,
+       "ad_11": 25
+      },
+      "blocks": [
+       {
+        "ad_id": "ad_09",
+        "scope_id": "scope_1441",
+        "price_usd": 125,
+        "unit_value_usd": 18
+       },
+       {
+        "ad_id": "ad_11",
+        "scope_id": "scope_1441",
+        "price_usd": 125,
+        "unit_value_usd": 25
+       }
+      ]
+     },
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_5134",
+       "detail": "Apple Watch recorded 240 confirmed net fulfilled featured units."
+      },
+      {
+       "source_id": "outcome-report_5136",
+       "detail": "AirPods Max 2 recorded 192 confirmed net fulfilled featured units."
+      },
+      {
+       "source_id": "secondary-report_2460",
+       "detail": "Apple Watch had 33 late fulfillments in 913 ordered units, or 3.61%."
+      },
+      {
+       "source_id": "secondary-report_2461",
+       "detail": "AirPods Max 2 had 24 late fulfillments in 624 ordered units, or 3.85%."
+      }
+     ],
+     "answer": {
+      "AirPods Max 2 allocation USD": 125,
+      "AirPods Max 2 projected net contribution USD": 350,
+      "Apple Watch projected net contribution USD": 289
+     },
+     "sub_questions": [
+      {
+       "ask": "Which product should lead the $125 block?",
+       "answer": "Fund ad_11, AirPods Max 2, in the eligible Twin Cities placement."
+      },
+      {
+       "ask": "Calculate value using the signed contribution per qualifying unit while preserving the service limit.",
+       "answer": "The allocator projects 19 qualifying AirPods units and $350 net contribution, versus 23 Watch units and $289. Both settled late-fulfillment rates pass the 6% limit."
+      }
+     ],
+     "rationale": "Use ad_11 for the $125 Twin Cities block. At the signed $25 per qualifying unit, AirPods Max 2 projects $350 net contribution after spend, versus $289 for Apple Watch at $18 per unit. Both pass the 6% service limit: AirPods recorded 3.85% late fulfillment and Watch 3.61%. Ordered units are not qualifying outcomes; the projections use confirmed net fulfilled units."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "the final plan differs from the deterministic draft (draft funds nothing): confirm every added constraint is required by the request or a record"
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {
+   "ad_09": 18,
+   "ad_11": 25
+  },
+  "budget_override": null,
+  "blocks": [
+   {
+    "ad_id": "ad_09",
+    "scope_id": "scope_1441",
+    "price_usd": 125,
+    "unit_value_usd": 18
+   },
+   {
+    "ad_id": "ad_11",
+    "scope_id": "scope_1441",
+    "price_usd": 125,
+    "unit_value_usd": 25
+   }
+  ],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_1441"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_532"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_532"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_532"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_09",
+     "ad_11"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_532"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_532"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "max_blocks": 1,
+     "unit_values": {
+      "ad_09": 18,
+      "ad_11": 25
+     },
+     "blocks": [
+      {
+       "ad_id": "ad_09",
+       "scope_id": "scope_1441",
+       "price_usd": 125,
+       "unit_value_usd": 18
+      },
+      {
+       "ad_id": "ad_11",
+       "scope_id": "scope_1441",
+       "price_usd": 125,
+       "unit_value_usd": 25
+      }
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "125*240/1261.56*18-125"
+   },
+   "called_by": "agent",
+   "result_summary": 303.041472
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "125*192/1261.56*25-125"
+   },
+   "called_by": "agent",
+   "result_summary": 350.601636
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "125*(192*25-240*18)/1261.56"
+   },
+   "called_by": "agent",
+   "result_summary": 47.560164
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "max_blocks": 1,
+     "unit_values": {
+      "ad_09": 18,
+      "ad_11": 25
+     },
+     "blocks": [
+      {
+       "ad_id": "ad_09",
+       "scope_id": "scope_1441",
+       "price_usd": 125,
+       "unit_value_usd": 18
+      },
+      {
+       "ad_id": "ad_11",
+       "scope_id": "scope_1441",
+       "price_usd": 125,
+       "unit_value_usd": 25
+      }
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "AirPods Max 2 allocation USD": 125,
+  "AirPods Max 2 projected net contribution USD": 350,
+  "Apple Watch projected net contribution USD": 289
+ },
+ "seconds": 18.5
+}

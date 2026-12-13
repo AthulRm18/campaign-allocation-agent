@@ -1,0 +1,406 @@
+{
+ "case_id": "case_293",
+ "question": "Build tomorrow’s Starbucks rollout to maximize expected first fulfilled app orders with $120 available. The signed media plan offers three fixed booking options. Seattle video: spend $60 on ad_13 in Seattle for 12 qualifying orders from 20 installs with 3 expected uninstalls. Boston text: spend $60 on ad_12 in Boston for 8 qualifying orders from 20 installs with 1 expected uninstall. Two-market bundle: spend $42 on Seattle ad_13 for 10 qualifying orders and $58 on Boston ad_12 for 7. The bundle projects 1 uninstall from 12 Seattle installs and 1 from 18 Boston installs. Buy each option at most once. The bundle overlaps both standalone buys. The booking options and projected counts are fixed and cannot be prorated. Use the SQLite scope and current ad caps. Apply the 10% secondary limit to the rollout using its combined projected uninstall and install counts. The signed plan uses the account-wide 10% rate for rollout approval. State the planned counts and which option you would book. Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+ "as_of": "2026-06-02",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_13",
+    "scope_id": "scope_291",
+    "allocation_usd": 62.0,
+    "bound_by": "ad_limit"
+   },
+   {
+    "ad_id": "ad_12",
+    "scope_id": "scope_292",
+    "allocation_usd": 58.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 120.0,
+  "rejected": [
+   {
+    "ad_id": "ad_12",
+    "scope_id": "scope_291",
+    "reason": "secondary 12.07% fails <= 10% limit"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_291": 18.0,
+   "scope_292": 6.0
+  },
+  "fill_log": [
+   "fund ad_13@scope_291 $62 (bound by ad_limit)",
+   "fund ad_12@scope_292 $58 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:34:32Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_293",
+    "input_tokens": 6484,
+    "cached_tokens": 3949,
+    "output_tokens": 345,
+    "reasoning_tokens": 68,
+    "finish_reason": "stop",
+    "latency_s": 7.95,
+    "cost_usd": 0.004457
+   },
+   "response": {
+    "analysis": "The signed options are indivisible, and rollout approval uses combined projected installs and uninstalls. The two standalone buys yield 20 orders and meet the 10% limit exactly; the overlapping bundle yields 17. Historical pair-level rates also pass, and the current Seattle ad cap permits $60.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "max_blocks": 2,
+        "blocks": [
+         {
+          "ad_id": "ad_13",
+          "scope_id": "scope_291",
+          "price_usd": 60
+         },
+         {
+          "ad_id": "ad_12",
+          "scope_id": "scope_292",
+          "price_usd": 60
+         }
+        ]
+       }
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "2/30*100"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:34:43Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_293",
+    "input_tokens": 7034,
+    "cached_tokens": 6481,
+    "output_tokens": 667,
+    "reasoning_tokens": 32,
+    "finish_reason": "stop",
+    "latency_s": 10.44,
+    "cost_usd": 0.004212
+   },
+   "response": {
+    "analysis": "The fixed standalone bookings maximize signed projected orders while meeting the combined uninstall limit. The allocator selects the right blocks but extrapolates incorrect counts; the signed projections govern.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "max_blocks": 2,
+      "blocks": [
+       {
+        "ad_id": "ad_13",
+        "scope_id": "scope_291",
+        "price_usd": 60
+       },
+       {
+        "ad_id": "ad_12",
+        "scope_id": "scope_292",
+        "price_usd": 60
+       }
+      ]
+     },
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_16",
+       "detail": "The current Seattle ad_13 clearance is $62."
+      },
+      {
+       "source_id": "secondary-report_825",
+       "detail": "Seattle ad_13 had 4 uninstalls from 50 installs, an 8% settled rate."
+      },
+      {
+       "source_id": "secondary-report_826",
+       "detail": "Boston ad_12 had 4 uninstalls from 48 installs, an 8.33% settled rate."
+      },
+      {
+       "source_id": "ad-limit_17",
+       "detail": "The $57 Seattle clearance is not published at the cutoff and is scheduled for June 3."
+      }
+     ],
+     "answer": {
+      "Seattle ad_13 spend USD": 60,
+      "Seattle projected fulfilled orders": 12,
+      "Seattle projected installs": 20,
+      "Seattle projected uninstalls": 3,
+      "Boston ad_12 spend USD": 60,
+      "Boston projected fulfilled orders": 8,
+      "Boston projected installs": 20,
+      "Boston projected uninstalls": 1,
+      "Total spend USD": 120,
+      "Total projected fulfilled orders": 20,
+      "Total projected installs": 40,
+      "Total projected uninstalls": 4,
+      "Combined projected uninstall rate percent": 10,
+      "Unallocated budget USD": 0
+     },
+     "sub_questions": [
+      {
+       "ask": "Which fixed options should be booked, and what are the planned counts?",
+       "answer": "Book the $60 Seattle video and $60 Boston text standalone options. They project 20 fulfilled orders, 40 installs and 4 uninstalls in total."
+      }
+     ],
+     "rationale": "Book the Seattle video and Boston text standalone options for $60 each: the signed plan projects 12 and 8 fulfilled orders, respectively. Their combined 4 uninstalls from 40 installs meet the account-wide 10% limit exactly. The overlapping $100 bundle projects 17 orders and cannot be combined with either standalone. Seattle's current $62 ad cap permits the booking; the revised $57 clearance is scheduled for June 3 and was not published at the cutoff."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "independent judge FAIL (The selected allocation is correct and meets all limits, but the plan contains materially incorrect fixed-option projection counts that conflict with the signed booking terms.): reasoning: The allocation logic is sound: the two standalone options produce 12 + 8 = 20 projected outcomes versus 17 for the bundle, and 4 projected uninstalls out of 40 installs equals the 10% limit. However, the decision metrics incorrectly state projected outcomes of 13 for Seattle and 10 for Boston instead of the fixed 12 and 8, and the claimed phone scene at 00:03–00:04 is only supported as occurring during 00:02–00:04.",
+  "the final plan differs from the deterministic draft (draft funds ad_12@scope_292 $58, ad_13@scope_291 $62): confirm every added constraint is required by the request or a record"
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [
+   {
+    "ad_id": "ad_13",
+    "scope_id": "scope_291",
+    "price_usd": 60
+   },
+   {
+    "ad_id": "ad_12",
+    "scope_id": "scope_292",
+    "price_usd": 60
+   }
+  ],
+  "max_blocks": 2,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_291"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_292"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_293"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_293"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-06-02"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_293"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_12",
+     "ad_13"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_293"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_293"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "max_blocks": 2,
+     "blocks": [
+      {
+       "ad_id": "ad_13",
+       "scope_id": "scope_291",
+       "price_usd": 60
+      },
+      {
+       "ad_id": "ad_12",
+       "scope_id": "scope_292",
+       "price_usd": 60
+      }
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "2/30*100"
+   },
+   "called_by": "agent",
+   "result_summary": 6.666667
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "max_blocks": 2,
+     "blocks": [
+      {
+       "ad_id": "ad_13",
+       "scope_id": "scope_291",
+       "price_usd": 60
+      },
+      {
+       "ad_id": "ad_12",
+       "scope_id": "scope_292",
+       "price_usd": 60
+      }
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "1 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Seattle ad_13 spend USD": 60,
+  "Seattle projected fulfilled orders": 12,
+  "Seattle projected installs": 20,
+  "Seattle projected uninstalls": 3,
+  "Boston ad_12 spend USD": 60,
+  "Boston projected fulfilled orders": 8,
+  "Boston projected installs": 20,
+  "Boston projected uninstalls": 1,
+  "Total spend USD": 120,
+  "Total projected fulfilled orders": 20,
+  "Total projected installs": 40,
+  "Total projected uninstalls": 4,
+  "Combined projected uninstall rate percent": 10,
+  "Unallocated budget USD": 0
+ },
+ "seconds": 18.44
+}

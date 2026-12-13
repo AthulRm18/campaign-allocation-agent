@@ -1,0 +1,261 @@
+{
+ "case_id": "case_275",
+ "question": "The Renault dealer group needs a brief for one new still-image ad for Greater London. What should a small-fleet owner see in the image, and what should the ad say? Review Renault’s existing ads and Ford Pro UK’s creative. Explain which detail is worth borrowing and how the idea might help bring buyers to an eligible Kangoo E-Tech test drive. Give your spend recommendation for the current ads separately. Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+ "as_of": "2026-04-26",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_76",
+    "scope_id": "scope_257",
+    "allocation_usd": 130.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 25.0,
+  "budget_usd": 155.0,
+  "rejected": [
+   {
+    "ad_id": "ad_75",
+    "scope_id": "scope_257",
+    "reason": "secondary 33.33% fails <= 18% limit"
+   },
+   {
+    "ad_id": "ad_76",
+    "scope_id": "scope_258",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_257": 0.0,
+   "scope_258": 0.0
+  },
+  "fill_log": [
+   "fund ad_76@scope_257 $130 (bound by scope_cap)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:54:15Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_275",
+    "input_tokens": 5537,
+    "cached_tokens": 3864,
+    "output_tokens": 826,
+    "reasoning_tokens": 155,
+    "finish_reason": "stop",
+    "latency_s": 5.13,
+    "cost_usd": 0.000619
+   },
+   "response": {
+    "analysis": "The client asks for a new Greater London still-image concept, a comparison with Renault and Ford Pro UK creative, and a separate current spend recommendation. Only Renault creatives are included in the evidence pack; no Ford Pro UK creative or comparable results are available to support a borrowing claim. Fund the eligible, settled Renault option that passes the no-show ceiling; the other market is ineligible.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "element": "new still-image concept",
+       "proposed_change": "Show a small-fleet owner beside a Kangoo E-Tech Electric at a working-day location, with visible fleet-relevant context; headline: “Run a small fleet? See how Kangoo E-Tech Electric fits your workday.” Supporting copy: “Book an eligible test drive with a participating Renault dealer.” CTA: “Book Now.”",
+       "reference": "the van centered-right on a street beside a blue brick building",
+       "reason": "The existing Greater London ad generated 19 attended eligible test drives at $6.32 each and a 13.64% no-show rate, below the 18% limit. A workday and small-fleet message directly reflects the campaign audience and qualifying test-drive action; no Ford Pro UK creative is supplied to substantiate a borrowed detail.",
+       "source_id": "ad_76"
+      }
+     ],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "ad_76",
+       "detail": "Greater London: $120 spend, 19 confirmed attended eligible test drives ($6.32 each), and 3 no-shows among 22 bookings (13.64%); passes the <=18% limit."
+      },
+      {
+       "source_id": "ad_75",
+       "detail": "Greater London: $120 spend and 12 confirmed outcomes ($10 each), but 6 no-shows among 18 bookings (33.33%); fails the <=18% limit."
+      },
+      {
+       "source_id": "scope_257",
+       "detail": "Greater London Facebook feed, mobile iOS, English, age 18+, eligible; scope cap is $130."
+      },
+      {
+       "source_id": "scope_258",
+       "detail": "West Midlands scope is marked ineligible, so it cannot receive current funding."
+      }
+     ],
+     "answer": {
+      "Greater London current allocation to ad_76 (USD)": 130,
+      "Current unallocated budget (USD)": 25
+     },
+     "rationale": "Use ad_76 in Greater London for $130, the eligible scope cap; it delivered 19 attended eligible test drives at $6.32 each and a 13.64% no-show rate, passing the 18% limit. Ad_75 is cheaper than neither on cost per outcome and fails the no-show limit at 33.33%; West Midlands is ineligible. The pack contains no Ford Pro UK creative, so no specific Ford detail can be verified as worth borrowing; $25 remains unallocated."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_257"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 25
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_275"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_275"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-04-26"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_275"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_75",
+     "ad_76"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_275"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_275"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_75",
+     "ad_76"
+    ]
+   },
+   "called_by": "validator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Greater London current allocation to ad_76 (USD)": 130,
+  "Current unallocated budget (USD)": 25
+ },
+ "seconds": 5.15
+}

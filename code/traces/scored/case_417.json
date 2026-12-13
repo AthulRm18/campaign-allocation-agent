@@ -1,0 +1,249 @@
+{
+ "case_id": "case_417",
+ "question": "Which creative earns the next $140 when the client is optimizing for unique intended PDF downloads and caps the failed guide delivery rate at 8%? Credit one download per eligible person when delivery of the guide advertised to them is confirmed.",
+ "as_of": "2026-02-22",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_24",
+    "scope_id": "scope_540",
+    "allocation_usd": 140.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 140.0,
+  "rejected": [
+   {
+    "ad_id": "ad_24",
+    "scope_id": "scope_541",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_540": null,
+   "scope_541": 0.0
+  },
+  "fill_log": [
+   "fund ad_24@scope_540 $140 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:57:54Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_417",
+    "input_tokens": 5624,
+    "cached_tokens": 3864,
+    "output_tokens": 553,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 3.8,
+    "cost_usd": 0.000491
+   },
+   "response": {
+    "analysis": "Choose the eligible, settled ad/scope pair with the lowest cost per unique confirmed intended-guide download while meeting the failed-delivery ceiling. Ad_24 and ad_25 both pass in the US, but ad_24 is more efficient. Canada is ineligible; form submissions are not qualifying outcomes. The question asks which existing creative to fund, not for an edit or new creative test.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2368",
+       "detail": "Ad_24 in the United States has 84 confirmed qualifying downloads on $335.84 spend, a $4.00 cost per download."
+      },
+      {
+       "source_id": "secondary-report_1205",
+       "detail": "Ad_24's failed guide delivery rate is 8.0% (20/250), meeting the <=8% limit."
+      },
+      {
+       "source_id": "outcome-report_2370",
+       "detail": "Ad_25 in the United States has 64 confirmed qualifying downloads on $335.84 spend, a $5.25 cost per download."
+      },
+      {
+       "source_id": "secondary-report_1206",
+       "detail": "Ad_25's failed guide delivery rate is 6.0% (9/150), meeting the <=8% limit."
+      },
+      {
+       "source_id": "scope_541",
+       "detail": "The Canada scope is ineligible for funding."
+      },
+      {
+       "source_id": "MEDIA_1",
+       "detail": "Ad_24's image shows a guide cover titled “API Platform Engineering: From API Sprawl to Governed by Default” and the on-image line “Platform engineering tips for a growing API footprint.”"
+      }
+     ],
+     "answer": {
+      "allocation_ad_24_USD": 140,
+      "allocation_ad_25_USD": 0,
+      "ad_24_cost_per_download_USD": 4,
+      "ad_25_cost_per_download_USD": 5.25
+     },
+     "rationale": "Put the next $140 behind ad_24 in the United States. It costs $4.00 per unique confirmed intended-guide download, and its 8.0% failed-delivery rate meets the 8% cap; ad_25 also passes at 6.0% but costs $5.25 per download. Canada is ineligible, and form submissions do not count as downloads."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_540"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_417"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_417"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-02-22"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_417"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_24",
+     "ad_25"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_417"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_417"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "allocation_ad_24_USD": 140,
+  "allocation_ad_25_USD": 0,
+  "ad_24_cost_per_download_USD": 4,
+  "ad_25_cost_per_download_USD": 5.25
+ },
+ "seconds": 3.81
+}

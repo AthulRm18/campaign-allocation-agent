@@ -1,0 +1,390 @@
+{
+ "case_id": "case_479",
+ "question": "Review the A/B report for retained Soundgear Clips orders. Can the team apply the proposed creative edit in California before the next flight? Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+ "as_of": "2026-07-17",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_181",
+    "scope_id": "scope_227",
+    "allocation_usd": 150.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 150.0,
+  "rejected": [
+   {
+    "ad_id": "ad_118",
+    "scope_id": "scope_228",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_227": 0.0,
+   "scope_228": 0.0
+  },
+  "fill_log": [
+   "fund ad_181@scope_227 $150 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:59:42Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_479",
+    "input_tokens": 6963,
+    "cached_tokens": 3864,
+    "output_tokens": 1077,
+    "reasoning_tokens": 297,
+    "finish_reason": "stop",
+    "latency_s": 6.18,
+    "cost_usd": 0.000887
+   },
+   "response": {
+    "analysis": "The request asks whether to apply the tested copy-opening edit in California before the next flight, using retained paid and fulfilled Soundgear Clips orders as outcomes. The randomized arms held audience, placement, dates, media, offer, CTA, body copy, and spend fixed; only the opening line changed. Both arms meet the settled return-rate ceiling, and the treatment has lower cost per retained order. Do not substitute order-placed funnel counts for retained orders.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_181",
+       "element": "opening line of the copy",
+       "proposed_change": "Open with “See how the clip sits around your ear before choosing a pair.”",
+       "reference": "“See how the clip sits around your ear before choosing a pair.”",
+       "reason": "The treatment produced 189 retained orders at $5.87 each and an 8.74% return rate, versus 108 at $10.28 each and 9.32% for control; both rates pass the 10% ceiling.",
+       "source_id": "ad_181"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_479",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Opening copy line"
+       ],
+       "held_fixed": [
+        "Randomized audience eligibility",
+        "Instagram feed placement in California",
+        "Delivery date",
+        "Media asset",
+        "Offer",
+        "Original body copy",
+        "Shop now CTA",
+        "Total arm spend"
+       ],
+       "finding": "The control (arm_01) had 108 confirmed retained orders at $10.28 per order and a confirmed 9.32% return rate (44/472), passing the <=10% limit. The treatment (arm_02) had 189 confirmed retained orders at $5.87 per order and a confirmed 8.74% return rate (54/618), also passing. No secondary result is pending. Because the opening line was the only changed element, the result supports crediting that copy edit. Order-placed funnel counts (581 and 673) are not qualifying retained orders."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_479",
+       "detail": "The randomized California test changed the opening copy line and held audience eligibility, placement, dates, media asset, offer, original body copy, CTA, and arm spend fixed."
+      },
+      {
+       "source_id": "outcome-report_1408",
+       "detail": "The treatment arm recorded 189 confirmed qualifying retained orders."
+      },
+      {
+       "source_id": "secondary-report_771",
+       "detail": "The treatment return rate was 8.74% (54/618), below the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_1406",
+       "detail": "The control arm recorded 108 confirmed qualifying retained orders."
+      },
+      {
+       "source_id": "secondary-report_770",
+       "detail": "The control return rate was 9.32% (44/472), below the 10% ceiling."
+      }
+     ],
+     "answer": {
+      "California control retained orders": 108,
+      "California treatment retained orders": 189
+     },
+     "rationale": "Apply the tested opening line in California before the next flight. It delivered 189 retained orders at $5.87 each, versus 108 at $10.28 for control, and both settled return rates passed the 10% ceiling (8.74% and 9.32%). The result supports the opening-line edit; order-placed counts are funnel activity, not qualifying outcomes."
+    }
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:59:48Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_479",
+    "input_tokens": 7774,
+    "cached_tokens": 6960,
+    "output_tokens": 1143,
+    "reasoning_tokens": 216,
+    "finish_reason": "stop",
+    "latency_s": 6.13,
+    "cost_usd": 0.000723
+   },
+   "response": {
+    "analysis": "The question asks whether to use the tested copy-opening edit in California before the next flight, counting only paid, fulfilled orders kept through the return window. The completed randomized test supports the edit: its treatment was cheaper per retained order and both arms passed the settled return-rate ceiling. Include a proposed one-element follow-up test as requested by the reviewer; no test price or date is stated, so omit test_quote.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_181",
+       "element": "opening line of the copy",
+       "proposed_change": "Open with “See how the clip sits around your ear before choosing a pair.”",
+       "reference": "“See how the clip sits around your ear before choosing a pair.”",
+       "reason": "The treatment produced 189 retained orders at $5.87 each and an 8.74% return rate, versus 108 at $10.28 each and 9.32% for control; both rates pass the 10% ceiling.",
+       "source_id": "ad_181"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_479",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Opening copy line"
+       ],
+       "held_fixed": [
+        "Randomized audience eligibility",
+        "Instagram feed placement in California",
+        "Delivery date",
+        "Media asset",
+        "Offer",
+        "Original body copy",
+        "Shop now CTA",
+        "Total arm spend"
+       ],
+       "finding": "Control (arm_01) had 108 confirmed retained orders at $10.28 per order and a confirmed 9.32% return rate (44/472), passing the <=10% limit. Treatment (arm_02) had 189 confirmed retained orders at $5.87 per order and a confirmed 8.74% return rate (54/618), also passing. No secondary result is pending. The isolated opening-line change can be credited. Order-placed counts are funnel counts, not qualifying retained orders."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Current opening: “Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.”",
+        "Treatment opening: “See how the clip sits around your ear before choosing a pair.”"
+       ],
+       "varied": [
+        "Opening copy line only"
+       ],
+       "held_fixed": [
+        "California audience: Shoppers comparing open-ear clips for daily use",
+        "Instagram feed placement on iOS, ages 45-54, en-US",
+        "Remaining copy, CTA, offer, and creative asset",
+        "Spend per arm"
+       ],
+       "decision_rule": "Switch to the treatment if it lowers cost per retained Soundgear Clips order and its settled eligible Soundgear Clips return rate is <=10% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_479",
+       "detail": "The randomized California test changed the opening copy line and held audience eligibility, placement, dates, media asset, offer, original body copy, CTA, and arm spend fixed."
+      },
+      {
+       "source_id": "outcome-report_1408",
+       "detail": "The treatment arm recorded 189 confirmed qualifying retained orders."
+      },
+      {
+       "source_id": "secondary-report_771",
+       "detail": "The treatment return rate was 8.74% (54/618), below the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_1406",
+       "detail": "The control arm recorded 108 confirmed qualifying retained orders."
+      },
+      {
+       "source_id": "secondary-report_770",
+       "detail": "The control return rate was 9.32% (44/472), below the 10% ceiling."
+      }
+     ],
+     "answer": {
+      "California control retained orders": 108,
+      "California treatment retained orders": 189
+     },
+     "rationale": "Apply the tested opening line in California before the next flight. It delivered 189 retained orders at $5.87 each, versus 108 at $10.28 for control, and both settled return rates passed the 10% ceiling (8.74% and 9.32%). The completed test isolated the opening-line edit; the proposed follow-up would confirm that result, while order-placed counts remain non-qualifying funnel activity."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "repair_request": [
+  "the question asks for a proposed test but comparisons has no status=proposed entry"
+ ],
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_181",
+    "scope": {
+     "scope_id": "scope_227"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_479"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_479"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-07-17"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_479"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_117",
+     "ad_118",
+     "ad_181"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_479"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_479"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "California control retained orders": 108,
+  "California treatment retained orders": 189
+ },
+ "seconds": 12.31
+}

@@ -1,0 +1,423 @@
+{
+ "case_id": "case_128",
+ "question": "Review the A/B report for net fulfilled featured Apple units. Can the team apply the proposed creative edit in Twin Cities before the next flight? Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+ "as_of": "2026-12-19",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_09",
+    "scope_id": "scope_133",
+    "allocation_usd": 125.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_145",
+    "scope_id": "scope_133",
+    "reason": "secondary metric pending (settles 2026-12-23)"
+   },
+   {
+    "ad_id": "ad_11",
+    "scope_id": "scope_134",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_133": 0.0,
+   "scope_134": 0.0
+  },
+  "fill_log": [
+   "fund ad_09@scope_133 $125 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:47:22Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_128",
+    "input_tokens": 6332,
+    "cached_tokens": 3864,
+    "output_tokens": 1137,
+    "reasoning_tokens": 188,
+    "finish_reason": "stop",
+    "latency_s": 10.7,
+    "cost_usd": 0.000854
+   },
+   "response": {
+    "analysis": "The request asks whether to carry the A/B treatment—the added pickup-availability opening—into the next Twin Cities flight. Compare confirmed net fulfilled Apple units, not the larger ordered-unit funnel counts. The treatment has more confirmed units, but its late-fulfillment rate is pending until December 23, after the December 22 decision deadline, so it cannot pass today’s secondary gate.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_145",
+       "element": "opening copy line",
+       "proposed_change": "Open with “Check holiday pickup availability for this Apple Watch before you order.”",
+       "reference": "Check holiday pickup availability for this Apple Watch before you order.",
+       "reason": "The treatment produced 154 confirmed net fulfilled units versus the control’s 91 at equal spend, but its late-gift fulfillment rate is still pending; do not apply it in the next flight until it settles and meets the 6% limit.",
+       "source_id": "ab-test_128"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_128",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Added opening line to the existing ad copy"
+       ],
+       "held_fixed": [
+        "Twin Cities audience eligibility",
+        "Facebook feed placement",
+        "delivery date",
+        "media asset",
+        "offer",
+        "original body copy",
+        "CTA label",
+        "total arm spend"
+       ],
+       "finding": "Treatment arm_02 delivered 154 confirmed net fulfilled featured Apple units at $814.87 spend; its late-gift fulfillment rate is pending (0/0 denominator) and settles December 23, so it does not yet pass the <=6% limit. Control arm_01 delivered 91 confirmed units at the same $814.87 spend and passed at 35/637, or 5.49%. The 953 and 731 featured units ordered are funnel counts, not qualifying outcomes. Because the test changed only the opening line with the listed factors held fixed, the result can be credited to that copy edit; the pending treatment secondary result prevents applying it before the December 22 decision deadline."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_128",
+       "detail": "The randomized Twin Cities arms used equal $814.87 spend and held audience eligibility, placement, dates, media asset, offer, original body copy, and CTA fixed; the added opening line was the change."
+      },
+      {
+       "source_id": "outcome-report_1120",
+       "detail": "Control ad_09 recorded 91 confirmed qualifying net fulfilled featured Apple units."
+      },
+      {
+       "source_id": "outcome-report_1122",
+       "detail": "Treatment ad_145 recorded 154 confirmed qualifying net fulfilled featured Apple units."
+      },
+      {
+       "source_id": "secondary-report_621",
+       "detail": "Control ad_09 had 35 late gift fulfillments among 637, a confirmed 5.49% rate, meeting the 6% ceiling."
+      },
+      {
+       "source_id": "secondary-report_622",
+       "detail": "Treatment ad_145 secondary metric is pending with zero denominator and is scheduled to settle on 2026-12-23."
+      },
+      {
+       "source_id": "outcome-report_1120",
+       "detail": "Control funnel count was 731 featured units ordered; ordered units are not the requested settled qualifying outcomes."
+      },
+      {
+       "source_id": "outcome-report_1122",
+       "detail": "Treatment funnel count was 953 featured units ordered; ordered units are not the requested settled qualifying outcomes."
+      }
+     ],
+     "answer": {
+      "control_confirmed_net_fulfilled_units": 91,
+      "treatment_confirmed_net_fulfilled_units": 154,
+      "control_late_gift_fulfillment_rate_pct": 5.49,
+      "treatment_secondary_settles_on": "2026-12-23",
+      "decision_deadline": "2026-12-22"
+     },
+     "rationale": "Keep the current Twin Cities opening for the next flight; the control delivered 91 confirmed net fulfilled units and passed the 6% late-fulfillment limit at 5.49%. The pickup-availability opening delivered 154 units, but its secondary report is pending until December 23, after the December 22 decision deadline, so it cannot pass today’s booking gate. Revisit the edit once that report lands and meets the limit."
+    }
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:47:42Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_128",
+    "input_tokens": 7311,
+    "cached_tokens": 6329,
+    "output_tokens": 1335,
+    "reasoning_tokens": 217,
+    "finish_reason": "stop",
+    "latency_s": 20.06,
+    "cost_usd": 0.000829
+   },
+   "response": {
+    "analysis": "The review requires a proposed A/B test entry in addition to the completed comparison. Propose testing the pickup-availability opening against the current opening in Twin Cities, varying only that copy element. The treatment’s current secondary result is pending until December 23, after the December 22 deadline, so the test is for a later flight and does not change today’s booking.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_145",
+       "element": "opening copy line",
+       "proposed_change": "Open with “Check holiday pickup availability for this Apple Watch before you order.”",
+       "reference": "Check holiday pickup availability for this Apple Watch before you order.",
+       "reason": "In the completed test, this treatment produced 154 confirmed net fulfilled units versus 91 for the control at equal spend. Its late-gift fulfillment rate remains pending until December 23, so retain this as a later-flight test treatment rather than applying it before the December 22 decision deadline.",
+       "source_id": "ab-test_128"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_128",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Added opening line to the existing ad copy"
+       ],
+       "held_fixed": [
+        "Twin Cities audience eligibility",
+        "Facebook feed placement",
+        "delivery date",
+        "media asset",
+        "offer",
+        "original body copy",
+        "CTA label",
+        "total arm spend"
+       ],
+       "finding": "Treatment arm_02 delivered 154 confirmed net fulfilled featured Apple units at $814.87 spend; its late-gift fulfillment rate is pending (0/0 denominator) and settles December 23, so it does not yet pass the <=6% limit. Control arm_01 delivered 91 confirmed units at the same $814.87 spend and passed at 35/637, or 5.49%. The 953 and 731 featured units ordered are funnel counts, not qualifying outcomes. The test varied only the opening line, so the result compares that copy edit under the held-fixed conditions; the pending treatment secondary result prevents applying it before the December 22 decision deadline."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "current opening: “Apple Watch Series 12. Buy now & save 5% with Target Circle Card.”",
+        "pickup-availability opening: “Check holiday pickup availability for this Apple Watch before you order.”"
+       ],
+       "varied": [
+        "Opening line of the existing ad copy"
+       ],
+       "held_fixed": [
+        "Twin Cities audience",
+        "Facebook feed placement",
+        "Apple Watch image",
+        "offer",
+        "remaining ad copy",
+        "Shop Now CTA",
+        "equal spend per arm"
+       ],
+       "decision_rule": "Switch to the pickup-availability opening if it produces more confirmed net fulfilled featured Apple units per dollar and its settled late-gift fulfillment rate is at or below 6% after both arms settle; otherwise retain the current opening."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_128",
+       "detail": "The randomized Twin Cities arms used equal $814.87 spend and held audience eligibility, placement, dates, media asset, offer, original body copy, and CTA fixed; the added opening line was the change."
+      },
+      {
+       "source_id": "outcome-report_1120",
+       "detail": "Control ad_09 recorded 91 confirmed qualifying net fulfilled featured Apple units."
+      },
+      {
+       "source_id": "outcome-report_1122",
+       "detail": "Treatment ad_145 recorded 154 confirmed qualifying net fulfilled featured Apple units."
+      },
+      {
+       "source_id": "secondary-report_621",
+       "detail": "Control ad_09 had 35 late gift fulfillments among 637, a confirmed 5.49% rate, meeting the 6% ceiling."
+      },
+      {
+       "source_id": "secondary-report_622",
+       "detail": "Treatment ad_145 secondary metric is pending with zero denominator and is scheduled to settle on 2026-12-23."
+      },
+      {
+       "source_id": "outcome-report_1120",
+       "detail": "Control funnel count was 731 featured units ordered; ordered units are not the requested settled qualifying outcomes."
+      },
+      {
+       "source_id": "outcome-report_1122",
+       "detail": "Treatment funnel count was 953 featured units ordered; ordered units are not the requested settled qualifying outcomes."
+      }
+     ],
+     "answer": {
+      "control_confirmed_net_fulfilled_units": 91,
+      "treatment_confirmed_net_fulfilled_units": 154,
+      "control_late_gift_fulfillment_rate_pct": 5.49,
+      "treatment_secondary_settles_on": "2026-12-23",
+      "decision_deadline": "2026-12-22"
+     },
+     "rationale": "Keep the current Twin Cities opening for the next flight; the control delivered 91 confirmed net fulfilled units and passed the 6% late-fulfillment limit at 5.49%. The pickup-availability opening delivered 154 units, but its secondary report is pending until December 23, after the December 22 decision deadline, so it cannot pass today’s booking gate. Test the opening again in a later flight and switch only if it improves confirmed units per dollar while meeting the 6% limit."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "repair_request": [
+  "the question asks for a proposed test but comparisons has no status=proposed entry"
+ ],
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_133"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_128"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_128"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-19"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_128"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_09",
+     "ad_11",
+     "ad_145"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_128"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_128"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "control_confirmed_net_fulfilled_units": 91,
+  "treatment_confirmed_net_fulfilled_units": 154,
+  "control_late_gift_fulfillment_rate_pct": 5.49,
+  "treatment_secondary_settles_on": "2026-12-23",
+  "decision_deadline": "2026-12-22"
+ },
+ "seconds": 30.8
+}

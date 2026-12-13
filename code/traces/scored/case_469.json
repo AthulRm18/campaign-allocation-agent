@@ -1,0 +1,275 @@
+{
+ "case_id": "case_469",
+ "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for first completed eligible trade-in estimates? Use delivery_2278 as the reference extract for this review. Count the first completed trade-in estimate for a supported device and condition.",
+ "as_of": "2026-11-08",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_37",
+    "scope_id": "scope_1309",
+    "allocation_usd": 155.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 155.0,
+  "rejected": [
+   {
+    "ad_id": "ad_37",
+    "scope_id": "scope_1308",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_38",
+    "scope_id": "scope_1310",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1308": 0.0,
+   "scope_1309": 0.0,
+   "scope_1310": 0.0
+  },
+  "fill_log": [
+   "fund ad_37@scope_1309 $155 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:59:32Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_469",
+    "input_tokens": 6025,
+    "cached_tokens": 3864,
+    "output_tokens": 923,
+    "reasoning_tokens": 200,
+    "finish_reason": "stop",
+    "latency_s": 5.68,
+    "cost_usd": 0.000716
+   },
+   "response": {
+    "analysis": "Assess whether delivery_2278 is a valid benchmark for the requested completed-estimate outcome, then fund eligible ad/scope pairs under the settled invalid-estimate limit. The reference delivery is in an ineligible scope and reports outbound clicks, not completed eligible estimates; do not treat clicks or estimate starts as outcomes. The eligible California ad_37 pair passes the secondary limit and is the draft’s most efficient passing option.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_2278",
+       "detail": "The reference delivery ran in California on Facebook mobile iOS, an ineligible scope; it recorded 3,340 clicks but no qualifying completed-estimate outcome report."
+      },
+      {
+       "source_id": "outcome-report_4785",
+       "detail": "The 3,340 reported events are outbound clicks, explicitly a funnel event rather than the requested first completed eligible trade-in estimate."
+      },
+      {
+       "source_id": "outcome-report_4779",
+       "detail": "Ad_37 in eligible California scope had 150 confirmed qualifying outcomes on $796.60 spend, or $5.31 per outcome."
+      },
+      {
+       "source_id": "secondary-report_2299",
+       "detail": "Ad_37's invalid-estimate rate was 20/370 = 5.41%, meeting the <=8% limit."
+      },
+      {
+       "source_id": "scope_1309",
+       "detail": "The California Facebook mobile iOS, en-US, 18+ scope is eligible and has a $155 cap."
+      },
+      {
+       "source_id": "outcome-report_4781",
+       "detail": "Ad_38 in the same eligible California scope had 110 qualifying outcomes on $796.60 spend, or $7.24 per outcome."
+      },
+      {
+       "source_id": "secondary-report_2300",
+       "detail": "Ad_38's invalid-estimate rate was 28/476 = 5.88%, also meeting the <=8% limit."
+      }
+     ],
+     "answer": {
+      "delivery_2278_qualifying_outcomes": "unavailable",
+      "delivery_2278_clicks_not_qualifying_outcomes": 3340,
+      "california_ad_37_cost_per_qualifying_outcome_usd": 5.31,
+      "california_ad_37_invalid_estimate_rate_pct": 5.41,
+      "california_ad_38_cost_per_qualifying_outcome_usd": 7.24,
+      "california_ad_38_invalid_estimate_rate_pct": 5.88,
+      "allocated_budget_usd": 155,
+      "unallocated_budget_usd": 0
+     },
+     "rationale": "Spend $155 on ad_37 in California. Delivery_2278 is not a usable benchmark: it ran in an ineligible iOS scope and its 3,340 outbound clicks are not completed eligible estimates; its outcome data is unavailable. In the eligible California scope, ad_37 costs $5.31 per confirmed estimate and its 5.41% invalid-estimate rate passes the 8% limit; ad_38 also passes at 5.88% but costs $7.24 per estimate."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_1309"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_469"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_469"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-11-08"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_469"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_37",
+     "ad_38"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_469"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2278"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_469"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "delivery_2278_qualifying_outcomes": "unavailable",
+  "delivery_2278_clicks_not_qualifying_outcomes": 3340,
+  "california_ad_37_cost_per_qualifying_outcome_usd": 5.31,
+  "california_ad_37_invalid_estimate_rate_pct": 5.41,
+  "california_ad_38_cost_per_qualifying_outcome_usd": 7.24,
+  "california_ad_38_invalid_estimate_rate_pct": 5.88,
+  "allocated_budget_usd": 155,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 5.68
+}

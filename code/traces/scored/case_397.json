@@ -1,0 +1,289 @@
+{
+ "case_id": "case_397",
+ "question": "A Northeast retail partner wants one Hershey’s Creme Bar creative for the next placement. Match the delivered opening to the approved context, then tell the partner what the finished A/B result supports and what to test next. Count a paid fulfilled basket only while it retains an eligible featured Creme Bar after returns and substitutions. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+ "as_of": "2026-05-07",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_208",
+    "scope_id": "scope_1277",
+    "allocation_usd": 160.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 160.0,
+  "rejected": [
+   {
+    "ad_id": "ad_130",
+    "scope_id": "scope_1278",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1277": 0.0,
+   "scope_1278": 0.0
+  },
+  "fill_log": [
+   "fund ad_208@scope_1277 $160 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:57:29Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_397",
+    "input_tokens": 8610,
+    "cached_tokens": 3864,
+    "output_tokens": 939,
+    "reasoning_tokens": 53,
+    "finish_reason": "stop",
+    "latency_s": 13.26,
+    "cost_usd": 0.009634
+   },
+   "response": {
+    "analysis": "The signed flavor-first requirement applies to the footage actually delivered. Both arms comply, but their video presentations differ in several respects, so the completed test supports a whole-ad comparison. The draft allocation is valid; a follow-up test must preserve the approved opening and change only one element.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_208",
+       "element": "caption copy",
+       "proposed_change": "Test replacing the current caption with: \"See which featured HERSHEY’S Creme Bars are in stock at a participating retailer.\" Keep the delivered video and Shop Now CTA unchanged.",
+       "reference": "Check which featured HERSHEY’S Creme Bars are available at a participating retailer.",
+       "reason": "The rollout-ready ad produced 101 retained orders at $7.84 each and passed the substitution limit at 6.52%. Testing the caption alone preserves its approved opening while isolating the copy change.",
+       "source_id": "ad_208"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_397",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Delivered video presentation: subway-rider opening versus close-up product opening, with different subsequent imagery and audio"
+       ],
+       "held_fixed": [
+        "Eligible randomized audience",
+        "Placement",
+        "Delivery dates",
+        "Qualifying cohort",
+        "Offer",
+        "Destination",
+        "Caption",
+        "Shop Now CTA",
+        "$791.44 spend per arm"
+       ],
+       "finding": "ad_208 delivered 101 retained orders at $7.84 each, with 24 substitutions in 368 events (6.52%); ad_209 delivered 75 at $10.55 each, with 32 in 432 (7.41%). Both pass the 10% limit and both results are confirmed. The result favors the whole ad_208 package, not the opening alone, because other video and audio elements also changed."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Current availability caption",
+        "Revised in-stock caption"
+       ],
+       "varied": [
+        "Caption copy"
+       ],
+       "held_fixed": [
+        "Northeast eligible audience",
+        "YouTube in-feed mobile iOS placement",
+        "ad_208 delivered video and legible Salted Caramel opening",
+        "Offer",
+        "Destination",
+        "Shop Now CTA",
+        "Equal spend per arm"
+       ],
+       "decision_rule": "After both arms settle, switch to the revised caption if it lowers cost per retained order and its featured-bar substitution rate is at or below 10%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_873",
+       "detail": "The signed current handoff requires a legible Salted Caramel Creme wrapper in the opening second."
+      },
+      {
+       "source_id": "video-segment_609",
+       "detail": "In ad_208’s 00:00–00:01 opening, the wrapper is legible at 00:00.5 in the rider’s hand."
+      },
+      {
+       "source_id": "video-segment_612",
+       "detail": "ad_209 opens with a legible Salted Caramel Creme wrapper in a product close-up."
+      },
+      {
+       "source_id": "ab-test_397",
+       "detail": "Both arms are confirmed; ad_208 has 101 qualifying orders and ad_209 has 75."
+      },
+      {
+       "source_id": "ad-limit_870",
+       "detail": "The commuter-story proposal is not published at the cutoff and is dated May 8."
+      }
+     ],
+     "answer": {},
+     "rationale": "Use ad_208 for the $160 Northeast placement: its rider holds a legible Salted Caramel wrapper at 00:00.5, satisfying the signed opening requirement. It cost $7.84 per retained order versus $10.55 for ad_209, and both passed the 10% substitution limit. The 322 and 378 placed orders are not retained qualifying baskets; the completed test favors the whole ad, not the opening alone. Test the caption next without changing the approved opening, but fund the rollout today; the May 8 commuter-story proposal does not govern this booking."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_208",
+    "scope": {
+     "scope_id": "scope_1277"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_397"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_397"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-05-07"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_397"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_130",
+     "ad_208",
+     "ad_209"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_397"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_397"
+   },
+   "called_by": "suggest",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "2 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 13.3
+}

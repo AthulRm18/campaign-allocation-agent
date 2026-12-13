@@ -1,0 +1,261 @@
+{
+ "case_id": "case_162",
+ "question": "The Renault client is opening a Greater London consideration slot. Use its signed creative and destination conditions to decide which existing unit to reserve. Say what the caption and button need to retain. Credit an eligible business once it attends a Kangoo E-Tech drive in the featured trim.",
+ "as_of": "2026-04-24",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_75",
+    "scope_id": "scope_1146",
+    "allocation_usd": 155.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 155.0,
+  "rejected": [
+   {
+    "ad_id": "ad_169",
+    "scope_id": "scope_1147",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1146": 0.0,
+   "scope_1147": 0.0
+  },
+  "fill_log": [
+   "fund ad_75@scope_1146 $155 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:49:20Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_162",
+    "input_tokens": 7135,
+    "cached_tokens": 3864,
+    "output_tokens": 619,
+    "reasoning_tokens": 47,
+    "finish_reason": "stop",
+    "latency_s": 23.06,
+    "cost_usd": 0.006559
+   },
+   "response": {
+    "analysis": "Reserve the eligible London unit that meets the current consideration-page conditions. The other London ad ties on cost but fails the signed caption and CTA requirements; the cheaper West Midlands scope is ineligible.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_76@scope_1146"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_75",
+       "element": "caption and button",
+       "proposed_change": "Retain the question “Could the Kangoo E-Tech electric work for your next route?” and the “Learn More” button.",
+       "reference": "“Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.”",
+       "reason": "The signed consideration placement requires an exact-electric-trim route question and Learn More; this unit delivered 72 qualifying attended drives at $6.33 each.",
+       "source_id": "ad-limit_686"
+      }
+     ],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_4310",
+       "detail": "ad_75 recorded 72 qualifying attended drives at $6.33 per drive."
+      },
+      {
+       "source_id": "secondary-report_2107",
+       "detail": "ad_75 recorded 42 no-shows in 300 bookings, or 14%, below the 18% ceiling."
+      },
+      {
+       "source_id": "ad-limit_686",
+       "detail": "The current consideration placement requires a route question about the exact electric trim and a Learn More button; a generic Kangoo Van image title is allowed."
+      },
+      {
+       "source_id": "ad-limit_689",
+       "detail": "ad_76 fails the same placement requirements: its caption asks for a dealer booking and its button says Book Now."
+      },
+      {
+       "source_id": "outcome-report_4314",
+       "detail": "ad_169 cost $4.77 per qualifying drive in West Midlands, but that exact scope is ineligible."
+      }
+     ],
+     "answer": {
+      "ad_75 Greater London reservation_usd": 155,
+      "unallocated_usd": 0
+     },
+     "rationale": "Reserve $155 for ad_75 in Greater London. It delivered 72 qualifying attended drives at $6.33 each and a 14% no-show rate, below the 18% limit. Retain the Kangoo E-Tech electric route question and Learn More button; ad_76 ties on cost but its booking caption and Book Now button fail the signed placement conditions. The cheaper West Midlands unit cannot be booked because that scope is ineligible."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_76@scope_1146"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_1146"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_162"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_162"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-04-24"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_162"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_169",
+     "ad_75",
+     "ad_76"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_162"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_162"
+   },
+   "called_by": "suggest",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_76@scope_1146"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_75 Greater London reservation_usd": 155,
+  "unallocated_usd": 0
+ },
+ "seconds": 23.06
+}

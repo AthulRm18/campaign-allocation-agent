@@ -1,0 +1,323 @@
+{
+ "case_id": "case_451",
+ "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would a delivery promise callout help late gift shoppers? Placement approval requires the shipped creative to use Cozy Cottage unboxing or gift-focused copy. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+ "as_of": "2026-12-18",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_50",
+    "scope_id": "scope_1294",
+    "allocation_usd": 125.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_53",
+    "scope_id": "scope_1295",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1294": 0.0,
+   "scope_1295": 0.0
+  },
+  "fill_log": [
+   "fund ad_50@scope_1294 $125 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:58:47Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_451",
+    "input_tokens": 6616,
+    "cached_tokens": 3864,
+    "output_tokens": 785,
+    "reasoning_tokens": 573,
+    "finish_reason": "stop",
+    "latency_s": 4.98,
+    "cost_usd": 0.000706
+   },
+   "response": {
+    "analysis": "The request asks which existing creative can run under the placement rule and whether a delivery-promise callout is worth testing. The only eligible scope is Northeast, but ad_50’s Cozy Cottage video is not an unboxing and its copy is not gift-focused; the other campaign ads do not satisfy the requirement either. The recorded delivery-rate results are historical evidence, not proof that a new promise improves outcomes.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_ads": [
+         "ad_50"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:58:55Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_451",
+    "input_tokens": 6999,
+    "cached_tokens": 6613,
+    "output_tokens": 1342,
+    "reasoning_tokens": 512,
+    "finish_reason": "stop",
+    "latency_s": 7.61,
+    "cost_usd": 0.000776
+   },
+   "response": {
+    "analysis": "Fund the eligible Northeast placement with ad_50: its copy is gift-focused, satisfying the placement rule even though the video is not an unboxing. It has confirmed retained-order net value and a settled late-delivery rate below the ceiling. No test quote or result establishes whether a delivery callout improves performance, so recommend testing a delivery-check line rather than claiming it will help.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_50",
+       "element": "gift-focused copy and delivery callout",
+       "proposed_change": "Keep “Shopping for a Calico Critters fan?” and test replacing “Take a closer look at the Cozy Cottage playset and check delivery before you order.” with “Shopping for a Calico Critters fan? Check the delivery estimate for the Cozy Cottage before you order.”",
+       "reference": "“Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.”",
+       "reason": "ad_50 recorded net value of $1,568.88 on 88 retained eligible orders, with a confirmed 5.77% late-gift delivery rate against the 8% ceiling. Those results support the existing ad, but do not measure whether a changed callout improves it.",
+       "source_id": "ad_50"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "current delivery-check copy",
+        "delivery-estimate callout copy"
+       ],
+       "varied": [
+        "second sentence of the copy"
+       ],
+       "held_fixed": [
+        "Northeast adults comparing Cozy Cottage and Country Home as gifts, Instagram Feed on iPadOS, 55+, en-US",
+        "same Cozy Cottage video, CTA, offer, placement, and spend per arm"
+       ],
+       "decision_rule": "Switch to the delivery-estimate callout only if, after both arms settle, it improves net value per retained eligible playset order and its late-gift delivery rate remains at or below 8%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ad_50",
+       "detail": "Campaign copy begins “Shopping for a Calico Critters fan?” and names the Cozy Cottage; it also asks shoppers to check delivery before ordering."
+      },
+      {
+       "source_id": "outcome-report_4741",
+       "detail": "ad_50 has 88 confirmed qualifying outcomes: paid, fulfilled eligible orders retained through the return window."
+      },
+      {
+       "source_id": "secondary-report_2281",
+       "detail": "ad_50’s confirmed late-gift delivery rate is 5.77% (24 of 416), below the 8% ceiling."
+      },
+      {
+       "source_id": "scope_1294",
+       "detail": "The Northeast Instagram Feed audience on iPadOS is eligible and has a $125 scope cap."
+      },
+      {
+       "source_id": "scope_1295",
+       "detail": "The Midwest scope is not eligible for this booking."
+      }
+     ],
+     "answer": {
+      "funding_usd": 125,
+      "ad": "ad_50",
+      "net_value_recorded_usd": 1568.88,
+      "retained_eligible_orders": 88,
+      "late_gift_delivery_rate_pct": 5.77,
+      "late_gift_delivery_limit_pct": 8
+     },
+     "rationale": "Use ad_50 for Northeast. Its gift-focused Cozy Cottage copy meets the placement requirement, and it recorded 88 retained eligible orders with $1,568.88 net value and a 5.77% late-gift delivery rate, under the 8% limit. The Midwest scope is ineligible. Test a delivery-estimate callout against the current copy; existing results do not establish that the change will help."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1294"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_451"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_451"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-18"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_451"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_50",
+     "ad_51",
+     "ad_53"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_451"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_451"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_ads": [
+      "ad_50"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "funding_usd": 125,
+  "ad": "ad_50",
+  "net_value_recorded_usd": 1568.88,
+  "retained_eligible_orders": 88,
+  "late_gift_delivery_rate_pct": 5.77,
+  "late_gift_delivery_limit_pct": 8
+ },
+ "seconds": 12.63
+}

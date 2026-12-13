@@ -1,0 +1,285 @@
+{
+ "case_id": "case_281",
+ "question": "The client asks whether to revise the next creative after a disappointing launch for first submitted reviews of passing agent changes. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_135 only if the current cohort has a settled count of zero. Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+ "as_of": "2026-10-06",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_136",
+    "scope_id": "scope_469",
+    "allocation_usd": 62.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 63.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_135",
+    "scope_id": "scope_469",
+    "reason": "primary metric unavailable (no qualifying outcomes)"
+   },
+   {
+    "ad_id": "ad_135",
+    "scope_id": "scope_470",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_469": null,
+   "scope_470": 0.0
+  },
+  "fill_log": [
+   "fund ad_136@scope_469 $62 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:54:23Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_281",
+    "input_tokens": 6106,
+    "cached_tokens": 3864,
+    "output_tokens": 797,
+    "reasoning_tokens": 60,
+    "finish_reason": "stop",
+    "latency_s": 10.76,
+    "cost_usd": 0.00642
+   },
+   "response": {
+    "analysis": "The settled Northeast cohort for ad_135 has zero qualifying reviews, triggering the conditional test. Ad_136 is the only fundable option and is capped at $62; the West Coast scope is ineligible. Review openings are not qualifying submitted reviews.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_135",
+       "element": "video opening",
+       "proposed_change": "Test opening with a developer viewing the assigned starter-repository change and its passing exercise tests, instead of the current conversation opening; keep the rest of the creative unchanged.",
+       "reference": "00:00-00:02.500",
+       "reason": "The current Northeast cohort produced zero qualifying submitted reviews despite 512 starter reviews opened; its settled exercise-test failure rate was 10.16%.",
+       "source_id": "ad_135"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "Current conversation opening",
+        "Passing-test and assigned-change opening"
+       ],
+       "varied": [
+        "Video opening"
+       ],
+       "held_fixed": [
+        "Northeast developers who cloned the starter repo and opened setup",
+        "YouTube in-feed desktop placement",
+        "Windows, en-US, ages 18–24",
+        "Remaining video",
+        "Copy",
+        "CTA: Open the starter exercise",
+        "Starter-repository exercise offer",
+        "Equal spend per arm"
+       ],
+       "decision_rule": "After both arms settle, switch to the new opening if it lowers cost per first submitted review of a passing agent change and its first-exercise test failure rate is at or below 12%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2125",
+       "detail": "The Northeast ad_135 cohort has zero confirmed qualifying reviews."
+      },
+      {
+       "source_id": "secondary-report_1097",
+       "detail": "Ad_135 recorded 52 failures in 512 exercises, a 10.16% failure rate."
+      },
+      {
+       "source_id": "outcome-report_2123",
+       "detail": "Ad_136 recorded 44 confirmed qualifying reviews in the Northeast."
+      },
+      {
+       "source_id": "secondary-report_1098",
+       "detail": "Ad_136 recorded 36 failures in 344 exercises, a 10.47% failure rate."
+      },
+      {
+       "source_id": "ad-limit_100",
+       "detail": "The current approved Northeast ceiling for ad_136 is $62."
+      },
+      {
+       "source_id": "scope_470",
+       "detail": "The West Coast scope is ineligible."
+      },
+      {
+       "source_id": "ad_135",
+       "detail": "The current video opens with a man in a green sweater speaking at a table from 00:00-00:02.500."
+      }
+     ],
+     "answer": {
+      "ad_136 Northeast allocation_usd": 62,
+      "unallocated_budget_usd": 63
+     },
+     "rationale": "Commit $62 to ad_136 in the Northeast and leave $63 unallocated. It delivered 44 qualifying reviews at $11.88 each, with a 10.47% failure rate below the 12% ceiling; its current approval caps spend at $62. Ad_135 has zero settled qualifying reviews there, so propose the opening-shot test, but do not change today’s booking; test price and timing are not stated. Its 512 review openings are not qualifying submitted reviews, and the West Coast scope is ineligible."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_469"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_budget_usd": 63
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_281"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_281"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-10-06"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_281"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_135",
+     "ad_136"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_281"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_281"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_136 Northeast allocation_usd": 62,
+  "unallocated_budget_usd": 63
+ },
+ "seconds": 10.77
+}

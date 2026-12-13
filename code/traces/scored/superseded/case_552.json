@@ -1,0 +1,258 @@
+{
+ "case_id": "case_552",
+ "question": "The latest performance deck credits one creative for eligible attributed first app opens. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count one eligible first app open following a new install attributed to the ad.",
+ "as_of": "2026-09-16",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_63",
+    "scope_id": "scope_1013",
+    "allocation_usd": 70.0,
+    "bound_by": "scope_cap"
+   },
+   {
+    "ad_id": "ad_64",
+    "scope_id": "scope_1014",
+    "allocation_usd": 35.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 35.0,
+  "budget_usd": 140.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_1013": 0.0,
+   "scope_1014": 0.0
+  },
+  "fill_log": [
+   "fund ad_63@scope_1013 $70 (bound by scope_cap)",
+   "skip ad_64@scope_1013: no room ({'budget': 70.0, 'scope_cap': 0.0, 'ad_limit': 70.0})",
+   "fund ad_64@scope_1014 $35 (bound by scope_cap)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:01:25Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_552",
+    "input_tokens": 6098,
+    "cached_tokens": 3864,
+    "output_tokens": 753,
+    "reasoning_tokens": 222,
+    "finish_reason": "stop",
+    "latency_s": 6.16,
+    "cost_usd": 0.000639
+   },
+   "response": {
+    "analysis": "Fund the eligible campaign ads using confirmed attributed first app opens, not eligible app installs or other funnel counts. Both funded options meet the settled rejection-rate ceiling; the draft allocation uses all approved market room, leaving part of the budget unallocated.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_3905",
+       "detail": "ad_63 in designated area A had 210 confirmed eligible attributed first app opens; cost was $5.33 per open."
+      },
+      {
+       "source_id": "secondary-report_1927",
+       "detail": "ad_63's settled install-eligibility rejection rate was 2.56%, below the 5% ceiling."
+      },
+      {
+       "source_id": "outcome-report_3909",
+       "detail": "ad_64 in designated area B had 84 confirmed eligible attributed first app opens; cost was $14.15 per open."
+      },
+      {
+       "source_id": "secondary-report_1929",
+       "detail": "ad_64's settled install-eligibility rejection rate was 1.89%, below the 5% ceiling."
+      },
+      {
+       "source_id": "ad-limit_424",
+       "detail": "ad_63 has a current $70 placement limit in designated area A."
+      },
+      {
+       "source_id": "ad-limit_425",
+       "detail": "ad_64 has a current $70 placement limit in designated area A; designated area B's $35 scope cap limits its allocation there."
+      }
+     ],
+     "answer": {
+      "ad_63 in designated area A allocation (USD)": 70,
+      "ad_64 in designated area B allocation (USD)": 35,
+      "total allocated (USD)": 105,
+      "unallocated budget (USD)": 35
+     },
+     "rationale": "Use ad_63 in designated area A for $70 and ad_64 in designated area B for $35. Both pass the 5% rejection-rate limit; ad_63 is more efficient in area A at $5.33 per eligible first app open, while ad_64 costs $14.15 per open in area B. The market caps leave $35 unallocated, and eligible installs are funnel activity, not the requested first-app-open outcome."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1013"
+    },
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1014"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 35
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_552"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_552"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-09-16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_552"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_63",
+     "ad_64"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_552"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_552"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_63 in designated area A allocation (USD)": 70,
+  "ad_64 in designated area B allocation (USD)": 35,
+  "total allocated (USD)": 105,
+  "unallocated budget (USD)": 35
+ },
+ "seconds": 6.17
+}

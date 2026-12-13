@@ -1,0 +1,240 @@
+{
+ "case_id": "case_619",
+ "question": "Can we commit the last $160 today? The client needs fulfilled first grocery orders and wants a plan before the booking deadline. Require at least 10 confirmed outcomes before funding an unproven option. Count one paid and fulfilled first grocery order per eligible customer.",
+ "as_of": "2026-07-01",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_82",
+    "scope_id": "scope_647",
+    "allocation_usd": 80.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 80.0,
+  "budget_usd": 160.0,
+  "rejected": [
+   {
+    "ad_id": "ad_81",
+    "scope_id": "scope_647",
+    "reason": "primary outcome pending"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_647": 80.0
+  },
+  "fill_log": [
+   "fund ad_82@scope_647 $80 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:03:01Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_619",
+    "input_tokens": 5721,
+    "cached_tokens": 3864,
+    "output_tokens": 630,
+    "reasoning_tokens": 148,
+    "finish_reason": "stop",
+    "latency_s": 4.98,
+    "cost_usd": 0.000539
+   },
+   "response": {
+    "analysis": "The client asks whether the full $160 can be booked today. Only confirmed qualifying first grocery orders count: ad_82 has 12, meets the 10-outcome minimum and the substitution ceiling, but its current limit is $80. Ad_81’s outcomes are pending at cutoff; its later report arrives after the booking deadline, so its carts cannot justify funding today.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2736",
+       "detail": "Ad_82 has 12 confirmed fulfilled eligible first grocery orders on $106.89 spend, or $8.91 per outcome."
+      },
+      {
+       "source_id": "secondary-report_1370",
+       "detail": "Ad_82's confirmed substitution rate is 7.53%, passing the <=10% limit."
+      },
+      {
+       "source_id": "ad-limit_127",
+       "detail": "Ad_82's current approved spend ceiling in Atlanta is $80."
+      },
+      {
+       "source_id": "outcome-report_2737",
+       "detail": "Ad_81 qualifying outcomes are pending at the cutoff; its reported first-grocery-cart starts are not qualifying outcomes."
+      },
+      {
+       "source_id": "outcome-report_2738",
+       "detail": "Ad_81's subsequent outcome report is dated 2026-07-09, after the 2026-07-05 booking deadline."
+      }
+     ],
+     "answer": {
+      "bookable_today_usd": 80,
+      "unallocated_budget_usd": 80
+     },
+     "rationale": "Commit $80 to ad_82 for Atlanta pickup: it has 12 confirmed fulfilled first grocery orders at $8.91 each and a 7.53% substitution rate, below the 10% ceiling. Its current approved limit is $80, so the remaining $80 cannot be supported today. Ad_81’s outcomes are pending; its report arrives July 9, after the July 5 booking deadline, and cart starts do not count as orders."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_647"
+    },
+    "allocation_usd": 80
+   }
+  ],
+  "unallocated_budget_usd": 80
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_619"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_619"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-07-01"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_619"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_81",
+     "ad_82"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_619"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_619"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "bookable_today_usd": 80,
+  "unallocated_budget_usd": 80
+ },
+ "seconds": 5.0
+}

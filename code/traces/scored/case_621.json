@@ -1,0 +1,234 @@
+{
+ "case_id": "case_621",
+ "question": "Can we commit the last $120 today? The client needs first paid delivered eligible app orders and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+ "as_of": "2026-11-17",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_85",
+    "scope_id": "scope_648",
+    "allocation_usd": 120.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 120.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_648": 0.0
+  },
+  "fill_log": [
+   "fund ad_85@scope_648 $120 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:03:06Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_621",
+    "input_tokens": 5188,
+    "cached_tokens": 3864,
+    "output_tokens": 593,
+    "reasoning_tokens": 150,
+    "finish_reason": "stop",
+    "latency_s": 4.88,
+    "cost_usd": 0.000468
+   },
+   "response": {
+    "analysis": "The $120 can be committed to the eligible Hyderabad scope. Both ads meet the settled delivery-failure limit and have at least 11 confirmed qualifying orders; ad_85 is more efficient and the draft plan assigns it the full scope room and budget. Funnel starts are not the qualifying outcome.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2743",
+       "detail": "ad_85 has 22 confirmed first paid, delivered, eligible app orders."
+      },
+      {
+       "source_id": "secondary-report_1371",
+       "detail": "ad_85 delivery-failure rate is 8/113, or 7.08%, within the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_2741",
+       "detail": "ad_86 has 13 confirmed qualifying orders, meeting the 11-outcome minimum."
+      },
+      {
+       "source_id": "secondary-report_1372",
+       "detail": "ad_86 delivery-failure rate is 6/73, or 8.22%, within the 10% ceiling."
+      },
+      {
+       "source_id": "ad-limit_128",
+       "detail": "ad_86 has a current approved $60 ceiling in this delivery line."
+      }
+     ],
+     "answer": {
+      "committed_budget_usd": 120,
+      "unallocated_budget_usd": 0
+     },
+     "rationale": "Commit the last $120 to ad_85 in Hyderabad. It has 22 confirmed qualifying orders at $4.46 each and an 8/113 delivery-failure rate (7.08%), below the 10% limit. Ad_86 also passes with 13 orders at $7.54 each, but its current ceiling is $60 and it is less efficient; app-order starts are not qualifying outcomes."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_648"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_621"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_621"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-11-17"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_621"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_85",
+     "ad_86"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_621"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_621"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "committed_budget_usd": 120,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 4.89
+}

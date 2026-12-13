@@ -1,0 +1,583 @@
+{
+ "case_id": "case_500",
+ "question": "The client has $130 left. How many dollars can go into next week’s budget to support first verified assigned workflows after install, and how would you test the second variant later? The shared cap covers ad_139 and ad_140 together. The shared cap published and effective on 2026-11-04 was $138. The shared cap published and effective on 2026-11-10 is $130. The draft creative question is ‘can a result verification cue improve completed practice runs?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count the first assigned workflow after an attributed new install if its output matches the expected result.",
+ "as_of": "2026-11-11",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_139",
+    "scope_id": "scope_1435",
+    "allocation_usd": 75.0,
+    "bound_by": "ad_limit"
+   },
+   {
+    "ad_id": "ad_140",
+    "scope_id": "scope_1436",
+    "allocation_usd": 55.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 130.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_1435": 15.0,
+   "scope_1436": 20.0
+  },
+  "fill_log": [
+   "fund ad_139@scope_1435 $75 (bound by ad_limit)",
+   "fund ad_140@scope_1436 $55 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:36:30Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_500",
+    "input_tokens": 6851,
+    "cached_tokens": 3949,
+    "output_tokens": 405,
+    "reasoning_tokens": 147,
+    "finish_reason": "stop",
+    "latency_s": 10.3,
+    "cost_usd": 0.005124
+   },
+   "response": {
+    "analysis": "The current booking uses the $130 shared cap and current ad clearances. The $130 clearance for ad_139 takes effect November 15, but the Northeast scope cap remains $90. A later test should isolate a verification cue in ad_140 rather than compare the two existing ads across different markets.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "shared_caps": [
+         {
+          "ad_ids": [
+           "ad_139",
+           "ad_140"
+          ],
+          "scope_ids": null,
+          "cap_usd": 130
+         }
+        ]
+       }
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "130-90"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:36:48Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_500",
+    "input_tokens": 7314,
+    "cached_tokens": 6848,
+    "output_tokens": 1235,
+    "reasoning_tokens": 64,
+    "finish_reason": "stop",
+    "latency_s": 17.3,
+    "cost_usd": 0.006983
+   },
+   "response": {
+    "analysis": "The current booking uses the effective $130 shared cap and current ad clearances. The November 15 ad_139 clearance is $130, but the Northeast scope cap is $90. A later test should isolate a verification cue within ad_140, not compare ads across different markets.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "shared_caps": [
+       {
+        "ad_ids": [
+         "ad_139",
+         "ad_140"
+        ],
+        "scope_ids": null,
+        "cap_usd": 130
+       }
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_140",
+       "element": "result verification cue",
+       "proposed_change": "Add an on-screen “Output matches expected result” cue over the final result shot; otherwise keep the video unchanged.",
+       "reference": "00:12-00:14.500",
+       "reason": "The current shot shows final code changes and a Create PR button. Ad_140 delivered 126 verified workflows at $6.95 each with an 8.93% failure rate; an isolated cue test can establish whether it improves the qualifying outcome.",
+       "source_id": "ad_140"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "Current final result shot",
+        "Final result shot with verification cue"
+       ],
+       "varied": [
+        "Result verification cue"
+       ],
+       "held_fixed": [
+        "West Coast new Copilot app users who viewed the sample workflow",
+        "YouTube in-feed placement, mobile Android, en-US, age 18+",
+        "Video apart from the cue",
+        "Copy and Download CTA",
+        "Offer",
+        "Equal media spend per arm"
+       ],
+       "decision_rule": "After both arms settle, switch to the cue if it lowers cost per first verified assigned workflow after install and its workflow verification failure rate is at or below 12%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_5122",
+       "detail": "Ad_139 recorded 168 qualifying workflows at $5.21 per workflow."
+      },
+      {
+       "source_id": "secondary-report_2454",
+       "detail": "Ad_139 had 70 verification failures in 765 installs, or 9.15%."
+      },
+      {
+       "source_id": "outcome-report_5124",
+       "detail": "Ad_140 recorded 126 qualifying workflows at $6.95 per workflow."
+      },
+      {
+       "source_id": "secondary-report_2455",
+       "detail": "Ad_140 had 35 verification failures in 392 installs, or 8.93%."
+      },
+      {
+       "source_id": "ad-limit_594",
+       "detail": "The current signed Northeast clearance for ad_139 is $75."
+      },
+      {
+       "source_id": "ad-limit_595",
+       "detail": "The current signed West Coast clearance for ad_140 is $55."
+      },
+      {
+       "source_id": "ad-limit_596",
+       "detail": "The $130 ad_139 clearance applies from November 15, after the current booking closes."
+      },
+      {
+       "source_id": "scope_1435",
+       "detail": "The eligible Northeast scope has a $90 cap."
+      },
+      {
+       "source_id": "scope_1436",
+       "detail": "The eligible West Coast scope has a $75 cap."
+      },
+      {
+       "source_id": "ad_140",
+       "detail": "The final 00:12-00:14.500 shot shows code changes and a Create PR button."
+      }
+     ],
+     "answer": {
+      "current_ad_139_northeast_usd": 75,
+      "current_ad_140_west_coast_usd": 55,
+      "current_unallocated_usd": 0,
+      "november_15_window_total_usd": 130,
+      "november_15_window_ad_139_northeast_usd": 90,
+      "november_15_window_ad_140_west_coast_usd": 40
+     },
+     "sub_questions": [
+      {
+       "ask": "How many dollars can go into next week’s budget to support first verified assigned workflows after install?",
+       "answer": "Book $130 now: $75 to ad_139 in the Northeast and $55 to ad_140 on the West Coast. In the November 15 window, the same $130 could be split $90 and $40 respectively if the stated scope, shared and West Coast clearances remain in force; this is an alternative future-window allocation, not additional money."
+      },
+      {
+       "ask": "How would you test the second variant later, and does the comparison address the creative question?",
+       "answer": "Subject to approval and separate funding, test ad_140’s current final shot against the same shot with an output-verification cue. This isolates the cue and measures verified first assigned workflows and verification failures; the existing ads differ in market and creative, so their results do not isolate the cue."
+      }
+     ],
+     "rationale": "Book $75 for ad_139 in the Northeast and $55 for ad_140 on the West Coast; both pass the 12% failure limit, and ad_139 is cheaper at $5.21 versus $6.95 per verified workflow. For the November 15 window, up to $130 could instead be allocated $90 to ad_139 and $40 to ad_140 if the other stated caps and clearances remain in force; the $130 ad_139 clearance does not override the $90 Northeast scope cap. Installs are not qualifying outcomes, and no current budget remains for a test. After approval and with separate funding, compare ad_140’s current final shot with the same shot carrying an output-verification cue; switch only if verified-workflow cost falls and failures remain at or below 12%."
+    }
+   }
+  },
+  {
+   "turn": 2,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:37:04Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_500",
+    "input_tokens": 8527,
+    "cached_tokens": 7311,
+    "output_tokens": 1203,
+    "reasoning_tokens": 13,
+    "finish_reason": "stop",
+    "latency_s": 16.46,
+    "cost_usd": 0.007597
+   },
+   "response": {
+    "analysis": "The request separately asks for the next-week amount, the current rollout, and a later comparison. The November 15 ad_139 clearance does not override the Northeast scope cap; the current booking uses the effective shared cap and current ad clearances.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "shared_caps": [
+       {
+        "ad_ids": [
+         "ad_139",
+         "ad_140"
+        ],
+        "scope_ids": null,
+        "cap_usd": 130
+       }
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_140",
+       "element": "result verification cue",
+       "proposed_change": "Add an on-screen “Output matches expected result” cue over the final result shot; otherwise keep the video unchanged.",
+       "reference": "00:12-00:14.500",
+       "reason": "The current shot shows final code changes and a Create PR button. Ad_140 delivered 126 verified workflows at $6.95 each with an 8.93% failure rate; an isolated cue test can establish whether it improves the qualifying outcome.",
+       "source_id": "ad_140"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "Current final result shot",
+        "Final result shot with verification cue"
+       ],
+       "varied": [
+        "Result verification cue"
+       ],
+       "held_fixed": [
+        "West Coast new Copilot app users who viewed the sample workflow",
+        "YouTube in-feed placement, mobile Android, en-US, age 18+",
+        "Video apart from the cue",
+        "Copy and Download CTA",
+        "Offer",
+        "Equal media spend per arm"
+       ],
+       "decision_rule": "After both arms settle, switch to the cue if it lowers cost per first verified assigned workflow after install and its workflow verification failure rate is at or below 12%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_5122",
+       "detail": "Ad_139 recorded 168 qualifying workflows at $5.21 per workflow."
+      },
+      {
+       "source_id": "secondary-report_2454",
+       "detail": "Ad_139 had 70 verification failures in 765 installs, or 9.15%."
+      },
+      {
+       "source_id": "outcome-report_5124",
+       "detail": "Ad_140 recorded 126 qualifying workflows at $6.95 per workflow."
+      },
+      {
+       "source_id": "secondary-report_2455",
+       "detail": "Ad_140 had 35 verification failures in 392 installs, or 8.93%."
+      },
+      {
+       "source_id": "ad-limit_594",
+       "detail": "The current signed Northeast clearance for ad_139 is $75."
+      },
+      {
+       "source_id": "ad-limit_595",
+       "detail": "The current signed West Coast clearance for ad_140 is $55."
+      },
+      {
+       "source_id": "ad-limit_596",
+       "detail": "The $130 ad_139 clearance applies from November 15, after the current booking closes."
+      },
+      {
+       "source_id": "scope_1435",
+       "detail": "The eligible Northeast scope has a $90 cap."
+      },
+      {
+       "source_id": "scope_1436",
+       "detail": "The eligible West Coast scope has a $75 cap."
+      },
+      {
+       "source_id": "ad_140",
+       "detail": "The final 00:12-00:14.500 shot shows code changes and a Create PR button."
+      }
+     ],
+     "answer": {
+      "current_ad_139_northeast_usd": 75,
+      "current_ad_140_west_coast_usd": 55,
+      "current_unallocated_usd": 0,
+      "november_15_window_total_usd": 130,
+      "november_15_window_ad_139_northeast_usd": 90,
+      "november_15_window_ad_140_west_coast_usd": 40
+     },
+     "sub_questions": [
+      {
+       "ask": "How many dollars can go into next week’s budget to support first verified assigned workflows after install?",
+       "answer": "Up to $130 in the November 15 window: $90 to ad_139 in the Northeast and $40 to ad_140 on the West Coast, if the stated scope, shared and West Coast clearances remain in force. This is an alternative future-window allocation, not additional money."
+      },
+      {
+       "ask": "What is the current rollout allocation?",
+       "answer": "Book $75 to ad_139 in the Northeast and $55 to ad_140 on the West Coast, leaving $0 unallocated."
+      },
+      {
+       "ask": "How would you test the second variant later, and does the comparison address the creative question?",
+       "answer": "Subject to approval and separate funding, test ad_140’s current final shot against the same shot with an output-verification cue. This isolates the cue and measures verified first assigned workflows and verification failures; the existing ads differ in market and creative, so their results do not isolate the cue."
+      }
+     ],
+     "rationale": "Book $75 for ad_139 in the Northeast and $55 for ad_140 on the West Coast; both pass the 12% failure limit, and ad_139 is cheaper at $5.21 versus $6.95 per verified workflow. For the November 15 window, up to $130 could instead be allocated $90 to ad_139 and $40 to ad_140 if the other stated caps and clearances remain in force; the $130 ad_139 clearance does not override the $90 Northeast scope cap. Installs are not qualifying outcomes, and no current budget remains for a test. After approval and with separate funding, compare ad_140’s current final shot with the same shot carrying an output-verification cue; switch only if verified-workflow cost falls and failures remain at or below 12%."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: How many dollars can go into next week's budget, specifically under the allocation window effective 2026-11-15?",
+  "independent judge FAIL (The current rollout and proposed creative test are well supported, but the plan fails to answer the distinct next-week budget-allocation question.): decision: The current $75/$55 allocation correctly fits the in-force per-ad limits and the $130 shared cap. However, the request separately asks how much can go into next week's budget. The pack shows a $130 ad_139 allocation window effective 2026-11-15, while the plan only gives the current $75/$55 rollout and says no budget remains for testing; it does not identify the next-week amount or distinguish that future allocation from the current booking."
+ ],
+ "model_route": "strong_first",
+ "repair_request": [
+  "the request has 3 distinct asks but sub_questions lists 2: list every ask with its answer and answer each one in the rationale"
+ ],
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [
+   {
+    "ad_ids": [
+     "ad_139",
+     "ad_140"
+    ],
+    "scope_ids": null,
+    "cap_usd": 130
+   }
+  ],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_1435"
+    },
+    "allocation_usd": 75
+   },
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_1436"
+    },
+    "allocation_usd": 55
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_500"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_500"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-11-11"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_500"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_139",
+     "ad_140"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_500"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_500"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "shared_caps": [
+      {
+       "ad_ids": [
+        "ad_139",
+        "ad_140"
+       ],
+       "scope_ids": null,
+       "cap_usd": 130
+      }
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "130-90"
+   },
+   "called_by": "agent",
+   "result_summary": 40
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "shared_caps": [
+      {
+       "ad_ids": [
+        "ad_139",
+        "ad_140"
+       ],
+       "scope_ids": null,
+       "cap_usd": 130
+      }
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "shared_caps": [
+      {
+       "ad_ids": [
+        "ad_139",
+        "ad_140"
+       ],
+       "scope_ids": null,
+       "cap_usd": 130
+      }
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "current_ad_139_northeast_usd": 75,
+  "current_ad_140_west_coast_usd": 55,
+  "current_unallocated_usd": 0,
+  "november_15_window_total_usd": 130,
+  "november_15_window_ad_139_northeast_usd": 90,
+  "november_15_window_ad_140_west_coast_usd": 40
+ },
+ "seconds": 44.13
+}

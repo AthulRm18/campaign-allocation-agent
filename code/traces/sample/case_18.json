@@ -1,0 +1,362 @@
+{
+ "case_id": "case_18",
+ "question": "Renault's dealer review wants to turn the next media reservation into attended Kangoo E-Tech drives. Use the approved Greater London and West Midlands reports. Translate the two funded dealers' reviewed no-show counts into attendance rates so the sales team can see the difference from raw booking volume. Credit the dealer for one eligible business per attended appointment in the featured Kangoo E-Tech trim.",
+ "as_of": "2026-04-13",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_76",
+    "scope_id": "scope_12",
+    "allocation_usd": 78.0,
+    "bound_by": "scope_cap"
+   },
+   {
+    "ad_id": "ad_75",
+    "scope_id": "scope_122",
+    "allocation_usd": 68.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 54.0,
+  "budget_usd": 200.0,
+  "rejected": [
+   {
+    "ad_id": "ad_75",
+    "scope_id": "scope_12",
+    "reason": "secondary metric pending (settles 2026-04-14)"
+   },
+   {
+    "ad_id": "ad_80",
+    "scope_id": "scope_122",
+    "reason": "secondary 20.00% fails <= 18% limit"
+   },
+   {
+    "ad_id": "ad_76",
+    "scope_id": "scope_122",
+    "reason": "secondary metric pending (settles 2026-04-14)"
+   },
+   {
+    "ad_id": "ad_79",
+    "scope_id": "scope_16",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_76",
+    "scope_id": "scope_16",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_80",
+    "scope_id": "scope_16",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_75",
+    "scope_id": "scope_16",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_80",
+    "scope_id": "scope_20",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_79",
+    "scope_id": "scope_20",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_75",
+    "scope_id": "scope_20",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_76",
+    "scope_id": "scope_20",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_12": 0.0,
+   "scope_16": 0.0,
+   "scope_20": 0.0,
+   "scope_122": 0.0
+  },
+  "fill_log": [
+   "fund ad_76@scope_12 $78 (bound by scope_cap)",
+   "skip ad_79@scope_12: no room ({'budget': 122.0, 'scope_cap': 0.0})",
+   "fund ad_75@scope_122 $68 (bound by scope_cap)",
+   "skip ad_79@scope_122: no room ({'budget': 54.0, 'scope_cap': 0.0})",
+   "skip ad_80@scope_12: no room ({'budget': 54.0, 'scope_cap': 0.0})"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:42:25Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_18",
+    "input_tokens": 8270,
+    "cached_tokens": 3864,
+    "output_tokens": 259,
+    "reasoning_tokens": 94,
+    "finish_reason": "stop",
+    "latency_s": 3.16,
+    "cost_usd": 0.000609
+   },
+   "response": {
+    "analysis": "The client asks for attendance rates for the two funded dealer reports, not a new allocation. Convert each settled no-show count over reviewed appointments to attended appointments over the same denominator; distinguish these from booking volume. The draft funds West Midlands ad_76 and Greater London ad_75, both passing the 18% no-show ceiling.",
+    "tool_calls": [
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "(14-1)/14*100"
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "(13-1)/13*100"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:42:28Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_18",
+    "input_tokens": 8527,
+    "cached_tokens": 8267,
+    "output_tokens": 432,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 3.6,
+    "cost_usd": 0.000325
+   },
+   "response": {
+    "analysis": "The draft plan funds West Midlands ad_76 and Greater London ad_75. Their settled reviewed no-show reports count 1 of 14 and 1 of 13, respectively; attendance is the remainder divided by reviewed appointments. Bookings are funnel volume, not qualifying attended drives.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "secondary-report_328",
+       "detail": "West Midlands dealer review: 1 no-show among 14 reviewed appointments, a 7.14% no-show rate; 13 attended."
+      },
+      {
+       "source_id": "secondary-report_319",
+       "detail": "Greater London dealer review: 1 no-show among 13 reviewed appointments, a 7.69% no-show rate; 12 attended."
+      },
+      {
+       "source_id": "outcome-report_588",
+       "detail": "West Midlands ad_76 had 13 confirmed attended eligible test drives; its 43 bookings are funnel volume, not attendance."
+      },
+      {
+       "source_id": "outcome-report_572",
+       "detail": "Greater London ad_75 had 12 confirmed attended eligible test drives; its 37 bookings are funnel volume, not attendance."
+      }
+     ],
+     "answer": {
+      "West Midlands attendance rate": 92.86,
+      "Greater London attendance rate": 92.31
+     },
+     "rationale": "Use ad_76 in West Midlands and ad_75 in Greater London: each funded dealer had one no-show, giving attendance rates of 92.86% (13 of 14) and 92.31% (12 of 13), respectively. Both no-show rates are under the 18% limit. Raw bookings—43 and 37—are not attended drives and should not be used as the attendance count."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_12"
+    },
+    "allocation_usd": 78
+   },
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_122"
+    },
+    "allocation_usd": 68
+   }
+  ],
+  "unallocated_budget_usd": 54
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_18"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_18"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-04-13"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "16 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_18"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_75",
+     "ad_76",
+     "ad_79",
+     "ad_80"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_18"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_18"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "(14-1)/14*100"
+   },
+   "called_by": "agent",
+   "result_summary": 92.857143
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "(13-1)/13*100"
+   },
+   "called_by": "agent",
+   "result_summary": 92.307692
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "West Midlands attendance rate": 92.86,
+  "Greater London attendance rate": 92.31
+ },
+ "seconds": 6.79
+}

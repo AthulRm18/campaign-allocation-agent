@@ -1,0 +1,375 @@
+{
+ "case_id": "case_550",
+ "question": "Review the A/B report for net fulfilled featured Apple units. Can the team apply the proposed creative edit in Twin Cities before the next flight? Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+ "as_of": "2026-12-19",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_145",
+    "scope_id": "scope_131",
+    "allocation_usd": 125.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_11",
+    "scope_id": "scope_132",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_131": 0.0,
+   "scope_132": 0.0
+  },
+  "fill_log": [
+   "fund ad_145@scope_131 $125 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:37:06Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_550",
+    "input_tokens": 6435,
+    "cached_tokens": 3949,
+    "output_tokens": 227,
+    "reasoning_tokens": 48,
+    "finish_reason": "stop",
+    "latency_s": 5.37,
+    "cost_usd": 0.003818
+   },
+   "response": {
+    "analysis": "The tested opening line increased confirmed net fulfilled units at equal spend, and both arms passed the late-fulfillment ceiling. The draft allocation is supported. Ordered units are not the qualifying outcome; Chicago is ineligible.",
+    "tool_calls": [
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "864.64/154"
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "864.64/91"
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "(154-91)/91*100"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:37:20Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_550",
+    "input_tokens": 6727,
+    "cached_tokens": 6432,
+    "output_tokens": 993,
+    "reasoning_tokens": 63,
+    "finish_reason": "stop",
+    "latency_s": 14.24,
+    "cost_usd": 0.005582
+   },
+   "response": {
+    "analysis": "The isolated opening-line edit increased confirmed net fulfilled units at equal spend, while both arms passed the late-fulfillment ceiling. The draft allocation is supported. Ordered units are not qualifying outcomes, and Chicago is ineligible.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_145",
+       "element": "opening line of copy",
+       "proposed_change": "Add “Check holiday pickup availability for this Apple Watch before you order.” before the existing copy.",
+       "reference": "Check holiday pickup availability for this Apple Watch before you order.",
+       "reason": "The tested edit delivered 154 net fulfilled units versus 91 for the control at equal spend; its 5.36% late-fulfillment rate passed the 6% ceiling.",
+       "source_id": "ab-test_550"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_550",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Opening line of copy"
+       ],
+       "held_fixed": [
+        "Twin Cities holiday shopper audience eligibility",
+        "Facebook feed placement",
+        "Delivery date",
+        "Media asset",
+        "Offer",
+        "Original body copy",
+        "Shop Now CTA",
+        "Arm spend"
+       ],
+       "finding": "The edited arm produced 154 net fulfilled units at $5.61 per unit, with 42 late fulfillments in 784 (5.36%). The control produced 91 at $9.50 per unit, with 35 in 637 late (5.49%). Both passed the 6% ceiling and both reports are confirmed. The opening line was the isolated change, so the result can be credited to that edit as tested."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Existing copy without pickup opening",
+        "Existing copy with pickup opening"
+       ],
+       "varied": [
+        "Opening line of copy"
+       ],
+       "held_fixed": [
+        "Twin Cities holiday shopper audience",
+        "Facebook feed placement",
+        "Media asset",
+        "Original body copy",
+        "Shop Now CTA",
+        "Target Circle Card offer",
+        "Equal spend per arm"
+       ],
+       "decision_rule": "In an optional confirmation test, retain the pickup opening if it produces more net fulfilled featured Apple units at equal spend and its late-fulfillment rate remains at or below 6% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_550",
+       "detail": "The randomized arms differed by the added pickup-availability opening; audience eligibility, placement, asset, offer, original copy, CTA and spend were held fixed."
+      },
+      {
+       "source_id": "outcome-report_1114",
+       "detail": "The control had 91 confirmed net fulfilled featured Apple units."
+      },
+      {
+       "source_id": "outcome-report_1116",
+       "detail": "The edited arm had 154 confirmed net fulfilled featured Apple units."
+      },
+      {
+       "source_id": "secondary-report_618",
+       "detail": "The control had 35 late fulfillments in 637, or 5.49%."
+      },
+      {
+       "source_id": "secondary-report_619",
+       "detail": "The edited arm had 42 late fulfillments in 784, or 5.36%."
+      }
+     ],
+     "answer": {
+      "Twin Cities ad_145 allocation_usd": 125,
+      "Unallocated budget_usd": 0
+     },
+     "sub_questions": [
+      {
+       "ask": "Review the A/B report for net fulfilled featured Apple units.",
+       "answer": "The edited arm delivered 154 confirmed net fulfilled units versus 91 for the control at equal spend; both passed the late-fulfillment limit."
+      },
+      {
+       "ask": "Can the team apply the proposed creative edit in Twin Cities before the next flight?",
+       "answer": "Yes. Fund ad_145 with $125 in the eligible Twin Cities placement. The edit has already been tested; an optional confirmation test is not needed for this booking."
+      }
+     ],
+     "rationale": "Use ad_145 for the $125 Twin Cities flight and apply its pickup-availability opening. It produced 154 confirmed net fulfilled units at $5.61 each versus 91 at $9.50 for the control, with both late-fulfillment rates below the 6% limit. The 855 and 656 ordered-unit counts are not net fulfilled outcomes; Chicago is not eligible. A confirmation test is optional and does not change today’s booking."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "needed a repair turn: an analyzed comparison must use the recorded comparison_id (ab-test_N); the question asks for a proposed test but comparisons has no status=proposed entry"
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_145",
+    "scope": {
+     "scope_id": "scope_131"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_550"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_550"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-19"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_550"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_09",
+     "ad_11",
+     "ad_145"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_550"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_550"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "864.64/154"
+   },
+   "called_by": "agent",
+   "result_summary": 5.614545
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "864.64/91"
+   },
+   "called_by": "agent",
+   "result_summary": 9.501538
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "(154-91)/91*100"
+   },
+   "called_by": "agent",
+   "result_summary": 69.230769
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Twin Cities ad_145 allocation_usd": 125,
+  "Unallocated budget_usd": 0
+ },
+ "seconds": 19.67
+}

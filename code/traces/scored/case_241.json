@@ -1,0 +1,366 @@
+{
+ "case_id": "case_241",
+ "question": "Postman needs one guide placement for its US engineering audience. The two thumbnails look almost the same at a glance. Inspect their covers and the active handoff, explain the completed comparison, and propose a clean audience-message test. Credit the first successful delivery of the exact guide advertised to each eligible person. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+ "as_of": "2026-02-20",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_210",
+    "scope_id": "scope_1186",
+    "allocation_usd": 140.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 140.0,
+  "rejected": [
+   {
+    "ad_id": "ad_26",
+    "scope_id": "scope_1187",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1186": 0.0,
+   "scope_1187": 0.0
+  },
+  "fill_log": [
+   "fund ad_210@scope_1186 $140 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:53:18Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_241",
+    "input_tokens": 7959,
+    "cached_tokens": 3864,
+    "output_tokens": 226,
+    "reasoning_tokens": 50,
+    "finish_reason": "stop",
+    "latency_s": 5.23,
+    "cost_usd": 0.005418
+   },
+   "response": {
+    "analysis": "The signed general-edition handoff disqualifies the cheaper financial-services cover. Reallocate to ad_211, explain the edition and destination confound, and propose a copy-only audience-message test.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_210@scope_1186"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:53:32Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_241",
+    "input_tokens": 8317,
+    "cached_tokens": 7956,
+    "output_tokens": 1010,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 13.12,
+    "cost_usd": 0.005809
+   },
+   "response": {
+    "analysis": "Fund the compliant general-edition ad. The completed comparison changed edition and destination as well as presentation, so it cannot isolate a creative element. Test audience-oriented caption copy separately after rollout.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_210@scope_1186"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_211",
+       "element": "caption audience message",
+       "proposed_change": "Test replacing the caption with: “Engineering managers: download the Postman guide to managing API sprawl.” Keep the approved cover and CTA unchanged.",
+       "reference": "Download the assigned Postman guide to managing API sprawl.",
+       "reason": "The general-edition ad is rollout-ready and delivered 68 confirmed downloads at $8.21 each, with a 5.56% failed-delivery rate. A caption-only test can isolate the audience message.",
+       "source_id": "ad_211"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_241",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Presentation and advertised guide edition, with the destination matched to the edition"
+       ],
+       "held_fixed": [
+        "Eligible randomized audience",
+        "Placement",
+        "Delivery dates",
+        "Qualifying cohort",
+        "Spend",
+        "Caption",
+        "CTA"
+       ],
+       "finding": "The general-edition ad_211 delivered 68 unique confirmed intended-guide downloads at $8.21 each; 20 of 360 deliveries failed, or 5.56%, passing the 8% ceiling. The financial-services ad_210 delivered 92 at $6.07 each; 17 of 289 failed, or 5.88%, also passing. Both arms are settled. Because the cover presentation, advertised edition and destination differed, the result applies to the whole packages, not an isolated visual element. Form submissions are not qualifying downloads."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Current general-edition caption",
+        "Engineering-manager-addressed caption"
+       ],
+       "varied": [
+        "Caption audience message"
+       ],
+       "held_fixed": [
+        "US engineering managers planning an API governance review, ages 25–44, en-US",
+        "LinkedIn mobile iOS feed placement",
+        "Approved general-edition cover and cue",
+        "General engineering guide offer and destination",
+        "Download CTA",
+        "Equal spend per arm"
+       ],
+       "decision_rule": "After both arms settle, switch to the engineering-manager caption if it lowers cost per unique confirmed intended-guide download and its failed-guide-delivery rate is at or below 8%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_879",
+       "detail": "The signed current handoff requires the general engineering PDF and a cover without the financial-services label."
+      },
+      {
+       "source_id": "ad-limit_880",
+       "detail": "The same current requirement applies to ad_210; its served cover displays “Platform Engineering for Financial Services:”. "
+      },
+      {
+       "source_id": "ad_211",
+       "detail": "The served cover reads “API Platform Engineering: From API Sprawl to Governed by Default” and has no financial-services label."
+      },
+      {
+       "source_id": "ab-test_241",
+       "detail": "The completed arms used the same eligible randomized audience, placement, dates and cohort, but advertised different editions with matching destinations."
+      },
+      {
+       "source_id": "outcome-report_5254",
+       "detail": "ad_211 recorded 68 confirmed qualifying downloads."
+      },
+      {
+       "source_id": "outcome-report_5255",
+       "detail": "ad_210 recorded 92 confirmed qualifying downloads."
+      },
+      {
+       "source_id": "secondary-report_2155",
+       "detail": "ad_211 had 20 failed deliveries out of 360, or 5.56%."
+      },
+      {
+       "source_id": "secondary-report_2156",
+       "detail": "ad_210 had 17 failed deliveries out of 289, or 5.88%."
+      },
+      {
+       "source_id": "ad-limit_878",
+       "detail": "A different financial-services slot proposal is not published at the cutoff and is dated February 21."
+      }
+     ],
+     "answer": {
+      "ad_211 US allocation_usd": 140,
+      "unallocated_budget_usd": 0
+     },
+     "rationale": "Use ad_211 for the $140 US placement: its general-edition cover meets the signed handoff, and its 68 confirmed downloads cost $8.21 each with a 5.56% failed-delivery rate. Cheaper ad_210 cost $6.07 per download and passed the 8% rate limit, but its cover says “Platform Engineering for Financial Services,” which is not approved for this flight. A different proposal is dated February 21 and cannot change today’s booking; test the audience message separately after rollout, keeping the approved package otherwise fixed."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_210@scope_1186"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_211",
+    "scope": {
+     "scope_id": "scope_1186"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_241"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_241"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-02-20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_241"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_210",
+     "ad_211",
+     "ad_26"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_241"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_241"
+   },
+   "called_by": "suggest",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_210@scope_1186"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_210@scope_1186"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_211 US allocation_usd": 140,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 18.39
+}

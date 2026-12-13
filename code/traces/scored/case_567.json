@@ -1,0 +1,245 @@
+{
+ "case_id": "case_567",
+ "question": "Which additional spend can we actually use for first completed eligible trade-in estimates before the next operating cutoff? Count the first completed trade-in estimate for a supported device and condition.",
+ "as_of": "2026-11-05",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_37",
+    "scope_id": "scope_1025",
+    "allocation_usd": 155.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 155.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_1025": null,
+   "scope_1026": null
+  },
+  "fill_log": [
+   "fund ad_37@scope_1025 $155 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:01:35Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_567",
+    "input_tokens": 5641,
+    "cached_tokens": 3864,
+    "output_tokens": 669,
+    "reasoning_tokens": 127,
+    "finish_reason": "stop",
+    "latency_s": 4.94,
+    "cost_usd": 0.000551
+   },
+   "response": {
+    "analysis": "Allocate the $155 available before the cutoff using confirmed first completed eligible estimates, not estimate starts. Both ads meet the settled invalid-estimate-rate ceiling, but ad_37 is more efficient and has $155 of current local approval; ad_38 has only $77 of local backup capacity. The later ad_37 limit is not effective yet.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_3938",
+       "detail": "ad_37 in California recorded 126 confirmed qualifying outcomes; its cost per outcome was $8.33."
+      },
+      {
+       "source_id": "secondary-report_1942",
+       "detail": "ad_37's confirmed invalid-estimate rate was 4.6%, below the 8% ceiling."
+      },
+      {
+       "source_id": "ad-limit_443",
+       "detail": "ad_37 had $155 of in-force local approval effective November 4."
+      },
+      {
+       "source_id": "outcome-report_3940",
+       "detail": "ad_38 in New York recorded 72 confirmed qualifying outcomes; its cost per outcome was $14.57."
+      },
+      {
+       "source_id": "secondary-report_1943",
+       "detail": "ad_38's confirmed invalid-estimate rate was 5.26%, below the 8% ceiling."
+      },
+      {
+       "source_id": "ad-limit_445",
+       "detail": "ad_38 had $77 of in-force local backup capacity."
+      },
+      {
+       "source_id": "ad-limit_444",
+       "detail": "ad_37's next $155 release is effective November 10, after the November 9 decision deadline."
+      }
+     ],
+     "answer": {
+      "additional_spend_california": 155,
+      "additional_spend_new_york": 0,
+      "unallocated_budget_usd": 0
+     },
+     "rationale": "Use ad_37 in California for the $155 available now: it costs $8.33 per completed eligible estimate and its 4.6% invalid-estimate rate passes the 8% ceiling. Ad_38 in New York also passes at 5.26%, but costs $14.57 per completed estimate, so it loses on efficiency. Count completed eligible estimates, not the larger number of estimate starts; ad_37’s next release is not effective until November 10."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_1025"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_567"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_567"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-11-05"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_567"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_37",
+     "ad_38"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_567"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_567"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "additional_spend_california": 155,
+  "additional_spend_new_york": 0,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 4.95
+}

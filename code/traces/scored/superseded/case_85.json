@@ -1,0 +1,389 @@
+{
+ "case_id": "case_85",
+ "question": "Review the A/B report for fulfilled first app orders. Can the team apply the proposed creative edit in Colorado before the next flight? Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+ "as_of": "2026-10-17",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_97",
+    "scope_id": "scope_213",
+    "allocation_usd": 130.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 130.0,
+  "rejected": [
+   {
+    "ad_id": "ad_174",
+    "scope_id": "scope_213",
+    "reason": "secondary metric pending (settles 2026-10-22)"
+   },
+   {
+    "ad_id": "ad_98",
+    "scope_id": "scope_214",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_213": 0.0,
+   "scope_214": 0.0
+  },
+  "fill_log": [
+   "fund ad_97@scope_213 $130 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:44:52Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_85",
+    "input_tokens": 6247,
+    "cached_tokens": 3864,
+    "output_tokens": 933,
+    "reasoning_tokens": 177,
+    "finish_reason": "stop",
+    "latency_s": 9.59,
+    "cost_usd": 0.000743
+   },
+   "response": {
+    "analysis": "The question asks whether to apply the Colorado A/B treatment before the next flight. The opening line was the isolated change; it improved cost per fulfilled first app order, but its seven-day uninstall rate is pending and the decision deadline is before that report settles. Fund only the control today; treat installs as funnel activity, not qualifying orders.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_174",
+       "element": "opening line",
+       "proposed_change": "Use the treatment opening: “Check the PUMA app for products you can order during the drop.”",
+       "reference": "“Check the PUMA app for products you can order during the drop.”",
+       "reason": "The treatment recorded 147 fulfilled first app orders at $3.24 each versus the control’s 84 at $5.68 each, but its uninstall rate is pending and cannot yet pass the 10% ceiling.",
+       "source_id": "ab-test_85"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_85",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Opening line added to the existing ad copy"
+       ],
+       "held_fixed": [
+        "Audience eligibility",
+        "Platform and placement",
+        "Delivery dates",
+        "Media asset",
+        "Offer",
+        "Original body copy",
+        "CTA label",
+        "Total arm spend"
+       ],
+       "finding": "Arm A (ad_97) had 84 confirmed fulfilled first app orders from $476.84 spend, or $5.68 per order; its confirmed seven-day uninstall rate was 9.47% (63/665), passing the <=10% limit. Arm B (ad_174) had 147 confirmed orders from $476.84, or $3.24 per order; its uninstall rate is pending, with settlement due 2026-10-22, so it does not yet pass. The randomized test isolates the opening-line change; installs are funnel counts, not qualifying outcomes."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_85",
+       "detail": "The randomized Colorado arms held audience, placement, dates, media asset, offer, original body copy, CTA and arm spend fixed; the added opening line was the change."
+      },
+      {
+       "source_id": "outcome-report_1364",
+       "detail": "Control ad_97 recorded 84 confirmed qualifying fulfilled first app orders."
+      },
+      {
+       "source_id": "secondary-report_748",
+       "detail": "Control ad_97 had a confirmed seven-day uninstall rate of 9.47% (63/665), within the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_1366",
+       "detail": "Treatment ad_174 recorded 147 confirmed qualifying fulfilled first app orders."
+      },
+      {
+       "source_id": "secondary-report_749",
+       "detail": "Treatment ad_174's seven-day uninstall rate is pending and scheduled to settle on 2026-10-22."
+      }
+     ],
+     "answer": {},
+     "rationale": "Keep the Colorado control for this booking; the treatment opening was cheaper at $3.24 per fulfilled first app order versus $5.68, but its uninstall rate has not settled against the 10% ceiling. The report is due October 22, after the October 21 decision deadline, so the treatment cannot qualify before then. Revisit the edit for the next flight once its rate is confirmed at or below 10%."
+    }
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:45:04Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_85",
+    "input_tokens": 7033,
+    "cached_tokens": 6244,
+    "output_tokens": 1133,
+    "reasoning_tokens": 206,
+    "finish_reason": "stop",
+    "latency_s": 11.74,
+    "cost_usd": 0.000708
+   },
+   "response": {
+    "analysis": "The question asks whether the Colorado creative edit can be applied before the next flight. The completed A/B test found the treatment cheaper per fulfilled first app order, but its seven-day uninstall rate is pending until after the decision deadline. Keep the eligible, settled control funded today and propose a follow-up test of the opening line; no test price or timing terms are stated.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_174",
+       "element": "opening line",
+       "proposed_change": "Change the opening line to: “Check the PUMA app for products you can order during the drop.”",
+       "reference": "“Check the PUMA app for products you can order during the drop.”",
+       "reason": "The treatment recorded 147 fulfilled first app orders at $3.24 each versus the control’s 84 at $5.68 each, but its seven-day uninstall rate remains pending against the 10% ceiling.",
+       "source_id": "ab-test_85"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_85",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Opening line added to the existing ad copy"
+       ],
+       "held_fixed": [
+        "Audience eligibility",
+        "Platform and placement",
+        "Delivery dates",
+        "Media asset",
+        "Offer",
+        "Original body copy",
+        "CTA label",
+        "Total arm spend"
+       ],
+       "finding": "Arm A (ad_97) had 84 confirmed fulfilled first app orders from $476.84 spend, or $5.68 per order; its confirmed seven-day uninstall rate was 9.47% (63/665), passing the <=10% limit. Arm B (ad_174) had 147 confirmed orders from $476.84, or $3.24 per order; its uninstall rate is pending and due 2026-10-22, so it does not yet pass. The randomized test isolates the opening-line change; attributed installs are funnel counts, not qualifying outcomes."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "current opening: “Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.”",
+        "order-during-the-drop opening: “Check the PUMA app for products you can order during the drop.”"
+       ],
+       "varied": [
+        "Opening line"
+       ],
+       "held_fixed": [
+        "Colorado mobile shoppers checking early access in the PUMA app",
+        "Instagram feed placement",
+        "All copy after the opening line",
+        "CTA: Install Now",
+        "Offer",
+        "Media asset",
+        "Spend per arm"
+       ],
+       "decision_rule": "Switch to the order-during-the-drop opening if it lowers cost per fulfilled first app order and its settled seven-day uninstall rate is at or below 10% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_85",
+       "detail": "The randomized Colorado arms held audience, platform and placement, dates, media asset, offer, original body copy, CTA and arm spend fixed; the opening line was the change."
+      },
+      {
+       "source_id": "outcome-report_1364",
+       "detail": "Control ad_97 recorded 84 confirmed qualifying fulfilled first app orders."
+      },
+      {
+       "source_id": "secondary-report_748",
+       "detail": "Control ad_97 had a confirmed seven-day uninstall rate of 9.47% (63/665), within the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_1366",
+       "detail": "Treatment ad_174 recorded 147 confirmed qualifying fulfilled first app orders."
+      },
+      {
+       "source_id": "secondary-report_749",
+       "detail": "Treatment ad_174's seven-day uninstall rate is pending and scheduled to settle on 2026-10-22."
+      }
+     ],
+     "answer": {},
+     "rationale": "Keep the Colorado control for this booking; the treatment opening was cheaper at $3.24 per fulfilled first app order versus $5.68, but its uninstall rate has not settled against the 10% ceiling. That report is due October 22, after the October 21 decision deadline, so the treatment cannot qualify before then. Test the opening again for the next flight and switch only if its cost per order is lower and its settled uninstall rate meets the ceiling."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "repair_request": [
+  "the question asks for a proposed test but comparisons has no status=proposed entry"
+ ],
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_213"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_85"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_85"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-10-17"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_85"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_174",
+     "ad_97",
+     "ad_98"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_85"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_85"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 21.36
+}

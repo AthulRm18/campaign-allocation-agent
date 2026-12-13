@@ -1,0 +1,257 @@
+{
+ "case_id": "case_257",
+ "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would explaining the first session more plainly improve verified opens? Placement approval requires the shipped creative to use Battle Royale first-session explainer. Count one eligible first app open following a new install attributed to the ad.",
+ "as_of": "2026-09-17",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_63",
+    "scope_id": "scope_1192",
+    "allocation_usd": 140.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 140.0,
+  "rejected": [
+   {
+    "ad_id": "ad_164",
+    "scope_id": "scope_1193",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1192": 0.0,
+   "scope_1193": 0.0
+  },
+  "fill_log": [
+   "fund ad_63@scope_1192 $140 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:53:50Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_257",
+    "input_tokens": 5892,
+    "cached_tokens": 3864,
+    "output_tokens": 1002,
+    "reasoning_tokens": 305,
+    "finish_reason": "stop",
+    "latency_s": 6.35,
+    "cost_usd": 0.000742
+   },
+   "response": {
+    "analysis": "Fund the eligible, capped Facebook/iOS placement. ad_63 and ad_64 have equal confirmed cost per eligible first app open, but ad_63 has the lower settled install-rejection rate and its Battle Royale creative matches the placement requirement; the Android scope is ineligible. The question also asks for a creative improvement, so recommend making the first-session explanation explicit without claiming an untested lift.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_63",
+       "element": "copy",
+       "proposed_change": "Keep the Battle Royale image visible and replace the current explanatory line with: “New to Battle Royale? Open the DraftKings fantasy app to see what your first session looks like.”",
+       "reference": "Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.",
+       "reason": "ad_63 delivered 78 confirmed eligible first app opens at $7.75 each, with 1.67% install-eligibility rejections (6 of 360), below the 5% limit. The clearer first-session wording is a creative hypothesis, not a demonstrated lift.",
+       "source_id": "ad_63"
+      }
+     ],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "ad_63",
+       "detail": "In the eligible Facebook/iOS scope, ad_63 had 78 confirmed qualifying opens at $7.75 each and 6 rejections among 360 eligible installs (1.67%), passing the 5% ceiling."
+      },
+      {
+       "source_id": "ad_64",
+       "detail": "In the same scope, ad_64 had 78 confirmed qualifying opens at $7.75 each and 6 rejections among 264 eligible installs (2.27%), also passing the ceiling."
+      },
+      {
+       "source_id": "scope_1192",
+       "detail": "Designated area A's Facebook/iOS audience is eligible and has a $140 scope cap."
+      },
+      {
+       "source_id": "scope_1193",
+       "detail": "Designated area B's Facebook/Android audience is ineligible."
+      },
+      {
+       "source_id": "MEDIA_1",
+       "detail": "The image prominently displays “BATTLE ROYALE”; its exact image detail supports keeping that product label visible."
+      }
+     ],
+     "answer": {
+      "funded_ad": "ad_63",
+      "market": "designated area A",
+      "allocation_usd": 140,
+      "ad_63_install_eligibility_rejection_rate_pct": 1.67,
+      "secondary_limit_pct": 5
+     },
+     "rationale": "Use ad_63 in designated area A for $140. It produced 78 confirmed eligible first app opens at $7.75 each, with a 1.67% rejection rate (6 of 360) against the 5% limit. ad_64 had the same cost per open but a higher 2.27% rejection rate; designated area B is ineligible. Keep “BATTLE ROYALE” visible and make the first-session explanation plainer; whether that improves verified opens remains untested."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1192"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_257"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_257"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-09-17"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_257"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_164",
+     "ad_63",
+     "ad_64"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_257"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_257"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "funded_ad": "ad_63",
+  "market": "designated area A",
+  "allocation_usd": 140,
+  "ad_63_install_eligibility_rejection_rate_pct": 1.67,
+  "secondary_limit_pct": 5
+ },
+ "seconds": 6.37
+}

@@ -1,0 +1,253 @@
+{
+ "case_id": "case_339",
+ "question": "The client asks why playset carts and orders placed and the final result disagree. Where should the next $125 go? Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+ "as_of": "2026-12-18",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_50",
+    "scope_id": "scope_498",
+    "allocation_usd": 125.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_50",
+    "scope_id": "scope_499",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_498": 0.0,
+   "scope_499": 0.0
+  },
+  "fill_log": [
+   "fund ad_50@scope_498 $125 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:34:56Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_339",
+    "input_tokens": 6753,
+    "cached_tokens": 3949,
+    "output_tokens": 634,
+    "reasoning_tokens": 39,
+    "finish_reason": "stop",
+    "latency_s": 11.01,
+    "cost_usd": 0.006171
+   },
+   "response": {
+    "analysis": "The client asks for the allocation and why funnel counts differ from retained orders. Cart counts and a stage-by-stage reconciliation are not provided. The draft correctly funds the higher-net-value eligible ad; Toronto is ineligible and the later report cannot affect this booking.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_1072",
+       "detail": "In the eligible Northeast scope, ad_50 spent $1,368.15 and recorded 1,703 orders placed."
+      },
+      {
+       "source_id": "outcome-report_2223",
+       "detail": "Ad_50 recorded 390 confirmed retained eligible playset orders in the Northeast."
+      },
+      {
+       "source_id": "secondary-report_1141",
+       "detail": "Ad_50 had 91 late deliveries in 1,703 orders, a 5.34% rate."
+      },
+      {
+       "source_id": "outcome-report_2225",
+       "detail": "Ad_51 recorded 300 confirmed retained eligible playset orders in the Northeast."
+      },
+      {
+       "source_id": "secondary-report_1142",
+       "detail": "Ad_51 had 60 late deliveries in 1,125 orders, a 5.33% rate."
+      },
+      {
+       "source_id": "outcome-report_2226",
+       "detail": "The additional ad_50 outcome report is dated December 19, after the December 18 cutoff."
+      }
+     ],
+     "answer": {},
+     "sub_questions": [
+      {
+       "ask": "Why do playset carts, orders placed and the final result disagree?",
+       "answer": "Carts measure earlier shopping intent; orders placed are a later funnel event, not necessarily paid, fulfilled eligible orders kept through the return window. Cart counts and a stage-by-stage reconciliation are not supplied, so the exact causes of the gaps cannot be established."
+      },
+      {
+       "ask": "Where should the next $125 go?",
+       "answer": "Allocate all $125 to ad_50 in the eligible Northeast Instagram feed scope."
+      }
+     ],
+     "rationale": "Use ad_50 for the full $125 in the eligible Northeast audience: it produced 390 retained eligible orders and $8,771.85 net value, versus ad_51's 300 and $6,431.85; both passed the 8% late-delivery limit. Carts represent shopping intent, and orders placed are not necessarily paid, fulfilled eligible playsets kept through the return window; the pack supplies no cart count or stage-by-stage reconciliation to explain the exact gaps. Toronto is ineligible, and the additional ad_50 outcome report lands December 19, after the cutoff, so neither changes today's booking."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Why playset carts disagree with orders placed and the final retained-order result",
+  "independent judge FAIL (The allocation is valid and well supported, but the plan fails to explain the carts portion of the client's discrepancy question.): "
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_498"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_339"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_339"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-18"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_339"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_50",
+     "ad_51"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_339"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_339"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 11.04
+}

@@ -1,0 +1,276 @@
+{
+ "case_id": "case_242",
+ "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Does moving the first-order cue earlier reduce low-intent installs? Placement approval requires the shipped creative to use early-access drop wording and visual. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+ "as_of": "2026-10-16",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_97",
+    "scope_id": "scope_1188",
+    "allocation_usd": 130.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 130.0,
+  "rejected": [
+   {
+    "ad_id": "ad_99",
+    "scope_id": "scope_1189",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1188": 0.0,
+   "scope_1189": 0.0
+  },
+  "fill_log": [
+   "fund ad_97@scope_1188 $130 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:34:07Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_242",
+    "input_tokens": 5801,
+    "cached_tokens": 3949,
+    "output_tokens": 818,
+    "reasoning_tokens": 57,
+    "finish_reason": "stop",
+    "latency_s": 11.59,
+    "cost_usd": 0.006139
+   },
+   "response": {
+    "analysis": "The draft funds the eligible Colorado ad with early-access wording and its drop visual. The two Colorado ads have equal cost per fulfilled order, but their copy and imagery both differ, so they do not isolate cue timing or establish an effect on low-intent installs.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_97",
+       "element": "early-access wording and drop visual",
+       "proposed_change": "Keep the existing early-access copy and the image of the two models in PUMA apparel and footwear visible in the shipped creative.",
+       "reference": "“Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.”; two models in a vintage-inspired room wearing PUMA apparel and footwear",
+       "reason": "The placement requires early-access drop wording and visual. The ad produced 133 fulfilled first orders at $4.27 each, with 28 uninstalls from 378 installs.",
+       "source_id": "ad_97"
+      }
+     ],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_4433",
+       "detail": "ad_97 recorded 133 fulfilled first app orders at $4.27 per order."
+      },
+      {
+       "source_id": "secondary-report_2158",
+       "detail": "ad_97 had 28 seven-day uninstalls from 378 installs, or 7.41%, below the 10% limit."
+      },
+      {
+       "source_id": "outcome-report_4435",
+       "detail": "ad_98 recorded 133 fulfilled first app orders at $4.27 per order."
+      },
+      {
+       "source_id": "secondary-report_2159",
+       "detail": "ad_98 had 24 seven-day uninstalls from 342 installs, or 7.02%, below the 10% limit."
+      },
+      {
+       "source_id": "ad_97",
+       "detail": "The copy opens with early-access drops; the image shows two models wearing PUMA apparel and footwear."
+      },
+      {
+       "source_id": "ad_98",
+       "detail": "The copy mentions a first app order but not early-access drops; its image shows a woman holding a smartphone."
+      },
+      {
+       "source_id": "delivery_2112",
+       "detail": "ad_99 ran in the ineligible Texas scope."
+      }
+     ],
+     "answer": {},
+     "sub_questions": [
+      {
+       "ask": "Which existing ad can we fund under the placement review, and what exactly should we keep visible?",
+       "answer": "Fund ad_97 for $130 in eligible Colorado Instagram feed placement. Keep its early-access drop copy and image of two models wearing PUMA apparel and footwear visible."
+      },
+      {
+       "ask": "Does moving the first-order cue earlier reduce low-intent installs?",
+       "answer": "Not established. The ads differ in both copy and image, so their uninstall rates cannot isolate an effect of cue timing."
+      }
+     ],
+     "rationale": "Fund ad_97 for $130 in Colorado and keep its early-access drop wording and two-model PUMA product image visible. It delivered 133 fulfilled first orders at $4.27 each and a 7.41% uninstall rate, below the 10% limit; ad_98 also cost $4.27 but lacks the required early-access wording. Moving the first-order cue earlier has not been shown to reduce low-intent installs: the ads differ in copy and imagery, so their 7.41% and 7.02% uninstall rates do not isolate timing. Texas is ineligible, and installs alone are not qualifying orders."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Does moving the first-order cue earlier reduce low-intent installs?",
+  "independent judge FAIL (The placement recommendation is evidence-based and compliant, but the plan fails to answer the distinct question about whether moving the first-order cue earlier reduces low-intent installs.): ",
+  "the final plan differs from the deterministic draft (draft funds ad_97@scope_1188 $130): confirm every added constraint is required by the request or a record"
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1188"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_242"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_242"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-10-16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_242"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_97",
+     "ad_98",
+     "ad_99"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_242"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_242"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "drop_non_edit_creative",
+   "args": {
+    "proposed_change": "Keep the existing early-access copy and the image of the two models in PUMA apparel and footwear visible in the shipped creative."
+   },
+   "called_by": "writer",
+   "result_summary": "dropped"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 11.63
+}

@@ -1,0 +1,243 @@
+{
+ "case_id": "case_589",
+ "question": "Which additional spend can we actually use for net contribution from retained eligible playsets before the next operating cutoff? Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+ "as_of": "2026-12-17",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_50",
+    "scope_id": "scope_1037",
+    "allocation_usd": 125.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 125.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_1037": 0.0,
+   "scope_1038": 125.0
+  },
+  "fill_log": [
+   "fund ad_50@scope_1037 $125 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:02:10Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_589",
+    "input_tokens": 6754,
+    "cached_tokens": 3864,
+    "output_tokens": 942,
+    "reasoning_tokens": 360,
+    "finish_reason": "stop",
+    "latency_s": 6.38,
+    "cost_usd": 0.000799
+   },
+   "response": {
+    "analysis": "Allocate the available $125 for net value using only confirmed retained eligible-playset orders. Both ads meet the settled late-delivery ceiling, but ad_50 has higher historical net value at equal spend and has current local clearance for $125; ad_51 is limited to $62. Orders merely placed are funnel counts, not qualifying outcomes. The next ad_50 stock release is not effective before the decision deadline.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_3971",
+       "detail": "ad_50 has 352 confirmed retained eligible-playset orders and $7,505.12 net value on $1,646.88 spend."
+      },
+      {
+       "source_id": "secondary-report_1957",
+       "detail": "ad_50 late-gift-delivery rate is 5.19% (49/945), below the 8% ceiling."
+      },
+      {
+       "source_id": "ad-limit_461",
+       "detail": "ad_50 has in-force local stock clearance for up to $125 in the Northeast."
+      },
+      {
+       "source_id": "ad-limit_462",
+       "detail": "The next ad_50 stock release is effective 2026-12-21, after the 2026-12-20 decision deadline."
+      },
+      {
+       "source_id": "outcome-report_3973",
+       "detail": "ad_51 has 256 confirmed retained eligible-playset orders and $5,009.12 net value on $1,646.88 spend."
+      },
+      {
+       "source_id": "secondary-report_1958",
+       "detail": "ad_51 late-gift-delivery rate is 5.56% (35/630), below the 8% ceiling."
+      },
+      {
+       "source_id": "ad-limit_463",
+       "detail": "ad_51 has in-force Midwest backup capacity capped at $62."
+      }
+     ],
+     "answer": {
+      "additional spend allocated to Northeast ad_50": 125,
+      "unallocated budget": 0
+     },
+     "rationale": "Use ad_50 for Northeast pickup, allocating the full $125. It delivered 352 confirmed retained orders and $7,505.12 net value, with a 5.19% late-delivery rate against the 8% ceiling; ad_51 also passes at 5.56% but produced lower net value, and its Midwest capacity is capped at $62. The Dec 21 ad_50 stock release is too late for this cutoff, and placed-order funnel counts do not qualify."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1037"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_589"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_589"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-17"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_589"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_50",
+     "ad_51"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_589"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_589"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "additional spend allocated to Northeast ad_50": 125,
+  "unallocated budget": 0
+ },
+ "seconds": 6.39
+}

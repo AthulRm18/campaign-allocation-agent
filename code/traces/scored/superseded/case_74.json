@@ -1,0 +1,278 @@
+{
+ "case_id": "case_74",
+ "question": "Can we commit the last $160 today? The client needs retained orders containing a featured Creme Bar and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+ "as_of": "2026-05-05",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_127",
+    "scope_id": "scope_352",
+    "allocation_usd": 160.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 160.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_352": null
+  },
+  "fill_log": [
+   "fund ad_127@scope_352 $160 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:44:21Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_74",
+    "input_tokens": 5828,
+    "cached_tokens": 3864,
+    "output_tokens": 194,
+    "reasoning_tokens": 34,
+    "finish_reason": "stop",
+    "latency_s": 4.45,
+    "cost_usd": 0.003127
+   },
+   "response": {
+    "analysis": "Both ads exceed the 11-outcome minimum and pass the substitution-rate ceiling. Apply the explicit minimum and confirm the allocation; placed orders are not retained qualifying outcomes.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "min_outcomes": 11
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:44:28Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_74",
+    "input_tokens": 6099,
+    "cached_tokens": 5825,
+    "output_tokens": 376,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 6.36,
+    "cost_usd": 0.002445
+   },
+   "response": {
+    "analysis": "Both ads meet the 11-outcome minimum and the substitution-rate ceiling. The allocator confirms that the more efficient ad can receive the full budget in the eligible scope.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "min_outcomes": 11
+     },
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_1708",
+       "detail": "ad_127 has 22 confirmed retained featured-bar orders at $3.53 per outcome."
+      },
+      {
+       "source_id": "secondary-report_917",
+       "detail": "ad_127 had 4 substitutions in 55 placed orders, or 7.27%."
+      },
+      {
+       "source_id": "outcome-report_1706",
+       "detail": "ad_128 has 13 confirmed retained featured-bar orders at $5.97 per outcome."
+      },
+      {
+       "source_id": "secondary-report_918",
+       "detail": "ad_128 had 6 substitutions in 74 placed orders, or 8.11%."
+      }
+     ],
+     "answer": {
+      "ad_127 allocation USD": 160,
+      "unallocated USD": 0
+     },
+     "rationale": "Commit the full $160 to ad_127 in the eligible Northeast Instagram audience. It delivered 22 retained featured-bar orders at $3.53 each, with substitutions at 7.27%, below the 10% ceiling. Ad_128 also passes with 13 retained orders and an 8.11% substitution rate, but costs $5.97 per retained order; its 74 placed orders are not qualifying outcomes."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": 11,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_352"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_74"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_74"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-05-05"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_74"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_127",
+     "ad_128"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_74"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_74"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "min_outcomes": 11
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "min_outcomes": 11
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_127 allocation USD": 160,
+  "unallocated USD": 0
+ },
+ "seconds": 10.83
+}

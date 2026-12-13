@@ -1,0 +1,324 @@
+{
+ "case_id": "case_326",
+ "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the instruction point to the preview and both publishing statuses? Placement approval requires the shipped creative to use scheduled-post preview wording with checklist. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+ "as_of": "2026-04-09",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_58",
+    "scope_id": "scope_1240",
+    "allocation_usd": 135.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 135.0,
+  "rejected": [
+   {
+    "ad_id": "ad_59",
+    "scope_id": "scope_1241",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1240": 0.0,
+   "scope_1241": 0.0
+  },
+  "fill_log": [
+   "fund ad_58@scope_1240 $135 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:34:48Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_326",
+    "input_tokens": 5427,
+    "cached_tokens": 3949,
+    "output_tokens": 240,
+    "reasoning_tokens": 48,
+    "finish_reason": "stop",
+    "latency_s": 5.74,
+    "cost_usd": 0.002875
+   },
+   "response": {
+    "analysis": "The placement requires scheduled-post preview wording and a checklist. Ad_58 fails that requirement, so exclude it and rerun the allocation; ad_61 passes the settled failure-rate limit. The instruction should explicitly direct users to the preview and both channel statuses, without claiming that both statuses appear in the existing copy.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_58@scope_1240"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:34:59Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_326",
+    "input_tokens": 5807,
+    "cached_tokens": 5424,
+    "output_tokens": 635,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 10.51,
+    "cost_usd": 0.003829
+   },
+   "response": {
+    "analysis": "Fund the compliant Eastern creative. The preview and checklist are present, but the existing copy does not explicitly mention both publication statuses; recommend adding that instruction while retaining the required wording.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_58@scope_1240"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_61",
+       "element": "instruction copy",
+       "proposed_change": "Keep “Open on the scheduled post preview” and “Scheduling checklist” visible. Add: “Check that both assigned channels show confirmed publication.”",
+       "reference": "Open on the scheduled post preview\nScheduling checklist",
+       "reason": "The placement requires preview wording and a checklist; a qualifying workspace must have confirmed publication on both channels. Ad_61 recorded 45 qualifying outcomes at $4.81 each and an 8.2% failure rate.",
+       "source_id": "ad_61"
+      }
+     ],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_2182",
+       "detail": "Ad_61 delivered 45 confirmed cross-posts at $4.81 each in US Eastern."
+      },
+      {
+       "source_id": "secondary-report_2219",
+       "detail": "Ad_61 had 15 failures in 183 scheduled announcements, an 8.2% failure rate."
+      },
+      {
+       "source_id": "ad_58",
+       "detail": "Its copy points to the calendar and lacks the required scheduled-post preview wording and checklist."
+      },
+      {
+       "source_id": "ad_61",
+       "detail": "Its copy includes “Open on the scheduled post preview” and “Scheduling checklist.”"
+      },
+      {
+       "source_id": "delivery_2183",
+       "detail": "Ad_59 cost $3.63 per confirmed cross-post in the ineligible US Pacific scope."
+      }
+     ],
+     "answer": {
+      "ad_61 US Eastern allocation_usd": 135,
+      "unallocated_budget_usd": 0
+     },
+     "sub_questions": [
+      {
+       "ask": "Which existing ad can we fund under the placement review, and what exactly should we keep visible?",
+       "answer": "Fund ad_61 for $135 in US Eastern. Keep “Open on the scheduled post preview” and “Scheduling checklist” visible."
+      },
+      {
+       "ask": "Should the instruction point to the preview and both publishing statuses?",
+       "answer": "Yes. Point to the scheduled-post preview and instruct users to check confirmed publication on both assigned channels; the existing copy does not explicitly mention both statuses."
+      }
+     ],
+     "rationale": "Fund ad_61 for $135 in US Eastern: it cost $4.81 per confirmed cross-post and its 8.2% failure rate passed the 12% limit. Keep “Open on the scheduled post preview” and “Scheduling checklist” visible, and add an instruction to check confirmed publication on both assigned channels. Ad_58 lacks the required preview wording and checklist; the cheaper Pacific ad cannot run in its ineligible scope."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Should the instruction point to the preview and both publishing statuses?",
+  "independent judge FAIL (The allocation and creative choice are supported and compliant, but the plan fails to answer whether the instruction should include both publishing statuses.): ",
+  "the final plan differs from the deterministic draft (draft funds ad_58@scope_1240 $135): confirm every added constraint is required by the request or a record"
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_58@scope_1240"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_1240"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_326"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_326"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-04-09"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_326"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_58",
+     "ad_59",
+     "ad_61"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_326"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_326"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_58@scope_1240"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_58@scope_1240"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_61 US Eastern allocation_usd": 135,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 16.31
+}

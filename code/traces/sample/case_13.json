@@ -1,0 +1,331 @@
+{
+ "case_id": "case_13",
+ "question": "Ramp needs a signed media plan before the demo-buy deadline. Explain separately what blocks the Northeast and West Coast. Find one pending Northeast candidate the buyer could revisit before the deadline and state what it would need to clear. Give the amount that can be committed today. Count one attended Token Spend Management demo per qualifying company.",
+ "as_of": "2026-01-19",
+ "draft_plan": {
+  "allocations": [],
+  "unallocated_budget_usd": 200.0,
+  "budget_usd": 200.0,
+  "rejected": [
+   {
+    "ad_id": "ad_57",
+    "scope_id": "scope_105",
+    "reason": "secondary 25.00% fails <= 15% limit"
+   },
+   {
+    "ad_id": "ad_56",
+    "scope_id": "scope_105",
+    "reason": "secondary metric pending (settles 2026-01-20)"
+   },
+   {
+    "ad_id": "ad_55",
+    "scope_id": "scope_105",
+    "reason": "secondary 28.57% fails <= 15% limit"
+   },
+   {
+    "ad_id": "ad_54",
+    "scope_id": "scope_105",
+    "reason": "secondary 25.00% fails <= 15% limit"
+   },
+   {
+    "ad_id": "ad_57",
+    "scope_id": "scope_112",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_54",
+    "scope_id": "scope_112",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_55",
+    "scope_id": "scope_112",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_56",
+    "scope_id": "scope_112",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_54",
+    "scope_id": "scope_25",
+    "reason": "secondary metric pending (settles 2026-01-23)"
+   },
+   {
+    "ad_id": "ad_56",
+    "scope_id": "scope_25",
+    "reason": "secondary metric pending (settles 2026-01-23)"
+   },
+   {
+    "ad_id": "ad_57",
+    "scope_id": "scope_25",
+    "reason": "secondary metric pending (settles 2026-01-23)"
+   },
+   {
+    "ad_id": "ad_55",
+    "scope_id": "scope_25",
+    "reason": "secondary metric pending (settles 2026-01-23)"
+   },
+   {
+    "ad_id": "ad_57",
+    "scope_id": "scope_60",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_56",
+    "scope_id": "scope_60",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_54",
+    "scope_id": "scope_60",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_55",
+    "scope_id": "scope_60",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_25": 85.0,
+   "scope_60": 0.0,
+   "scope_105": 69.0,
+   "scope_112": 0.0
+  },
+  "fill_log": []
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:42:21Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_13",
+    "input_tokens": 8342,
+    "cached_tokens": 3864,
+    "output_tokens": 936,
+    "reasoning_tokens": 182,
+    "finish_reason": "stop",
+    "latency_s": 5.85,
+    "cost_usd": 0.000954
+   },
+   "response": {
+    "analysis": "The client needs the amount bookable by the Jan 22 deadline and separate blockers by market. Northeast’s eligible Facebook option with the best prospect, ad_56, has a pending no-show rate due Jan 20; its other options fail the 15% ceiling. West Coast Facebook rates are all pending until Jan 23, while Reels scopes in both markets are ineligible. Only attended qualified demos count, not demo bookings.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "scope_105",
+       "detail": "Northeast Facebook Feed for the specified audience, desktop/web, en-US, 18+ is eligible, with a $69 scope cap."
+      },
+      {
+       "source_id": "scope_60",
+       "detail": "Northeast Instagram Reels is ineligible."
+      },
+      {
+       "source_id": "scope_25",
+       "detail": "West Coast Facebook Feed for the specified audience, desktop/web, en-US, 18+ is eligible, with an $85 scope cap."
+      },
+      {
+       "source_id": "scope_112",
+       "detail": "West Coast Instagram Reels is ineligible."
+      },
+      {
+       "source_id": "secondary-report_226",
+       "detail": "Northeast ad_56 has a pending no-show rate with a zero denominator as of cutoff; it is due 2026-01-20. Its performance shows 8 confirmed qualifying attended demos at $8.12 each."
+      },
+      {
+       "source_id": "secondary-report_224",
+       "detail": "Northeast ad_57 has a confirmed 25.0% no-show rate, above the 15% ceiling."
+      },
+      {
+       "source_id": "secondary-report_225",
+       "detail": "Northeast ad_55 has a confirmed 28.57% no-show rate, above the 15% ceiling."
+      },
+      {
+       "source_id": "secondary-report_228",
+       "detail": "Northeast ad_54 has a confirmed 25.0% no-show rate, above the 15% ceiling."
+      },
+      {
+       "source_id": "secondary-report_233",
+       "detail": "West Coast Facebook ad_54's no-show rate is pending and due 2026-01-23."
+      },
+      {
+       "source_id": "secondary-report_235",
+       "detail": "West Coast Facebook ad_56's no-show rate is pending and due 2026-01-23."
+      },
+      {
+       "source_id": "secondary-report_237",
+       "detail": "West Coast Facebook ad_57's no-show rate is pending and due 2026-01-23."
+      },
+      {
+       "source_id": "secondary-report_234",
+       "detail": "West Coast Facebook ad_55's no-show rate is pending and due 2026-01-23."
+      }
+     ],
+     "answer": {
+      "amount_committable_today_usd": 0,
+      "unallocated_budget_usd": 200
+     },
+     "rationale": "Commit $0 today. In the Northeast, ad_57, ad_55 and ad_54 exceed the 15% no-show ceiling; ad_56 has 8 attended qualified demos at $8.12 each, but its rate is pending until Jan 20 and must settle at 15% or lower to be reconsidered before the deadline. On the West Coast, all eligible Facebook options have secondary reports due Jan 23, after the deadline; Instagram Reels is ineligible in both markets. Demo bookings do not count as attended qualified demos."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [],
+  "unallocated_budget_usd": 200
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_13"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_13"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-01-19"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "16 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_13"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_54",
+     "ad_55",
+     "ad_56",
+     "ad_57"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_13"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_13"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "amount_committable_today_usd": 0,
+  "unallocated_budget_usd": 200
+ },
+ "seconds": 5.87
+}

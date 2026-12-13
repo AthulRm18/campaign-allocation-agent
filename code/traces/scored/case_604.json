@@ -1,0 +1,242 @@
+{
+ "case_id": "case_604",
+ "question": "The client asks why parlour directions taps and the final result disagree. Where should the next $150 go? Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+ "as_of": "2026-05-21",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_71",
+    "scope_id": "scope_644",
+    "allocation_usd": 150.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 150.0,
+  "rejected": [
+   {
+    "ad_id": "ad_72",
+    "scope_id": "scope_645",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_643": 150.0,
+   "scope_644": null,
+   "scope_645": 0.0
+  },
+  "fill_log": [
+   "fund ad_71@scope_644 $150 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:02:36Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_604",
+    "input_tokens": 5663,
+    "cached_tokens": 3864,
+    "output_tokens": 600,
+    "reasoning_tokens": 117,
+    "finish_reason": "stop",
+    "latency_s": 5.47,
+    "cost_usd": 0.000519
+   },
+   "response": {
+    "analysis": "The client wants the $150 allocation and an explanation of why directions taps do not match the final result. Optimize to confirmed eligible paid purchases, not the funnel tap counts; both eligible options pass the settled invalid-code ceiling. The apparently strongest result in the nonparticipating catchment is ineligible.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2725",
+       "detail": "ad_71 in eligible Nashik recorded 42 confirmed qualifying purchases from $165.21 spend, or $3.93 per purchase."
+      },
+      {
+       "source_id": "secondary-report_1365",
+       "detail": "ad_71's invalid campaign code rate was 15/225 = 6.67%, below the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_2726",
+       "detail": "ad_72 in eligible Parbhani recorded 30 confirmed qualifying purchases from $165.21 spend, or $5.51 per purchase."
+      },
+      {
+       "source_id": "secondary-report_1364",
+       "detail": "ad_72's invalid campaign code rate was 16/200 = 8%, below the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_2728",
+       "detail": "ad_72's 75 confirmed purchases were delivered in the nonparticipating parlour catchment, which is not eligible."
+      }
+     ],
+     "answer": {
+      "allocation_ad_71_nashik_usd": 150,
+      "unallocated_budget_usd": 0
+     },
+     "rationale": "Put the next $150 into ad_71 in Nashik. Directions taps are a funnel count, not the requested outcome: Nashik produced 42 verified purchases at $3.93 each, versus Parbhani’s 30 at $5.51; both invalid-code rates pass the 10% limit. The 75-purchase result in the nonparticipating catchment cannot be funded because that scope is ineligible."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_644"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_604"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_604"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-05-21"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_604"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_71",
+     "ad_72"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_604"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_604"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "allocation_ad_71_nashik_usd": 150,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 5.5
+}

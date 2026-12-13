@@ -1,0 +1,340 @@
+{
+ "case_id": "case_10",
+ "question": "A regional buyer can keep the Fold8 creative the same across both bookings if the local evidence supports it. Commit the current budget by market and tell me exactly which placement would still have room if finance released another dollar. Use the approved return cohorts in both markets. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+ "as_of": "2026-03-21",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_41",
+    "scope_id": "scope_42",
+    "allocation_usd": 103.0,
+    "bound_by": "scope_cap"
+   },
+   {
+    "ad_id": "ad_41",
+    "scope_id": "scope_36",
+    "allocation_usd": 74.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 177.0,
+  "rejected": [
+   {
+    "ad_id": "ad_45",
+    "scope_id": "scope_01",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_41",
+    "scope_id": "scope_01",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_43",
+    "scope_id": "scope_01",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_42",
+    "scope_id": "scope_01",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_45",
+    "scope_id": "scope_36",
+    "reason": "secondary metric pending (settles 2026-03-22)"
+   },
+   {
+    "ad_id": "ad_42",
+    "scope_id": "scope_36",
+    "reason": "secondary 12.50% fails <= 8% limit"
+   },
+   {
+    "ad_id": "ad_43",
+    "scope_id": "scope_36",
+    "reason": "secondary 19.05% fails <= 8% limit"
+   },
+   {
+    "ad_id": "ad_42",
+    "scope_id": "scope_42",
+    "reason": "secondary 19.05% fails <= 8% limit"
+   },
+   {
+    "ad_id": "ad_45",
+    "scope_id": "scope_42",
+    "reason": "secondary 14.29% fails <= 8% limit"
+   },
+   {
+    "ad_id": "ad_43",
+    "scope_id": "scope_42",
+    "reason": "secondary metric pending (settles 2026-03-22)"
+   },
+   {
+    "ad_id": "ad_45",
+    "scope_id": "scope_45",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_43",
+    "scope_id": "scope_45",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_41",
+    "scope_id": "scope_45",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_42",
+    "scope_id": "scope_45",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_01": 0.0,
+   "scope_36": 3.0,
+   "scope_42": 0.0,
+   "scope_45": 0.0
+  },
+  "fill_log": [
+   "fund ad_41@scope_42 $103 (bound by scope_cap)",
+   "fund ad_41@scope_36 $74 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:42:16Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_10",
+    "input_tokens": 11962,
+    "cached_tokens": 3864,
+    "output_tokens": 836,
+    "reasoning_tokens": 211,
+    "finish_reason": "stop",
+    "latency_s": 5.79,
+    "cost_usd": 0.001266
+   },
+   "response": {
+    "analysis": "Commit the $177 across eligible California and Texas bookings using settled return-rate evidence and retained orders only. The draft funds ad_41 in both markets; verify it passes the <=8% limit and identify the precise placement with remaining scope-cap room. Pending Texas and California reports cannot affect this cutoff.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "secondary-report_171",
+       "detail": "In California, ad_41 has 1 return in 15, a confirmed 6.67% return rate, below the 8% ceiling."
+      },
+      {
+       "source_id": "secondary-report_180",
+       "detail": "In Texas, ad_41 has 1 return in 14, a confirmed 7.14% return rate, below the 8% ceiling."
+      },
+      {
+       "source_id": "outcome-report_308",
+       "detail": "California ad_41 has 14 confirmed qualifying retained orders on $64 spend, or $4.57 per order."
+      },
+      {
+       "source_id": "outcome-report_324",
+       "detail": "Texas ad_41 has 13 confirmed qualifying retained orders on $64 spend, or $4.92 per order."
+      },
+      {
+       "source_id": "scope_42",
+       "detail": "The eligible California Facebook Feed placement is mobile, iOS, English, ages 18+, with a $103 scope cap."
+      },
+      {
+       "source_id": "scope_36",
+       "detail": "The eligible Texas Facebook Feed placement is mobile, Android, English, ages 18+, with a $77 scope cap."
+      },
+      {
+       "source_id": "delivery_154",
+       "detail": "California served ad_41 video spans 00:00–00:03.46 and 00:03.46–00:04.96; the same ad creative is used for the Texas booking in delivery_162."
+      },
+      {
+       "source_id": "delivery_162",
+       "detail": "Texas served ad_41 video uses the same creative as the California booking."
+      }
+     ],
+     "answer": {
+      "California allocation USD": 103,
+      "Texas allocation USD": 74,
+      "Unallocated budget USD": 0,
+      "Texas Facebook Feed scope room USD": 3
+     },
+     "rationale": "Use ad_41 in California for $103 and Texas for $74, keeping the same creative in both markets. It passes the 8% return-rate ceiling in California at 6.67% (1 in 15) and Texas at 7.14% (1 in 14), with costs of $4.57 and $4.92 per retained order. The Texas Facebook Feed placement still has $3 of scope-cap room, so it is the placement that can take another dollar."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_42"
+    },
+    "allocation_usd": 103
+   },
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_36"
+    },
+    "allocation_usd": 74
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_10"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_10"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-03-21"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "16 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_10"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_41",
+     "ad_42",
+     "ad_43",
+     "ad_45"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "orchestrator",
+   "result_summary": "16 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_10"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_10"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "writer",
+   "result_summary": "16 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "California allocation USD": 103,
+  "Texas allocation USD": 74,
+  "Unallocated budget USD": 0,
+  "Texas Facebook Feed scope room USD": 3
+ },
+ "seconds": 5.8
+}

@@ -1,0 +1,279 @@
+{
+ "case_id": "case_55",
+ "question": "The client asks whether to revise the next creative after a disappointing launch for unique confirmed AI factory guide downloads. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_46 only if the current cohort has a settled count of zero. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+ "as_of": "2026-08-19",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_47",
+    "scope_id": "scope_338",
+    "allocation_usd": 60.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 60.0,
+  "budget_usd": 120.0,
+  "rejected": [
+   {
+    "ad_id": "ad_46",
+    "scope_id": "scope_338",
+    "reason": "primary metric unavailable (no qualifying outcomes)"
+   },
+   {
+    "ad_id": "ad_46",
+    "scope_id": "scope_339",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_338": 60.0,
+   "scope_339": 0.0
+  },
+  "fill_log": [
+   "fund ad_47@scope_338 $60 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:43:51Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_55",
+    "input_tokens": 5579,
+    "cached_tokens": 3864,
+    "output_tokens": 794,
+    "reasoning_tokens": 69,
+    "finish_reason": "stop",
+    "latency_s": 11.01,
+    "cost_usd": 0.005878
+   },
+   "response": {
+    "analysis": "Fund the eligible, measured winner up to its current limit. The Northeast ad_46 cohort has zero confirmed deliveries, triggering the conditional creative test; form submissions are not qualifying downloads. Test pricing and timing are not supplied.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_46",
+       "element": "copy",
+       "proposed_change": "Test replacing the current copy with: \"Planning an AI factory? Download the NVIDIA DGX guide to explore the systems and infrastructure choices you’ll need to make.\"",
+       "reference": "Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.",
+       "reason": "The eligible Northeast cohort recorded zero confirmed downloads despite 725 form submissions; test a more direct download instruction without changing the image or CTA.",
+       "source_id": "ad_46"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "Current ad_46 copy",
+        "Download-directed ad_46 copy"
+       ],
+       "varied": [
+        "Copy"
+       ],
+       "held_fixed": [
+        "Northeast infrastructure teams pricing their first DGX deployment",
+        "Facebook mobile feed on iOS, ages 25–44, en-US",
+        "Server-rack image",
+        "Learn more CTA",
+        "DGX guide offer",
+        "Equal media spend per arm"
+       ],
+       "decision_rule": "After both arms settle, switch copy if the revised arm lowers cost per unique confirmed guide download and its failed guide delivery rate is at or below 8%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_1661",
+       "detail": "The Northeast ad_46 cohort has zero confirmed qualifying downloads."
+      },
+      {
+       "source_id": "secondary-report_897",
+       "detail": "Northeast ad_46 had 40 failed deliveries in 725 submissions, a 5.52% rate."
+      },
+      {
+       "source_id": "outcome-report_1659",
+       "detail": "Northeast ad_47 had 60 confirmed qualifying downloads at $5.28 per download."
+      },
+      {
+       "source_id": "secondary-report_898",
+       "detail": "Northeast ad_47 had 30 failed deliveries in 565 submissions, a 5.31% rate."
+      },
+      {
+       "source_id": "ad-limit_72",
+       "detail": "The current approved ceiling for Northeast ad_47 is $60."
+      },
+      {
+       "source_id": "outcome-report_1663",
+       "detail": "West Coast ad_46 had 10 confirmed downloads, but that exact scope is ineligible."
+      }
+     ],
+     "answer": {
+      "ad_47 Northeast allocation_usd": 60,
+      "unallocated_budget_usd": 60
+     },
+     "rationale": "Commit $60 to ad_47 in the eligible Northeast audience: it delivered 60 confirmed downloads at $5.28 each and its 5.31% failure rate passes the 8% limit. Leave $60 unallocated because ad_47 has a $60 ceiling and Northeast ad_46 has zero confirmed downloads; its 725 form submissions are not confirmed deliveries. Propose the ad_46 copy test because that cohort’s settled count is zero, but do not commit test spend or a result date without terms; the West Coast scope is ineligible."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_338"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_budget_usd": 60
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_55"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_55"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-08-19"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_55"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_46",
+     "ad_47"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_55"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_55"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_47 Northeast allocation_usd": 60,
+  "unallocated_budget_usd": 60
+ },
+ "seconds": 11.02
+}

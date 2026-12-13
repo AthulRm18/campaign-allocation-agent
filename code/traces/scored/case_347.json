@@ -1,0 +1,271 @@
+{
+ "case_id": "case_347",
+ "question": "The account team credits a single creative edit for the improvement in first completed eligible trade-in estimates. What can we claim and where could we repeat it? Count the first completed trade-in estimate for a supported device and condition.",
+ "as_of": "2026-11-07",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_155",
+    "scope_id": "scope_158",
+    "allocation_usd": 155.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 155.0,
+  "rejected": [
+   {
+    "ad_id": "ad_38",
+    "scope_id": "scope_159",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_158": 0.0,
+   "scope_159": 0.0
+  },
+  "fill_log": [
+   "fund ad_155@scope_158 $155 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:55:45Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_347",
+    "input_tokens": 6119,
+    "cached_tokens": 3864,
+    "output_tokens": 917,
+    "reasoning_tokens": 181,
+    "finish_reason": "stop",
+    "latency_s": 6.71,
+    "cost_usd": 0.000723
+   },
+   "response": {
+    "analysis": "The test does not isolate one creative edit: the opening line and CTA both changed. Compare qualifying completed eligible estimates—not estimate starts. Arm B improved cost per outcome and passed the invalid-estimate limit, but replication is eligible only in California’s exact iOS scope; New York’s Android scope is ineligible.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_347",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "opening line",
+        "CTA"
+       ],
+       "held_fixed": [
+        "audience eligibility",
+        "platform and placement",
+        "delivery dates",
+        "media asset",
+        "offer",
+        "original body copy",
+        "total arm spend"
+       ],
+       "finding": "Arm B had 150 qualifying completed eligible estimates at $3.17 each and a confirmed 6.8% invalid-estimate rate, passing the <=8% limit. Arm A had 66 qualifying estimates at $7.21 each and a confirmed 7.02% invalid-estimate rate, also passing. Estimate starts (603 vs. 449) are funnel events, not qualifying outcomes. Because both the opening line and CTA changed, the improvement applies to the whole ad as tested; it cannot be credited to the opening line alone. Both arms' results are settled."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_347",
+       "detail": "The test description says Arm B added the opening line “Check whether your Android model qualifies before starting an estimate.” and changed the CTA to “Learn More”; thus two elements changed."
+      },
+      {
+       "source_id": "outcome-report_1198",
+       "detail": "Arm B recorded 150 confirmed qualifying completed eligible trade-in estimates."
+      },
+      {
+       "source_id": "outcome-report_1196",
+       "detail": "Arm A recorded 66 confirmed qualifying completed eligible trade-in estimates."
+      },
+      {
+       "source_id": "secondary-report_662",
+       "detail": "Arm B's invalid-estimate rate was 35/515 = 6.8%, confirmed and within the 8% ceiling."
+      },
+      {
+       "source_id": "secondary-report_661",
+       "detail": "Arm A's invalid-estimate rate was 28/399 = 7.02%, confirmed and within the 8% ceiling."
+      },
+      {
+       "source_id": "scope_158",
+       "detail": "California's Google Display mobile iOS, English, age 18–24 scope is eligible and has a $155 cap."
+      },
+      {
+       "source_id": "scope_159",
+       "detail": "New York's Google Display mobile Android, English, age 18–24 scope is marked ineligible."
+      },
+      {
+       "source_id": "ad_155",
+       "detail": "The treatment copy opens: “Check whether your Android model qualifies before starting an estimate.”"
+      }
+     ],
+     "answer": {},
+     "rationale": "Use ad_155 in California’s eligible iOS scope: it delivered 150 qualifying estimates at $3.17 each, with a 6.8% invalid-estimate rate against the 8% ceiling. The control delivered 66 at $7.21 each and also passed the secondary limit, but the test changed both the opening line and CTA, so the improvement belongs to the whole ad—not a single edit. Do not repeat it in New York; that Android scope is ineligible."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_155",
+    "scope": {
+     "scope_id": "scope_158"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_347"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_347"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-11-07"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_347"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_155",
+     "ad_37",
+     "ad_38"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_347"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_347"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 6.75
+}

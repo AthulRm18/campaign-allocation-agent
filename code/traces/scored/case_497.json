@@ -1,0 +1,255 @@
+{
+ "case_id": "case_497",
+ "question": "Which creative earns the next $145 when the client is optimizing for verified first published working projects and caps the post-publish verification failure rate at 10%? Count one first published project per builder after its URL and prescribed workflow are verified.",
+ "as_of": "2026-02-08",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_113",
+    "scope_id": "scope_581",
+    "allocation_usd": 145.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 145.0,
+  "rejected": [
+   {
+    "ad_id": "ad_113",
+    "scope_id": "scope_582",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_581": null,
+   "scope_582": 0.0
+  },
+  "fill_log": [
+   "fund ad_113@scope_581 $145 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:00:04Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_497",
+    "input_tokens": 5506,
+    "cached_tokens": 3864,
+    "output_tokens": 853,
+    "reasoning_tokens": 303,
+    "finish_reason": "stop",
+    "latency_s": 5.38,
+    "cost_usd": 0.000629
+   },
+   "response": {
+    "analysis": "Fund the eligible Northeast placement using verified first published working projects as the outcome. Ad_113 has the lower confirmed cost per outcome and meets the failure-rate ceiling exactly; ad_114 also passes but is less efficient. West Coast is ineligible. Do not count starter-project creations, clicks, or other funnel activity as outcomes.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2506",
+       "detail": "Ad_113 in the Northeast had 152 confirmed qualifying projects from $680.48 spend, or $4.48 per project."
+      },
+      {
+       "source_id": "secondary-report_1267",
+       "detail": "Ad_113's confirmed post-publish verification failure rate was 80/800 = 10.0%, meeting the <=10% limit."
+      },
+      {
+       "source_id": "outcome-report_2508",
+       "detail": "Ad_114 in the Northeast had 112 confirmed qualifying projects and a $6.08 cost per outcome."
+      },
+      {
+       "source_id": "secondary-report_1268",
+       "detail": "Ad_114's confirmed failure rate was 40/500 = 8.0%, also within the limit."
+      },
+      {
+       "source_id": "scope_581",
+       "detail": "The Northeast audience and placement are eligible."
+      },
+      {
+       "source_id": "scope_582",
+       "detail": "The West Coast scope is ineligible."
+      },
+      {
+       "source_id": "ad_113",
+       "detail": "The ad copy says: “Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.”"
+      }
+     ],
+     "answer": {
+      "funded_ad": "ad_113",
+      "market": "Northeast",
+      "allocation_usd": 145,
+      "cost_per_verified_project_usd": 4.48,
+      "post_publish_verification_failure_rate_pct": 10.0
+     },
+     "rationale": "Use ad_113 for Northeast. It delivered 152 verified first published working projects at $4.48 each, and its 10.0% post-publish verification failure rate meets the 10% cap. Ad_114 also passes at 8.0%, but costs $6.08 per project. The West Coast scope is ineligible, so the full $145 goes to Northeast."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_581"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_497"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_497"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-02-08"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_497"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_113",
+     "ad_114"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_497"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_497"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "funded_ad": "ad_113",
+  "market": "Northeast",
+  "allocation_usd": 145,
+  "cost_per_verified_project_usd": 4.48,
+  "post_publish_verification_failure_rate_pct": 10.0
+ },
+ "seconds": 5.39
+}

@@ -1,0 +1,445 @@
+{
+ "case_id": "case_442",
+ "question": "Build tomorrow’s Starbucks rollout to maximize expected first fulfilled app orders with $120 available. The signed media plan offers three fixed booking options. Seattle video: spend $60 on ad_13 in Seattle for 12 qualifying orders from 20 installs with 3 expected uninstalls. Boston text: spend $60 on ad_12 in Boston for 8 qualifying orders from 20 installs with 1 expected uninstall. Two-market bundle: spend $42 on Seattle ad_13 for 10 qualifying orders and $58 on Boston ad_12 for 7. The bundle projects 1 uninstall from 12 Seattle installs and 1 from 18 Boston installs. Buy each option at most once. The bundle overlaps both standalone buys. The booking options and projected counts are fixed and cannot be prorated. Use the SQLite scope and current ad caps. Apply the 10% secondary limit to the rollout using its combined projected uninstall and install counts. There is also a 12% uninstall cap in every funded market. State the planned counts and which option you would book. Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+ "as_of": "2026-06-02",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_13",
+    "scope_id": "scope_293",
+    "allocation_usd": 62.0,
+    "bound_by": "ad_limit"
+   },
+   {
+    "ad_id": "ad_12",
+    "scope_id": "scope_294",
+    "allocation_usd": 58.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 120.0,
+  "rejected": [
+   {
+    "ad_id": "ad_12",
+    "scope_id": "scope_293",
+    "reason": "secondary 12.07% fails <= 10% limit"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_293": 18.0,
+   "scope_294": 6.0
+  },
+  "fill_log": [
+   "fund ad_13@scope_293 $62 (bound by ad_limit)",
+   "fund ad_12@scope_294 $58 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:58:35Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_442",
+    "input_tokens": 6164,
+    "cached_tokens": 3864,
+    "output_tokens": 1167,
+    "reasoning_tokens": 319,
+    "finish_reason": "stop",
+    "latency_s": 7.09,
+    "cost_usd": 0.000852
+   },
+   "response": {
+    "analysis": "Choose among fixed, overlapping booking options, not the allocator’s ordinary prorated ad-scope spend. The Seattle standalone fails its 12% market uninstall cap; Boston standalone passes but yields 8 orders. The bundle yields 17 orders, with 2/30 combined uninstalls and each market below 12%, for $100 total. Use the in-force Seattle ad cap, not the superseded or future limits.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "max_blocks": 2,
+      "blocks": [
+       {
+        "ad_id": "ad_13",
+        "scope_id": "scope_293",
+        "price_usd": 42
+       },
+       {
+        "ad_id": "ad_12",
+        "scope_id": "scope_294",
+        "price_usd": 58
+       }
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_13",
+       "element": "video opening",
+       "proposed_change": "Keep the opening unchanged: begin with the woman holding the green Starbucks drink, then show the order-ahead app flow.",
+       "reference": "00:00-00:02 | text \"Coffee break? We've got you.\" | A smiling woman in a green sweater holds out a green Starbucks drink.",
+       "reason": "The bundle is the best eligible fixed option at 17 projected fulfilled orders and passes the combined uninstall limit at 6.67%; the opening is the served creative, with product visible from 00:00.",
+       "source_id": "video-segment_447"
+      }
+     ],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_19",
+       "detail": "Seattle ad_13's signed current-rollout cap is $62; it is effective at the cutoff."
+      },
+      {
+       "source_id": "ad-limit_18",
+       "detail": "The earlier $72 Seattle ad_13 clearance is superseded."
+      },
+      {
+       "source_id": "ad-limit_20",
+       "detail": "The revised $57 Seattle ad_13 clearance is scheduled after the cutoff and does not apply today."
+      },
+      {
+       "source_id": "secondary-report_828",
+       "detail": "Historical Seattle ad_13 seven-day uninstall rate is 4/50 = 8.0%, within its 10% secondary limit."
+      },
+      {
+       "source_id": "secondary-report_829",
+       "detail": "Historical Boston ad_12 seven-day uninstall rate is 4/48 = 8.33%, within its 10% secondary limit."
+      },
+      {
+       "source_id": "video-segment_447",
+       "detail": "The served video opening is 00:00–00:03; product appears from 00:00."
+      }
+     ],
+     "answer": {
+      "booked_option": "Two-market bundle",
+      "spend_usd": 100,
+      "unallocated_budget_usd": 20,
+      "projected_qualifying_orders": 17,
+      "projected_seattle_orders": 10,
+      "projected_boston_orders": 7,
+      "projected_installs": 30,
+      "projected_uninstalls": 2,
+      "combined_uninstall_rate_pct": 6.67,
+      "seattle_uninstall_rate_pct": 8.33,
+      "boston_uninstall_rate_pct": 5.56
+     },
+     "rationale": "Book the two-market bundle: it projects 17 first fulfilled app orders for $100, with 2 uninstalls from 30 installs (6.67%), below the 10% combined limit. Seattle is 1/12 (8.33%) and Boston is 1/18 (5.56%), both below the 12% market cap; the Seattle ad spend of $42 is within its current $62 cap. The Seattle-only buy fails the market cap at 3/20 (15%), while Boston text alone yields 8 orders; leave $20 unallocated."
+    }
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:58:40Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_442",
+    "input_tokens": 7203,
+    "cached_tokens": 6161,
+    "output_tokens": 768,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 4.57,
+    "cost_usd": 0.00055
+   },
+   "response": {
+    "analysis": "Correct the planned count to match the allocator: block-mode projections are 9 outcomes for each ad, 18 total, not the request’s fixed-option figures of 10 and 7. Keep the booked bundle and $20 unallocated; the combined uninstall calculation remains 2/30.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "max_blocks": 2,
+      "blocks": [
+       {
+        "ad_id": "ad_13",
+        "scope_id": "scope_293",
+        "price_usd": 42
+       },
+       {
+        "ad_id": "ad_12",
+        "scope_id": "scope_294",
+        "price_usd": 58
+       }
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_13",
+       "element": "video opening",
+       "proposed_change": "Keep the opening unchanged: begin with the woman holding the green Starbucks drink, then show the order-ahead app flow.",
+       "reference": "00:00-00:02 | text \"Coffee break? We've got you.\" | A smiling woman in a green sweater holds out a green Starbucks drink.",
+       "reason": "The selected bundle spends $100 and the served opening shows the product from 00:00.",
+       "source_id": "video-segment_447"
+      }
+     ],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_19",
+       "detail": "Seattle ad_13's signed current-rollout cap is $62; the $42 block is within it."
+      },
+      {
+       "source_id": "secondary-report_828",
+       "detail": "Historical Seattle ad_13 seven-day uninstall rate is 4/50 = 8.0%, within the 10% secondary limit."
+      },
+      {
+       "source_id": "secondary-report_829",
+       "detail": "Historical Boston ad_12 seven-day uninstall rate is 4/48 = 8.33%, within the 10% secondary limit."
+      },
+      {
+       "source_id": "video-segment_447",
+       "detail": "The served video opening is 00:00–00:03; product appears from 00:00."
+      }
+     ],
+     "answer": {
+      "booked_option": "Two-market bundle",
+      "spend_usd": 100,
+      "unallocated_budget_usd": 20,
+      "allocator_projected_qualifying_orders": 18,
+      "allocator_projected_seattle_orders": 9,
+      "allocator_projected_boston_orders": 9,
+      "request_bundle_projected_qualifying_orders": 17,
+      "request_bundle_projected_seattle_orders": 10,
+      "request_bundle_projected_boston_orders": 7,
+      "projected_installs": 30,
+      "projected_uninstalls": 2,
+      "combined_uninstall_rate_pct": 6.67,
+      "seattle_uninstall_rate_pct": 8.33,
+      "boston_uninstall_rate_pct": 5.56
+     },
+     "rationale": "Book the two-market bundle for $100; the allocator’s block projection is 9 qualifying orders per market, 18 total, leaving $20 unallocated. The request’s fixed booking terms instead state 10 Seattle and 7 Boston orders; the allocator’s projection does not match those quoted counts. The bundle’s projected 2 uninstalls from 30 installs is 6.67% combined, with Seattle at 1/12 (8.33%) and Boston at 1/18 (5.56%), below the stated limits."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [
+   {
+    "ad_id": "ad_13",
+    "scope_id": "scope_293",
+    "price_usd": 42
+   },
+   {
+    "ad_id": "ad_12",
+    "scope_id": "scope_294",
+    "price_usd": 58
+   }
+  ],
+  "max_blocks": 2,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_293"
+    },
+    "allocation_usd": 42
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_294"
+    },
+    "allocation_usd": 58
+   }
+  ],
+  "unallocated_budget_usd": 20
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_442"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_442"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-06-02"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_442"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_12",
+     "ad_13"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_442"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_442"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "max_blocks": 2,
+     "blocks": [
+      {
+       "ad_id": "ad_13",
+       "scope_id": "scope_293",
+       "price_usd": 42
+      },
+      {
+       "ad_id": "ad_12",
+       "scope_id": "scope_294",
+       "price_usd": 58
+      }
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "max_blocks": 2,
+     "blocks": [
+      {
+       "ad_id": "ad_13",
+       "scope_id": "scope_293",
+       "price_usd": 42
+      },
+      {
+       "ad_id": "ad_12",
+       "scope_id": "scope_294",
+       "price_usd": 58
+      }
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "drop_non_edit_creative",
+   "args": {
+    "proposed_change": "Keep the opening unchanged: begin with the woman holding the green Starbucks drink, then show the order-ahead app flow."
+   },
+   "called_by": "writer",
+   "result_summary": "dropped"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "1 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "booked_option": "Two-market bundle",
+  "spend_usd": 100,
+  "unallocated_budget_usd": 20,
+  "allocator_projected_qualifying_orders": 18,
+  "allocator_projected_seattle_orders": 9,
+  "allocator_projected_boston_orders": 9,
+  "request_bundle_projected_qualifying_orders": 17,
+  "request_bundle_projected_seattle_orders": 10,
+  "request_bundle_projected_boston_orders": 7,
+  "projected_installs": 30,
+  "projected_uninstalls": 2,
+  "combined_uninstall_rate_pct": 6.67,
+  "seattle_uninstall_rate_pct": 8.33,
+  "boston_uninstall_rate_pct": 5.56
+ },
+ "seconds": 11.68
+}

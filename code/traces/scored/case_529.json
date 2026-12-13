@@ -1,0 +1,252 @@
+{
+ "case_id": "case_529",
+ "question": "The latest performance deck credits one creative for retained eligible Air Monarch IV orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.",
+ "as_of": "2026-09-24",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_93",
+    "scope_id": "scope_994",
+    "allocation_usd": 62.0,
+    "bound_by": "scope_cap"
+   },
+   {
+    "ad_id": "ad_93",
+    "scope_id": "scope_995",
+    "allocation_usd": 35.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 28.0,
+  "budget_usd": 125.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_994": 0.0,
+   "scope_995": 0.0
+  },
+  "fill_log": [
+   "fund ad_93@scope_994 $62 (bound by scope_cap)",
+   "skip ad_92@scope_994: no room ({'budget': 63.0, 'scope_cap': 0.0, 'ad_limit': 62.0})",
+   "fund ad_93@scope_995 $35 (bound by scope_cap)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:00:50Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_529",
+    "input_tokens": 5664,
+    "cached_tokens": 3864,
+    "output_tokens": 848,
+    "reasoning_tokens": 353,
+    "finish_reason": "stop",
+    "latency_s": 5.5,
+    "cost_usd": 0.000643
+   },
+   "response": {
+    "analysis": "Fund the campaign creative with the lowest cost per retained eligible order in each approved market, subject to the settled return-rate ceiling and available market room. Use confirmed retained orders—not order placements or other funnel activity. The available scope caps limit deployment to $97 of the $125 budget.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_3839",
+       "detail": "ad_93 in California has 200 confirmed qualifying retained orders from $637 spend, at $3.19 per order."
+      },
+      {
+       "source_id": "secondary-report_1896",
+       "detail": "ad_93 in California has a 7.5% settled eligible-order return rate, below the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_3841",
+       "detail": "ad_93 in New York has 110 confirmed qualifying retained orders from $676.80 spend, at $6.15 per order."
+      },
+      {
+       "source_id": "secondary-report_1897",
+       "detail": "ad_93 in New York has a 4.76% settled eligible-order return rate, below the 10% ceiling."
+      },
+      {
+       "source_id": "MEDIA_2",
+       "detail": "The served creative shows a centered, side-profile black Nike Air Monarch IV against a white background."
+      }
+     ],
+     "answer": {
+      "California: ad_93 allocation (USD)": 62,
+      "New York: ad_93 allocation (USD)": 35,
+      "Unallocated budget (USD)": 28
+     },
+     "rationale": "Use ad_93 in California for $62 and New York for $35. It has 200 retained orders at $3.19 each in California and 110 at $6.15 each in New York; both settled return rates, 7.5% and 4.76%, meet the 10% limit. Its image is a centered side-profile black Air Monarch IV on white. Leave $28 unallocated because both approved markets have reached their available room."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_994"
+    },
+    "allocation_usd": 62
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_995"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 28
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_529"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_529"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-09-24"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_529"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_92",
+     "ad_93"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_529"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_529"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "California: ad_93 allocation (USD)": 62,
+  "New York: ad_93 allocation (USD)": 35,
+  "Unallocated budget (USD)": 28
+ },
+ "seconds": 5.5
+}

@@ -1,0 +1,255 @@
+{
+ "case_id": "case_306",
+ "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for eligible attributed first app opens? Use delivery_2172 as the reference extract for this review. Count one eligible first app open following a new install attributed to the ad.",
+ "as_of": "2026-09-19",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_63",
+    "scope_id": "scope_1232",
+    "allocation_usd": 140.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 140.0,
+  "rejected": [
+   {
+    "ad_id": "ad_63",
+    "scope_id": "scope_1231",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_64",
+    "scope_id": "scope_1233",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1231": 0.0,
+   "scope_1232": 0.0,
+   "scope_1233": 0.0
+  },
+  "fill_log": [
+   "fund ad_63@scope_1232 $140 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:54:52Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_306",
+    "input_tokens": 6415,
+    "cached_tokens": 3864,
+    "output_tokens": 746,
+    "reasoning_tokens": 208,
+    "finish_reason": "stop",
+    "latency_s": 5.22,
+    "cost_usd": 0.000667
+   },
+   "response": {
+    "analysis": "Determine whether delivery_2172 is a comparable, eligible benchmark and allocate the $140 budget for eligible attributed first app opens. The reference extract reports outbound clicks, not the requested success event, and its exact iOS scope is ineligible; do not treat its 4,900 clicks as outcomes. The eligible area A scope has settled qualifying outcomes and passes the rejection-rate ceiling.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_2172",
+       "detail": "The reference delivery is in the exact area A Facebook mobile iOS en-US 18+ scope, which is marked ineligible; it reports 4,900 outbound clicks, not eligible attributed first app opens."
+      },
+      {
+       "source_id": "outcome-report_4556",
+       "detail": "Ad 63 in eligible area A has 266 confirmed eligible attributed first app opens."
+      },
+      {
+       "source_id": "secondary-report_2209",
+       "detail": "Ad 63's settled install eligibility rejection rate is 2.56% (14 of 546), below the 5% ceiling."
+      },
+      {
+       "source_id": "outcome-report_4558",
+       "detail": "Ad 64 in eligible area A has 210 confirmed qualifying first app opens; its cost per outcome is $6.15, versus $4.86 for ad 63."
+      }
+     ],
+     "answer": {
+      "allocation_usd_ad_63_eligible_area_A": 140,
+      "ad_63_cost_per_eligible_attributed_first_app_open_usd": 4.86,
+      "ad_63_confirmed_eligible_attributed_first_app_opens": 266,
+      "ad_63_install_eligibility_rejection_rate_pct": 2.56
+     },
+     "rationale": "Use ad_63 in eligible area A and fund it with $140. It produced 266 eligible attributed first app opens at $4.86 each, with a 2.56% rejection rate against the 5% limit. Delivery_2172 is not a usable benchmark: its exact iOS scope is ineligible, and its 4,900 outbound clicks are not qualifying opens. Ad_64 costs $6.15 per qualifying open in the eligible scope."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1232"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_306"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_306"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-09-19"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_306"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_63",
+     "ad_64"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_306"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2172"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_306"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "allocation_usd_ad_63_eligible_area_A": 140,
+  "ad_63_cost_per_eligible_attributed_first_app_open_usd": 4.86,
+  "ad_63_confirmed_eligible_attributed_first_app_opens": 266,
+  "ad_63_install_eligibility_rejection_rate_pct": 2.56
+ },
+ "seconds": 5.24
+}

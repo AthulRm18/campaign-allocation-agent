@@ -1,0 +1,279 @@
+{
+ "case_id": "case_168",
+ "question": "The client asks whether to revise the next creative after a disappointing launch for households with four active lines and completed ports. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_28 only if the current cohort has a settled count of zero. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+ "as_of": "2026-03-11",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_29",
+    "scope_id": "scope_404",
+    "allocation_usd": 72.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 73.0,
+  "budget_usd": 145.0,
+  "rejected": [
+   {
+    "ad_id": "ad_28",
+    "scope_id": "scope_404",
+    "reason": "primary metric unavailable (no qualifying outcomes)"
+   },
+   {
+    "ad_id": "ad_28",
+    "scope_id": "scope_405",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_404": null,
+   "scope_405": 0.0
+  },
+  "fill_log": [
+   "fund ad_29@scope_404 $72 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:49:51Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_168",
+    "input_tokens": 5950,
+    "cached_tokens": 3864,
+    "output_tokens": 771,
+    "reasoning_tokens": 46,
+    "finish_reason": "stop",
+    "latency_s": 13.06,
+    "cost_usd": 0.006134
+   },
+   "response": {
+    "analysis": "The settled Dallas–Fort Worth cohort has zero qualifying households, triggering the conditional test. The approved ad_29 ceiling limits the current booking; Houston is ineligible, and switch starts are not completed household outcomes.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_28",
+       "element": "image headline",
+       "proposed_change": "Test replacing the main image headline with “Four phones. One household plan.” Keep the offer price and required terms visible.",
+       "reference": "Bold offer text above four hands holding colorful phones on a blue background.",
+       "reason": "The current Dallas–Fort Worth cohort produced zero qualifying households from $470.70 in spend; a headline-only test can assess a clearer household message.",
+       "source_id": "ad_28"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "Current image headline",
+        "“Four phones. One household plan.” image headline"
+       ],
+       "varied": [
+        "Image headline"
+       ],
+       "held_fixed": [
+        "Dallas–Fort Worth households who priced four lines on the plan calculator",
+        "Instagram feed placement on iOS, ages 35–54, en-US",
+        "Image composition, offer price and terms",
+        "Ad copy",
+        "Shop Now CTA",
+        "Equal spend per arm"
+       ],
+       "decision_rule": "After both seven-day cohorts and transfer-failure reports settle, switch if the new headline produces a lower cost per qualifying household and its number-transfer failure rate is at or below 10%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_1895",
+       "detail": "The settled ad_28 Dallas–Fort Worth cohort had zero qualifying households; its 254 switch starts are not qualifying outcomes."
+      },
+      {
+       "source_id": "secondary-report_998",
+       "detail": "Ad_28 had 20 transfer failures in 254, or 7.87%, within the 10% limit."
+      },
+      {
+       "source_id": "outcome-report_1893",
+       "detail": "Ad_29 had 60 qualifying households at $9.32 each in Dallas–Fort Worth."
+      },
+      {
+       "source_id": "secondary-report_999",
+       "detail": "Ad_29 had 24 transfer failures in 318, or 7.55%, within the 10% limit."
+      },
+      {
+       "source_id": "ad-limit_87",
+       "detail": "Ad_29 has a current approved $72 delivery-line ceiling."
+      },
+      {
+       "source_id": "scope_405",
+       "detail": "The Houston Android audience is ineligible."
+      }
+     ],
+     "answer": {
+      "Commit to ad_29 in Dallas–Fort Worth (USD)": 72,
+      "Unallocated budget (USD)": 73
+     },
+     "rationale": "Commit $72 to ad_29 in Dallas–Fort Worth: it delivered 60 qualifying households at $9.32 each, with a 7.55% transfer-failure rate against the 10% ceiling. Leave $73 unallocated: ad_29 is capped, ad_28 had zero qualifying households despite 254 starts, and Houston is ineligible. The settled zero triggers a headline-only test for ad_28; obtain approved pricing and timing before booking it, and change the plan only after both arms settle and the stated decision rule is met."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_404"
+    },
+    "allocation_usd": 72
+   }
+  ],
+  "unallocated_budget_usd": 73
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_168"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_168"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-03-11"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_168"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_28",
+     "ad_29"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_168"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_168"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Commit to ad_29 in Dallas–Fort Worth (USD)": 72,
+  "Unallocated budget (USD)": 73
+ },
+ "seconds": 13.08
+}

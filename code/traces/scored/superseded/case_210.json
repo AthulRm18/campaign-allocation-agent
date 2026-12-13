@@ -1,0 +1,321 @@
+{
+ "case_id": "case_210",
+ "question": "The client asks whether to revise the next creative after a disappointing launch for first submitted reviews of passing agent changes. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_135 only if the current cohort has a settled count of zero. Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+ "as_of": "2026-10-06",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_136",
+    "scope_id": "scope_427",
+    "allocation_usd": 62.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 63.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_135",
+    "scope_id": "scope_427",
+    "reason": "primary outcome pending"
+   },
+   {
+    "ad_id": "ad_135",
+    "scope_id": "scope_428",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_427": null,
+   "scope_428": 0.0
+  },
+  "fill_log": [
+   "fund ad_136@scope_427 $62 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:52:22Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_210",
+    "input_tokens": 6120,
+    "cached_tokens": 3864,
+    "output_tokens": 539,
+    "reasoning_tokens": 45,
+    "finish_reason": "stop",
+    "latency_s": 8.22,
+    "cost_usd": 0.005144
+   },
+   "response": {
+    "analysis": "The Northeast cohort for ad_135 is pending, not a settled zero, so the condition for recommending a follow-up test is not met. Fund the confirmed, eligible alternative up to its current limit and leave the remainder unallocated.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_1974",
+       "detail": "ad_136 produced 55 confirmed qualifying reviews in the Northeast at $12.69 per review."
+      },
+      {
+       "source_id": "secondary-report_1034",
+       "detail": "ad_136 had 45 first-exercise failures in 430, a 10.47% rate that passes the 12% ceiling."
+      },
+      {
+       "source_id": "ad-limit_90",
+       "detail": "The current approved Northeast ceiling for ad_136 is $62."
+      },
+      {
+       "source_id": "outcome-report_1975",
+       "detail": "ad_135's Northeast qualifying outcome count is pending; its 640 starter reviews opened are not qualifying submitted reviews."
+      },
+      {
+       "source_id": "outcome-report_1976",
+       "detail": "The later ad_135 outcome report is dated October 13, after the cutoff and decision deadline."
+      },
+      {
+       "source_id": "ad_135",
+       "detail": "The video opens at 00:00-00:02.500 with a man in a green sweater discussing agents using a computer."
+      }
+     ],
+     "answer": {
+      "ad_136 Northeast commitment USD": 62,
+      "Unallocated budget USD": 63
+     },
+     "rationale": "Commit $62 to ad_136 in the Northeast; its 55 confirmed reviews cost $12.69 each, and its 10.47% failure rate passes the 12% ceiling. Leave $63 unallocated because the approved ceiling binds and ad_135's Northeast review count is pending; its West Coast scope is ineligible. Do not recommend a follow-up test or creative revision now: the required settled zero has not been established, and the outcome report lands October 13, after the October 9 deadline."
+    }
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:52:30Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_210",
+    "input_tokens": 6645,
+    "cached_tokens": 6117,
+    "output_tokens": 521,
+    "reasoning_tokens": 35,
+    "finish_reason": "stop",
+    "latency_s": 7.65,
+    "cost_usd": 0.003439
+   },
+   "response": {
+    "analysis": "A follow-up test for ad_135 is conditional on a settled count of zero. Its count is pending, so proposing the test would violate the account condition; revisit after the report lands.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_1974",
+       "detail": "ad_136 produced 55 confirmed qualifying Northeast reviews at $12.69 per review."
+      },
+      {
+       "source_id": "secondary-report_1034",
+       "detail": "ad_136 had 45 first-exercise failures in 430, a 10.47% rate that passes the 12% ceiling."
+      },
+      {
+       "source_id": "ad-limit_90",
+       "detail": "The current approved Northeast ceiling for ad_136 is $62."
+      },
+      {
+       "source_id": "outcome-report_1975",
+       "detail": "ad_135's Northeast qualifying outcome count is pending; its 640 starter reviews opened are not qualifying submitted reviews."
+      },
+      {
+       "source_id": "outcome-report_1976",
+       "detail": "The later ad_135 outcome report is dated October 13, after the cutoff and decision deadline."
+      },
+      {
+       "source_id": "ad_135",
+       "detail": "The video opens at 00:00-00:02.500 with a man in a green sweater discussing agents using a computer."
+      }
+     ],
+     "answer": {
+      "ad_136 Northeast commitment USD": 62,
+      "Unallocated budget USD": 63
+     },
+     "rationale": "Commit $62 to ad_136 in the Northeast; its 55 confirmed reviews cost $12.69 each, and its 10.47% failure rate passes the 12% ceiling. Leave $63 unallocated because the approved ceiling binds and ad_135's Northeast review count is pending; its West Coast scope is ineligible. Do not propose the follow-up test now: the required settled count of zero has not been established. Revisit it when the outcome report lands October 13, after the October 9 deadline."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "repair_request": [
+  "the question asks for a proposed test but comparisons has no status=proposed entry"
+ ],
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_427"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_budget_usd": 63
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_210"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_210"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-10-06"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_210"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_135",
+     "ad_136"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_210"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_210"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_136 Northeast commitment USD": 62,
+  "Unallocated budget USD": 63
+ },
+ "seconds": 15.88
+}

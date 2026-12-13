@@ -1,0 +1,264 @@
+{
+ "case_id": "case_582",
+ "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for receipt-verified eligible in-store purchases? Use delivery_2331 as the reference extract for this review. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+ "as_of": "2026-05-23",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_72",
+    "scope_id": "scope_1347",
+    "allocation_usd": 150.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 150.0,
+  "rejected": [
+   {
+    "ad_id": "ad_72",
+    "scope_id": "scope_1346",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_71",
+    "scope_id": "scope_1349",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1346": 0.0,
+   "scope_1347": 0.0,
+   "scope_1348": 150.0,
+   "scope_1349": 0.0
+  },
+  "fill_log": [
+   "fund ad_72@scope_1347 $150 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:01:57Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_582",
+    "input_tokens": 6298,
+    "cached_tokens": 3864,
+    "output_tokens": 802,
+    "reasoning_tokens": 205,
+    "finish_reason": "stop",
+    "latency_s": 5.48,
+    "cost_usd": 0.000683
+   },
+   "response": {
+    "analysis": "The client asks whether delivery_2331 is a usable benchmark and how to allocate $150 for receipt-verified purchases. It reports outbound clicks only, with no qualifying purchase or settled invalid-code result, and ran in an ineligible iOS scope. For eligible scopes, both ads pass the 10% secondary limit; ad_72 in Parbhani is more efficient than ad_71 in Nashik.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_2331",
+       "detail": "The reference extract is for an ineligible Parbhani iOS scope and reports 1,004 paid outbound clicks, not verified eligible in-store purchases; it has no secondary report."
+      },
+      {
+       "source_id": "outcome-report_4889",
+       "detail": "Ad_72 in eligible Parbhani has 60 confirmed qualifying purchases from $337.76 spend, or $5.63 per purchase."
+      },
+      {
+       "source_id": "secondary-report_2344",
+       "detail": "Ad_72's invalid campaign code rate is 12/160 = 7.5%, meeting the <=10% limit."
+      },
+      {
+       "source_id": "outcome-report_4891",
+       "detail": "Ad_71 in eligible Nashik has 44 confirmed qualifying purchases from $337.76 spend, or $7.68 per purchase."
+      },
+      {
+       "source_id": "secondary-report_2345",
+       "detail": "Ad_71's invalid campaign code rate is 20/260 = 7.69%, meeting the <=10% limit."
+      },
+      {
+       "source_id": "scope_1347",
+       "detail": "Eligible Parbhani Facebook Feed, mobile iOS, en-IN, 18+ scope has a $150 cap."
+      },
+      {
+       "source_id": "scope_1348",
+       "detail": "Eligible Nashik Facebook Feed, mobile Android, en-IN, 18+ scope has a $150 cap."
+      }
+     ],
+     "answer": {
+      "budget_allocated_usd": 150,
+      "unallocated_budget_usd": 0
+     },
+     "rationale": "Do not use delivery_2331 as a purchase benchmark: it reports outbound clicks, not receipt-verified purchases, and its iOS scope is ineligible. Spend the $150 in eligible Parbhani on ad_72 at $5.63 per confirmed purchase; its 7.5% invalid-code rate passes the 10% limit. Eligible Nashik ad_71 also passes at 7.69%, but costs $7.68 per purchase, so it ranks behind Parbhani."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_1347"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_582"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_582"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-05-23"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_582"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_71",
+     "ad_72"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_582"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2331"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_582"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "budget_allocated_usd": 150,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 5.5
+}

@@ -1,0 +1,264 @@
+{
+ "case_id": "case_156",
+ "question": "The latest performance deck credits one creative for net fulfilled featured Apple units. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+ "as_of": "2026-12-17",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_09",
+    "scope_id": "scope_725",
+    "allocation_usd": 62.0,
+    "bound_by": "scope_cap"
+   },
+   {
+    "ad_id": "ad_11",
+    "scope_id": "scope_726",
+    "allocation_usd": 35.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 28.0,
+  "budget_usd": 125.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_725": 0.0,
+   "scope_726": 0.0
+  },
+  "fill_log": [
+   "fund ad_09@scope_725 $62 (bound by scope_cap)",
+   "skip ad_11@scope_725: no room ({'budget': 63.0, 'scope_cap': 0.0, 'ad_limit': 62.0})",
+   "fund ad_11@scope_726 $35 (bound by scope_cap)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:48:41Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_156",
+    "input_tokens": 5844,
+    "cached_tokens": 3864,
+    "output_tokens": 873,
+    "reasoning_tokens": 290,
+    "finish_reason": "stop",
+    "latency_s": 7.0,
+    "cost_usd": 0.000673
+   },
+   "response": {
+    "analysis": "Fund the campaign versions only in eligible scopes with current placement approval and confirmed net fulfilled featured Apple units. The secondary metric passes for all listed options, but Chicago has no in-force limit for ad_09. Ordered-unit funnel counts are not the requested outcome; use confirmed qualifying outcomes. The draft allocation fills each approved market’s room and leaves the unsupported balance unallocated.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2984",
+       "detail": "ad_09 recorded 187 confirmed qualifying outcomes in Twin Cities."
+      },
+      {
+       "source_id": "secondary-report_1486",
+       "detail": "ad_09's late-gift fulfillment rate was 2.41% (22/913), below the 6% ceiling."
+      },
+      {
+       "source_id": "outcome-report_2986",
+       "detail": "ad_11 recorded 121 confirmed qualifying outcomes in Twin Cities."
+      },
+      {
+       "source_id": "secondary-report_1487",
+       "detail": "ad_11's Twin Cities late-gift fulfillment rate was 3.7% (52/1404), below the 6% ceiling."
+      },
+      {
+       "source_id": "outcome-report_2988",
+       "detail": "ad_11 recorded 88 confirmed qualifying outcomes in Chicago."
+      },
+      {
+       "source_id": "secondary-report_1488",
+       "detail": "ad_11's Chicago late-gift fulfillment rate was 3.45% (22/638), below the 6% ceiling."
+      },
+      {
+       "source_id": "ad-limit_186",
+       "detail": "ad_09 has a $62 current placement limit in Twin Cities."
+      },
+      {
+       "source_id": "ad-limit_187",
+       "detail": "ad_11 has a $62 current placement limit in Twin Cities."
+      }
+     ],
+     "answer": {
+      "ad_09 Twin Cities allocation (USD)": 62,
+      "ad_11 Chicago allocation (USD)": 35,
+      "unallocated budget (USD)": 28
+     },
+     "rationale": "Use the Apple Watch Series 12 image (ad_09) in Twin Cities for $62; it has 187 confirmed outcomes and a 2.41% late-gift rate against the 6% ceiling. Use the AirPods Max 2 image (ad_11) in Chicago for $35; it has 88 confirmed outcomes and a 3.45% rate, while ad_09 has no current Chicago placement approval. The $28 balance remains unallocated because approved scope room is filled."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_725"
+    },
+    "allocation_usd": 62
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_726"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 28
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_156"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_156"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-17"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_156"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_09",
+     "ad_11"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_156"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_156"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_09 Twin Cities allocation (USD)": 62,
+  "ad_11 Chicago allocation (USD)": 35,
+  "unallocated budget (USD)": 28
+ },
+ "seconds": 30.89
+}

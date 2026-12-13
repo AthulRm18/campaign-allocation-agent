@@ -1,0 +1,284 @@
+{
+ "case_id": "case_331",
+ "question": "Can we use Meesho to set an engagement target for the next creative test? Which client spend still makes sense for first paid delivered eligible app orders? Use delivery_2187 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+ "as_of": "2026-11-21",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_85",
+    "scope_id": "scope_1243",
+    "allocation_usd": 120.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 120.0,
+  "rejected": [
+   {
+    "ad_id": "ad_86",
+    "scope_id": "scope_1244",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1243": 0.0,
+   "scope_1244": 0.0
+  },
+  "fill_log": [
+   "fund ad_85@scope_1243 $120 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:55:27Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_331",
+    "input_tokens": 6131,
+    "cached_tokens": 3864,
+    "output_tokens": 1295,
+    "reasoning_tokens": 416,
+    "finish_reason": "stop",
+    "latency_s": 7.17,
+    "cost_usd": 0.000913
+   },
+   "response": {
+    "analysis": "The request asks whether a peer’s engagement can set a target, which client spend still qualifies for first paid, delivered eligible app orders, and for a peer-inspired creative idea/test. Meesho is a peer and its interactions are not the client’s qualifying outcome; Pune is ineligible. The draft allocation already funds the best eligible, passing pair within budget.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_85",
+       "element": "image/product presentation",
+       "proposed_change": "Test a clear, full-outfit product image showing a coordinated clothing set, with the first-order offer and PIN-code delivery message kept in the copy.",
+       "reference": "The red top, cream-colored skirt with gold and red borders, and matching cream dupatta arranged together; red tassels on gold strings at the skirt waist.",
+       "reason": "The peer image provides a concrete clothing-product presentation idea, but its 2,696 interactions are not a valid target for the client’s qualifying paid, delivered eligible orders. Judge the test on the client’s order cost and the <=10% delivery-failure limit.",
+       "source_id": "delivery_2187"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "current ad_85 product image",
+        "coordinated full-outfit image inspired by the peer"
+       ],
+       "varied": [
+        "image/product presentation"
+       ],
+       "held_fixed": [
+        "Hyderabad first-time app shoppers browsing clothes with the welcome offer",
+        "Facebook Feed, mobile iOS, en-IN, 18+",
+        "copy, CTA, offer, placement, and spend per arm"
+       ],
+       "decision_rule": "Switch to the coordinated full-outfit image only if it lowers cost per first paid, delivered eligible app order and its settled first-order delivery-failure rate remains at or below 10% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_2187",
+       "detail": "Meesho peer delivery in Hyderabad recorded 2,696 interactions, 2,248 clicks, and $438.52 spend; its scope is not part of this client case."
+      },
+      {
+       "source_id": "outcome-report_4595",
+       "detail": "The peer delivery reported 44 first paid, delivered eligible app orders; this is a peer outcome count, not an engagement target for the client."
+      },
+      {
+       "source_id": "outcome-report_4588",
+       "detail": "ad_85 in eligible Hyderabad had 147 confirmed qualifying orders from $778.61 spend, at $5.30 per order."
+      },
+      {
+       "source_id": "secondary-report_2221",
+       "detail": "ad_85 had 14 delivery failures among 224 first-app-order starts, a confirmed 6.25% rate against the <=10% limit."
+      },
+      {
+       "source_id": "outcome-report_4590",
+       "detail": "ad_86 in eligible Hyderabad had 119 confirmed qualifying orders at $6.54 per order."
+      },
+      {
+       "source_id": "secondary-report_2222",
+       "detail": "ad_86 in eligible Hyderabad had a confirmed 6.90% delivery-failure rate, within the <=10% limit."
+      }
+     ],
+     "answer": {
+      "client_spend_usd": 120,
+      "unallocated_budget_usd": 0,
+      "Meesho_peer_interactions": 2696,
+      "Meesho_peer_qualifying_orders": 44
+     },
+     "rationale": "Use ad_85 in Hyderabad for the $120 booking: it costs $5.30 per qualifying order and its confirmed delivery-failure rate is 6.25%, within the 10% limit. Meesho’s 2,696 interactions are not a suitable client engagement target or a comparable client outcome; its 44 peer orders are only context. Test a coordinated full-outfit image against the current image, keeping other elements fixed, and switch only if client order cost improves while the settled failure rate stays at or below 10%."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1243"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_331"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_331"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-11-21"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_331"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_85",
+     "ad_86",
+     "ad_91"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_331"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2187"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_331"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "client_spend_usd": 120,
+  "unallocated_budget_usd": 0,
+  "Meesho_peer_interactions": 2696,
+  "Meesho_peer_qualifying_orders": 44
+ },
+ "seconds": 7.2
+}

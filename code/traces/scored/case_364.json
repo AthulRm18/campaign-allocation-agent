@@ -1,0 +1,257 @@
+{
+ "case_id": "case_364",
+ "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for net contribution from retained Coastal Collection orders? Use delivery_2207 as the reference extract for this review. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+ "as_of": "2026-06-21",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_123",
+    "scope_id": "scope_1258",
+    "allocation_usd": 155.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 155.0,
+  "rejected": [
+   {
+    "ad_id": "ad_123",
+    "scope_id": "scope_1257",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_124",
+    "scope_id": "scope_1259",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1257": 0.0,
+   "scope_1258": 0.0,
+   "scope_1259": 0.0
+  },
+  "fill_log": [
+   "fund ad_123@scope_1258 $155 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:56:10Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_364",
+    "input_tokens": 6304,
+    "cached_tokens": 3864,
+    "output_tokens": 915,
+    "reasoning_tokens": 346,
+    "finish_reason": "stop",
+    "latency_s": 6.97,
+    "cost_usd": 0.00074
+   },
+   "response": {
+    "analysis": "The client asks whether delivery_2207 is a comparable, usable benchmark and how to allocate $155 for net contribution from retained eligible orders. The referenced delivery is in an ineligible New York/iOS scope and reports funnel sessions only, with no retained-order or return evidence. For today’s booking, use eligible scopes and confirmed retained outcomes that pass the 8% return-rate ceiling; do not treat order-placed or session counts as qualifying outcomes.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_2207",
+       "detail": "The referenced extract is for New York/Facebook/mobile/iOS/en-US/18+, an ineligible scope; its reports show 728 engaged sessions and 13,566 landing-page sessions, not retained eligible orders."
+      },
+      {
+       "source_id": "outcome-report_4637",
+       "detail": "The 728 engaged-session report is a non-authoritative funnel report and notes that the final day is a partial export."
+      },
+      {
+       "source_id": "outcome-report_4638",
+       "detail": "The 13,566 landing-page-session report is a funnel denominator and notes that the final day is incomplete."
+      },
+      {
+       "source_id": "outcome-report_4631",
+       "detail": "ad_123 in eligible New York scope recorded 266 qualifying retained orders."
+      },
+      {
+       "source_id": "secondary-report_2236",
+       "detail": "ad_123 in eligible New York scope had a confirmed 4.55% return rate, passing the 8% ceiling."
+      },
+      {
+       "source_id": "outcome-report_4633",
+       "detail": "ad_124 in eligible New York scope recorded 210 qualifying retained orders."
+      },
+      {
+       "source_id": "secondary-report_2237",
+       "detail": "ad_124 in eligible New York scope had a confirmed 6.35% return rate, also passing the 8% ceiling."
+      }
+     ],
+     "answer": {},
+     "rationale": "Use ad_123 in New York. delivery_2207 is not a usable outcome benchmark: it is from an ineligible iOS scope and reports sessions, not retained orders or returns. In the eligible New York scope, ad_123 produced 266 retained orders at a 4.55% return rate, versus ad_124’s 210 orders and 6.35%; both pass the 8% ceiling, and ad_123 has the stronger net contribution evidence. The $155 booking goes to ad_123."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1258"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_364"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_364"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-06-21"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_364"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_123",
+     "ad_124"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_364"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2207"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_364"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 7.0
+}

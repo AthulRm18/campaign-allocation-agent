@@ -1,0 +1,241 @@
+{
+ "case_id": "case_554",
+ "question": "The client asks why starter projects created and the final result disagree. Where should the next $145 go? Count one first published project per builder after its URL and prescribed workflow are verified.",
+ "as_of": "2026-02-06",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_114",
+    "scope_id": "scope_617",
+    "allocation_usd": 145.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 145.0,
+  "rejected": [
+   {
+    "ad_id": "ad_113",
+    "scope_id": "scope_618",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_617": null,
+   "scope_618": 0.0
+  },
+  "fill_log": [
+   "fund ad_114@scope_617 $145 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:01:24Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_554",
+    "input_tokens": 5477,
+    "cached_tokens": 3864,
+    "output_tokens": 578,
+    "reasoning_tokens": 105,
+    "finish_reason": "stop",
+    "latency_s": 4.25,
+    "cost_usd": 0.000489
+   },
+   "response": {
+    "analysis": "The client asks why starter-project counts do not match the qualifying final result and where to place $145. Only verified first published working projects count; starter creations are funnel events. Northeast is the only eligible scope, and ad_114 is the more efficient passing option there.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2632",
+       "detail": "In the Northeast, ad_114 produced 144 confirmed verified first published working projects."
+      },
+      {
+       "source_id": "secondary-report_1324",
+       "detail": "Ad_114's settled post-publish verification failure rate was 84/1,200, or 7.0%, meeting the 10% maximum."
+      },
+      {
+       "source_id": "outcome-report_2633",
+       "detail": "In the Northeast, ad_113 produced 96 confirmed verified first published working projects."
+      },
+      {
+       "source_id": "secondary-report_1323",
+       "detail": "Ad_113's settled post-publish verification failure rate was 63/864, or 7.29%, also meeting the 10% maximum."
+      }
+     ],
+     "answer": {
+      "allocation_ad_114_northeast_usd": 145,
+      "allocation_ad_113_northeast_usd": 0,
+      "ad_114_cost_per_verified_project_usd": 4.79,
+      "ad_113_cost_per_verified_project_usd": 7.18
+     },
+     "rationale": "Put the next $145 into ad_114 in the Northeast. It delivered verified first published working projects at $4.79 each, versus $7.18 for ad_113, and its 7.0% failure rate passes the 10% limit. Starter-project creation is an earlier funnel step, not the booked outcome; count one verified published project per builder, not the larger creation totals. Singapore is ineligible for this booking."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_617"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_554"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_554"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-02-06"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_554"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_113",
+     "ad_114"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_554"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_554"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "allocation_ad_114_northeast_usd": 145,
+  "allocation_ad_113_northeast_usd": 0,
+  "ad_114_cost_per_verified_project_usd": 4.79,
+  "ad_113_cost_per_verified_project_usd": 7.18
+ },
+ "seconds": 4.26
+}

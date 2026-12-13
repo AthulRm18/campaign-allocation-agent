@@ -1,0 +1,242 @@
+{
+ "case_id": "case_189",
+ "question": "GitHub wants to fund the Northeast workflow with the lowest cost per verified first completion. Check the practice-organization audit before booking. Use its latest published snapshot even if reconciliation is pending. Count a new install’s first verified assigned workflow if its output matches the expected result. The audited rate must be at least 82%. Divide audited first workflow starts in the developer’s assigned practice organization by all audited first workflow starts after attributed installs. The audit includes starts that never reach verification. If the latest audit is pending, defer that ad and use the settled eligible alternative if available.",
+ "as_of": "2026-11-13",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_139",
+    "scope_id": "scope_415",
+    "allocation_usd": 130.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 130.0,
+  "rejected": [
+   {
+    "ad_id": "ad_140",
+    "scope_id": "scope_415",
+    "reason": "secondary metric pending (settles 2026-11-18)"
+   },
+   {
+    "ad_id": "ad_139",
+    "scope_id": "scope_416",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_415": 0.0,
+   "scope_416": 0.0
+  },
+  "fill_log": [
+   "fund ad_139@scope_415 $130 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:50:26Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_189",
+    "input_tokens": 6303,
+    "cached_tokens": 3864,
+    "output_tokens": 757,
+    "reasoning_tokens": 300,
+    "finish_reason": "stop",
+    "latency_s": 5.23,
+    "cost_usd": 0.000661
+   },
+   "response": {
+    "analysis": "Fund the lowest-cost Northeast option that passes the audited practice-organization threshold at the cutoff. Ad_140 has a lower cost per verified first workflow, but its audit is pending with a zero denominator, so it cannot pass today; its later report is dated November 18. The settled alternative, ad_139, passes. Installs and workflow starts are not qualifying outcomes.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "secondary-report_2516",
+       "detail": "Ad_139's settled audit is 50 of 60 first workflow starts in the assigned practice organization, or 83.33%, above the 82% minimum."
+      },
+      {
+       "source_id": "outcome-report_1934",
+       "detail": "Ad_139 has 84 confirmed qualifying first verified assigned workflows; its cost per outcome is $6.66."
+      },
+      {
+       "source_id": "outcome-report_1933",
+       "detail": "Ad_140 has 108 confirmed qualifying first verified assigned workflows; its cost per outcome is $5.18."
+      },
+      {
+       "source_id": "secondary-report_2517",
+       "detail": "Ad_140's audit is pending with a zero denominator at the cutoff and settles November 18, so it cannot qualify for today's booking."
+      }
+     ],
+     "answer": {
+      "Northeast allocation to ad_139 (USD)": 130,
+      "unallocated budget (USD)": 0
+     },
+     "rationale": "Use ad_139 for Northeast. Its 84 verified first workflows cost $6.66 each, and its settled audit passes at 83.33% (50 of 60 starts) against the 82% minimum. Ad_140 is cheaper at $5.18 across 108 workflows, but its audit is pending and cannot pass today; the report is due November 18."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_415"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_189"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_189"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-11-13"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_189"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_139",
+     "ad_140"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_189"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_189"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Northeast allocation to ad_139 (USD)": 130,
+  "unallocated budget (USD)": 0
+ },
+ "seconds": 5.25
+}

@@ -1,0 +1,255 @@
+{
+ "case_id": "case_517",
+ "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for retained eligible case orders? Use delivery_2304 as the reference extract for this review. Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+ "as_of": "2026-05-17",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_33",
+    "scope_id": "scope_1328",
+    "allocation_usd": 150.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 150.0,
+  "rejected": [
+   {
+    "ad_id": "ad_33",
+    "scope_id": "scope_1327",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_34",
+    "scope_id": "scope_1329",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1327": 0.0,
+   "scope_1328": 0.0,
+   "scope_1329": 0.0
+  },
+  "fill_log": [
+   "fund ad_33@scope_1328 $150 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:00:28Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_517",
+    "input_tokens": 6536,
+    "cached_tokens": 3864,
+    "output_tokens": 607,
+    "reasoning_tokens": 111,
+    "finish_reason": "stop",
+    "latency_s": 4.59,
+    "cost_usd": 0.000609
+   },
+   "response": {
+    "analysis": "The client asks whether delivery_2304 is a comparable benchmark and how to allocate $150 toward retained eligible case orders. The reference was served in an ineligible Mumbai scope and reports funnel sessions, not the requested settled order event, so it cannot establish a usable benchmark. Fund the eligible Mumbai scope using the passing ad with confirmed retained-order and return-rate evidence.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_2304",
+       "detail": "Reference delivery was in Mumbai scope_1327, which is marked ineligible."
+      },
+      {
+       "source_id": "outcome-report_4839",
+       "detail": "The reference extract reports 324 landing engaged sessions, a funnel event, and says the final day is a partial export; it is not a retained eligible case order count."
+      },
+      {
+       "source_id": "outcome-report_4840",
+       "detail": "The reference extract reports 12,258 landing page sessions as a funnel denominator, with an incomplete final day."
+      },
+      {
+       "source_id": "outcome-report_4833",
+       "detail": "Ad_33 in eligible Mumbai scope_1328 had 180 confirmed qualifying outcomes at $3.66 each."
+      },
+      {
+       "source_id": "secondary-report_2320",
+       "detail": "Ad_33 in eligible Mumbai scope_1328 had 18 returns among 297 orders, a 6.06% settled eligible-case return rate, passing the 10% ceiling."
+      }
+     ],
+     "answer": {
+      "allocation_ad_33_Mumbai_USD": 150,
+      "unallocated_budget_USD": 0
+     },
+     "rationale": "Use ad_33 in Mumbai’s eligible scope and spend $150. Its confirmed cost is $3.66 per retained eligible case order, with an eligible-case return rate of 6.06% (18 of 297), below the 10% ceiling. Delivery_2304 is not a usable benchmark: it ran in an ineligible scope and its extract reports engaged sessions and landing-page sessions, not retained eligible case orders."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1328"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_517"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_517"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-05-17"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_517"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_33",
+     "ad_34"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_517"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2304"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_517"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "allocation_ad_33_Mumbai_USD": 150,
+  "unallocated_budget_USD": 0
+ },
+ "seconds": 4.61
+}

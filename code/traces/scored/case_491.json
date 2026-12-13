@@ -1,0 +1,265 @@
+{
+ "case_id": "case_491",
+ "question": "Where would the next spend be backed by the most efficient qualified delivery for verified first sandbox campaigns published? Explain which breakdown matters. Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+ "as_of": "2026-08-28",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_132",
+    "scope_id": "scope_964",
+    "allocation_usd": 120.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 120.0,
+  "rejected": [
+   {
+    "ad_id": "ad_131",
+    "scope_id": "scope_963",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_132",
+    "scope_id": "scope_963",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_131",
+    "scope_id": "scope_965",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_132",
+    "scope_id": "scope_965",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_963": 0.0,
+   "scope_964": 0.0,
+   "scope_965": 0.0
+  },
+  "fill_log": [
+   "fund ad_132@scope_964 $120 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:59:59Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_491",
+    "input_tokens": 6097,
+    "cached_tokens": 3864,
+    "output_tokens": 706,
+    "reasoning_tokens": 130,
+    "finish_reason": "stop",
+    "latency_s": 4.71,
+    "cost_usd": 0.000615
+   },
+   "response": {
+    "analysis": "Fund the most efficient qualifying ad in an eligible exact scope. The breakdown that matters is audience, platform, device/OS, language, and age—not market alone: only Texas desktop/web Facebook is eligible. Compare verified first-publish outcomes, not drafts or clicks; ad_132 is cheaper there and passes the settled failure-rate limit.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "scope_964",
+       "detail": "Texas Facebook Feed desktop/web, en-US, age 25–44 is eligible and has a $120 scope cap."
+      },
+      {
+       "source_id": "delivery_1784",
+       "detail": "Ad_132 in eligible Texas desktop/web had 182 verified qualifying outcomes on $648.76 spend ($3.56 per outcome); its confirmed first-publish failure rate was 7.14% (14/196), meeting the <=10% limit."
+      },
+      {
+       "source_id": "delivery_1783",
+       "detail": "Ad_131 in eligible Texas desktop/web had 91 verified qualifying outcomes on $648.76 spend ($7.13 per outcome); its confirmed failure rate was 7.85%, also within the limit."
+      },
+      {
+       "source_id": "scope_963",
+       "detail": "Texas mobile/iOS Facebook Feed is ineligible, despite its performance records."
+      },
+      {
+       "source_id": "scope_965",
+       "detail": "New York desktop/web Facebook Feed is ineligible, despite its performance records."
+      }
+     ],
+     "answer": {
+      "funded_market_and_scope": "Texas — Facebook Feed, desktop/web, en-US, ages 25–44",
+      "ad": "ad_132",
+      "allocation_usd": 120,
+      "cost_per_verified_first_publish_usd": 3.56,
+      "verified_first_publishes": 182,
+      "first_publish_failure_rate_pct": 7.14
+     },
+     "rationale": "Use ad_132 for Texas desktop/web Facebook Feed. It delivered 182 verified first sandbox publishes at $3.56 each, with a 7.14% failure rate (14 of 196), below the 10% limit; ad_131 costs $7.13 per publish in that same eligible breakdown. The exact audience, platform, device/OS, language, and age breakdown matters: Texas mobile/iOS and New York desktop/web are ineligible. Count verified first publishes, not draft creations or clicks."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_964"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_491"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_491"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-08-28"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_491"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_131",
+     "ad_132"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_491"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_491"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "funded_market_and_scope": "Texas — Facebook Feed, desktop/web, en-US, ages 25–44",
+  "ad": "ad_132",
+  "allocation_usd": 120,
+  "cost_per_verified_first_publish_usd": 3.56,
+  "verified_first_publishes": 182,
+  "first_publish_failure_rate_pct": 7.14
+ },
+ "seconds": 4.72
+}

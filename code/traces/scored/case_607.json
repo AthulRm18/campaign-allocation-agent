@@ -1,0 +1,265 @@
+{
+ "case_id": "case_607",
+ "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for first completed eligible trade-in estimates? Use delivery_2356 as the reference extract for this review. Count the first completed trade-in estimate for a supported device and condition.",
+ "as_of": "2026-11-08",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_37",
+    "scope_id": "scope_1367",
+    "allocation_usd": 155.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 155.0,
+  "rejected": [
+   {
+    "ad_id": "ad_37",
+    "scope_id": "scope_1366",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_38",
+    "scope_id": "scope_1368",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1366": 0.0,
+   "scope_1367": 0.0,
+   "scope_1368": 0.0
+  },
+  "fill_log": [
+   "fund ad_37@scope_1367 $155 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:02:43Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_607",
+    "input_tokens": 6103,
+    "cached_tokens": 3864,
+    "output_tokens": 752,
+    "reasoning_tokens": 156,
+    "finish_reason": "stop",
+    "latency_s": 5.94,
+    "cost_usd": 0.000639
+   },
+   "response": {
+    "analysis": "The request asks whether delivery_2356 is a comparable, usable benchmark and how to allocate $155 toward first completed eligible trade-in estimates. Its extract has no qualifying-outcome or settled secondary report, and its funnel counts are not the requested event; the delivery is also in an ineligible scope. The eligible California scope has settled results for both campaign ads, with ad_37 more efficient and within the invalid-estimate-rate limit.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_2356",
+       "detail": "The reference extract reports $852.94 spend, 2,189 clicks, and no first completed eligible trade-in estimate count or settled invalid-estimate-rate report."
+      },
+      {
+       "source_id": "outcome-report_4947",
+       "detail": "The 308 landing engaged sessions are a funnel event, not the requested completed eligible trade-in estimate."
+      },
+      {
+       "source_id": "scope_1366",
+       "detail": "The California iOS scope used by delivery_2356 is marked ineligible."
+      },
+      {
+       "source_id": "outcome-report_4941",
+       "detail": "Ad_37 in eligible California had 165 qualifying estimates from $903.21 spend, or $5.47 each."
+      },
+      {
+       "source_id": "secondary-report_2365",
+       "detail": "Ad_37's invalid-estimate rate was 22/407, or 5.41%, meeting the 8% ceiling."
+      },
+      {
+       "source_id": "outcome-report_4943",
+       "detail": "Ad_38 in eligible California had 121 qualifying estimates from $903.21 spend, or $7.46 each."
+      },
+      {
+       "source_id": "secondary-report_2366",
+       "detail": "Ad_38's invalid-estimate rate was 33/561, or 5.88%, also meeting the 8% ceiling."
+      },
+      {
+       "source_id": "scope_1367",
+       "detail": "The eligible California iOS Facebook-feed scope has a $155 cap."
+      },
+      {
+       "source_id": "scope_1368",
+       "detail": "The New York Android scope is marked ineligible."
+      }
+     ],
+     "answer": {},
+     "rationale": "Use ad_37 for California iPhone shoppers. Its eligible-scope result was $5.47 per completed eligible estimate, versus $7.46 for ad_38, and its invalid-estimate rate was 5.41% against the 8% ceiling. Delivery_2356 is not a usable benchmark: it ran in an ineligible scope, and its 308 engaged sessions are not completed estimates; outcome and secondary results are unavailable."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_1367"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_607"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_607"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-11-08"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_607"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_37",
+     "ad_38"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_607"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2356"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_607"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 5.95
+}

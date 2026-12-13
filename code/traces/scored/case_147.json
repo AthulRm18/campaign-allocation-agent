@@ -1,0 +1,236 @@
+{
+ "case_id": "case_147",
+ "question": "Which creative earns the next $130 when the client is optimizing for attended qualified demos and caps the qualified demo no-show rate at 20%? Count one attended Token Spend Management demo per qualifying company.",
+ "as_of": "2026-01-17",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_55",
+    "scope_id": "scope_391",
+    "allocation_usd": 130.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 130.0,
+  "rejected": [
+   {
+    "ad_id": "ad_54",
+    "scope_id": "scope_391",
+    "reason": "secondary 21.00% fails <= 20% limit"
+   },
+   {
+    "ad_id": "ad_54",
+    "scope_id": "scope_392",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_391": 0.0,
+   "scope_392": 0.0
+  },
+  "fill_log": [
+   "fund ad_55@scope_391 $130 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:48:09Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_147",
+    "input_tokens": 5570,
+    "cached_tokens": 3864,
+    "output_tokens": 533,
+    "reasoning_tokens": 147,
+    "finish_reason": "stop",
+    "latency_s": 19.49,
+    "cost_usd": 0.000476
+   },
+   "response": {
+    "analysis": "Choose the eligible Northeast creative that meets the settled no-show-rate ceiling and has the lower cost per attended qualified demo among passing options. The West Coast result is not fundable because that exact scope is ineligible; ad_54 in the Northeast fails the secondary limit. The image details distinguish the selected creative.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "secondary-report_979",
+       "detail": "ad_55 in the Northeast has a confirmed 18% qualified-demo no-show rate, meeting the <=20% limit."
+      },
+      {
+       "source_id": "outcome-report_1850",
+       "detail": "ad_55 in the Northeast has 56 confirmed attended qualified demos from $307.44 spend, at $5.49 per outcome."
+      },
+      {
+       "source_id": "secondary-report_978",
+       "detail": "ad_54 in the Northeast has a confirmed 21% no-show rate, above the 20% ceiling."
+      },
+      {
+       "source_id": "ad_55",
+       "detail": "The selected image shows an AI token spend dashboard with a smaller Cursor card overlapping the top right."
+      }
+     ],
+     "answer": {},
+     "rationale": "Use ad_55 in the Northeast for the next $130. It costs $5.49 per attended qualified demo and its confirmed 18% no-show rate passes the 20% cap. The cheaper ad_54 costs $4.05 per demo but fails at 21%; the West Coast result cannot be funded because that scope is ineligible."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_391"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_147"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_147"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-01-17"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_147"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_54",
+     "ad_55"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_147"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_147"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 19.51
+}

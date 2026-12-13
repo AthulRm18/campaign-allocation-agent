@@ -1,0 +1,397 @@
+{
+ "case_id": "case_64",
+ "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the draft-to-publish step appear before the high-level benefit? Placement approval requires the shipped creative to use views-without-conversions creative and copy. Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+ "as_of": "2026-08-27",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_131",
+    "scope_id": "scope_1089",
+    "allocation_usd": 120.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 120.0,
+  "rejected": [
+   {
+    "ad_id": "ad_134",
+    "scope_id": "scope_1090",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1089": 0.0,
+   "scope_1090": 0.0
+  },
+  "fill_log": [
+   "fund ad_131@scope_1089 $120 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:44:06Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_64",
+    "input_tokens": 5533,
+    "cached_tokens": 3864,
+    "output_tokens": 710,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 4.73,
+    "cost_usd": 0.000561
+   },
+   "response": {
+    "analysis": "The request is to fund an eligible existing ad under the placement rule and advise what should remain visible, including whether the draft-to-publish step should precede the high-level benefit. The eligible Texas scope has two ads that pass the settled failure-rate ceiling; New York is ineligible. Only verified first sandbox publishes count, not drafts or views. The placement requires the views-without-conversions creative and copy, which ad_132 has; it is not the draft-to-publish ad.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_132",
+       "element": "visible image and copy",
+       "proposed_change": "Keep the coffee setup and the “Cut the bull$pend.” message visible, with the copy “3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads”; do not lead with the draft-to-publish step.",
+       "reference": "A woman in an office setting looks at a steaming coffee setup while the text 'Cut the bull$pend.' is displayed over the image.",
+       "reason": "ad_132 matches the required views-without-conversions creative and copy, has 36 confirmed first sandbox publishes at $8.17 each, and its 6.35% failure rate meets the 10% ceiling.",
+       "source_id": "ad_132"
+      }
+     ],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "secondary-report_2039",
+       "detail": "ad_132 had 16 failures among 252 draft-created organizations, a confirmed 6.35% first-sandbox-publish failure rate, below the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_4144",
+       "detail": "ad_132 recorded 36 confirmed qualifying first sandbox campaign publishes."
+      },
+      {
+       "source_id": "ad_132",
+       "detail": "The campaign copy says “3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads”; its served image shows the “Cut the bull$pend.” message over a woman and steaming coffee setup."
+      },
+      {
+       "source_id": "scope_1089",
+       "detail": "Texas LinkedIn desktop/macOS en-US scope is eligible and has a $120 cap."
+      },
+      {
+       "source_id": "scope_1090",
+       "detail": "New York scope is ineligible."
+      }
+     ],
+     "answer": {
+      "funded_ad": "ad_132",
+      "market": "Texas",
+      "allocation_usd": 120,
+      "confirmed_first_sandbox_publishes": 36,
+      "cost_per_outcome_usd": 8.17,
+      "first_sandbox_publish_failure_rate_pct": 6.35
+     },
+     "rationale": "Use ad_132 in Texas and keep the views-without-conversions message and coffee image visible; the draft-to-publish step should not appear before that benefit. It delivered 36 verified first sandbox publishes at $8.17 each, with a 6.35% failure rate against the 10% ceiling. Ad_131 also passes the failure-rate limit, but its draft-to-published copy does not satisfy the placement review; New York is ineligible."
+    }
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:44:09Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_64",
+    "input_tokens": 6305,
+    "cached_tokens": 5530,
+    "output_tokens": 292,
+    "reasoning_tokens": 104,
+    "finish_reason": "stop",
+    "latency_s": 3.15,
+    "cost_usd": 0.000279
+   },
+   "response": {
+    "analysis": "The draft funds ad_131 because creative-placement compliance was not encoded. Exclude ad_131 in the eligible Texas scope, then use the allocator’s resulting plan; ad_132 is the matching views-without-conversions option and passes the settled secondary limit.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_131@scope_1089"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 2,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:44:15Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_64",
+    "input_tokens": 6675,
+    "cached_tokens": 6302,
+    "output_tokens": 687,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 5.74,
+    "cost_usd": 0.000444
+   },
+   "response": {
+    "analysis": "Fund the placement-compliant ad_132 in the eligible Texas scope. Its 36 confirmed first sandbox publishes cost $8.17 each and its settled failure rate is below the 10% ceiling. The draft-to-publish ad is excluded because its served creative does not satisfy the placement requirement; New York is ineligible. Keep the views-without-conversions message and coffee image visible, not the draft-to-publish step.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_131@scope_1089"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_132",
+       "element": "visible image and copy",
+       "proposed_change": "Keep the coffee setup and “Cut the bull$pend.” visible, with the copy “3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads.” Do not lead with the draft-to-publish step.",
+       "reference": "A woman in an office setting looks at a steaming coffee setup while the text 'Cut the bull$pend.' is displayed over the image.",
+       "reason": "ad_132 satisfies the placement requirement, generated 36 confirmed first sandbox publishes at $8.17 each, and its 6.35% failure rate meets the 10% ceiling.",
+       "source_id": "ad_132"
+      }
+     ],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "secondary-report_2039",
+       "detail": "ad_132 had 16 failures among 252 draft-created organizations; its confirmed first-sandbox-publish failure rate was 6.35%, below the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_4144",
+       "detail": "ad_132 recorded 36 confirmed qualifying first sandbox campaign publishes."
+      },
+      {
+       "source_id": "ad_132",
+       "detail": "Its copy reads “3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads”; its image shows “Cut the bull$pend.” over a woman and steaming coffee setup."
+      },
+      {
+       "source_id": "scope_1089",
+       "detail": "The Texas LinkedIn desktop/macOS en-US scope is eligible and has a $120 cap."
+      },
+      {
+       "source_id": "scope_1090",
+       "detail": "The New York scope is ineligible."
+      }
+     ],
+     "answer": {
+      "funded_ad": "ad_132",
+      "market": "Texas",
+      "allocation_usd": 120,
+      "confirmed_first_sandbox_publishes": 36,
+      "cost_per_outcome_usd": 8.17,
+      "first_sandbox_publish_failure_rate_pct": 6.35
+     },
+     "rationale": "Use ad_132 in Texas and keep the views-without-conversions message and coffee image visible; do not put the draft-to-publish step before the benefit. It produced 36 verified first sandbox publishes at $8.17 each, with a 6.35% failure rate against the 10% ceiling. ad_131 is excluded because its served creative fails the placement requirement, and New York is ineligible."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "repair_request": [
+  "the rationale funds ad_132 but the allocator plan (from your constraints) does not fund it - fix the constraints (e.g. unit_values, blocks, excluded_pairs, shared_caps) or the rationale"
+ ],
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_131@scope_1089"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_1089"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_64"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_64"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-08-27"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_64"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_131",
+     "ad_132",
+     "ad_134"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_64"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_64"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_131@scope_1089"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_131@scope_1089"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "funded_ad": "ad_132",
+  "market": "Texas",
+  "allocation_usd": 120,
+  "confirmed_first_sandbox_publishes": 36,
+  "cost_per_outcome_usd": 8.17,
+  "first_sandbox_publish_failure_rate_pct": 6.35
+ },
+ "seconds": 13.65
+}

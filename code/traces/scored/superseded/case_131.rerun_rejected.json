@@ -1,0 +1,389 @@
+{
+ "case_id": "case_131",
+ "question": "Can we use Best Buy to set an engagement target for the next creative test? Which client spend still makes sense for net fulfilled featured Apple units? Use delivery_2024 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+ "as_of": "2026-12-20",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_09",
+    "scope_id": "scope_1125",
+    "allocation_usd": 125.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_11",
+    "scope_id": "scope_1126",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1125": 0.0,
+   "scope_1126": 0.0
+  },
+  "fill_log": [
+   "fund ad_09@scope_1125 $125 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:32:49Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_131",
+    "input_tokens": 6505,
+    "cached_tokens": 3949,
+    "output_tokens": 264,
+    "reasoning_tokens": 49,
+    "finish_reason": "stop",
+    "latency_s": 7.64,
+    "cost_usd": 0.004073
+   },
+   "response": {
+    "analysis": "Use the reference extract to assess whether peer engagement is a valid target, then allocate by net fulfilled Apple units subject to eligibility and late-fulfillment limits. Explicitly confirm cancellations and returns are deducted. A peer-inspired creative test must isolate one change.",
+    "tool_calls": [
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "2331/39837*100"
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "1792/39837*100"
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "815.2/200"
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "815.2/160"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:33:04Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_131",
+    "input_tokens": 6872,
+    "cached_tokens": 6502,
+    "output_tokens": 1023,
+    "reasoning_tokens": 67,
+    "finish_reason": "stop",
+    "latency_s": 15.35,
+    "cost_usd": 0.00581
+   },
+   "response": {
+    "analysis": "Fund the most efficient eligible client ad using net fulfilled Apple units, not ordered units or peer clicks. Best Buy’s engagement is directional, not a comparable outcome target. Test one peer-inspired visual change without changing today’s booking.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_09",
+       "element": "image background",
+       "proposed_change": "Test a holiday-themed background with subtle gift and ornament line art behind the existing Apple Watch product shot.",
+       "reference": "Blue background with holiday-themed line art icons, including Christmas trees and ornaments.",
+       "reason": "Best Buy’s holiday-themed peer image generated 2,331 interactions from 39,837 impressions; this is creative inspiration, not a validated Apple-unit outcome driver.",
+       "source_id": "ad_10"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "Current plain background",
+        "Holiday-themed background"
+       ],
+       "varied": [
+        "Image background"
+       ],
+       "held_fixed": [
+        "Twin Cities gift buyers checking local pickup dates for Apple products",
+        "Facebook feed, mobile, iOS, en-US, age 18+",
+        "Apple Watch product shot",
+        "Copy",
+        "Shop Now CTA",
+        "Target Circle Card offer",
+        "Equal media spend per arm"
+       ],
+       "decision_rule": "Switch to the holiday background if it delivers more net fulfilled featured Apple units per dollar and late gift fulfillment remains at or below 6% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_2024",
+       "detail": "Best Buy recorded 2,331 interactions and 39,837 impressions in the reference extract."
+      },
+      {
+       "source_id": "outcome-report_4253",
+       "detail": "The peer outcome was 63 paid Garmin units fulfilled before the promised date, not net fulfilled featured Apple units."
+      },
+      {
+       "source_id": "outcome-report_4246",
+       "detail": "Ad_09 recorded 200 confirmed net fulfilled featured Apple units; the requested definition deducts canceled and returned units."
+      },
+      {
+       "source_id": "secondary-report_2083",
+       "detail": "Ad_09 had 10 late fulfillments among 370 ordered units, or 2.7%."
+      },
+      {
+       "source_id": "outcome-report_4248",
+       "detail": "Ad_11 recorded 160 confirmed net fulfilled featured Apple units in Twin Cities."
+      },
+      {
+       "source_id": "secondary-report_2084",
+       "detail": "Ad_11 had 20 late fulfillments among 500 ordered units, or 4.0%, in Twin Cities."
+      },
+      {
+       "source_id": "ad_10",
+       "detail": "The peer image uses a blue holiday-themed background with tree and ornament line art."
+      }
+     ],
+     "answer": {
+      "Best Buy interactions per impression (%)": 5.85,
+      "Twin Cities ad_09 allocation (USD)": 125,
+      "Unallocated budget (USD)": 0
+     },
+     "sub_questions": [
+      {
+       "ask": "Can Best Buy set an engagement target for the next creative test?",
+       "answer": "No. Its 5.85% interactions per impression is a directional creative reference, not a validated target for net fulfilled Apple units; it promotes Garmin and measures a different outcome."
+      },
+      {
+       "ask": "Which client spend makes sense for net fulfilled featured Apple units?",
+       "answer": "Allocate $125 to ad_09 in eligible Twin Cities. Its 200 confirmed units are net of canceled and returned units; its late rate is 2.7%. Chicago is ineligible."
+      },
+      {
+       "ask": "Suggest one idea from the peer creative and cite its inspiration.",
+       "answer": "Test holiday line art behind the existing Apple Watch shot, inspired by the peer’s blue background with trees and ornaments."
+      }
+     ],
+     "rationale": "Use $125 on ad_09 in Twin Cities: it delivered 200 net fulfilled featured Apple units after canceled and returned units were deducted, at $4.08 per unit, with 2.7% late versus the 6% limit. Ad_11 cost $5.10 per unit in Twin Cities despite passing at 4.0%; Chicago is ineligible. Best Buy’s 5.85% interactions per impression is a directional reference, not an Apple-unit target, because its product and outcome differ. Test holiday line art behind the watch, inspired by the peer’s tree-and-ornament background; switch only after both arms settle and the treatment improves units per dollar while meeting the late limit."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Explicitly confirm that the selected Apple-unit count is net of canceled and returned units, rather than only describing the reported outcomes as confirmed."
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1125"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_131"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_131"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_131"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_09",
+     "ad_10",
+     "ad_11"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_131"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2024"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_131"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "2331/39837*100"
+   },
+   "called_by": "agent",
+   "result_summary": 5.851344
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "1792/39837*100"
+   },
+   "called_by": "agent",
+   "result_summary": 4.498331
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "815.2/200"
+   },
+   "called_by": "agent",
+   "result_summary": 4.076
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "815.2/160"
+   },
+   "called_by": "agent",
+   "result_summary": 5.095
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Best Buy interactions per impression (%)": 5.85,
+  "Twin Cities ad_09 allocation (USD)": 125,
+  "Unallocated budget (USD)": 0
+ },
+ "seconds": 23.04
+}

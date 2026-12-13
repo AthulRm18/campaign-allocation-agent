@@ -1,0 +1,245 @@
+{
+ "case_id": "case_191",
+ "question": "Which additional spend can we actually use for retained Soundgear Clips orders before the next operating cutoff? Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+ "as_of": "2026-07-15",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_118",
+    "scope_id": "scope_757",
+    "allocation_usd": 75.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 75.0,
+  "budget_usd": 150.0,
+  "rejected": [
+   {
+    "ad_id": "ad_117",
+    "scope_id": "scope_756",
+    "reason": "ad-specific limit ad-limit_201 is $0"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_756": 35.0,
+   "scope_757": null
+  },
+  "fill_log": [
+   "fund ad_118@scope_757 $75 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:50:36Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_191",
+    "input_tokens": 6491,
+    "cached_tokens": 3864,
+    "output_tokens": 648,
+    "reasoning_tokens": 162,
+    "finish_reason": "stop",
+    "latency_s": 4.32,
+    "cost_usd": 0.000625
+   },
+   "response": {
+    "analysis": "Determine usable spend by the cutoff for paid, fulfilled orders retained through the return window. Only the Florida ad has current approved capacity; California’s current limit is zero, and its next-release limit starts after the decision deadline. Use confirmed retained orders—not the larger order-placed funnel counts—and leave unsupported budget unallocated.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_3099",
+       "detail": "Florida ad_118 has 165 confirmed retained eligible Soundgear Clips orders at $5.89 per outcome."
+      },
+      {
+       "source_id": "secondary-report_1542",
+       "detail": "Florida ad_118's settled 7-day return rate is 21/441, or 4.76%, below the 10% maximum."
+      },
+      {
+       "source_id": "ad-limit_203",
+       "detail": "Florida ad_118 has $75 approved local backup capacity effective at the cutoff."
+      },
+      {
+       "source_id": "ad-limit_201",
+       "detail": "California ad_117 has a current $0 limit, so it cannot receive spend at this cutoff."
+      },
+      {
+       "source_id": "ad-limit_202",
+       "detail": "California's $150 next-release limit becomes effective July 19, after the July 18 decision deadline."
+      },
+      {
+       "source_id": "outcome-report_3097",
+       "detail": "California ad_117 has 231 confirmed retained orders at $4.20 each, but its current zero limit blocks funding."
+      }
+     ],
+     "answer": {
+      "usable_additional_spend_usd": 75,
+      "unallocated_budget_usd": 75
+     },
+     "rationale": "Use $75 for the Florida ad: it has confirmed retained orders at $5.89 each and a 4.76% return rate, below the 10% limit. California is cheaper at $4.20 per retained order, but its current stock limit is $0; the next release starts July 19, after this cutoff. Leave the remaining $75 unallocated."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_757"
+    },
+    "allocation_usd": 75
+   }
+  ],
+  "unallocated_budget_usd": 75
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_191"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_191"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-07-15"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_191"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_117",
+     "ad_118"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_191"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_191"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "usable_additional_spend_usd": 75,
+  "unallocated_budget_usd": 75
+ },
+ "seconds": 4.33
+}

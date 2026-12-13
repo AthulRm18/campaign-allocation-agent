@@ -1,0 +1,240 @@
+{
+ "case_id": "case_129",
+ "question": "Can we commit the last $140 today? The client needs unique intended PDF downloads and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option. Credit one download per eligible person when delivery of the guide advertised to them is confirmed.",
+ "as_of": "2026-02-18",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_25",
+    "scope_id": "scope_383",
+    "allocation_usd": 70.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 70.0,
+  "budget_usd": 140.0,
+  "rejected": [
+   {
+    "ad_id": "ad_24",
+    "scope_id": "scope_383",
+    "reason": "primary outcome pending"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_383": 70.0
+  },
+  "fill_log": [
+   "fund ad_25@scope_383 $70 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:47:22Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_129",
+    "input_tokens": 5495,
+    "cached_tokens": 3864,
+    "output_tokens": 599,
+    "reasoning_tokens": 133,
+    "finish_reason": "stop",
+    "latency_s": 8.86,
+    "cost_usd": 0.000501
+   },
+   "response": {
+    "analysis": "The client asks whether the full $140 can be committed by the deadline. Fund only the settled option that meets the delivery-failure ceiling and has at least 9 confirmed downloads; ad_24’s outcomes are pending, so its form submissions do not qualify. Its outcome report is due after the booking deadline.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_1819",
+       "detail": "ad_25 has 11 confirmed unique intended guide downloads on $108.27 spend, or $9.84 per download."
+      },
+      {
+       "source_id": "secondary-report_966",
+       "detail": "ad_25's failed-guide-delivery rate is 6/103, reported as 5.83%, below the 8% ceiling."
+      },
+      {
+       "source_id": "ad-limit_84",
+       "detail": "ad_25's current approved spend ceiling in the United States scope is $70."
+      },
+      {
+       "source_id": "outcome-report_1820",
+       "detail": "ad_24's qualifying download outcomes are pending at the cutoff; its 120 form submissions are not confirmed downloads."
+      },
+      {
+       "source_id": "outcome-report_1821",
+       "detail": "ad_24's outcome report is scheduled for 2026-02-24, after the 2026-02-21 booking deadline."
+      }
+     ],
+     "answer": {
+      "funded_today_usd": 70,
+      "unallocated_usd": 70
+     },
+     "rationale": "Use ad_25 in the United States, but commit only $70 today: it has 11 confirmed downloads at $9.84 each and a 5.83% failed-delivery rate against the 8% ceiling. Its current approved limit is $70. Hold the remaining $70; ad_24’s outcomes are pending, and its report lands February 24, after the booking deadline."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_383"
+    },
+    "allocation_usd": 70
+   }
+  ],
+  "unallocated_budget_usd": 70
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_129"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_129"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-02-18"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_129"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_24",
+     "ad_25"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_129"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_129"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "funded_today_usd": 70,
+  "unallocated_usd": 70
+ },
+ "seconds": 8.9
+}

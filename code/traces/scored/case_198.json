@@ -1,0 +1,257 @@
+{
+ "case_id": "case_198",
+ "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for fulfilled first grocery orders? Use delivery_2082 as the reference extract for this review. Count one paid and fulfilled first grocery order per eligible customer.",
+ "as_of": "2026-07-05",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_81",
+    "scope_id": "scope_1167",
+    "allocation_usd": 160.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 160.0,
+  "rejected": [
+   {
+    "ad_id": "ad_81",
+    "scope_id": "scope_1166",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_82",
+    "scope_id": "scope_1168",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1166": 0.0,
+   "scope_1167": 0.0,
+   "scope_1168": 0.0
+  },
+  "fill_log": [
+   "fund ad_81@scope_1167 $160 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:51:01Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_198",
+    "input_tokens": 6519,
+    "cached_tokens": 3864,
+    "output_tokens": 684,
+    "reasoning_tokens": 183,
+    "finish_reason": "stop",
+    "latency_s": 4.77,
+    "cost_usd": 0.000646
+   },
+   "response": {
+    "analysis": "The question asks whether delivery_2082 is a comparable, usable benchmark and where to book the $160 for fulfilled first grocery orders. The extract has funnel/session metrics only, no confirmed qualifying orders or settled substitution rate, and its Atlanta iOS scope is ineligible. Fund only the eligible scope with confirmed orders and a passing secondary rate; do not treat carts or sessions as orders.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_2082",
+       "detail": "This Atlanta Facebook mobile iOS delivery is in an ineligible scope; its extract reports funnel sessions, not fulfilled first grocery orders."
+      },
+      {
+       "source_id": "outcome-report_4374",
+       "detail": "The extract records 240 engaged sessions, explicitly a funnel metric; it is not a qualifying outcome."
+      },
+      {
+       "source_id": "outcome-report_4375",
+       "detail": "The extract records 9,750 landing-page sessions and notes the final day is incomplete; sessions are not qualifying outcomes."
+      },
+      {
+       "source_id": "outcome-report_4368",
+       "detail": "In eligible Atlanta Facebook mobile iOS scope, ad_81 has 315 confirmed fulfilled first grocery orders."
+      },
+      {
+       "source_id": "secondary-report_2131",
+       "detail": "Ad_81's eligible Atlanta result has 30 substitutions among 480 baskets, a 6.25% rate that meets the 10% maximum."
+      }
+     ],
+     "answer": {
+      "eligible Atlanta ad_81 cost per fulfilled first grocery order (USD)": 3.99,
+      "eligible Atlanta ad_81 substitution rate (%)": 6.25,
+      "budget allocated (USD)": 160
+     },
+     "rationale": "Use ad_81 in eligible Atlanta Facebook mobile iOS. It delivered 315 fulfilled first grocery orders at $3.99 each, with a 6.25% substitution rate against the 10% limit. Delivery_2082 is not a usable benchmark: its scope is ineligible and its extract reports sessions, not fulfilled orders or a settled substitution rate."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_1167"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_198"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_198"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-07-05"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_198"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_81",
+     "ad_82"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_198"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2082"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_198"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "eligible Atlanta ad_81 cost per fulfilled first grocery order (USD)": 3.99,
+  "eligible Atlanta ad_81 substitution rate (%)": 6.25,
+  "budget allocated (USD)": 160
+ },
+ "seconds": 4.79
+}

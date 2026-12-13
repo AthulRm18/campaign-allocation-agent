@@ -1,0 +1,243 @@
+{
+ "case_id": "case_322",
+ "question": "Which creative earns the next $135 when the client is optimizing for fulfilled paid featured-drink orders and caps the paid pickup cancellation rate at 8%? Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+ "as_of": "2026-07-26",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_102",
+    "scope_id": "scope_488",
+    "allocation_usd": 135.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 135.0,
+  "rejected": [
+   {
+    "ad_id": "ad_102",
+    "scope_id": "scope_489",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_488": 0.0,
+   "scope_489": 0.0
+  },
+  "fill_log": [
+   "fund ad_102@scope_488 $135 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:55:13Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_322",
+    "input_tokens": 5710,
+    "cached_tokens": 3864,
+    "output_tokens": 692,
+    "reasoning_tokens": 194,
+    "finish_reason": "stop",
+    "latency_s": 4.51,
+    "cost_usd": 0.000569
+   },
+   "response": {
+    "analysis": "Choose the eligible Los Angeles creative for the next $135. Compare only deduplicated fulfilled paid featured-drink orders and settled cancellation rates; the Orange County scope is ineligible. Both Los Angeles ads meet the 8% ceiling, so cost per qualifying order decides.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2191",
+       "detail": "ad_102 recorded 231 confirmed fulfilled paid featured-drink orders in Los Angeles at $4.34 per order."
+      },
+      {
+       "source_id": "secondary-report_1127",
+       "detail": "ad_102's settled paid pickup cancellation rate was 70/875 = 8.0%, meeting the 8% maximum."
+      },
+      {
+       "source_id": "outcome-report_2193",
+       "detail": "ad_101 recorded 176 confirmed fulfilled paid featured-drink orders in Los Angeles at $5.69 per order."
+      },
+      {
+       "source_id": "secondary-report_1128",
+       "detail": "ad_101's settled paid pickup cancellation rate was 54/900 = 6.0%, also meeting the 8% maximum."
+      },
+      {
+       "source_id": "ad_102",
+       "detail": "The image shows a Da Hong Pao milk tea with a cocoa-dusted silky cap, labeled “tea’ramisu Da Hong Pao Milk tea with Cap”."
+      }
+     ],
+     "answer": {
+      "ad_102 Los Angeles allocation (USD)": 135,
+      "ad_102 cost per fulfilled order (USD)": 4.34,
+      "ad_102 paid pickup cancellation rate (%)": 8
+     },
+     "rationale": "Use ad_102 for Los Angeles pickup and fund it with the next $135. Its Da Hong Pao tiramisu image costs $4.34 per fulfilled paid featured-drink order and its 8.0% cancellation rate meets the 8% cap. Ad_101 also passes at 6.0%, but costs more at $5.69 per order; Orange County is ineligible."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_488"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_322"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_322"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-07-26"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_322"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_101",
+     "ad_102"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_322"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_322"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_102 Los Angeles allocation (USD)": 135,
+  "ad_102 cost per fulfilled order (USD)": 4.34,
+  "ad_102 paid pickup cancellation rate (%)": 8
+ },
+ "seconds": 4.52
+}

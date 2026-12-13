@@ -1,0 +1,243 @@
+{
+ "case_id": "case_179",
+ "question": "Which creative earns the next $125 when the client is optimizing for net fulfilled featured Apple units and caps the late gift fulfillment rate at 6%? Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+ "as_of": "2026-12-20",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_09",
+    "scope_id": "scope_409",
+    "allocation_usd": 125.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_09",
+    "scope_id": "scope_410",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_409": null,
+   "scope_410": 0.0
+  },
+  "fill_log": [
+   "fund ad_09@scope_409 $125 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:50:12Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_179",
+    "input_tokens": 5562,
+    "cached_tokens": 3864,
+    "output_tokens": 715,
+    "reasoning_tokens": 230,
+    "finish_reason": "stop",
+    "latency_s": 4.72,
+    "cost_usd": 0.000566
+   },
+   "response": {
+    "analysis": "Choose the eligible creative with the most confirmed net fulfilled featured Apple units per dollar, subject to the settled late-gift rate being at most 6%. Both Twin Cities ads pass; ad_09 has more qualifying outcomes at the same spend. Chicago is ineligible, and ordered-unit funnel counts do not qualify.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_1913",
+       "detail": "ad_09 in the Twin Cities recorded 198 confirmed net fulfilled featured Apple units on $870.39 spend."
+      },
+      {
+       "source_id": "secondary-report_1006",
+       "detail": "ad_09's late-gift fulfillment rate was 6.0% (36 of 600), meeting the <=6% limit."
+      },
+      {
+       "source_id": "outcome-report_1915",
+       "detail": "ad_11 in the Twin Cities recorded 153 confirmed net fulfilled featured Apple units on the same $870.39 spend."
+      },
+      {
+       "source_id": "secondary-report_1007",
+       "detail": "ad_11's late-gift fulfillment rate was 4.0% (30 of 750), meeting the <=6% limit."
+      },
+      {
+       "source_id": "ad_09",
+       "detail": "The served Apple Watch Series 12 image shows the watch front display and back sensor array; it is the creative selected for funding."
+      }
+     ],
+     "answer": {
+      "next_budget_usd": 125,
+      "selected_ad": "ad_09",
+      "selected_market": "Twin Cities"
+     },
+     "rationale": "Use ad_09’s Apple Watch Series 12 creative for the next $125 in Twin Cities pickup. It recorded 198 confirmed net fulfilled featured Apple units versus ad_11’s 153 on the same $870.39 spend, and its 6.0% late-gift rate meets the 6% cap. The image shows the watch’s front display and back sensor array; ordered-unit counts are not qualifying outcomes."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_409"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_179"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_179"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_179"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_09",
+     "ad_11"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_179"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_179"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "next_budget_usd": 125,
+  "selected_ad": "ad_09",
+  "selected_market": "Twin Cities"
+ },
+ "seconds": 4.74
+}

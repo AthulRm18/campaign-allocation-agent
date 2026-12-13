@@ -1,0 +1,320 @@
+{
+ "case_id": "case_54",
+ "question": "Samsung can take one California Fold8 switcher booking before the return-window review. Which signed booking supports more retained orders after you check the returns ceiling? Count one paid and fulfilled Fold8 switcher order per eligible household if kept through the return window. Book at most one complete block at its signed amount. No partial blocks. For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome. Use the settled historical secondary rate to check eligibility.",
+ "as_of": "2026-03-26",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_42",
+    "scope_id": "scope_336",
+    "allocation_usd": 71.0,
+    "bound_by": "ad_limit"
+   },
+   {
+    "ad_id": "ad_41",
+    "scope_id": "scope_336",
+    "allocation_usd": 89.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 160.0,
+  "rejected": [
+   {
+    "ad_id": "ad_41",
+    "scope_id": "scope_337",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_336": 0.0,
+   "scope_337": 0.0
+  },
+  "fill_log": [
+   "fund ad_42@scope_336 $71 (bound by ad_limit)",
+   "fund ad_41@scope_336 $89 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:45:10Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_54",
+    "input_tokens": 6920,
+    "cached_tokens": 3864,
+    "output_tokens": 8000,
+    "reasoning_tokens": 8000,
+    "finish_reason": "length",
+    "latency_s": 90.44,
+    "cost_usd": 0.043249
+   },
+   "response": {
+    "tool_calls": []
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:45:19Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_54",
+    "input_tokens": 6949,
+    "cached_tokens": 6917,
+    "output_tokens": 511,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 9.62,
+    "cost_usd": 0.002933
+   },
+   "response": {
+    "analysis": "Compare whole signed blocks by projected retained orders, not efficiency alone or placed orders. Both California ads pass the settled returns ceiling; Seoul is ineligible.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "max_blocks": 1,
+      "blocks": [
+       {
+        "ad_id": "ad_41",
+        "scope_id": "scope_336",
+        "price_usd": 150
+       },
+       {
+        "ad_id": "ad_42",
+        "scope_id": "scope_336",
+        "price_usd": 71
+       }
+      ]
+     },
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_713",
+       "detail": "The signed ad_41 California block costs $150 and cannot be split."
+      },
+      {
+       "source_id": "ad-limit_715",
+       "detail": "The signed ad_42 California block costs $71 and cannot be split."
+      },
+      {
+       "source_id": "outcome-report_1654",
+       "detail": "Ad_41 recorded 108 qualifying retained orders on $1,453.08 of historical spend."
+      },
+      {
+       "source_id": "outcome-report_1653",
+       "detail": "Ad_42 recorded 156 qualifying retained orders on $1,453.08 of historical spend."
+      },
+      {
+       "source_id": "secondary-report_894",
+       "detail": "Ad_41's settled return rate was 7.63%, or 90 of 1,180."
+      },
+      {
+       "source_id": "secondary-report_895",
+       "detail": "Ad_42's settled return rate was 7.41%, or 72 of 972."
+      },
+      {
+       "source_id": "scope_337",
+       "detail": "Seoul is not an eligible scope."
+      }
+     ],
+     "answer": {
+      "ad_41_projected_retained_orders": 11,
+      "ad_42_projected_retained_orders": 7,
+      "unallocated_budget_usd": 10
+     },
+     "rationale": "Book the $150 ad_41 California block: it projects 11 retained orders, versus 7 for the $71 ad_42 block. Both pass the 10% returns ceiling, at 7.63% and 7.41% respectively. Leave $10 unallocated: only one complete block may be booked, and placed orders are not qualifying retained orders."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [
+   {
+    "ad_id": "ad_41",
+    "scope_id": "scope_336",
+    "price_usd": 150
+   },
+   {
+    "ad_id": "ad_42",
+    "scope_id": "scope_336",
+    "price_usd": 71
+   }
+  ],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_336"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 10
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_54"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_54"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-03-26"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_54"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_41",
+     "ad_42"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_54"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_54"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "max_blocks": 1,
+     "blocks": [
+      {
+       "ad_id": "ad_41",
+       "scope_id": "scope_336",
+       "price_usd": 150
+      },
+      {
+       "ad_id": "ad_42",
+       "scope_id": "scope_336",
+       "price_usd": 71
+      }
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_41_projected_retained_orders": 11,
+  "ad_42_projected_retained_orders": 7,
+  "unallocated_budget_usd": 10
+ },
+ "seconds": 100.07
+}

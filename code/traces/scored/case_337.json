@@ -1,0 +1,276 @@
+{
+ "case_id": "case_337",
+ "question": "The account team credits a single creative edit for the improvement in unique intended PDF downloads. What can we claim and where could we repeat it? Credit one download per eligible person when delivery of the guide advertised to them is confirmed.",
+ "as_of": "2026-02-21",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_149",
+    "scope_id": "scope_144",
+    "allocation_usd": 140.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 140.0,
+  "rejected": [
+   {
+    "ad_id": "ad_25",
+    "scope_id": "scope_145",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_144": 0.0,
+   "scope_145": 0.0
+  },
+  "fill_log": [
+   "fund ad_149@scope_144 $140 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:55:32Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_337",
+    "input_tokens": 6297,
+    "cached_tokens": 3864,
+    "output_tokens": 972,
+    "reasoning_tokens": 163,
+    "finish_reason": "stop",
+    "latency_s": 5.54,
+    "cost_usd": 0.000768
+   },
+   "response": {
+    "analysis": "The randomized US comparison isolates the added opening line: audience, placement, dates, media asset, offer, original body copy, CTA, and arm spend were held fixed. The treatment improved confirmed unique downloads and passed the delivery-failure ceiling. Repeat only in the eligible United States scope; Canada is ineligible despite strong benchmark performance.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_149",
+       "element": "opening line of the copy",
+       "proposed_change": "Open with “Find out who owns each API before your next platform review.” Keep the existing body copy and “Download” CTA unchanged.",
+       "reference": "Find out who owns each API before your next platform review.",
+       "reason": "In the randomized US comparison, the version with this opening produced 156 confirmed unique downloads at $3.37 each versus 72 at $7.30 for the control; both passed the 8% failed-delivery ceiling.",
+       "source_id": "ad_149"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_337",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Added opening line to the existing ad copy"
+       ],
+       "held_fixed": [
+        "Audience eligibility",
+        "LinkedIn feed placement and platform",
+        "Delivery date",
+        "Media asset",
+        "Offer",
+        "Original body copy",
+        "CTA label",
+        "Total arm spend"
+       ],
+       "finding": "Treatment arm_02 (ad_149) had 156 confirmed unique intended guide downloads on $525.42 spend ($3.37 per download) and a confirmed 7.26% failed-delivery rate (45/620), passing the <=8% limit. Control arm_01 (ad_24) had 72 confirmed downloads on $525.42 ($7.30 each) and a 7.45% rate (35/470), also passing. The test isolates the added opening line; no pending result is reported."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_337",
+       "detail": "Randomized US arms shared audience, platform/placement, dates, media asset, offer, original body copy, CTA, and total arm spend; the treatment added an opening line."
+      },
+      {
+       "source_id": "outcome-report_1156",
+       "detail": "Treatment ad_149 recorded 156 confirmed qualifying unique guide downloads."
+      },
+      {
+       "source_id": "secondary-report_640",
+       "detail": "Treatment ad_149 had 45 failed deliveries out of 620, a confirmed 7.26% rate against the 8% ceiling."
+      },
+      {
+       "source_id": "outcome-report_1154",
+       "detail": "Control ad_24 recorded 72 confirmed qualifying unique guide downloads."
+      },
+      {
+       "source_id": "secondary-report_639",
+       "detail": "Control ad_24 had 35 failed deliveries out of 470, a confirmed 7.45% rate against the 8% ceiling."
+      },
+      {
+       "source_id": "scope_144",
+       "detail": "The United States LinkedIn mobile iOS English-language audience scope is eligible and has a $140 cap."
+      },
+      {
+       "source_id": "scope_145",
+       "detail": "The Canada scope is marked ineligible."
+      }
+     ],
+     "answer": {},
+     "rationale": "Repeat ad_149’s opening line in the eligible United States scope: it delivered 156 confirmed downloads at $3.37 each versus the control’s 72 at $7.30, and both arms passed the 8% failed-delivery limit. The randomized test held the other listed elements fixed, so the improvement can be credited to the added opening line. Allocate the $140 booking to ad_149 in the United States; Canada is ineligible."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_149",
+    "scope": {
+     "scope_id": "scope_144"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_337"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_337"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-02-21"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_337"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_149",
+     "ad_24",
+     "ad_25"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_337"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_337"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 5.56
+}

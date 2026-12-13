@@ -1,0 +1,322 @@
+{
+ "case_id": "case_595",
+ "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would showing the correct parlour name first reduce location errors? Placement approval requires the shipped creative to use Panchvati, Nashik parlour wording and storefront creative. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+ "as_of": "2026-05-21",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_71",
+    "scope_id": "scope_1355",
+    "allocation_usd": 150.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 150.0,
+  "rejected": [
+   {
+    "ad_id": "ad_73",
+    "scope_id": "scope_1357",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1355": 0.0,
+   "scope_1356": 150.0,
+   "scope_1357": 0.0
+  },
+  "fill_log": [
+   "fund ad_71@scope_1355 $150 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:02:16Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_595",
+    "input_tokens": 5783,
+    "cached_tokens": 3864,
+    "output_tokens": 700,
+    "reasoning_tokens": 451,
+    "finish_reason": "stop",
+    "latency_s": 5.62,
+    "cost_usd": 0.000581
+   },
+   "response": {
+    "analysis": "The $150 draft allocation funds ad_71 in Nashik, but its image shows a storefront with a Sambhajinagar address, not the required Panchvati, Nashik storefront. ad_72 is for Parbhani and does not meet the Nashik wording requirement; ad_73 is in an ineligible scope. Exclude the mismatched pairs. Recommend testing the parlour name first, changing only copy order, with compliant Nashik storefront creative in both arms; no test price or timing is stated.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_71@scope_1355",
+         "ad_72@scope_1356"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:02:24Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_595",
+    "input_tokens": 6213,
+    "cached_tokens": 5780,
+    "output_tokens": 1224,
+    "reasoning_tokens": 352,
+    "finish_reason": "stop",
+    "latency_s": 7.33,
+    "cost_usd": 0.000713
+   },
+   "response": {
+    "analysis": "No existing served creative meets the placement review: ad_71’s storefront image carries a Sambhajinagar address, while ad_72 is for Parbhani; ad_73 is in an ineligible scope. The allocator confirms no allocation, leaving the $150 unspent. Propose a one-element test of location-label order using a corrected Panchvati, Nashik storefront image in both arms; the current copy already opens with “In Panchvati, Nashik?” so the test should make the name-first treatment visibly prominent and measure settled location errors.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_71@scope_1355",
+       "ad_72@scope_1356"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_71",
+       "element": "storefront image and location label",
+       "proposed_change": "Create a corrected Panchvati, Nashik storefront image. Keep the storefront visible and place the exact label “Panchvati, Nashik Amul Parlour” prominently above it; remove the unrelated Sambhajinagar address.",
+       "reference": "Store facade shows brand name in both English and Devanagari script; the displayed address reads “PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARAHTRA-431136”.",
+       "reason": "The currently served image does not identify the required Panchvati, Nashik parlour, so it fails the placement requirement despite ad_71’s confirmed 7.69% invalid-code rate being within the 10% ceiling.",
+       "source_id": "ad_71"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "location label below storefront",
+        "Panchvati, Nashik label first above storefront"
+       ],
+       "varied": [
+        "position/order of the Panchvati, Nashik location label on the image"
+       ],
+       "held_fixed": [
+        "Nashik eligible audience and placement",
+        "the same corrected Panchvati, Nashik storefront image, visible in both arms",
+        "ad copy, CTA, offer, and spend per arm"
+       ],
+       "decision_rule": "Switch to the name-first treatment if it lowers cost per verified eligible in-store purchase and its settled invalid_campaign_code_rate is at or below 10% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ad_71",
+       "detail": "Copy begins “In Panchvati, Nashik?” and its image shows a storefront with a Sambhajinagar address, not a Panchvati, Nashik address."
+      },
+      {
+       "source_id": "ad_72",
+       "detail": "Creative is for the Amul Parlour in Parbhani, not the required Panchvati, Nashik parlour."
+      },
+      {
+       "source_id": "delivery_2339",
+       "detail": "ad_71 in the Nashik scope has 48 confirmed qualifying purchases at $5.20 each and a settled 7.69% invalid campaign code rate."
+      },
+      {
+       "source_id": "secondary-report_2353",
+       "detail": "ad_71’s settled invalid campaign code rate is 7.69%, meeting the 10% maximum."
+      }
+     ],
+     "answer": {
+      "funded_ad_count": 0,
+      "unallocated_budget_usd": 150,
+      "ad_71_invalid_campaign_code_rate_pct": 7.69
+     },
+     "rationale": "Hold the $150: no existing ad passes the placement review, and the allocator leaves the full budget unallocated. ad_71 has a 7.69% invalid-code rate, within the 10% limit, but its storefront image shows a Sambhajinagar address; ad_72 is for Parbhani, and ad_73 is in an ineligible scope. Test the Panchvati, Nashik label first only with a corrected storefront creative; the current ad copy already opens with “In Panchvati, Nashik?”."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_71@scope_1355",
+   "ad_72@scope_1356"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [],
+  "unallocated_budget_usd": 150
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_595"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_595"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-05-21"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_595"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_71",
+     "ad_72",
+     "ad_73"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_595"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_595"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_71@scope_1355",
+      "ad_72@scope_1356"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_71@scope_1355",
+      "ad_72@scope_1356"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "funded_ad_count": 0,
+  "unallocated_budget_usd": 150,
+  "ad_71_invalid_campaign_code_rate_pct": 7.69
+ },
+ "seconds": 12.98
+}

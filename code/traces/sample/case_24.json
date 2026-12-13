@@ -1,0 +1,326 @@
+{
+ "case_id": "case_24",
+ "question": "The Stripe handoff shows zero misroutes for one cohort and a blank for another. Decide where to buy the next US Eastern and US Pacific traffic for completed test-mode checkouts. Identify a concrete example of each reporting state and explain how the two states affect today's approval. Credit the merchant’s first completed checkout on the assigned Payment Link in test mode.",
+ "as_of": "2026-10-08",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_107",
+    "scope_id": "scope_38",
+    "allocation_usd": 84.0,
+    "bound_by": "scope_cap"
+   },
+   {
+    "ad_id": "ad_108",
+    "scope_id": "scope_66",
+    "allocation_usd": 93.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 177.0,
+  "rejected": [
+   {
+    "ad_id": "ad_107",
+    "scope_id": "scope_19",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_108",
+    "scope_id": "scope_19",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_111",
+    "scope_id": "scope_19",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_112",
+    "scope_id": "scope_19",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_112",
+    "scope_id": "scope_38",
+    "reason": "secondary metric pending (settles 2026-10-09)"
+   },
+   {
+    "ad_id": "ad_111",
+    "scope_id": "scope_38",
+    "reason": "secondary 8.33% fails <= 4% limit"
+   },
+   {
+    "ad_id": "ad_108",
+    "scope_id": "scope_38",
+    "reason": "secondary 17.39% fails <= 4% limit"
+   },
+   {
+    "ad_id": "ad_112",
+    "scope_id": "scope_66",
+    "reason": "secondary 8.33% fails <= 4% limit"
+   },
+   {
+    "ad_id": "ad_107",
+    "scope_id": "scope_66",
+    "reason": "secondary metric pending (settles 2026-10-09)"
+   },
+   {
+    "ad_id": "ad_111",
+    "scope_id": "scope_66",
+    "reason": "secondary 20.00% fails <= 4% limit"
+   },
+   {
+    "ad_id": "ad_108",
+    "scope_id": "scope_83",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_107",
+    "scope_id": "scope_83",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_111",
+    "scope_id": "scope_83",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_112",
+    "scope_id": "scope_83",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_19": 0.0,
+   "scope_38": 0.0,
+   "scope_66": 5.0,
+   "scope_83": 0.0
+  },
+  "fill_log": [
+   "fund ad_107@scope_38 $84 (bound by scope_cap)",
+   "fund ad_108@scope_66 $93 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:42:40Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_24",
+    "input_tokens": 12157,
+    "cached_tokens": 3864,
+    "output_tokens": 745,
+    "reasoning_tokens": 236,
+    "finish_reason": "stop",
+    "latency_s": 5.33,
+    "cost_usd": 0.00124
+   },
+   "response": {
+    "analysis": "Allocate the $177 across eligible Eastern and Pacific scopes. Use only confirmed first completed assigned test-mode checkouts; a settled zero-misroute rate passes, while a blank with zero denominator is pending and cannot pass today. The pending reports are due October 9.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_390",
+       "detail": "In US Eastern, ad_107 recorded 17 qualifying first completed checkouts at $51 spend ($3.00 each); the settled misrouting result was 0 of 30, or 0.00%, passing the 4% ceiling."
+      },
+      {
+       "source_id": "secondary-report_445",
+       "detail": "In US Pacific, ad_107's misrouting report was blank with denominator zero and pending status, scheduled to settle October 9; it cannot qualify for today's approval."
+      },
+      {
+       "source_id": "delivery_398",
+       "detail": "In US Pacific, ad_108 recorded 17 qualifying first completed checkouts at $82 spend ($4.82 each), with 1 of 28 misroutes (3.57%), passing the 4% ceiling."
+      },
+      {
+       "source_id": "scope_38",
+       "detail": "US Eastern is eligible and has an $84 scope cap."
+      },
+      {
+       "source_id": "scope_66",
+       "detail": "US Pacific is eligible and has a $98 scope cap."
+      }
+     ],
+     "answer": {
+      "US Eastern ad_107 allocation USD": 84,
+      "US Pacific ad_108 allocation USD": 93,
+      "Unallocated budget USD": 0
+     },
+     "rationale": "Use ad_107 for US Eastern pickup, up to the $84 scope cap: it costs $3.00 per completed test checkout and its settled misrouting rate is 0 of 30. In US Pacific, use ad_108 at $4.82 per checkout and 3.57% misrouting, below the 4% limit. The Pacific ad_107 report is blank because its denominator is zero; it remains pending until October 9 and cannot support today's approval."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_38"
+    },
+    "allocation_usd": 84
+   },
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_66"
+    },
+    "allocation_usd": 93
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_24"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_24"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-10-08"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "16 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_24"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_107",
+     "ad_108",
+     "ad_111",
+     "ad_112"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "orchestrator",
+   "result_summary": "16 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_24"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_24"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "writer",
+   "result_summary": "16 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "US Eastern ad_107 allocation USD": 84,
+  "US Pacific ad_108 allocation USD": 93,
+  "Unallocated budget USD": 0
+ },
+ "seconds": 5.35
+}

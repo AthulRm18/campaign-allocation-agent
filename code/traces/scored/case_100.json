@@ -1,0 +1,300 @@
+{
+ "case_id": "case_100",
+ "question": "How should we split $160 across the two approved markets for retained orders containing a featured Creme Bar? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘could an isolated first-flavor shot improve qualified orders?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+ "as_of": "2026-05-05",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_127",
+    "scope_id": "scope_1383",
+    "allocation_usd": 95.0,
+    "bound_by": "ad_limit"
+   },
+   {
+    "ad_id": "ad_128",
+    "scope_id": "scope_1384",
+    "allocation_usd": 65.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 160.0,
+  "rejected": [
+   {
+    "ad_id": "ad_129",
+    "scope_id": "scope_1383",
+    "reason": "secondary 15.38% fails <= 10% limit"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1383": 65.0,
+   "scope_1384": 95.0
+  },
+  "fill_log": [
+   "fund ad_127@scope_1383 $95 (bound by ad_limit)",
+   "fund ad_128@scope_1384 $65 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:46:12Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_100",
+    "input_tokens": 6590,
+    "cached_tokens": 3864,
+    "output_tokens": 851,
+    "reasoning_tokens": 57,
+    "finish_reason": "stop",
+    "latency_s": 24.0,
+    "cost_usd": 0.007174
+   },
+   "response": {
+    "analysis": "The current rollout fills the budget using the signed limits and settled substitution rates. The cheaper Northeast alternative fails the substitution ceiling. The unapproved comparison should isolate the opening shot and cannot affect today’s booking.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_127",
+       "element": "video opening",
+       "proposed_change": "Test replacing the opening shot with a close-up of the Salted Caramel Creme Bar, keeping the rest of the ad unchanged.",
+       "reference": "00:00-00:01 | A blonde woman in a yellow top pulls a Hershey's bar out of her black bag on a subway train.",
+       "reason": "The current Northeast ad produced 140 retained orders at $4.73 each and passed the substitution limit at 7.98%; an isolated opening-shot test can assess whether a flavor-first view improves that result.",
+       "source_id": "ad_127"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "Current subway opening",
+        "Salted Caramel close-up first"
+       ],
+       "varied": [
+        "First shot"
+       ],
+       "held_fixed": [
+        "Northeast shoppers browsing both featured Creme Bar flavors, ages 35–44, en-US",
+        "Facebook feed, mobile iOS",
+        "Remaining video",
+        "Copy",
+        "Shop Now CTA",
+        "Offer",
+        "Equal media spend per arm"
+       ],
+       "decision_rule": "After both arms settle, switch to the Salted Caramel close-up if it lowers cost per retained order containing a featured Creme Bar and its featured-bar substitution rate is at or below 10%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_494",
+       "detail": "The current signed Northeast clearance for ad_127 is $95."
+      },
+      {
+       "source_id": "ad-limit_495",
+       "detail": "The current signed Midwest clearance for ad_128 is $90."
+      },
+      {
+       "source_id": "outcome-report_4992",
+       "detail": "ad_127 had 140 confirmed retained orders in the Northeast at $4.73 per order."
+      },
+      {
+       "source_id": "secondary-report_2389",
+       "detail": "ad_127 had 65 substitutions in 815, or 7.98%."
+      },
+      {
+       "source_id": "outcome-report_4994",
+       "detail": "ad_128 had 91 confirmed retained orders in the Midwest at $7.27 per order."
+      },
+      {
+       "source_id": "secondary-report_2390",
+       "detail": "ad_128 had 64 substitutions in 840, or 7.62%."
+      },
+      {
+       "source_id": "outcome-report_4996",
+       "detail": "ad_129 had 196 confirmed retained orders in the Northeast at $3.38 per order."
+      },
+      {
+       "source_id": "secondary-report_2391",
+       "detail": "ad_129 had 78 substitutions in 507, or 15.38%, above the 10% ceiling."
+      }
+     ],
+     "answer": {
+      "Northeast ad_127 allocation_usd": 95,
+      "Midwest ad_128 allocation_usd": 65,
+      "Unallocated budget_usd": 0
+     },
+     "rationale": "Use $95 on ad_127 in the Northeast and $65 on ad_128 in the Midwest: their retained-order costs are $4.73 and $7.27, and both pass the 10% substitution ceiling. Cheaper Northeast ad_129 costs $3.38 per retained order but fails at 15.38% substitutions. The proposed opening-shot comparison is awaiting approval and does not change today’s booking; reconsider after both arms settle."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_1383"
+    },
+    "allocation_usd": 95
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_1384"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_100"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_100"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-05-05"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_100"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_127",
+     "ad_128",
+     "ad_129"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_100"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_100"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Northeast ad_127 allocation_usd": 95,
+  "Midwest ad_128 allocation_usd": 65,
+  "Unallocated budget_usd": 0
+ },
+ "seconds": 41.75
+}

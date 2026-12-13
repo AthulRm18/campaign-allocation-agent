@@ -1,0 +1,266 @@
+{
+ "case_id": "case_256",
+ "question": "The latest performance deck credits one creative for first paid delivered eligible app orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+ "as_of": "2026-11-18",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_86",
+    "scope_id": "scope_800",
+    "allocation_usd": 60.0,
+    "bound_by": "scope_cap"
+   },
+   {
+    "ad_id": "ad_86",
+    "scope_id": "scope_801",
+    "allocation_usd": 35.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 25.0,
+  "budget_usd": 120.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_800": 0.0,
+   "scope_801": 0.0
+  },
+  "fill_log": [
+   "fund ad_86@scope_800 $60 (bound by scope_cap)",
+   "skip ad_85@scope_800: no room ({'budget': 60.0, 'scope_cap': 0.0, 'ad_limit': 60.0})",
+   "fund ad_86@scope_801 $35 (bound by scope_cap)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:53:46Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_256",
+    "input_tokens": 5656,
+    "cached_tokens": 3864,
+    "output_tokens": 841,
+    "reasoning_tokens": 225,
+    "finish_reason": "stop",
+    "latency_s": 6.08,
+    "cost_usd": 0.000638
+   },
+   "response": {
+    "analysis": "Fund from confirmed first paid, delivered eligible app orders—not the larger app-order-start counts or an unsupported deck credit. Both Hyderabad ads pass the settled delivery-failure ceiling, but ad_86 is more efficient; ad_86 also passes in Pune. The approved market caps total $95, leaving $25 unallocated.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_3248",
+       "detail": "ad_86 in Hyderabad had 252 confirmed qualifying orders from $1,027.56 spend, or $4.08 per order."
+      },
+      {
+       "source_id": "secondary-report_1614",
+       "detail": "ad_86 in Hyderabad had a confirmed 7.14% delivery-failure rate, below the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_3250",
+       "detail": "ad_85 in Hyderabad had 180 confirmed qualifying orders from $1,027.56 spend, or $5.71 per order."
+      },
+      {
+       "source_id": "secondary-report_1615",
+       "detail": "ad_85 in Hyderabad had a confirmed 7.65% delivery-failure rate, below the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_3252",
+       "detail": "ad_86 in Pune had 144 confirmed qualifying orders from $1,091.88 spend, or $7.58 per order."
+      },
+      {
+       "source_id": "secondary-report_1616",
+       "detail": "ad_86 in Pune had a confirmed 7.41% delivery-failure rate, below the 10% ceiling."
+      },
+      {
+       "source_id": "ad-limit_230",
+       "detail": "ad_86 is approved for Hyderabad up to $60 at the cutoff."
+      },
+      {
+       "source_id": "ad-limit_231",
+       "detail": "ad_85 is approved for Hyderabad up to $60 at the cutoff."
+      }
+     ],
+     "answer": {
+      "ad_86 Hyderabad allocation (USD)": 60,
+      "ad_86 Pune allocation (USD)": 35,
+      "total allocation (USD)": 95,
+      "unallocated budget (USD)": 25
+     },
+     "rationale": "Use ad_86 in Hyderabad for $60 and Pune for $35, filling each approved market’s available room. In Hyderabad, ad_86 costs $4.08 per confirmed first order versus $5.71 for ad_85; both pass the 10% delivery-failure limit. ad_86 also passes in Pune at $7.58 per order. Leave $25 unallocated because both market caps are full; app-order starts do not count as qualifying orders."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_800"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_801"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 25
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_256"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_256"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-11-18"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_256"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_85",
+     "ad_86"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_256"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_256"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_86 Hyderabad allocation (USD)": 60,
+  "ad_86 Pune allocation (USD)": 35,
+  "total allocation (USD)": 95,
+  "unallocated budget (USD)": 25
+ },
+ "seconds": 6.09
+}

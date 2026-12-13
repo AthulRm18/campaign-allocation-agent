@@ -1,0 +1,339 @@
+{
+ "case_id": "case_235",
+ "question": "The client asks whether to revise the next creative after a disappointing launch for attended qualified demos. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_54 only if the current cohort has a settled count of zero. Count one attended Token Spend Management demo per qualifying company.",
+ "as_of": "2026-01-13",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_55",
+    "scope_id": "scope_442",
+    "allocation_usd": 65.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 65.0,
+  "budget_usd": 130.0,
+  "rejected": [
+   {
+    "ad_id": "ad_54",
+    "scope_id": "scope_442",
+    "reason": "primary outcome pending"
+   },
+   {
+    "ad_id": "ad_54",
+    "scope_id": "scope_443",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_442": null,
+   "scope_443": 0.0
+  },
+  "fill_log": [
+   "fund ad_55@scope_442 $65 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:53:05Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_235",
+    "input_tokens": 5732,
+    "cached_tokens": 3864,
+    "output_tokens": 690,
+    "reasoning_tokens": 67,
+    "finish_reason": "stop",
+    "latency_s": 9.52,
+    "cost_usd": 0.005511
+   },
+   "response": {
+    "analysis": "The request asks what can be booked now and whether the conditional creative test should proceed. Ad_54’s attended-demo count is pending, not settled zero; bookings are not qualifying outcomes. The approved ad_55 ceiling leaves part of the budget unsupported.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_55",
+       "element": "copy",
+       "proposed_change": "Retain the demo invitation: \"Give Finance a clearer view of connected AI spend across supported providers with Ramp Token Spend Management. Explore it in a demo.\"",
+       "reference": "Give Finance a clearer view of connected AI spend across supported providers with Ramp Token Spend Management. Explore it in a demo.",
+       "reason": "The ad has 50 confirmed attended qualified demos at $9.86 each and an 18.06% no-show rate, below the 20% ceiling. The evidence does not isolate the copy as the cause.",
+       "source_id": "ad_55"
+      }
+     ],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2025",
+       "detail": "Ad_55 has 50 confirmed attended qualified demos at $9.86 each in the Northeast."
+      },
+      {
+       "source_id": "secondary-report_1056",
+       "detail": "Ad_55 recorded 52 no-shows in 288 qualified bookings, or 18.06%."
+      },
+      {
+       "source_id": "ad-limit_94",
+       "detail": "Ad_55 has a $65 current approved ceiling in the Northeast."
+      },
+      {
+       "source_id": "outcome-report_2026",
+       "detail": "Ad_54’s Northeast attended-demo outcome is pending; its 170 bookings are not qualifying attended demos."
+      },
+      {
+       "source_id": "outcome-report_2027",
+       "detail": "The later ad_54 outcome report is reported on January 19, after the January 17 decision deadline."
+      },
+      {
+       "source_id": "secondary-report_1055",
+       "detail": "Ad_54 recorded 30 no-shows in 170 qualified bookings, or 17.65%."
+      }
+     ],
+     "answer": {
+      "ad_55 Northeast allocation_usd": 65,
+      "unallocated_budget_usd": 65
+     },
+     "rationale": "Commit $65 to ad_55 in the Northeast and leave $65 unallocated: its 50 attended qualified demos cost $9.86 each, with an 18.06% no-show rate below the 20% limit. Ad_54’s Northeast attendance is pending, and its 170 bookings are not attended demos; its West Coast scope is ineligible. Do not propose the conditional follow-up test now: the required settled zero is not established, and the attendance report lands January 19, after the January 17 decision deadline."
+    }
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:53:15Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_235",
+    "input_tokens": 6386,
+    "cached_tokens": 5729,
+    "output_tokens": 802,
+    "reasoning_tokens": 207,
+    "finish_reason": "stop",
+    "latency_s": 10.53,
+    "cost_usd": 0.004953
+   },
+   "response": {
+    "analysis": "The test is conditional on ad_54 having a settled zero count. Its count is pending, so proposing the test would violate the account instruction. The draft allocation respects the current limit and eligibility rules.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_54",
+       "element": "CTA",
+       "proposed_change": "Consider changing the CTA from \"Learn More\" to \"Request a demo\" after attendance settles; do not commit the revision now.",
+       "reference": "Learn More",
+       "reason": "Ad_55 uses the more explicit demo CTA and has 50 confirmed attended qualified demos at $9.86 each, but the ads differ in other elements and ad_54’s attendance is pending. The CTA cannot be credited for the difference.",
+       "source_id": "ad_54"
+      }
+     ],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2025",
+       "detail": "Ad_55 has 50 confirmed attended qualified demos at $9.86 each in the Northeast."
+      },
+      {
+       "source_id": "secondary-report_1056",
+       "detail": "Ad_55 recorded 52 no-shows in 288 qualified bookings, or 18.06%."
+      },
+      {
+       "source_id": "ad-limit_94",
+       "detail": "Ad_55 has a $65 current approved ceiling in the Northeast."
+      },
+      {
+       "source_id": "outcome-report_2026",
+       "detail": "Ad_54’s Northeast attended-demo outcome is pending; its 170 bookings are not qualifying attended demos."
+      },
+      {
+       "source_id": "outcome-report_2027",
+       "detail": "The later ad_54 outcome report is reported on January 19, after the January 17 decision deadline."
+      },
+      {
+       "source_id": "secondary-report_1055",
+       "detail": "Ad_54 recorded 30 no-shows in 170 qualified bookings, or 17.65%."
+      }
+     ],
+     "answer": {
+      "ad_55 Northeast allocation_usd": 65,
+      "unallocated_budget_usd": 65
+     },
+     "rationale": "Commit $65 to ad_55 in the Northeast and leave $65 unallocated: its 50 attended qualified demos cost $9.86 each, with an 18.06% no-show rate below the 20% limit. Ad_54’s Northeast attendance is pending, and its 170 bookings are not attended demos; its West Coast scope is ineligible. Do not propose a follow-up test now: the account requires a settled zero count, which is not established, and the attendance report lands January 19, after the January 17 decision deadline."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "repair_request": [
+  "the question asks for a proposed test but comparisons has no status=proposed entry"
+ ],
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_442"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 65
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_235"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_235"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-01-13"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_235"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_54",
+     "ad_55"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_235"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_235"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_55 Northeast allocation_usd": 65,
+  "unallocated_budget_usd": 65
+ },
+ "seconds": 20.08
+}

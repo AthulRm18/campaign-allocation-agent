@@ -1,0 +1,241 @@
+{
+ "case_id": "case_148",
+ "question": "Which additional spend can we actually use for unique confirmed AI factory guide downloads before the next operating cutoff? Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+ "as_of": "2026-08-20",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_47",
+    "scope_id": "scope_722",
+    "allocation_usd": 60.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 60.0,
+  "budget_usd": 120.0,
+  "rejected": [
+   {
+    "ad_id": "ad_46",
+    "scope_id": "scope_721",
+    "reason": "ad-specific limit ad-limit_181 is $0"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_721": 80.0,
+   "scope_722": 35.0
+  },
+  "fill_log": [
+   "fund ad_47@scope_722 $60 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:48:10Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_148",
+    "input_tokens": 5628,
+    "cached_tokens": 3864,
+    "output_tokens": 583,
+    "reasoning_tokens": 120,
+    "finish_reason": "stop",
+    "latency_s": 20.09,
+    "cost_usd": 0.000507
+   },
+   "response": {
+    "analysis": "Identify usable additional spend by the next cutoff, counting only unique confirmed guide deliveries. The West Coast ad passes the settled failed-delivery limit and has $60 of approved local capacity; Northeast capacity is currently zero, and its next release is after the deadline. Form submissions are funnel events, not qualifying downloads.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2975",
+       "detail": "ad_47 in West Coast recorded 60 confirmed qualifying guide downloads on $496.85 spend, at $8.28 per outcome."
+      },
+      {
+       "source_id": "secondary-report_1482",
+       "detail": "ad_47's settled failed-guide-delivery rate was 22/384 (5.73%), below the 8% maximum."
+      },
+      {
+       "source_id": "ad-limit_183",
+       "detail": "ad_47 has $60 of approved local backup capacity in West Coast at the cutoff."
+      },
+      {
+       "source_id": "ad-limit_181",
+       "detail": "ad_46's Northeast limit is $0 and in force at the cutoff."
+      },
+      {
+       "source_id": "ad-limit_182",
+       "detail": "ad_46's $120 next release is effective August 24, after the August 23 decision deadline."
+      }
+     ],
+     "answer": {
+      "additional_spend_usable_usd": 60,
+      "unallocated_budget_usd": 60
+     },
+     "rationale": "Use ad_47 for West Coast, with $60 of additional spend before the next cutoff. It has 60 confirmed guide downloads at $8.28 each and a 5.73% failed-delivery rate, below the 8% limit. Leave the other $60 unallocated: ad_46's Northeast limit is $0 today, and its next release starts August 24, after the deadline; form submissions do not count as confirmed downloads."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_722"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_budget_usd": 60
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_148"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_148"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-08-20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_148"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_46",
+     "ad_47"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_148"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_148"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "additional_spend_usable_usd": 60,
+  "unallocated_budget_usd": 60
+ },
+ "seconds": 20.12
+}

@@ -1,0 +1,230 @@
+{
+ "case_id": "case_635",
+ "question": "Can we commit the last $130 today? The client needs first verified assigned workflows after install and wants a plan before the booking deadline. Require at least 10 confirmed outcomes before funding an unproven option. Count the first assigned workflow after an attributed new install if its output matches the expected result.",
+ "as_of": "2026-11-11",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_139",
+    "scope_id": "scope_654",
+    "allocation_usd": 130.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 130.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_654": 0.0
+  },
+  "fill_log": [
+   "fund ad_139@scope_654 $130 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:03:24Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_635",
+    "input_tokens": 5989,
+    "cached_tokens": 3864,
+    "output_tokens": 670,
+    "reasoning_tokens": 231,
+    "finish_reason": "stop",
+    "latency_s": 4.82,
+    "cost_usd": 0.000586
+   },
+   "response": {
+    "analysis": "Commit the $130 to the eligible Northeast scope. Both ads have at least 10 confirmed first verified workflows and pass the 12% failure-rate ceiling; ad_139 is more efficient, so it takes the budget before the slower ad_140. The draft allocation already follows the evidence and limits.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2766",
+       "detail": "ad_139 has 21 confirmed first verified assigned workflows after an attributed new install at $5.09 per outcome."
+      },
+      {
+       "source_id": "secondary-report_1381",
+       "detail": "ad_139's confirmed workflow verification failure rate is 10.53% (10/95), meeting the <=12% limit."
+      },
+      {
+       "source_id": "outcome-report_2764",
+       "detail": "ad_140 has 12 confirmed qualifying workflows at $8.91 per outcome."
+      },
+      {
+       "source_id": "secondary-report_1382",
+       "detail": "ad_140's confirmed failure rate is 9.82% (11/112), meeting the <=12% limit; its current delivery-line ceiling is $65."
+      }
+     ],
+     "answer": {
+      "allocation to ad_139 in Northeast": 130,
+      "unallocated budget": 0
+     },
+     "rationale": "Commit the last $130 to ad_139 for Northeast. It has 21 confirmed first verified workflows at $5.09 each and a 10.53% failure rate, within the 12% limit. Ad_140 also passes with 12 outcomes at $8.91 each, but is less efficient and has a $65 current ceiling. The install counts are funnel metrics; the funded outcome is the verified workflow after install."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_654"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_635"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_635"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-11-11"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_635"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_139",
+     "ad_140"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_635"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_635"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "allocation to ad_139 in Northeast": 130,
+  "unallocated budget": 0
+ },
+ "seconds": 4.83
+}

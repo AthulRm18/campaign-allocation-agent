@@ -1,0 +1,260 @@
+{
+ "case_id": "case_419",
+ "question": "The latest performance deck credits one creative for verified eligible kit requests. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+ "as_of": "2026-01-28",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_01",
+    "scope_id": "scope_906",
+    "allocation_usd": 60.0,
+    "bound_by": "scope_cap"
+   },
+   {
+    "ad_id": "ad_05",
+    "scope_id": "scope_907",
+    "allocation_usd": 35.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 25.0,
+  "budget_usd": 120.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_906": 0.0,
+   "scope_907": 0.0
+  },
+  "fill_log": [
+   "fund ad_01@scope_906 $60 (bound by scope_cap)",
+   "skip ad_05@scope_906: no room ({'budget': 60.0, 'scope_cap': 0.0, 'ad_limit': 60.0})",
+   "fund ad_05@scope_907 $35 (bound by scope_cap)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:58:01Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_419",
+    "input_tokens": 5733,
+    "cached_tokens": 3864,
+    "output_tokens": 784,
+    "reasoning_tokens": 163,
+    "finish_reason": "stop",
+    "latency_s": 4.89,
+    "cost_usd": 0.000618
+   },
+   "response": {
+    "analysis": "Choose among campaign ads using confirmed, unique eligible kit requests—not deck credits or request starts. Both funded ad-scope pairs pass the settled rejection-rate ceiling and have current placement limits; the draft uses all available room in the approved markets, leaving budget that cannot be placed under their caps.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_1702",
+       "detail": "ad_01 in New York City had 63 confirmed eligible kit requests from $224.19 spend ($3.56 each); its settled rejection rate was 9.46% (35/370), below the 12% ceiling."
+      },
+      {
+       "source_id": "delivery_1703",
+       "detail": "ad_05 in New York City had 45 confirmed eligible kit requests from $224.19 spend ($4.98 each); its settled rejection rate was 9.38% (21/224), below the 12% ceiling."
+      },
+      {
+       "source_id": "delivery_1704",
+       "detail": "ad_05 in Chicago had 36 confirmed eligible kit requests from $238.20 spend ($6.62 each); its settled rejection rate was 9.73% (22/226), below the 12% ceiling."
+      },
+      {
+       "source_id": "ad-limit_332",
+       "detail": "ad_01 has a current $60 placement limit in New York City."
+      },
+      {
+       "source_id": "ad-limit_333",
+       "detail": "ad_05 has a current $60 placement limit in New York City."
+      },
+      {
+       "source_id": "scope_906",
+       "detail": "New York City is eligible and has a $60 scope cap; ad_01's served image shows a woman holding a drill beside a child playing with blocks."
+      },
+      {
+       "source_id": "scope_907",
+       "detail": "Chicago is eligible and has a $35 scope cap; ad_05's served image shows a woman pointing beside a white dresser with open drawers."
+      }
+     ],
+     "answer": {
+      "New York City funding: ad_01": 60,
+      "Chicago funding: ad_05": 35,
+      "Unallocated budget": 25
+     },
+     "rationale": "Use ad_01 in New York City for $60 and ad_05 in Chicago for $35; both pass the 12% rejection-rate ceiling, at 9.46% and 9.73%, respectively. ad_01 is the more efficient New York option at $3.56 per confirmed eligible request, versus ad_05 at $4.98; in Chicago, ad_05 delivered 36 confirmed requests at $6.62 each. The approved scope caps leave $25 unallocated."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_906"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_907"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 25
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_419"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_419"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-01-28"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_419"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_01",
+     "ad_05"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_419"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_419"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "New York City funding: ad_01": 60,
+  "Chicago funding: ad_05": 35,
+  "Unallocated budget": 25
+ },
+ "seconds": 4.92
+}

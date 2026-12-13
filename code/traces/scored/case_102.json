@@ -1,0 +1,291 @@
+{
+ "case_id": "case_102",
+ "question": "Can we commit the last $130 today? The client needs first fulfilled orders and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+ "as_of": "2026-06-02",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_13",
+    "scope_id": "scope_361",
+    "allocation_usd": 130.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 130.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_361": 0.0
+  },
+  "fill_log": [
+   "fund ad_13@scope_361 $130 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:32:41Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_102",
+    "input_tokens": 5554,
+    "cached_tokens": 3949,
+    "output_tokens": 299,
+    "reasoning_tokens": 113,
+    "finish_reason": "stop",
+    "latency_s": 8.87,
+    "cost_usd": 0.003297
+   },
+   "response": {
+    "analysis": "Both Seattle ads exceed the 11-outcome minimum and pass the uninstall ceiling. The supplied scope cap is allocator room; no record says historical cohort spend must be deducted from it. Apply the explicit minimum and check the allocation.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "min_outcomes": 11
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:32:51Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_102",
+    "input_tokens": 5839,
+    "cached_tokens": 5551,
+    "output_tokens": 573,
+    "reasoning_tokens": 87,
+    "finish_reason": "stop",
+    "latency_s": 9.96,
+    "cost_usd": 0.003431
+   },
+   "response": {
+    "analysis": "Both Seattle ads meet the 11-order minimum and the uninstall limit. The draft allocation satisfies the request; the supplied scope cap is booking room, with no record requiring historical spend to be deducted.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_1744",
+       "detail": "ad_13 has 22 confirmed qualifying orders at $3.36 each."
+      },
+      {
+       "source_id": "secondary-report_932",
+       "detail": "ad_13 had 9 uninstalls among 122 installs, or 7.38%."
+      },
+      {
+       "source_id": "outcome-report_1742",
+       "detail": "ad_12 has 13 confirmed qualifying orders at $5.69 each."
+      },
+      {
+       "source_id": "secondary-report_933",
+       "detail": "ad_12 had 4 uninstalls among 51 installs, or 7.84%."
+      },
+      {
+       "source_id": "ad-limit_78",
+       "detail": "The current approved ceiling for ad_12 is $65."
+      },
+      {
+       "source_id": "scope_361",
+       "detail": "Seattle is eligible and has $130 of scope room."
+      }
+     ],
+     "answer": {
+      "ad_13 allocation USD": 130,
+      "unallocated budget USD": 0
+     },
+     "sub_questions": [
+      {
+       "ask": "Can we commit the last $130 today for first fulfilled orders before the booking deadline?",
+       "answer": "Yes. Commit $130 to ad_13 in the eligible Seattle audience today; its outcome and uninstall reports are confirmed before the June 4 deadline."
+      }
+     ],
+     "rationale": "Use ad_13 for the full $130 Seattle booking today. It delivered 22 confirmed first fulfilled orders at $3.36 each and a 7.38% uninstall rate, passing both the 11-order minimum and 10% ceiling. Ad_12 also passes but costs $5.69 per order. The supplied $130 scope cap is booking room; no record requires subtracting historical cohort spend from it."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "independent judge FAIL (The recommendation uses correctly computed and eligible performance evidence, but the proposed additional $130 would exceed the Seattle scope's $130 cap, making the commitment invalid.): decision: The $130 allocation to ad_13 is not permissible as an additional commitment: scope_361 has a $130 scope cap, while ad_13 has already spent $73.99. Committing another $130 would bring scope spend to $203.99 and exceed the scope cap by $73.99. The plan also does not explain how the booking-deadline timing is satisfied. Ad_12's $65 approved ceiling is correctly recognized, but selecting ad_13 does not avoid the scope-level cap."
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_361"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_102"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_102"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-06-02"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_102"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_12",
+     "ad_13"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_102"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_102"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "min_outcomes": 11
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_13 allocation USD": 130,
+  "unallocated budget USD": 0
+ },
+ "seconds": 18.88
+}

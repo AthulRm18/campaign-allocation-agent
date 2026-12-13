@@ -1,0 +1,264 @@
+{
+ "case_id": "case_270",
+ "question": "Where would the next spend be backed by the most efficient qualified delivery for fulfilled paid featured-drink orders? Explain which breakdown matters. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+ "as_of": "2026-07-25",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_102",
+    "scope_id": "scope_812",
+    "allocation_usd": 135.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 135.0,
+  "rejected": [
+   {
+    "ad_id": "ad_102",
+    "scope_id": "scope_813",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_101",
+    "scope_id": "scope_813",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_102",
+    "scope_id": "scope_814",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_101",
+    "scope_id": "scope_814",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_812": 0.0,
+   "scope_813": 0.0,
+   "scope_814": 0.0
+  },
+  "fill_log": [
+   "fund ad_102@scope_812 $135 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:34:21Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_270",
+    "input_tokens": 6541,
+    "cached_tokens": 3949,
+    "output_tokens": 552,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 10.01,
+    "cost_usd": 0.005549
+   },
+   "response": {
+    "analysis": "Choose the most efficient eligible ad-scope pair using fulfilled paid featured-drink orders, deduplicated by order ID. Device and OS breakdowns matter because desktop has no room and Orange County Android is ineligible; placed orders are not qualifying outcomes.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_3290",
+       "detail": "Los Angeles mobile iOS ad_102 delivered 105 qualifying orders at $8.92 each."
+      },
+      {
+       "source_id": "secondary-report_1632",
+       "detail": "Los Angeles mobile iOS ad_102 had 21 cancellations among 413 placed orders, or 5.08%."
+      },
+      {
+       "source_id": "outcome-report_3292",
+       "detail": "Los Angeles mobile iOS ad_101 delivered 49 qualifying orders at $19.12 each."
+      },
+      {
+       "source_id": "outcome-report_3296",
+       "detail": "Los Angeles desktop ad_101 delivered 133 qualifying orders at $7.04 each, but that scope has no spend room."
+      },
+      {
+       "source_id": "outcome-report_3300",
+       "detail": "Orange County Android ad_101 delivered 189 qualifying orders at $9.36 each, but that scope is ineligible."
+      }
+     ],
+     "answer": {},
+     "sub_questions": [
+      {
+       "ask": "Where would the next spend be backed by the most efficient qualified delivery for fulfilled paid featured-drink orders?",
+       "answer": "Allocate all $135 to ad_102 in the eligible Los Angeles Facebook feed mobile iOS audience."
+      },
+      {
+       "ask": "Explain which breakdown matters.",
+       "answer": "Compare ad performance within the exact eligible device and OS scope, not across the market alone. Count only fulfilled paid featured-drink orders, once per order ID; placed orders are not qualifying outcomes."
+      }
+     ],
+     "rationale": "Use ad_102 for the full $135 in Los Angeles Facebook feed mobile iOS: it delivered 105 fulfilled orders at $8.92 each, with 5.08% cancellations against the 8% limit. Count each fulfilled paid featured-drink order once per order ID; placed orders do not qualify. The exact device and OS breakdown matters: Los Angeles desktop is capped at $0, and Orange County Android is ineligible, despite their results. On eligible Los Angeles mobile iOS, ad_101 cost $19.12 per fulfilled order."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: The plan does not explicitly confirm that each qualifying outcome is counted once per order ID, though the supplied metric is defined that way."
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_812"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_270"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_270"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-07-25"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_270"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_101",
+     "ad_102"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_270"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_270"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 10.05
+}

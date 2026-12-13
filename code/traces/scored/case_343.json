@@ -1,0 +1,402 @@
+{
+ "case_id": "case_343",
+ "question": "Amazon Grocery wants the bigger contribution from its next Atlanta first-order placement. Check the signed per-basket contribution and the per-order offer credit as well as the approved substitution rate. Count one paid and fulfilled first grocery order per eligible customer. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+ "as_of": "2026-07-03",
+ "draft_plan": {
+  "allocations": [],
+  "unallocated_budget_usd": 160.0,
+  "budget_usd": 160.0,
+  "rejected": [
+   {
+    "ad_id": "ad_81",
+    "scope_id": "scope_500",
+    "reason": "primary metric unavailable (no qualifying outcomes)"
+   },
+   {
+    "ad_id": "ad_82",
+    "scope_id": "scope_500",
+    "reason": "primary metric unavailable (no qualifying outcomes)"
+   },
+   {
+    "ad_id": "ad_81",
+    "scope_id": "scope_501",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_500": 160.0,
+   "scope_501": 0.0
+  },
+  "fill_log": []
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:55:39Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_343",
+    "input_tokens": 6785,
+    "cached_tokens": 3864,
+    "output_tokens": 303,
+    "reasoning_tokens": 49,
+    "finish_reason": "stop",
+    "latency_s": 6.69,
+    "cost_usd": 0.004629
+   },
+   "response": {
+    "analysis": "Compare the two full-budget Atlanta reservations using floored qualifying orders, signed contributions and the $0.80 incentive. Both pass the settled substitution ceiling; the next-cycle terms and later report cannot affect this booking.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "max_blocks": 1,
+        "require_positive_net": true,
+        "unit_values": {
+         "ad_81": 6.1,
+         "ad_82": 9.4
+        },
+        "blocks": [
+         {
+          "ad_id": "ad_81",
+          "scope_id": "scope_500",
+          "price_usd": 160,
+          "unit_value_usd": 6.1
+         },
+         {
+          "ad_id": "ad_82",
+          "scope_id": "scope_500",
+          "price_usd": 160,
+          "unit_value_usd": 9.4
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:55:50Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_343",
+    "input_tokens": 7312,
+    "cached_tokens": 6782,
+    "output_tokens": 662,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 10.82,
+    "cost_usd": 0.004179
+   },
+   "response": {
+    "analysis": "Both Atlanta reservations pass the substitution ceiling and have positive projected net value. The signed contribution makes ad_82 the stronger full-budget booking despite fewer projected orders; later records do not apply at cutoff.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "max_blocks": 1,
+      "require_positive_net": true,
+      "unit_values": {
+       "ad_81": 6.1,
+       "ad_82": 9.4
+      },
+      "blocks": [
+       {
+        "ad_id": "ad_81",
+        "scope_id": "scope_500",
+        "price_usd": 160,
+        "unit_value_usd": 6.1
+       },
+       {
+        "ad_id": "ad_82",
+        "scope_id": "scope_500",
+        "price_usd": 160,
+        "unit_value_usd": 9.4
+       }
+      ]
+     },
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2230",
+       "detail": "ad_81 recorded 176 qualifying orders on $683.04 historical spend."
+      },
+      {
+       "source_id": "outcome-report_2232",
+       "detail": "ad_82 recorded 128 qualifying orders on $683.04 historical spend."
+      },
+      {
+       "source_id": "secondary-report_1144",
+       "detail": "ad_81's settled substitution rate was 8.0%, or 52 of 650."
+      },
+      {
+       "source_id": "secondary-report_1145",
+       "detail": "ad_82's settled substitution rate was 7.23%, or 48 of 664."
+      },
+      {
+       "source_id": "ad-limit_755",
+       "detail": "The signed $160 ad_81 reservation contributes $6.10 per qualifying order before incentives."
+      },
+      {
+       "source_id": "ad-limit_757",
+       "detail": "The signed $160 ad_82 reservation contributes $9.40 per qualifying order before incentives."
+      },
+      {
+       "source_id": "ad-limit_756",
+       "detail": "The $8.35 ad_81 contribution revision is effective July 4 and is not approved for this booking."
+      },
+      {
+       "source_id": "outcome-report_2233",
+       "detail": "The additional ad_81 outcome report is reported July 4, after the cutoff."
+      }
+     ],
+     "answer": {
+      "ad_81 projected qualifying orders": 41,
+      "ad_81 projected net value_usd": 57.3,
+      "ad_82 projected qualifying orders": 29,
+      "ad_82 projected net value_usd": 89.4,
+      "ad_82 allocation_usd": 160,
+      "unallocated_usd": 0
+     },
+     "rationale": "Book the full $160 Atlanta reservation for ad_82: 29 projected fulfilled first orders produce $89.40 net after the $0.80 per-order credit and booking cost. ad_81 projects 41 orders but only $57.30 net; both pass the 10% substitution ceiling at 7.23% and 8.0%, respectively. The ad_81 outcome report and next-cycle finance revision arrive July 4, after the cutoff, and cannot change today's booking."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {
+   "ad_81": 6.1,
+   "ad_82": 9.4
+  },
+  "budget_override": null,
+  "blocks": [
+   {
+    "ad_id": "ad_81",
+    "scope_id": "scope_500",
+    "price_usd": 160,
+    "unit_value_usd": 6.1
+   },
+   {
+    "ad_id": "ad_82",
+    "scope_id": "scope_500",
+    "price_usd": 160,
+    "unit_value_usd": 9.4
+   }
+  ],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_500"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_343"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_343"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-07-03"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_343"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_81",
+     "ad_82"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_343"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_343"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "max_blocks": 1,
+     "require_positive_net": true,
+     "unit_values": {
+      "ad_81": 6.1,
+      "ad_82": 9.4
+     },
+     "blocks": [
+      {
+       "ad_id": "ad_81",
+       "scope_id": "scope_500",
+       "price_usd": 160,
+       "unit_value_usd": 6.1
+      },
+      {
+       "ad_id": "ad_82",
+       "scope_id": "scope_500",
+       "price_usd": 160,
+       "unit_value_usd": 9.4
+      }
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "max_blocks": 1,
+     "require_positive_net": true,
+     "unit_values": {
+      "ad_81": 6.1,
+      "ad_82": 9.4
+     },
+     "blocks": [
+      {
+       "ad_id": "ad_81",
+       "scope_id": "scope_500",
+       "price_usd": 160,
+       "unit_value_usd": 6.1
+      },
+      {
+       "ad_id": "ad_82",
+       "scope_id": "scope_500",
+       "price_usd": 160,
+       "unit_value_usd": 9.4
+      }
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_81 projected qualifying orders": 41,
+  "ad_81 projected net value_usd": 57.3,
+  "ad_82 projected qualifying orders": 29,
+  "ad_82 projected net value_usd": 89.4,
+  "ad_82 allocation_usd": 160,
+  "unallocated_usd": 0
+ },
+ "seconds": 17.57
+}

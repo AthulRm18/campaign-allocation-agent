@@ -1,0 +1,2 @@
+requests>=2.31        # OpenAI agent client and Groq judge client (plain HTTPS)
+google-genai>=1.0     # Gemini: only to rebuild code/annotations/ and for --provider gemini

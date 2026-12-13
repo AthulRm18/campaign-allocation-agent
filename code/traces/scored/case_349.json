@@ -1,0 +1,246 @@
+{
+ "case_id": "case_349",
+ "question": "Postman’s acquisition lead needs to justify the next US guide buy. Minimize cost per confirmed intended-guide download among ads whose delivered guides pass the audience audit. Credit the first confirmed delivery of the version advertised to that person. The audited rate must be at least 80%. Divide audited successful PDF deliveries to people whose role fits the advertised guide by all audited successful PDF deliveries. The audit combines role verification with the guide’s audience list. It excludes failed deliveries from the denominator.",
+ "as_of": "2026-02-20",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_25",
+    "scope_id": "scope_507",
+    "allocation_usd": 140.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 140.0,
+  "rejected": [
+   {
+    "ad_id": "ad_24",
+    "scope_id": "scope_507",
+    "reason": "secondary 77.50% fails >= 80% limit"
+   },
+   {
+    "ad_id": "ad_24",
+    "scope_id": "scope_508",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_507": 0.0,
+   "scope_508": 0.0
+  },
+  "fill_log": [
+   "fund ad_25@scope_507 $140 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:55:46Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_349",
+    "input_tokens": 5734,
+    "cached_tokens": 3864,
+    "output_tokens": 445,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 5.4,
+    "cost_usd": 0.000448
+   },
+   "response": {
+    "analysis": "Fund the eligible US option that meets the settled audience-audit floor and has the lowest cost per confirmed intended-guide download among passers. The financial-services ad passes exactly at 80%; ad_24 is cheaper but fails at 77.5%. Ignore Berlin because that exact scope is ineligible; form submissions are not confirmed downloads.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "secondary-report_2501",
+       "detail": "ad_24's audience audit passed for 93 of 120 deliveries (77.5%), below the 80% floor."
+      },
+      {
+       "source_id": "secondary-report_2502",
+       "detail": "ad_25's audience audit passed for 104 of 130 deliveries (80.0%), meeting the 80% floor."
+      },
+      {
+       "source_id": "outcome-report_2258",
+       "detail": "ad_25 recorded 90 confirmed qualifying guide downloads at $7.01 per outcome."
+      },
+      {
+       "source_id": "scope_507",
+       "detail": "The United States LinkedIn iOS, English, age 25–44 scope is eligible and has a $140 cap."
+      },
+      {
+       "source_id": "scope_508",
+       "detail": "The Berlin scope is ineligible."
+      }
+     ],
+     "answer": {
+      "US allocation to ad_25 (USD)": 140,
+      "unallocated budget (USD)": 0
+     },
+     "rationale": "Use ad_25 for the United States guide buy: it delivered 90 confirmed intended-guide downloads at $7.01 each, and its audience audit passed exactly at 80% (104 of 130). The cheaper ad_24 cost $5.01 per download but failed the audit at 77.5% (93 of 120), so it cannot be funded. Berlin is ineligible."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_507"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_349"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_349"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-02-20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_349"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_24",
+     "ad_25"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_349"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_349"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "US allocation to ad_25 (USD)": 140,
+  "unallocated budget (USD)": 0
+ },
+ "seconds": 5.44
+}

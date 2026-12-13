@@ -1,0 +1,380 @@
+{
+ "case_id": "case_36",
+ "question": "We can run one more $125 block for Target. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-12-15 are $22 per qualifying unit for ad_09 and $25 for ad_11. These amounts already reflect returns and offer credits. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+ "as_of": "2026-12-16",
+ "draft_plan": {
+  "allocations": [],
+  "unallocated_budget_usd": 125.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_09",
+    "scope_id": "scope_1379",
+    "reason": "primary metric unavailable (no qualifying outcomes)"
+   },
+   {
+    "ad_id": "ad_11",
+    "scope_id": "scope_1379",
+    "reason": "primary metric unavailable (no qualifying outcomes)"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1379": 125.0
+  },
+  "fill_log": []
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:31:58Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_36",
+    "input_tokens": 5496,
+    "cached_tokens": 3949,
+    "output_tokens": 356,
+    "reasoning_tokens": 21,
+    "finish_reason": "stop",
+    "latency_s": 8.86,
+    "cost_usd": 0.003524
+   },
+   "response": {
+    "analysis": "The draft lacks the signed unit values required to evaluate net value. Both ads meet the service limit; compare retained-unit contribution using the signed terms, not ordered-unit funnel counts.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "unit_values": {
+         "ad_09": 22,
+         "ad_11": 25
+        }
+       }
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "280*22-1340.64"
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "224*25-1340.64"
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "125*(280*22/1340.64-1)"
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "125*(224*25/1340.64-1)"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:32:08Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_36",
+    "input_tokens": 6138,
+    "cached_tokens": 5493,
+    "output_tokens": 644,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 9.97,
+    "cost_usd": 0.00414
+   },
+   "response": {
+    "analysis": "Signed unit values are required to unlock the net-value allocator. Apple Watch produces more net value at the same historical spend, and both products pass the service limit.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "unit_values": {
+       "ad_09": 22,
+       "ad_11": 25
+      }
+     },
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_4980",
+       "detail": "Apple Watch recorded 280 confirmed net fulfilled featured units."
+      },
+      {
+       "source_id": "outcome-report_4982",
+       "detail": "AirPods Max recorded 224 confirmed net fulfilled featured units."
+      },
+      {
+       "source_id": "delivery_2372",
+       "detail": "Apple Watch spend was $1,340.64."
+      },
+      {
+       "source_id": "delivery_2373",
+       "detail": "AirPods Max spend was $1,340.64."
+      },
+      {
+       "source_id": "secondary-report_2383",
+       "detail": "Apple Watch had 42 late fulfillments in 1,162 orders, or 3.61%."
+      },
+      {
+       "source_id": "secondary-report_2384",
+       "detail": "AirPods Max had 28 late fulfillments in 728 orders, or 3.85%."
+      },
+      {
+       "source_id": "case_36",
+       "detail": "Signed contributions effective December 15 are $22 per qualifying Apple Watch unit and $25 per qualifying AirPods Max unit; the late fulfillment ceiling is 6%."
+      }
+     ],
+     "answer": {
+      "Apple Watch historical net value, USD": 4819.36,
+      "AirPods Max historical net value, USD": 4259.36,
+      "Apple Watch allocation, USD": 125,
+      "Unallocated budget, USD": 0
+     },
+     "sub_questions": [
+      {
+       "ask": "Which product should lead the additional $125 block while preserving the service limit?",
+       "answer": "Fund Apple Watch Series 12, ad_09, for $125 in the eligible Twin Cities placement."
+      },
+      {
+       "ask": "Calculate value using signed contribution per qualifying unit.",
+       "answer": "At the same $1,340.64 historical spend, Apple Watch net value was $4,819.36 from 280 units at $22; AirPods Max net value was $4,259.36 from 224 units at $25."
+      }
+     ],
+     "rationale": "Use the full $125 block for Apple Watch Series 12 in the eligible Twin Cities Instagram feed. Its 280 retained eligible units produced $4,819.36 net value, versus $4,259.36 from 224 AirPods Max units at the same spend. Both pass the 6% late-fulfillment limit: Apple Watch at 3.61% and AirPods Max at 3.85%. Ordered units are funnel counts, not the paid, fulfilled units net of cancellations and returns used for this decision."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "the final plan differs from the deterministic draft (draft funds nothing): confirm every added constraint is required by the request or a record"
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {
+   "ad_09": 22,
+   "ad_11": 25
+  },
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1379"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_36"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_36"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_36"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_09",
+     "ad_11"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_36"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_36"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "unit_values": {
+      "ad_09": 22,
+      "ad_11": 25
+     }
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "280*22-1340.64"
+   },
+   "called_by": "agent",
+   "result_summary": 4819.36
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "224*25-1340.64"
+   },
+   "called_by": "agent",
+   "result_summary": 4259.36
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "125*(280*22/1340.64-1)"
+   },
+   "called_by": "agent",
+   "result_summary": 449.352548
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "125*(224*25/1340.64-1)"
+   },
+   "called_by": "agent",
+   "result_summary": 397.13868
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "unit_values": {
+      "ad_09": 22,
+      "ad_11": 25
+     }
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Apple Watch historical net value, USD": 4819.36,
+  "AirPods Max historical net value, USD": 4259.36,
+  "Apple Watch allocation, USD": 125,
+  "Unallocated budget, USD": 0
+ },
+ "seconds": 18.95
+}

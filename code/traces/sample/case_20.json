@@ -1,0 +1,395 @@
+{
+ "case_id": "case_20",
+ "question": "Flipkart is deciding whether to extend the payday ads after order starts came in. The same creative may win in Hyderabad and Pune. Show the share of that ad's observed order starts that reached delivery in each approved scope, and build the two bookings from the paid, delivered result. Give the ad credit only when an eligible first app order after the ad click is paid for and delivered.",
+ "as_of": "2026-11-27",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_87",
+    "scope_id": "scope_34",
+    "allocation_usd": 94.0,
+    "bound_by": "scope_cap"
+   },
+   {
+    "ad_id": "ad_87",
+    "scope_id": "scope_09",
+    "allocation_usd": 74.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 23.0,
+  "budget_usd": 191.0,
+  "rejected": [
+   {
+    "ad_id": "ad_90",
+    "scope_id": "scope_09",
+    "reason": "secondary 19.23% fails <= 11% limit"
+   },
+   {
+    "ad_id": "ad_85",
+    "scope_id": "scope_09",
+    "reason": "secondary metric pending (settles 2026-11-28)"
+   },
+   {
+    "ad_id": "ad_87",
+    "scope_id": "scope_18",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_86",
+    "scope_id": "scope_18",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_85",
+    "scope_id": "scope_18",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_89",
+    "scope_id": "scope_18",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_90",
+    "scope_id": "scope_18",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_90",
+    "scope_id": "scope_34",
+    "reason": "secondary 17.86% fails <= 11% limit"
+   },
+   {
+    "ad_id": "ad_85",
+    "scope_id": "scope_34",
+    "reason": "secondary metric pending (settles 2026-11-28)"
+   },
+   {
+    "ad_id": "ad_89",
+    "scope_id": "scope_78",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_86",
+    "scope_id": "scope_78",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_87",
+    "scope_id": "scope_78",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_90",
+    "scope_id": "scope_78",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_85",
+    "scope_id": "scope_78",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_09": 0.0,
+   "scope_18": 0.0,
+   "scope_34": 0.0,
+   "scope_78": 0.0
+  },
+  "fill_log": [
+   "fund ad_87@scope_34 $94 (bound by scope_cap)",
+   "fund ad_87@scope_09 $74 (bound by scope_cap)",
+   "skip ad_89@scope_09: no room ({'budget': 23.0, 'scope_cap': 0.0})",
+   "skip ad_89@scope_34: no room ({'budget': 23.0, 'scope_cap': 0.0})",
+   "skip ad_86@scope_34: no room ({'budget': 23.0, 'scope_cap': 0.0})",
+   "skip ad_86@scope_09: no room ({'budget': 23.0, 'scope_cap': 0.0})"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:42:30Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_20",
+    "input_tokens": 9059,
+    "cached_tokens": 3864,
+    "output_tokens": 413,
+    "reasoning_tokens": 231,
+    "finish_reason": "stop",
+    "latency_s": 4.3,
+    "cost_usd": 0.000765
+   },
+   "response": {
+    "analysis": "The client wants delivered-order conversion from observed order starts by approved scope, then bookings using only paid, delivered eligible first app orders. The exact eligible scopes are Pune Android/en-IN and Hyderabad iOS/en-IN; the Hindi scopes are ineligible. Ad_87 is the draft winner in both, while starts are funnel counts and cannot themselves be credited as outcomes. Calculate each share from confirmed outcomes divided by starts.",
+    "tool_calls": [
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "20/37*100"
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "18/52*100"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:42:34Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_20",
+    "input_tokens": 9314,
+    "cached_tokens": 9056,
+    "output_tokens": 668,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 4.7,
+    "cost_usd": 0.00045
+   },
+   "response": {
+    "analysis": "Ad_87 generated 37 order starts and 20 qualifying paid-and-delivered orders in eligible Hyderabad, and 52 starts with 18 qualifying orders in eligible Pune. Thus the observed-start delivery shares are 54.05% and 34.62%. The allocator funds ad_87 to each approved scope cap; other eligible ads are less efficient or fail/pending on the delivery-failure limit.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_636",
+       "detail": "Ad_87 in approved Hyderabad recorded 20 qualifying paid-and-delivered eligible first app orders; there were 37 first-app-order starts."
+      },
+      {
+       "source_id": "outcome-report_656",
+       "detail": "Ad_87 in approved Pune recorded 18 qualifying paid-and-delivered eligible first app orders; there were 52 first-app-order starts."
+      },
+      {
+       "source_id": "secondary-report_355",
+       "detail": "Ad_87 in Hyderabad had a confirmed first-delivery failure rate of 1/21 (4.76%), below the 11% ceiling."
+      },
+      {
+       "source_id": "secondary-report_366",
+       "detail": "Ad_87 in Pune had a confirmed first-delivery failure rate of 1/19 (5.26%), below the 11% ceiling."
+      },
+      {
+       "source_id": "outcome-report_634",
+       "detail": "Ad_90 in Hyderabad's approved scope had 39 starts but only 23 qualifying outcomes, and its 17.86% delivery-failure rate exceeded the 11% ceiling."
+      },
+      {
+       "source_id": "secondary-report_367",
+       "detail": "Ad_85 in Pune had a pending delivery-failure report due 2026-11-28 and cannot pass the secondary limit at this cutoff."
+      }
+     ],
+     "answer": {
+      "Hyderabad ad_87 qualifying paid-delivered orders as share of observed order starts (%)": 54.05,
+      "Pune ad_87 qualifying paid-delivered orders as share of observed order starts (%)": 34.62,
+      "Hyderabad booking USD": 94,
+      "Pune booking USD": 74,
+      "Total booking USD": 168,
+      "Unallocated budget USD": 23
+     },
+     "rationale": "Use ad_87 in Hyderabad and Pune: 20 of 37 observed starts reached paid delivery in Hyderabad (54.05%), and 18 of 52 in Pune (34.62%). Its cost per qualifying order is $2.80 in Hyderabad and $3.56 in Pune, with delivery-failure rates of 4.76% and 5.26%, both within the 11% limit. Book $94 in Hyderabad and $74 in Pune, each at its scope cap; leave $23 unallocated. Ad_90 fails the Hyderabad delivery-failure ceiling, while ad_85's report is pending until November 28."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_87",
+    "scope": {
+     "scope_id": "scope_34"
+    },
+    "allocation_usd": 94
+   },
+   {
+    "ad_variant_id": "ad_87",
+    "scope": {
+     "scope_id": "scope_09"
+    },
+    "allocation_usd": 74
+   }
+  ],
+  "unallocated_budget_usd": 23
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-11-27"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "20 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_85",
+     "ad_86",
+     "ad_87",
+     "ad_89",
+     "ad_90"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "5 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 20
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 20
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_20"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "20/37*100"
+   },
+   "called_by": "agent",
+   "result_summary": 54.054054
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "18/52*100"
+   },
+   "called_by": "agent",
+   "result_summary": 34.615385
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 20
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Hyderabad ad_87 qualifying paid-delivered orders as share of observed order starts (%)": 54.05,
+  "Pune ad_87 qualifying paid-delivered orders as share of observed order starts (%)": 34.62,
+  "Hyderabad booking USD": 94,
+  "Pune booking USD": 74,
+  "Total booking USD": 168,
+  "Unallocated budget USD": 23
+ },
+ "seconds": 9.04
+}

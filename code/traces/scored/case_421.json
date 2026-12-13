@@ -1,0 +1,236 @@
+{
+ "case_id": "case_421",
+ "question": "Can we commit the last $140 today? The client needs unique intended PDF downloads and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option. Credit one download per eligible person when delivery of the guide advertised to them is confirmed.",
+ "as_of": "2026-02-18",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_24",
+    "scope_id": "scope_546",
+    "allocation_usd": 140.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 140.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_546": 0.0
+  },
+  "fill_log": [
+   "fund ad_24@scope_546 $140 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:58:02Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_421",
+    "input_tokens": 5445,
+    "cached_tokens": 3864,
+    "output_tokens": 667,
+    "reasoning_tokens": 200,
+    "finish_reason": "stop",
+    "latency_s": 4.46,
+    "cost_usd": 0.00053
+   },
+   "response": {
+    "analysis": "The client asks whether to book the remaining $140 by the deadline, using only confirmed intended PDF downloads and requiring at least 9 confirmed outcomes before funding an unproven option. Both ads have at least 9 confirmed downloads and pass the settled delivery-failure ceiling; ad_24 is more efficient, and the draft fully uses the eligible scope's $140 room.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2388",
+       "detail": "ad_24 had 20 confirmed qualifying guide downloads."
+      },
+      {
+       "source_id": "secondary-report_1213",
+       "detail": "ad_24's confirmed failed guide delivery rate was 7/120, or 5.83%, below the 8% ceiling."
+      },
+      {
+       "source_id": "outcome-report_2386",
+       "detail": "ad_25 had 11 confirmed qualifying guide downloads."
+      },
+      {
+       "source_id": "secondary-report_1214",
+       "detail": "ad_25's confirmed failed guide delivery rate was 6/103, or 5.83%, below the 8% ceiling."
+      },
+      {
+       "source_id": "ad-limit_110",
+       "detail": "ad_25 has a current approved $70 ceiling in this scope."
+      }
+     ],
+     "answer": {
+      "booking_usd": 140,
+      "allocation_ad_24_usd": 140,
+      "unallocated_usd": 0
+     },
+     "rationale": "Commit the last $140 to ad_24 for the United States Instagram audience. It produced 20 confirmed intended downloads at $5.38 each and passed the 8% failed-delivery limit at 5.83%. Ad_25 also clears the 9-download minimum and secondary limit, but costs $9.79 per download and has a $70 current ceiling; it is less efficient. The full $140 booking fits the eligible scope cap."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_546"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_421"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_421"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-02-18"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_421"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_24",
+     "ad_25"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_421"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_421"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "booking_usd": 140,
+  "allocation_ad_24_usd": 140,
+  "unallocated_usd": 0
+ },
+ "seconds": 4.47
+}

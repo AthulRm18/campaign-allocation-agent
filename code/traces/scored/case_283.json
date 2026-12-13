@@ -1,0 +1,300 @@
+{
+ "case_id": "case_283",
+ "question": "Can we use Google Pixel to set an engagement target for the next creative test? Which client spend still makes sense for retained Fold8 switcher orders? Use delivery_2143 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+ "as_of": "2026-03-28",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_41",
+    "scope_id": "scope_1210",
+    "allocation_usd": 160.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 160.0,
+  "rejected": [
+   {
+    "ad_id": "ad_42",
+    "scope_id": "scope_1211",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1210": 0.0,
+   "scope_1211": 0.0
+  },
+  "fill_log": [
+   "fund ad_41@scope_1210 $160 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:54:25Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_283",
+    "input_tokens": 6774,
+    "cached_tokens": 3864,
+    "output_tokens": 1190,
+    "reasoning_tokens": 359,
+    "finish_reason": "stop",
+    "latency_s": 6.86,
+    "cost_usd": 0.000925
+   },
+   "response": {
+    "analysis": "The client asks whether a peer’s engagement can set a target, which client spend remains justified for retained Fold8 orders, and for a creative idea inspired by the peer. Pixel’s 5,300 interactions are not retained orders, and its 80 demo completions measure a different outcome, so they cannot set a comparable engagement target or predict order performance. Fund only the eligible California scope; Texas is ineligible.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "element": "video opening",
+       "proposed_change": "Open on a close-up of a phone notification with a soft teal glow, then cut to the switcher describing how messages carry over. Keep the message about easy group chats and the existing CTA.",
+       "reference": "The smartwatch screen shows a green chat bubble notification with a glowing teal oval light effect on the black display.",
+       "reason": "The peer’s visual treatment is a concrete creative inspiration, but its 5,300 interactions and 80 demo completions do not establish a target for retained Fold8 orders.",
+       "source_id": "ad_44"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "current opening",
+        "glowing message notification first"
+       ],
+       "varied": [
+        "video opening shot"
+       ],
+       "held_fixed": [
+        "California Fold8 shoppers checking how to move photos and files",
+        "copy",
+        "CTA",
+        "offer",
+        "Facebook Feed placement",
+        "spend per arm"
+       ],
+       "decision_rule": "Switch to the glowing-notification opening only if it lowers cost per retained eligible Fold8 switcher order and its settled eligible Fold8 return rate is at or below 10% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_2143",
+       "detail": "The Google Pixel reference delivery ran in California to the same named audience on Facebook Feed, mobile iOS, en-US, age 18+; it recorded 5,300 interactions and $1,080 spend."
+      },
+      {
+       "source_id": "outcome-report_4501",
+       "detail": "The peer reported 80 completed messaging feature demos, not retained Fold8 switcher orders."
+      },
+      {
+       "source_id": "outcome-report_4500",
+       "detail": "The peer’s 4,140 outbound clicks are a funnel event, not a qualifying outcome."
+      },
+      {
+       "source_id": "outcome-report_4494",
+       "detail": "Client ad_41 in California has 195 confirmed qualifying outcomes."
+      },
+      {
+       "source_id": "secondary-report_2185",
+       "detail": "Client ad_41’s settled return rate is 39/507, or 7.69%, below the 10% ceiling."
+      },
+      {
+       "source_id": "ad_41",
+       "detail": "Client ad_41 is the campaign video with a $6.92 cost per confirmed qualifying outcome in California."
+      },
+      {
+       "source_id": "ad_44",
+       "detail": "The peer creative shows a green chat-bubble notification with a glowing teal oval light effect on a black smartwatch screen."
+      }
+     ],
+     "answer": {
+      "California client spend to fund (USD)": 160,
+      "Google Pixel interactions (not a retained-order target)": 5300,
+      "Google Pixel completed messaging demos (not retained Fold8 orders)": 80
+     },
+     "rationale": "Use ad_41 for California and fund the available $160: it costs $6.92 per confirmed retained Fold8 order, and its settled 7.69% return rate passes the 10% ceiling. The Texas scope is ineligible, so the lower-cost Texas result cannot be funded. Google Pixel’s 5,300 interactions and 80 completed demos are different measures, not a valid retained-order engagement target; use its glowing message-notification visual as a test idea instead."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1210"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_283"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_283"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-03-28"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_283"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_41",
+     "ad_42",
+     "ad_44"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_283"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2143"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_283"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_41",
+     "ad_42",
+     "ad_44"
+    ]
+   },
+   "called_by": "validator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "California client spend to fund (USD)": 160,
+  "Google Pixel interactions (not a retained-order target)": 5300,
+  "Google Pixel completed messaging demos (not retained Fold8 orders)": 80
+ },
+ "seconds": 6.87
+}

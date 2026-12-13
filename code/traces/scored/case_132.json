@@ -1,0 +1,255 @@
+{
+ "case_id": "case_132",
+ "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should holiday pickup availability lead the ad? Placement approval requires the shipped creative to use Apple Watch close-up. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+ "as_of": "2026-12-18",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_09",
+    "scope_id": "scope_1127",
+    "allocation_usd": 125.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_145",
+    "scope_id": "scope_1128",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1127": 0.0,
+   "scope_1128": 0.0
+  },
+  "fill_log": [
+   "fund ad_09@scope_1127 $125 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:47:34Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_132",
+    "input_tokens": 5664,
+    "cached_tokens": 3864,
+    "output_tokens": 1035,
+    "reasoning_tokens": 419,
+    "finish_reason": "stop",
+    "latency_s": 12.55,
+    "cost_usd": 0.000736
+   },
+   "response": {
+    "analysis": "Fund the eligible campaign ad that meets the settled late-fulfillment ceiling and the placement’s Apple Watch close-up requirement. Chicago is ineligible; the AirPods ad does not satisfy the placement requirement. The holiday-pickup lead appears in the Chicago ad, but there is no evidence that it improves outcomes, and that scope cannot be funded.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_09",
+       "element": "image visibility",
+       "proposed_change": "Keep the Apple Watch Series 12 close-up visible, showing its front display and back sensor array; do not replace it with the AirPods image.",
+       "reference": "Centered product shot showing both the front display and the back sensor array of the watch",
+       "reason": "This is the only eligible-scope ad with confirmed qualifying outcomes whose served creative meets the Apple Watch placement requirement. Its late-gift fulfillment rate is 4.17%, below the 6% ceiling.",
+       "source_id": "ad_09"
+      }
+     ],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_4255",
+       "detail": "ad_09 recorded 170 confirmed net fulfilled featured Apple units."
+      },
+      {
+       "source_id": "secondary-report_2086",
+       "detail": "ad_09 had 20 late units among 480, a confirmed 4.17% late-gift fulfillment rate against the 6% maximum."
+      },
+      {
+       "source_id": "ad_09",
+       "detail": "The eligible-scope creative is an Apple Watch Series 12 image; its annotation describes a centered product shot showing the front display and back sensor array."
+      },
+      {
+       "source_id": "ad_11",
+       "detail": "The creative features AirPods Max, not the Apple Watch close-up required for this placement."
+      },
+      {
+       "source_id": "ad_145",
+       "detail": "The holiday pickup availability line leads this ad, but its Chicago scope is marked ineligible."
+      }
+     ],
+     "answer": {
+      "funded_ad": "ad_09",
+      "market": "Twin Cities",
+      "allocation_usd": 125,
+      "holiday_pickup_availability_should_lead": "No; there is no evidence here that leading with availability improves results, and the ad using that lead is in an ineligible scope."
+     },
+     "rationale": "Use ad_09 in Twin Cities for $125. It recorded 170 confirmed net fulfilled units and a 4.17% late-gift rate, below the 6% limit. Keep the Apple Watch close-up visible, including its front display and back sensor array; ad_11 shows AirPods instead, and the pickup-availability lead is on an ad in ineligible Chicago."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1127"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_132"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_132"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-18"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_132"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_09",
+     "ad_11",
+     "ad_145"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_132"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_132"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "funded_ad": "ad_09",
+  "market": "Twin Cities",
+  "allocation_usd": 125,
+  "holiday_pickup_availability_should_lead": "No; there is no evidence here that leading with availability improves results, and the ad using that lead is in an ineligible scope."
+ },
+ "seconds": 12.58
+}

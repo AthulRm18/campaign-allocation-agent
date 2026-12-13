@@ -1,0 +1,329 @@
+{
+ "case_id": "case_211",
+ "question": "Where would the next spend be backed by the most efficient qualified delivery for net contribution from retained eligible playsets? Explain which breakdown matters. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+ "as_of": "2026-12-19",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_51",
+    "scope_id": "scope_770",
+    "allocation_usd": 125.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_50",
+    "scope_id": "scope_769",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_51",
+    "scope_id": "scope_769",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_50",
+    "scope_id": "scope_771",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_51",
+    "scope_id": "scope_771",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_769": 0.0,
+   "scope_770": 0.0,
+   "scope_771": 0.0
+  },
+  "fill_log": [
+   "fund ad_51@scope_770 $125 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:52:21Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_211",
+    "input_tokens": 7190,
+    "cached_tokens": 3864,
+    "output_tokens": 390,
+    "reasoning_tokens": 198,
+    "finish_reason": "stop",
+    "latency_s": 3.86,
+    "cost_usd": 0.000566
+   },
+   "response": {
+    "analysis": "The decision is where the $125 can go among exact eligible playsets, using retained fulfilled orders—not order placements or other funnel counts. The decisive breakdown is the full scope (audience, platform, device/OS, language, age band) plus its cap: Northeast desktop/web has room; Northeast mobile/iOS is capped at $0 and Midwest Android is ineligible. Compare the two ads within Northeast desktop/web on net contribution from confirmed retained orders.",
+    "tool_calls": [
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "1570.38/364"
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "1570.38/182"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:52:24Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_211",
+    "input_tokens": 7460,
+    "cached_tokens": 7187,
+    "output_tokens": 595,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 3.73,
+    "cost_usd": 0.000397
+   },
+   "response": {
+    "analysis": "Fund the eligible Northeast desktop/web scope. Ad_51 has the higher confirmed retained-order count and net contribution, and its settled late-delivery rate passes; ad_50 is less efficient there. The tempting higher funnel order-placement counts are not qualifying outcomes: only paid, fulfilled orders retained through the return window count.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_3141",
+       "detail": "Ad_51 in Northeast desktop/web has 364 confirmed retained eligible playset orders."
+      },
+      {
+       "source_id": "secondary-report_1562",
+       "detail": "Ad_51's settled late-gift-delivery rate is 4.55%, below the 8% ceiling."
+      },
+      {
+       "source_id": "outcome-report_3139",
+       "detail": "Ad_50 in Northeast desktop/web has 182 confirmed retained eligible playset orders."
+      },
+      {
+       "source_id": "secondary-report_1561",
+       "detail": "Ad_50's settled late-gift-delivery rate is 6.02%, below the 8% ceiling."
+      },
+      {
+       "source_id": "scope_770",
+       "detail": "Northeast desktop/web is eligible and has a $125 scope cap."
+      },
+      {
+       "source_id": "scope_769",
+       "detail": "Northeast mobile/iOS is eligible but has a $0 scope cap."
+      },
+      {
+       "source_id": "scope_771",
+       "detail": "Midwest mobile/Android is ineligible."
+      }
+     ],
+     "answer": {
+      "allocation_ad_51_northeast_desktop_web_usd": 125,
+      "allocation_ad_50_northeast_desktop_web_usd": 0,
+      "ad_51_cost_per_retained_order_usd": 4.314231,
+      "ad_50_cost_per_retained_order_usd": 8.628462,
+      "ad_51_net_value_usd": 7893.62,
+      "ad_50_net_value_usd": 3161.62,
+      "unallocated_budget_usd": 0
+     },
+     "rationale": "Use ad_51 in Northeast desktop/web for the $125. It delivered 364 retained eligible playset orders at $4.31 each, versus ad_50's 182 at $8.63; both settled late-delivery rates pass the 8% ceiling, at 4.55% and 6.02%. Northeast mobile/iOS has no spend room and Midwest Android is ineligible, so the exact scope breakdown matters; order placements are not qualifying retained orders."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_770"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_211"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_211"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-19"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_211"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_50",
+     "ad_51"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_211"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_211"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "1570.38/364"
+   },
+   "called_by": "agent",
+   "result_summary": 4.314231
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "1570.38/182"
+   },
+   "called_by": "agent",
+   "result_summary": 8.628462
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "allocation_ad_51_northeast_desktop_web_usd": 125,
+  "allocation_ad_50_northeast_desktop_web_usd": 0,
+  "ad_51_cost_per_retained_order_usd": 4.314231,
+  "ad_50_cost_per_retained_order_usd": 8.628462,
+  "ad_51_net_value_usd": 7893.62,
+  "ad_50_net_value_usd": 3161.62,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 7.61
+}

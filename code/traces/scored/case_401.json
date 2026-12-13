@@ -1,0 +1,383 @@
+{
+ "case_id": "case_401",
+ "question": "The client has $120 left. How many dollars can go into next week’s budget to support unique confirmed AI factory guide downloads, and how would you test the second variant later? The shared cap covers ad_46 and ad_47 together. The shared cap published and effective on 2026-08-12 was $128. The shared cap published and effective on 2026-08-18 is $120. The draft creative question is ‘should the sizing guide show its audience more explicitly?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+ "as_of": "2026-08-19",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_46",
+    "scope_id": "scope_1423",
+    "allocation_usd": 70.0,
+    "bound_by": "ad_limit"
+   },
+   {
+    "ad_id": "ad_47",
+    "scope_id": "scope_1424",
+    "allocation_usd": 50.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 120.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_1423": 50.0,
+   "scope_1424": 35.0
+  },
+  "fill_log": [
+   "fund ad_46@scope_1423 $70 (bound by ad_limit)",
+   "fund ad_47@scope_1424 $50 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:57:25Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_401",
+    "input_tokens": 5767,
+    "cached_tokens": 3864,
+    "output_tokens": 247,
+    "reasoning_tokens": 58,
+    "finish_reason": "stop",
+    "latency_s": 4.87,
+    "cost_usd": 0.003331
+   },
+   "response": {
+    "analysis": "Apply the current $120 shared cap and signed ad limits. The existing ads are not a controlled audience-imagery comparison; propose a single-image-element test of ad_47, pending approval.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "shared_caps": [
+         {
+          "ad_ids": [
+           "ad_46",
+           "ad_47"
+          ],
+          "scope_ids": null,
+          "cap_usd": 120
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:57:35Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_401",
+    "input_tokens": 6150,
+    "cached_tokens": 5764,
+    "output_tokens": 758,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 10.42,
+    "cost_usd": 0.004464
+   },
+   "response": {
+    "analysis": "The current shared cap permits the full $120 rollout. Test audience imagery in ad_47 alone; the existing ads differ in copy, CTA and market, so they do not isolate that element.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "shared_caps": [
+       {
+        "ad_ids": [
+         "ad_46",
+         "ad_47"
+        ],
+        "scope_ids": null,
+        "cap_usd": 120
+       }
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_47",
+       "element": "image audience depiction",
+       "proposed_change": "Test adding an infrastructure planner examining a rack to the existing server-room image; retain the rest of the image.",
+       "reference": "Wide-angle server-room corridor with rows of black and gold racks",
+       "reason": "This isolates whether showing the intended audience helps; ad_47 currently costs $6.03 per confirmed download with a 5.26% failed-delivery rate.",
+       "source_id": "ad_47"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "Current server-room image without a person",
+        "Same server-room image with an infrastructure planner examining a rack"
+       ],
+       "varied": [
+        "Image audience depiction"
+       ],
+       "held_fixed": [
+        "West Coast data center planners, Facebook mobile Android, en-US, age 18+",
+        "Copy",
+        "Download CTA",
+        "Guide offer",
+        "Facebook feed placement",
+        "Equal spend per arm"
+       ],
+       "decision_rule": "After both arms settle, switch to the audience-visible image if it lowers cost per unique confirmed AI factory guide download and its failed guide delivery rate is at or below 8%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_5092",
+       "detail": "ad_46 recorded 96 unique confirmed downloads at $4.52 each in the Northeast."
+      },
+      {
+       "source_id": "secondary-report_2439",
+       "detail": "ad_46 had 4 failed deliveries in 132 submissions, a 3.03% rate."
+      },
+      {
+       "source_id": "outcome-report_5094",
+       "detail": "ad_47 recorded 72 unique confirmed downloads at $6.03 each on the West Coast."
+      },
+      {
+       "source_id": "secondary-report_2440",
+       "detail": "ad_47 had 20 failed deliveries in 380 submissions, a 5.26% rate."
+      },
+      {
+       "source_id": "ad-limit_570",
+       "detail": "The current signed Northeast clearance for ad_46 is $70."
+      },
+      {
+       "source_id": "ad-limit_571",
+       "detail": "The current signed West Coast clearance for ad_47 is $50."
+      },
+      {
+       "source_id": "ad-limit_572",
+       "detail": "The $120 ad_46 clearance applies to the next window, effective August 23."
+      }
+     ],
+     "answer": {
+      "Next week's rollout budget": 120,
+      "Northeast ad_46 allocation": 70,
+      "West Coast ad_47 allocation": 50,
+      "Unallocated budget": 0
+     },
+     "rationale": "Allocate $70 to ad_46 in the Northeast and $50 to ad_47 on the West Coast, using the full $120 under the current shared cap. Ad_46 is cheaper at $4.52 per confirmed download versus $6.03, and both pass the 8% failed-delivery limit; form submissions are not confirmed downloads. The proposed ad_47 image test isolates whether showing the audience helps, but awaits approval and has no stated price or timing; it does not change today's booking."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [
+   {
+    "ad_ids": [
+     "ad_46",
+     "ad_47"
+    ],
+    "scope_ids": null,
+    "cap_usd": 120
+   }
+  ],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1423"
+    },
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_1424"
+    },
+    "allocation_usd": 50
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_401"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_401"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-08-19"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_401"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_46",
+     "ad_47"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_401"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_401"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "shared_caps": [
+      {
+       "ad_ids": [
+        "ad_46",
+        "ad_47"
+       ],
+       "scope_ids": null,
+       "cap_usd": 120
+      }
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "shared_caps": [
+      {
+       "ad_ids": [
+        "ad_46",
+        "ad_47"
+       ],
+       "scope_ids": null,
+       "cap_usd": 120
+      }
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Next week's rollout budget": 120,
+  "Northeast ad_46 allocation": 70,
+  "West Coast ad_47 allocation": 50,
+  "Unallocated budget": 0
+ },
+ "seconds": 15.33
+}

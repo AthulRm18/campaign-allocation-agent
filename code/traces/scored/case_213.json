@@ -1,0 +1,265 @@
+{
+ "case_id": "case_213",
+ "question": "Where would the next spend be backed by the most efficient qualified delivery for first verified two-channel cross-posts? Explain which breakdown matters. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+ "as_of": "2026-04-10",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_58",
+    "scope_id": "scope_774",
+    "allocation_usd": 135.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 135.0,
+  "rejected": [
+   {
+    "ad_id": "ad_58",
+    "scope_id": "scope_775",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_61",
+    "scope_id": "scope_775",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_58",
+    "scope_id": "scope_776",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_61",
+    "scope_id": "scope_776",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_774": 0.0,
+   "scope_775": 0.0,
+   "scope_776": 0.0
+  },
+  "fill_log": [
+   "fund ad_58@scope_774 $135 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:52:30Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_213",
+    "input_tokens": 5761,
+    "cached_tokens": 3864,
+    "output_tokens": 693,
+    "reasoning_tokens": 117,
+    "finish_reason": "stop",
+    "latency_s": 5.31,
+    "cost_usd": 0.000575
+   },
+   "response": {
+    "analysis": "The client asks where the next $135 should go using confirmed first two-channel cross-posts, subject to the settled failure-rate ceiling. Only US Eastern onboarding after channel connection is eligible; seemingly stronger results in other channel placements cannot be booked. Compare ads there by confirmed outcomes per dollar, not scheduled announcements or clicks.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "scope_774",
+       "detail": "US Eastern onboarding after channel connection is eligible and has a $135 scope cap."
+      },
+      {
+       "source_id": "outcome-report_3154",
+       "detail": "ad_58 in the eligible scope had 57 confirmed first cross-posts from $209.01 spend, at $3.67 per outcome."
+      },
+      {
+       "source_id": "secondary-report_1568",
+       "detail": "ad_58's confirmed two-channel publication failure rate was 9.71% (30/309), below the 12% ceiling."
+      },
+      {
+       "source_id": "outcome-report_3156",
+       "detail": "ad_61 in the eligible scope had 33 confirmed first cross-posts from $209.01 spend, at $6.33 per outcome."
+      },
+      {
+       "source_id": "secondary-report_1569",
+       "detail": "ad_61's confirmed two-channel publication failure rate was 10.53% (18/171), below the 12% ceiling."
+      },
+      {
+       "source_id": "scope_775",
+       "detail": "US Eastern dashboard before channel connection is ineligible, despite ad_61's lower $3.03 cost per confirmed outcome there."
+      },
+      {
+       "source_id": "scope_776",
+       "detail": "US Pacific workspace prompt is ineligible, despite confirmed outcomes and passing failure rates."
+      }
+     ],
+     "answer": {
+      "allocation_usd_ad_58_US_Eastern_onboarding_after_channel_connection": 135,
+      "unallocated_budget_usd": 0
+     },
+     "rationale": "Put the $135 into ad_58 in US Eastern onboarding after channel connection. It delivered confirmed first cross-posts at $3.67 each with a 9.71% failure rate, below the 12% limit; ad_61 also passed at 10.53% but cost $6.33 per outcome. The breakdown that matters is the exact eligible placement: better-looking results in the dashboard and Pacific scopes cannot be funded. Scheduled announcements are the failure-rate denominator, not qualifying outcomes; count only first confirmed two-channel cross-posts."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_774"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_213"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_213"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-04-10"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_213"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_58",
+     "ad_61"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_213"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_213"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "allocation_usd_ad_58_US_Eastern_onboarding_after_channel_connection": 135,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 5.33
+}

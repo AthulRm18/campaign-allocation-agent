@@ -1,0 +1,252 @@
+{
+ "case_id": "case_466",
+ "question": "Which creative earns the next $125 when the client is optimizing for net fulfilled featured Apple units and caps the late gift fulfillment rate at 6%? Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+ "as_of": "2026-12-20",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_11",
+    "scope_id": "scope_562",
+    "allocation_usd": 125.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_09",
+    "scope_id": "scope_562",
+    "reason": "secondary 7.00% fails <= 6% limit"
+   },
+   {
+    "ad_id": "ad_09",
+    "scope_id": "scope_563",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_562": null,
+   "scope_563": 0.0
+  },
+  "fill_log": [
+   "fund ad_11@scope_562 $125 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:59:26Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_466",
+    "input_tokens": 5594,
+    "cached_tokens": 3864,
+    "output_tokens": 632,
+    "reasoning_tokens": 124,
+    "finish_reason": "stop",
+    "latency_s": 4.3,
+    "cost_usd": 0.000528
+   },
+   "response": {
+    "analysis": "Fund the eligible Twin Cities creative that passes the settled late-gift limit and maximizes confirmed net fulfilled featured Apple units. The Apple Watch ad has more historical outcomes but fails the 6% cap; its Chicago result cannot be used because that exact scope is ineligible. Ordered-unit funnel counts do not replace the confirmed qualifying outcome counts.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "secondary-report_1238",
+       "detail": "ad_09 in Twin Cities had a confirmed late-gift fulfillment rate of 7.0% (49/700), failing the <=6% limit."
+      },
+      {
+       "source_id": "secondary-report_1239",
+       "detail": "ad_11 in Twin Cities had a confirmed late-gift fulfillment rate of 4.0% (30/750), passing the <=6% limit."
+      },
+      {
+       "source_id": "outcome-report_2445",
+       "detail": "ad_11 in Twin Cities has 153 confirmed qualifying outcomes."
+      },
+      {
+       "source_id": "outcome-report_2443",
+       "detail": "ad_09 in Twin Cities has 198 confirmed qualifying outcomes, but fails the secondary limit."
+      },
+      {
+       "source_id": "MEDIA_2",
+       "detail": "The AirPods Max image shows five pairs of headphones nested in a centered, symmetrical rainbow-like arc."
+      }
+     ],
+     "answer": {
+      "funded creative": "ad_11 — AirPods Max 2",
+      "market": "Twin Cities",
+      "allocation_usd": 125,
+      "confirmed_qualifying_outcomes": 153,
+      "late_gift_fulfillment_rate_pct": 4
+     },
+     "rationale": "Use the AirPods Max 2 image in Twin Cities for the next $125; it has 153 confirmed net fulfilled units and a 4% late-gift rate, within the 6% cap. The Apple Watch creative has 198 confirmed units but its 7% rate fails the cap, and Chicago is ineligible. The funded image shows five pairs of headphones nested in a centered, symmetrical rainbow-like arc."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_562"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_466"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_466"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_466"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_09",
+     "ad_11"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_466"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_466"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "funded creative": "ad_11 — AirPods Max 2",
+  "market": "Twin Cities",
+  "allocation_usd": 125,
+  "confirmed_qualifying_outcomes": 153,
+  "late_gift_fulfillment_rate_pct": 4
+ },
+ "seconds": 4.31
+}

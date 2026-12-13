@@ -1,0 +1,266 @@
+{
+ "case_id": "case_430",
+ "question": "The latest performance deck credits one creative for fulfilled featured multipack orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count each paid order for the featured multipack once it is fulfilled.",
+ "as_of": "2026-12-17",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_67",
+    "scope_id": "scope_913",
+    "allocation_usd": 72.0,
+    "bound_by": "scope_cap"
+   },
+   {
+    "ad_id": "ad_68",
+    "scope_id": "scope_914",
+    "allocation_usd": 35.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 38.0,
+  "budget_usd": 145.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_913": 0.0,
+   "scope_914": 0.0
+  },
+  "fill_log": [
+   "fund ad_67@scope_913 $72 (bound by scope_cap)",
+   "skip ad_68@scope_913: no room ({'budget': 73.0, 'scope_cap': 0.0, 'ad_limit': 72.0})",
+   "fund ad_68@scope_914 $35 (bound by scope_cap)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:58:11Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_430",
+    "input_tokens": 6143,
+    "cached_tokens": 3864,
+    "output_tokens": 835,
+    "reasoning_tokens": 201,
+    "finish_reason": "stop",
+    "latency_s": 5.0,
+    "cost_usd": 0.000684
+   },
+   "response": {
+    "analysis": "Fund the best eligible ad-scope pairs using fulfilled featured multipack orders, not order starts. Both ads’ settled cancellation rates pass the 8% ceiling. Ad_67 is more efficient than ad_68 in Greater London; West Midlands has confirmed support for ad_68. Available scope room totals $107, leaving $38 unallocated.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_3600",
+       "detail": "Ad_67 in Greater London recorded 224 confirmed fulfilled featured multipack orders at $4.80 per order."
+      },
+      {
+       "source_id": "secondary-report_1782",
+       "detail": "Ad_67 in Greater London had 28 stock-related cancellations among 602 order starts (4.65%), below the 8% ceiling."
+      },
+      {
+       "source_id": "outcome-report_3602",
+       "detail": "Ad_68 in Greater London recorded 140 confirmed fulfilled featured multipack orders at $7.69 per order."
+      },
+      {
+       "source_id": "secondary-report_1783",
+       "detail": "Ad_68 in Greater London had 30 stock-related cancellations among 550 order starts (5.45%), below the 8% ceiling."
+      },
+      {
+       "source_id": "outcome-report_3604",
+       "detail": "Ad_68 in West Midlands recorded 98 confirmed fulfilled featured multipack orders at $11.67 per order."
+      },
+      {
+       "source_id": "secondary-report_1784",
+       "detail": "Ad_68 in West Midlands had 39 stock-related cancellations among 663 order starts (5.88%), below the 8% ceiling."
+      },
+      {
+       "source_id": "ad-limit_338",
+       "detail": "Ad_67 is approved for the current Greater London placement, with a $72 maximum spend."
+      },
+      {
+       "source_id": "ad-limit_339",
+       "detail": "Ad_68 is approved for the current Greater London placement, with a $72 maximum spend."
+      }
+     ],
+     "answer": {
+      "ad_67 — Greater London allocation (USD)": 72,
+      "ad_68 — West Midlands allocation (USD)": 35,
+      "total allocated (USD)": 107,
+      "unallocated budget (USD)": 38
+     },
+     "rationale": "Use ad_67 in Greater London for $72 and ad_68 in West Midlands for $35, filling the approved room in both markets. Ad_67 is cheaper in Greater London at $4.80 per fulfilled order than ad_68 at $7.69; both pass the 8% cancellation limit, and ad_68 costs $11.67 per fulfilled order in West Midlands. Order starts are not qualifying orders; $38 remains unallocated because the approved market room is full."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_913"
+    },
+    "allocation_usd": 72
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_914"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 38
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_430"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_430"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-17"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_430"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_67",
+     "ad_68"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_430"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_430"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_67 — Greater London allocation (USD)": 72,
+  "ad_68 — West Midlands allocation (USD)": 35,
+  "total allocated (USD)": 107,
+  "unallocated budget (USD)": 38
+ },
+ "seconds": 5.01
+}

@@ -1,0 +1,337 @@
+{
+ "case_id": "case_304",
+ "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would putting actual sku availability before the collection message help? Placement approval requires the shipped creative to use QuietComfort Coastal Collection headphones creative. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+ "as_of": "2026-06-19",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_123",
+    "scope_id": "scope_1227",
+    "allocation_usd": 155.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 155.0,
+  "rejected": [
+   {
+    "ad_id": "ad_126",
+    "scope_id": "scope_1228",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1227": 0.0,
+   "scope_1228": 0.0
+  },
+  "fill_log": [
+   "fund ad_123@scope_1227 $155 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:34:45Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_304",
+    "input_tokens": 5884,
+    "cached_tokens": 3949,
+    "output_tokens": 223,
+    "reasoning_tokens": 48,
+    "finish_reason": "stop",
+    "latency_s": 6.98,
+    "cost_usd": 0.003247
+   },
+   "response": {
+    "analysis": "The placement requires QuietComfort Coastal Collection headphones, so the earbuds-only draft allocation must be excluded. Rerun the allocator, then distinguish the supported existing creative from the untested availability-first idea.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_123@scope_1227"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:34:58Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_304",
+    "input_tokens": 6241,
+    "cached_tokens": 5881,
+    "output_tokens": 795,
+    "reasoning_tokens": 55,
+    "finish_reason": "stop",
+    "latency_s": 12.26,
+    "cost_usd": 0.004629
+   },
+   "response": {
+    "analysis": "The earbuds-only ad fails the headphone placement requirement. The compliant New York video passes the return limit; an availability-first opening remains untested.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_123@scope_1227"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_124",
+       "element": "opening text",
+       "proposed_change": "Test a verified, SKU-specific availability message as the first text, followed by the collection message; keep the headphone imagery visible.",
+       "reference": "00:00-00:01.500: product lineup with text \"COASTAL LIMITED-EDITION COLLECTION\"",
+       "reason": "The current ad produced 84 retained eligible orders and a 4.84% return rate; no test establishes whether availability-first messaging improves it.",
+       "source_id": "ad_124"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "Current collection-message opening",
+        "Verified SKU-availability message first"
+       ],
+       "varied": [
+        "Opening text order"
+       ],
+       "held_fixed": [
+        "New York delivery-checking audience, Facebook mobile iOS, age 55+, en-US",
+        "Headphone imagery and remaining video",
+        "Copy and Check availability CTA",
+        "Offer",
+        "Equal spend per arm"
+       ],
+       "decision_rule": "Switch if the availability-first opening produces higher net value and a return rate at or below 8% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_4546",
+       "detail": "Ad 124 recorded 84 confirmed retained eligible orders."
+      },
+      {
+       "source_id": "secondary-report_2204",
+       "detail": "Ad 124 recorded 15 returns in 310 orders, a 4.84% return rate."
+      },
+      {
+       "source_id": "ad_123",
+       "detail": "The image shows Sport Open Earbuds, not QuietComfort headphones."
+      },
+      {
+       "source_id": "ad_124",
+       "detail": "The opening shows the Coastal Collection product lineup; QuietComfort headphones are highlighted at 00:05.500-00:07.500."
+      }
+     ],
+     "answer": {
+      "ad_124 allocation_usd": 155,
+      "unallocated_usd": 0
+     },
+     "sub_questions": [
+      {
+       "ask": "Which existing ad can we fund under the placement review, and what exactly should we keep visible?",
+       "answer": "Fund ad_124 with $155 in eligible New York placement. Keep the Coastal Collection headphone imagery visible, including the QuietComfort close-up at 00:05.500-00:07.500."
+      },
+      {
+       "ask": "Would putting actual SKU availability before the collection message help?",
+       "answer": "Unknown: test a verified SKU-specific availability message first against the current opening without changing today's booking."
+      }
+     ],
+     "rationale": "Fund ad_124 with $155 in New York and keep the Coastal Collection headphones visible, including the QuietComfort close-up at 00:05.500-00:07.500. It recorded 84 retained eligible orders, $3,132.78 net value and a 4.84% return rate, below the 8% limit. Ad_123 has the same order count and net value but its earbuds-only image fails placement review; Massachusetts is ineligible. Whether verified SKU availability first helps is unproven, so test the opening text without changing today's allocation."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "the final plan differs from the deterministic draft (draft funds ad_123@scope_1227 $155): confirm every added constraint is required by the request or a record"
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_123@scope_1227"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1227"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_304"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_304"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-06-19"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_304"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_123",
+     "ad_124",
+     "ad_126"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_304"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_304"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_123@scope_1227"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_123@scope_1227"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_124 allocation_usd": 155,
+  "unallocated_usd": 0
+ },
+ "seconds": 19.29
+}

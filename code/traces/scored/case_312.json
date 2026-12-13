@@ -1,0 +1,247 @@
+{
+ "case_id": "case_312",
+ "question": "Which additional spend can we actually use for fulfilled featured multipack orders before the next operating cutoff? Count each paid order for the featured multipack once it is fulfilled.",
+ "as_of": "2026-12-17",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_67",
+    "scope_id": "scope_838",
+    "allocation_usd": 145.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 145.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_838": null,
+   "scope_839": null
+  },
+  "fill_log": [
+   "fund ad_67@scope_838 $145 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:55:02Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_312",
+    "input_tokens": 6060,
+    "cached_tokens": 3864,
+    "output_tokens": 764,
+    "reasoning_tokens": 202,
+    "finish_reason": "stop",
+    "latency_s": 5.14,
+    "cost_usd": 0.00064
+   },
+   "response": {
+    "analysis": "Allocate the $145 additional budget before the December 20 deadline. Both campaign ads are in eligible scopes and pass the settled cancellation-rate ceiling; Greater London is more efficient and has $145 of current local approval. The West Midlands approval is $72 but ranks second. Count only confirmed fulfilled featured-multipack orders, not retailer order starts.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_269",
+       "detail": "Ad 67 has $145 of local approval in Greater London, effective December 16 and in force at cutoff."
+      },
+      {
+       "source_id": "ad-limit_271",
+       "detail": "Ad 68 has $72 of approved local backup capacity in the West Midlands."
+      },
+      {
+       "source_id": "outcome-report_3369",
+       "detail": "Ad 67 recorded 198 confirmed qualifying fulfilled featured-multipack orders."
+      },
+      {
+       "source_id": "secondary-report_1671",
+       "detail": "Ad 67's settled stock-related cancellation rate is 5.56% (44/792), below the 8% ceiling."
+      },
+      {
+       "source_id": "outcome-report_3371",
+       "detail": "Ad 68 recorded 132 confirmed qualifying fulfilled featured-multipack orders."
+      },
+      {
+       "source_id": "secondary-report_1672",
+       "detail": "Ad 68's settled stock-related cancellation rate is 6.35% (44/693), below the 8% ceiling."
+      },
+      {
+       "source_id": "ad-limit_270",
+       "detail": "Ad 67's next release is effective December 21, after the December 20 decision deadline; it does not increase today's usable capacity."
+      }
+     ],
+     "answer": {
+      "additional_spend_usd": 145,
+      "Greater London allocation_usd": 145,
+      "West Midlands allocation_usd": 0,
+      "unallocated_budget_usd": 0
+     },
+     "rationale": "Use ad_67 for Greater London pickup: allocate the full $145 available before the next operating cutoff. It costs $4.75 per confirmed fulfilled order and its 5.56% stock-related cancellation rate passes the 8% limit; ad_68 also passes at 6.35% but is less efficient at $7.13 per order. Count fulfilled orders only, not the retailer order starts; ad_67’s next release is not effective until December 21."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_838"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_312"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_312"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-17"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_312"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_67",
+     "ad_68"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_312"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_312"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "additional_spend_usd": 145,
+  "Greater London allocation_usd": 145,
+  "West Midlands allocation_usd": 0,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 5.16
+}

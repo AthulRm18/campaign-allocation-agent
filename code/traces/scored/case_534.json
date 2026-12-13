@@ -1,0 +1,261 @@
+{
+ "case_id": "case_534",
+ "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for verified first sandbox campaigns published? Use delivery_2308 as the reference extract for this review. Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+ "as_of": "2026-08-29",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_131",
+    "scope_id": "scope_1331",
+    "allocation_usd": 120.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 120.0,
+  "rejected": [
+   {
+    "ad_id": "ad_131",
+    "scope_id": "scope_1330",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_132",
+    "scope_id": "scope_1332",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1330": 0.0,
+   "scope_1331": 0.0,
+   "scope_1332": 0.0
+  },
+  "fill_log": [
+   "fund ad_131@scope_1331 $120 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:01:01Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_534",
+    "input_tokens": 6106,
+    "cached_tokens": 3864,
+    "output_tokens": 755,
+    "reasoning_tokens": 176,
+    "finish_reason": "stop",
+    "latency_s": 5.36,
+    "cost_usd": 0.00064
+   },
+   "response": {
+    "analysis": "Assess whether delivery_2308 is a valid benchmark for verified first sandbox publishes, then allocate the $120 only to eligible scopes and ads that pass the settled failure-rate limit. The reference delivery is in an ineligible scope and has no qualifying-outcome or secondary results; its landing-session counts are funnel metrics, not publishes. The separate eligible Texas result supports the spend decision.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_2308",
+       "detail": "The reference extract records $641.20 spend, 1,090 clicks, and funnel reports for 185 engaged sessions and 5,315 landing sessions, but no verified-first-publish outcome or secondary report."
+      },
+      {
+       "source_id": "scope_1330",
+       "detail": "The reference delivery's Texas/Facebook/desktop/web/en-US/18+ scope is explicitly ineligible for this booking."
+      },
+      {
+       "source_id": "delivery_2305",
+       "detail": "In eligible Texas, ad_131 confirmed 90 qualifying publishes from $678.90 spend, or $7.54 per publish; its settled failure rate was 20/240 = 8.33%, within the 10% ceiling."
+      },
+      {
+       "source_id": "scope_1331",
+       "detail": "The eligible Texas scope has a $120 cap, matching the proposed booking."
+      },
+      {
+       "source_id": "scope_1332",
+       "detail": "The New York scope is ineligible, so its otherwise passing ad_132 performance cannot be funded."
+      }
+     ],
+     "answer": {
+      "Texas allocation to ad_131 (USD)": 120,
+      "delivery_2308 verified first publishes": null,
+      "delivery_2308 first-publish failure rate (%)": null,
+      "eligible Texas ad_131 historical cost per verified publish (USD)": 7.54,
+      "eligible Texas ad_131 first-publish failure rate (%)": 8.33
+     },
+     "rationale": "Do not use delivery_2308 as a usable benchmark for verified first sandbox campaigns published: it has no confirmed publishes or settled failure rate, and its Texas scope is ineligible. Its session counts are funnel activity, not qualifying outcomes. Spend the $120 in eligible Texas on ad_131, which has a comparable confirmed result at $7.54 per publish and an 8.33% failure rate against the 10% limit; New York is ineligible."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1331"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_534"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_534"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-08-29"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_534"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_131",
+     "ad_132"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_534"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2308"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_534"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Texas allocation to ad_131 (USD)": 120,
+  "delivery_2308 verified first publishes": null,
+  "delivery_2308 first-publish failure rate (%)": null,
+  "eligible Texas ad_131 historical cost per verified publish (USD)": 7.54,
+  "eligible Texas ad_131 first-publish failure rate (%)": 8.33
+ },
+ "seconds": 5.37
+}

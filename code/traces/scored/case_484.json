@@ -1,0 +1,254 @@
+{
+ "case_id": "case_484",
+ "question": "Where would the next spend be backed by the most efficient qualified delivery for eligible attributed first app opens? Explain which breakdown matters. Count one eligible first app open following a new install attributed to the ad.",
+ "as_of": "2026-09-18",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_63",
+    "scope_id": "scope_957",
+    "allocation_usd": 140.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 140.0,
+  "rejected": [
+   {
+    "ad_id": "ad_63",
+    "scope_id": "scope_958",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_64",
+    "scope_id": "scope_960",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_957": 0.0,
+   "scope_958": 0.0,
+   "scope_959": 140.0,
+   "scope_960": 0.0
+  },
+  "fill_log": [
+   "fund ad_63@scope_957 $140 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:59:50Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_484",
+    "input_tokens": 6127,
+    "cached_tokens": 3864,
+    "output_tokens": 738,
+    "reasoning_tokens": 149,
+    "finish_reason": "stop",
+    "latency_s": 4.84,
+    "cost_usd": 0.000634
+   },
+   "response": {
+    "analysis": "The $140 budget fits the eligible Area A iOS scope, where ad_63 has the lowest confirmed cost per eligible attributed first app open and passes the rejection-rate limit. Compare the exact eligible audience/platform/OS breakdowns: desktop scopes are ineligible, and install counts are funnel metrics, not qualifying first opens. Area B Android is eligible but less efficient.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_3730",
+       "detail": "Ad_63 in designated area A's eligible Facebook mobile iOS scope confirmed 153 qualifying first app opens from $796.86 spend, or $5.21 each."
+      },
+      {
+       "source_id": "secondary-report_1844",
+       "detail": "Ad_63's install eligibility rejection rate was 36/1,350 = 2.67%, below the 5% ceiling."
+      },
+      {
+       "source_id": "outcome-report_3734",
+       "detail": "Ad_64 in designated area B's eligible Facebook mobile Android scope confirmed 108 qualifying first app opens from $796.86 spend, or $7.38 each."
+      },
+      {
+       "source_id": "secondary-report_1846",
+       "detail": "Ad_64's rejection rate was 35/1,141 = 3.07%, also below the 5% ceiling."
+      }
+     ],
+     "answer": {
+      "recommended_ad": "ad_63",
+      "recommended_market": "designated area A",
+      "recommended_scope": "eligible Facebook mobile iOS, 18+, en-US",
+      "allocation_usd": 140,
+      "cost_per_eligible_attributed_first_app_open_usd": 5.21,
+      "secondary_rejection_rate_pct": 2.67,
+      "area_B_android_cost_per_eligible_attributed_first_app_open_usd": 7.38
+     },
+     "rationale": "Use ad_63 in designated area A's eligible Facebook mobile iOS audience for the $140 next spend. It delivered confirmed eligible attributed first app opens at $5.21 each, with a 2.67% install-eligibility rejection rate against the 5% limit. Ad_64 in designated area B's eligible Android scope also passes, but costs $7.38 per open; desktop results do not apply because those exact scopes are ineligible. Compare by the exact eligible audience, platform, and OS—not install totals, which are funnel counts rather than first app opens."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_957"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_484"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_484"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-09-18"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_484"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_63",
+     "ad_64"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_484"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_484"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "recommended_ad": "ad_63",
+  "recommended_market": "designated area A",
+  "recommended_scope": "eligible Facebook mobile iOS, 18+, en-US",
+  "allocation_usd": 140,
+  "cost_per_eligible_attributed_first_app_open_usd": 5.21,
+  "secondary_rejection_rate_pct": 2.67,
+  "area_B_android_cost_per_eligible_attributed_first_app_open_usd": 7.38
+ },
+ "seconds": 4.85
+}

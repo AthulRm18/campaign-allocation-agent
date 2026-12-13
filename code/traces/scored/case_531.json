@@ -1,0 +1,282 @@
+{
+ "case_id": "case_531",
+ "question": "The account team credits a single creative edit for the improvement in first completed assigned test-mode checkouts. What can we claim and where could we repeat it? Credit the merchant’s first completed checkout on the assigned Payment Link in test mode.",
+ "as_of": "2026-10-24",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_177",
+    "scope_id": "scope_219",
+    "allocation_usd": 140.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 140.0,
+  "rejected": [
+   {
+    "ad_id": "ad_108",
+    "scope_id": "scope_220",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_219": 0.0,
+   "scope_220": 0.0
+  },
+  "fill_log": [
+   "fund ad_177@scope_219 $140 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:00:56Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_531",
+    "input_tokens": 7099,
+    "cached_tokens": 3864,
+    "output_tokens": 1035,
+    "reasoning_tokens": 221,
+    "finish_reason": "stop",
+    "latency_s": 6.12,
+    "cost_usd": 0.00088
+   },
+   "response": {
+    "analysis": "The randomized Eastern test isolated one edit: adding an opening line to the existing ad copy. The treatment improved confirmed first completed assigned test-mode checkouts per dollar and both arms passed the live-mode misrouting limit. Repeat only in the eligible Eastern scope; Pacific is ineligible despite favorable historical performance.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_177",
+       "element": "opening line of the ad copy",
+       "proposed_change": "Keep the added opening line: “Open the assigned Payment Link in test mode before starting checkout.”",
+       "reference": "Open the assigned Payment Link in test mode before starting checkout.",
+       "reason": "In the randomized Eastern comparison, the added line was associated with $4.11 per confirmed checkout versus $8.21 for the control, while misrouting was 1.18% and passed the 2.0% limit.",
+       "source_id": "ad_177"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_531",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Added opening line to existing ad copy: “Open the assigned Payment Link in test mode before starting checkout.”"
+       ],
+       "held_fixed": [
+        "Audience eligibility",
+        "Platform and placement",
+        "Delivery dates",
+        "Media asset",
+        "Offer",
+        "Original body copy",
+        "CTA label",
+        "Total arm spend"
+       ],
+       "finding": "Treatment arm_02 had 168 confirmed qualifying checkouts at $4.11 each; its live-mode misrouting rate was 6/510 (1.18%), passing the <=2.0% limit. Control arm_01 had 84 confirmed qualifying checkouts at $8.21 each; its rate was 6/606 (0.99%), also passing. The randomized test held the listed factors fixed, so the improvement can be credited to the added opening copy line; no pending results are reported."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_531",
+       "detail": "Randomized Eastern test changed the opening copy line and held audience, placement, dates, asset, offer, original body copy, CTA, and arm spend fixed."
+      },
+      {
+       "source_id": "outcome-report_1384",
+       "detail": "Treatment arm recorded 168 confirmed qualifying checkouts."
+      },
+      {
+       "source_id": "secondary-report_759",
+       "detail": "Treatment arm live-mode misrouting was 6/510, or 1.18%, meeting the 2.0% ceiling."
+      },
+      {
+       "source_id": "outcome-report_1382",
+       "detail": "Control arm recorded 84 confirmed qualifying checkouts."
+      },
+      {
+       "source_id": "secondary-report_758",
+       "detail": "Control arm live-mode misrouting was 6/606, or 0.99%, meeting the 2.0% ceiling."
+      },
+      {
+       "source_id": "scope_219",
+       "detail": "US Eastern LinkedIn desktop web, English, ages 35–44 is eligible and has a $140 scope cap."
+      },
+      {
+       "source_id": "scope_220",
+       "detail": "US Pacific scope is marked ineligible."
+      }
+     ],
+     "answer": {
+      "allocation_ad_177_US_Eastern_USD": 140,
+      "unallocated_budget_USD": 0
+     },
+     "rationale": "Use ad_177 in US Eastern, funded at $140. The added opening line was the isolated change: it delivered 168 confirmed checkouts at $4.11 each versus 84 at $8.21 for control, and both arms passed the 2.0% misrouting ceiling (1.18% treatment; 0.99% control). Repeat only in US Eastern; US Pacific is ineligible."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_177",
+    "scope": {
+     "scope_id": "scope_219"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_531"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_531"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-10-24"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_531"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_107",
+     "ad_108",
+     "ad_177"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_531"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_531"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "allocation_ad_177_US_Eastern_USD": 140,
+  "unallocated_budget_USD": 0
+ },
+ "seconds": 6.13
+}

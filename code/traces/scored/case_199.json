@@ -1,0 +1,237 @@
+{
+ "case_id": "case_199",
+ "question": "The client asks why playset carts and orders placed and the final result disagree. Where should the next $125 go? Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+ "as_of": "2026-12-18",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_51",
+    "scope_id": "scope_419",
+    "allocation_usd": 125.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_50",
+    "scope_id": "scope_420",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_419": 0.0,
+   "scope_420": 0.0
+  },
+  "fill_log": [
+   "fund ad_51@scope_419 $125 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:51:02Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_199",
+    "input_tokens": 6504,
+    "cached_tokens": 3864,
+    "output_tokens": 668,
+    "reasoning_tokens": 213,
+    "finish_reason": "stop",
+    "latency_s": 4.53,
+    "cost_usd": 0.000637
+   },
+   "response": {
+    "analysis": "Allocate the next $125 within the eligible Northeast scope. The trap is treating playset orders placed as qualifying outcomes: only paid, fulfilled eligible orders retained through the return window count. Both Northeast ads pass the settled late-gift-delivery ceiling, but ad_51 has more retained outcomes on the same historical spend; Toronto is ineligible.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_1947",
+       "detail": "In the Northeast, ad_51 produced 200 confirmed retained eligible playset orders."
+      },
+      {
+       "source_id": "secondary-report_1022",
+       "detail": "Ad_51's settled late-gift-delivery rate was 5.33% (36 of 675 orders placed), within the 8% ceiling."
+      },
+      {
+       "source_id": "outcome-report_1948",
+       "detail": "In the Northeast, ad_50 produced 160 confirmed retained eligible playset orders."
+      },
+      {
+       "source_id": "secondary-report_1021",
+       "detail": "Ad_50's settled late-gift-delivery rate was 5.34% (42 of 786 orders placed), within the 8% ceiling."
+      }
+     ],
+     "answer": {
+      "next_allocation_ad_51_northeast_usd": 125,
+      "unallocated_budget_usd": 0
+     },
+     "rationale": "Put the next $125 into ad_51 for Northeast shoppers. Its 200 retained eligible orders on $909.50 spend beat ad_50's 160; both settled late-gift-delivery rates pass the 8% limit (5.33% and 5.34%). Orders placed—675 for ad_51 and 786 for ad_50—are funnel counts, not the paid, fulfilled orders kept through the return window that qualify as outcomes."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_419"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_199"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_199"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-18"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_199"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_50",
+     "ad_51"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_199"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_199"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "next_allocation_ad_51_northeast_usd": 125,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 4.55
+}

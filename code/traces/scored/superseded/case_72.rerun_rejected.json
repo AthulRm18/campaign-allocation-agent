@@ -1,0 +1,365 @@
+{
+ "case_id": "case_72",
+ "question": "Can we use Meesho to set an engagement target for the next creative test? Which client spend still makes sense for first paid delivered eligible app orders? Use delivery_1984 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+ "as_of": "2026-11-21",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_85",
+    "scope_id": "scope_1097",
+    "allocation_usd": 120.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 120.0,
+  "rejected": [
+   {
+    "ad_id": "ad_86",
+    "scope_id": "scope_1098",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1097": 0.0,
+   "scope_1098": 0.0
+  },
+  "fill_log": [
+   "fund ad_85@scope_1097 $120 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:32:16Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_72",
+    "input_tokens": 6322,
+    "cached_tokens": 3949,
+    "output_tokens": 302,
+    "reasoning_tokens": 130,
+    "finish_reason": "stop",
+    "latency_s": 7.7,
+    "cost_usd": 0.00408
+   },
+   "response": {
+    "analysis": "The peer extract contains interactions and completed orders, but engagement is not the booking outcome and the peer’s click-attribution and delivery-failure rate are not established. The draft allocation meets the eligible-scope and failure-rate rules. Calculate the peer’s descriptive interaction rate and order cost, and propose a one-element creative test inspired by its product display.",
+    "tool_calls": [
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "7868/312970*100"
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "1387.82/154"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:32:33Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_72",
+    "input_tokens": 6573,
+    "cached_tokens": 6319,
+    "output_tokens": 1016,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 16.84,
+    "cost_usd": 0.00565
+   },
+   "response": {
+    "analysis": "Use the peer interaction rate as context, not an engagement target or a substitute for attributed completed orders. The draft allocation passes all booking rules. A product-display test can borrow the peer’s visual structure without copying its offer.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_85",
+       "element": "product image presentation",
+       "proposed_change": "Test a flat-lay display of a clothing item against the current model-worn product image, keeping the ad copy and offer unchanged.",
+       "reference": "Three-piece red, cream and gold outfit arranged as a flat lay against a white background.",
+       "reason": "The peer display makes the full outfit visible; test whether that presentation improves on ad_85’s $5.23 per qualifying order without exceeding the 10% failure limit.",
+       "source_id": "ad_91"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "Current model-worn clothing image",
+        "Flat-lay clothing image"
+       ],
+       "varied": [
+        "product image presentation"
+       ],
+       "held_fixed": [
+        "Hyderabad first-time app shoppers browsing clothes with the welcome offer",
+        "Facebook mobile iOS feed, en-IN, 18+",
+        "ad_85 copy and Shop Now CTA",
+        "first-order offer",
+        "equal spend per arm"
+       ],
+       "decision_rule": "Switch to the flat-lay image if it lowers cost per first paid, delivered eligible app order after an attributed click and its first-order delivery failure rate is at or below 10% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_1984",
+       "detail": "The Meesho extract reports 7,868 interactions and 312,970 impressions."
+      },
+      {
+       "source_id": "outcome-report_4169",
+       "detail": "Interactions include clicks and reactions and are a funnel measure."
+      },
+      {
+       "source_id": "outcome-report_4170",
+       "detail": "Meesho reports 154 paid, delivered eligible first app orders; the stated definition does not establish click attribution."
+      },
+      {
+       "source_id": "outcome-report_4163",
+       "detail": "ad_85 recorded 147 qualifying orders at $5.23 each in Hyderabad."
+      },
+      {
+       "source_id": "secondary-report_2047",
+       "detail": "ad_85 had 14 delivery failures in 224 starts, or 6.25%."
+      },
+      {
+       "source_id": "outcome-report_4165",
+       "detail": "ad_86 recorded 119 qualifying orders at $6.46 each in Hyderabad."
+      },
+      {
+       "source_id": "secondary-report_2048",
+       "detail": "ad_86 had 28 delivery failures in 406 starts, or 6.9%."
+      },
+      {
+       "source_id": "ad_91",
+       "detail": "The peer image presents a red, cream and gold three-piece outfit as a flat lay."
+      }
+     ],
+     "answer": {
+      "Meesho interaction rate, percent": 2.51,
+      "Meesho reported cost per delivered eligible first order, USD": 9.01,
+      "ad_85 Hyderabad allocation, USD": 120,
+      "Unallocated budget, USD": 0
+     },
+     "sub_questions": [
+      {
+       "ask": "Can Meesho set an engagement target for the next creative test?",
+       "answer": "No. Its 2.51% interaction rate is descriptive context, not a target for paid, delivered eligible orders after an attributed click. Its reported order definition does not establish click attribution."
+      },
+      {
+       "ask": "Which client spend still makes sense for first paid delivered eligible app orders?",
+       "answer": "Allocate $120 to ad_85 in eligible Hyderabad. It costs $5.23 per qualifying order and has a 6.25% delivery-failure rate; Pune is ineligible."
+      },
+      {
+       "ask": "Suggest one idea from the peer creative and cite the detail that inspired it.",
+       "answer": "Test a flat-lay clothing image against ad_85’s model-worn image, inspired by Meesho’s three-piece red, cream and gold outfit displayed against white."
+      }
+     ],
+     "rationale": "Use ad_85 for the full $120 in eligible Hyderabad: its 147 qualifying orders cost $5.23 each and its 6.25% delivery-failure rate passes the 10% limit. Hyderabad ad_86 also passes but costs $6.46 per order; Pune is not eligible. Meesho’s 2.51% interaction rate is context, not an engagement target or a substitute for attributed completed orders, and its order definition does not establish click attribution. Test a flat-lay clothing image inspired by the peer’s three-piece outfit display; change the plan only if the test improves qualifying-order cost while meeting the failure limit after both arms settle."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "needed a repair turn: reference quotes \"Get up to 35% off on your first order! Also enjoy \" but that line is not in ad_85's copy or on-media text; quote it verbatim or describe the image detail"
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1097"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_72"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_72"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-11-21"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_72"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_85",
+     "ad_86",
+     "ad_91"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_72"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1984"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_72"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "7868/312970*100"
+   },
+   "called_by": "agent",
+   "result_summary": 2.513979
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "1387.82/154"
+   },
+   "called_by": "agent",
+   "result_summary": 9.011818
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Meesho interaction rate, percent": 2.51,
+  "Meesho reported cost per delivered eligible first order, USD": 9.01,
+  "ad_85 Hyderabad allocation, USD": 120,
+  "Unallocated budget, USD": 0
+ },
+ "seconds": 24.58
+}

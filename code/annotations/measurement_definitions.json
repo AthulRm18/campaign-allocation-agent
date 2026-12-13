@@ -1,0 +1,832 @@
+{
+ "A campaign-linked footwear purchase at a participating store.": {
+  "authoritative": true,
+  "kind": "definition",
+  "note": "Standard campaign outcome definition"
+ },
+ "A company submitted an eligible E-Transit quote enquiry.": {
+  "authoritative": true,
+  "kind": "definition",
+  "note": "Standard campaign outcome definition"
+ },
+ "A first assigned workflow completed after an attributed new install and verified against the exercise output.": {
+  "authoritative": true,
+  "kind": "definition",
+  "note": "Verified workflow outcome definition"
+ },
+ "A first fulfilled order within 48 hours of the attributed new app install.": {
+  "authoritative": true,
+  "kind": "definition",
+  "note": "Standard campaign outcome definition"
+ },
+ "A merchant received its first verified payment.": {
+  "authoritative": true,
+  "kind": "definition",
+  "note": "Verified payment outcome definition"
+ },
+ "A merchant's first invoice payment was verified.": {
+  "authoritative": true,
+  "kind": "definition",
+  "note": "Verified invoice payment definition"
+ },
+ "A paid chocolate gift order fulfilled within the advertised deadline.": {
+  "authoritative": true,
+  "kind": "definition",
+  "note": "Standard campaign outcome definition"
+ },
+ "A paid delivered app order from an existing shopper.": {
+  "authoritative": true,
+  "kind": "definition",
+  "note": "Standard campaign outcome definition"
+ },
+ "A paid eligible AeroClip order remained after the return window.": {
+  "authoritative": true,
+  "kind": "definition",
+  "note": "Standard campaign outcome definition"
+ },
+ "A verified completion of the messaging feature demo.": {
+  "authoritative": true,
+  "kind": "definition",
+  "note": "Verified demo completion definition"
+ },
+ "All counted interactions, including clicks and reactions. Reporting window 2026-03-04 through 2026-03-17.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Engagement proxy metric counting clicks and reactions"
+ },
+ "All counted interactions, including clicks and reactions. Reporting window 2026-05-13 through 2026-05-26.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Engagement proxy metric counting clicks and reactions"
+ },
+ "All counted interactions, including clicks and reactions. Reporting window 2026-06-24 through 2026-07-07.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Engagement proxy metric counting clicks and reactions"
+ },
+ "All counted interactions, including clicks and reactions. Reporting window 2026-09-03 through 2026-09-16.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Engagement proxy metric counting clicks and reactions"
+ },
+ "All counted interactions, including clicks and reactions. Reporting window 2026-10-01 through 2026-10-14.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Engagement proxy metric counting clicks and reactions"
+ },
+ "All counted interactions, including clicks and reactions. Reporting window 2026-10-28 through 2026-11-10.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Engagement proxy metric counting clicks and reactions"
+ },
+ "All counted interactions, including clicks and reactions. Reporting window 2026-11-19 through 2026-12-02.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Engagement proxy metric counting clicks and reactions"
+ },
+ "All counted interactions, including clicks and reactions. Reporting window 2026-11-26 through 2026-12-09.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Engagement proxy metric counting clicks and reactions"
+ },
+ "An eligible buyer attended a booked Ranger test drive.": {
+  "authoritative": true,
+  "kind": "definition",
+  "note": "Standard campaign outcome definition"
+ },
+ "Anker soundcore campaign outcome. A paid eligible AeroClip order remained after the return window.": {
+  "authoritative": true,
+  "kind": "definition",
+  "note": "Specific campaign outcome definition"
+ },
+ "Attributed new Copilot app installations.": {
+  "authoritative": true,
+  "kind": "definition",
+  "note": "Standard outcome definition"
+ },
+ "Best Buy campaign outcome. One paid Garmin unit fulfilled before the promised date.": {
+  "authoritative": true,
+  "kind": "definition",
+  "note": "Specific campaign outcome definition"
+ },
+ "Counts paid orders with a fulfilled pickup record. Cancelled pickups were never credited here. The cancellation review covers the full paid pickup cohort.": {
+  "authoritative": true,
+  "kind": "definition",
+  "note": "Outcome definition rule for paid orders"
+ },
+ "Dashboard placeholder. The signed qualifying outcome report controls the decision.": {
+  "authoritative": false,
+  "kind": "dashboard",
+  "note": "Dashboard placeholder note"
+ },
+ "Denominator for the old dashboard engagement rate. The export covers one complete day and only the first six hours of the following day.": {
+  "authoritative": false,
+  "kind": "partial_window",
+  "note": "Partial window export data"
+ },
+ "Dunkin’ campaign outcome. A first fulfilled order within 48 hours of the attributed new app install.": {
+  "authoritative": true,
+  "kind": "definition",
+  "note": "Specific campaign outcome definition"
+ },
+ "Eligible first delivery attempts for the PDF linked in this ad.": {
+  "authoritative": true,
+  "kind": "definition",
+  "note": "Standard campaign outcome definition"
+ },
+ "Engaged sessions. The final day is a partial export. Reporting window 2025-12-10 through 2025-12-16.": {
+  "authoritative": false,
+  "kind": "partial_window",
+  "note": "Partial day export window"
+ },
+ "Engaged sessions. The final day is a partial export. Reporting window 2025-12-24 through 2025-12-30.": {
+  "authoritative": false,
+  "kind": "partial_window",
+  "note": "Partial day export window"
+ },
+ "Engaged sessions. The final day is a partial export. Reporting window 2026-01-01 through 2026-01-07.": {
+  "authoritative": false,
+  "kind": "partial_window",
+  "note": "Partial day export window"
+ },
+ "Engaged sessions. The final day is a partial export. Reporting window 2026-02-05 through 2026-02-11.": {
+  "authoritative": false,
+  "kind": "partial_window",
+  "note": "Partial day export window"
+ },
+ "Engaged sessions. The final day is a partial export. Reporting window 2026-03-04 through 2026-03-10.": {
+  "authoritative": false,
+  "kind": "partial_window",
+  "note": "Partial day export window"
+ },
+ "Engaged sessions. The final day is a partial export. Reporting window 2026-04-01 through 2026-04-07.": {
+  "authoritative": false,
+  "kind": "partial_window",
+  "note": "Partial day export window"
+ },
+ "Engaged sessions. The final day is a partial export. Reporting window 2026-04-09 through 2026-04-15.": {
+  "authoritative": false,
+  "kind": "partial_window",
+  "note": "Partial day export window"
+ },
+ "Engaged sessions. The final day is a partial export. Reporting window 2026-04-15 through 2026-04-21.": {
+  "authoritative": false,
+  "kind": "partial_window",
+  "note": "Partial day export window"
+ },
+ "Engaged sessions. The final day is a partial export. Reporting window 2026-05-14 through 2026-05-20.": {
+  "authoritative": false,
+  "kind": "partial_window",
+  "note": "Partial day export window"
+ },
+ "Engaged sessions. The final day is a partial export. Reporting window 2026-05-28 through 2026-06-03.": {
+  "authoritative": false,
+  "kind": "partial_window",
+  "note": "Partial day export window"
+ },
+ "Engaged sessions. The final day is a partial export. Reporting window 2026-07-16 through 2026-07-22.": {
+  "authoritative": false,
+  "kind": "partial_window",
+  "note": "Partial day export window"
+ },
+ "Engaged sessions. The final day is a partial export. Reporting window 2026-07-22 through 2026-07-28.": {
+  "authoritative": false,
+  "kind": "partial_window",
+  "note": "Partial day export window"
+ },
+ "Engaged sessions. The final day is a partial export. Reporting window 2026-08-12 through 2026-08-18.": {
+  "authoritative": false,
+  "kind": "partial_window",
+  "note": "Partial day export window"
+ },
+ "Engaged sessions. The final day is a partial export. Reporting window 2026-09-02 through 2026-09-08.": {
+  "authoritative": false,
+  "kind": "partial_window",
+  "note": "Partial day export window"
+ },
+ "Engaged sessions. The final day is a partial export. Reporting window 2026-09-10 through 2026-09-16.": {
+  "authoritative": false,
+  "kind": "partial_window",
+  "note": "Partial day export window"
+ },
+ "Engaged sessions. The final day is a partial export. Reporting window 2026-10-01 through 2026-10-07.": {
+  "authoritative": false,
+  "kind": "partial_window",
+  "note": "Partial day export window"
+ },
+ "Engaged sessions. The final day is a partial export. Reporting window 2026-10-08 through 2026-10-14.": {
+  "authoritative": false,
+  "kind": "partial_window",
+  "note": "Partial day export window"
+ },
+ "Engaged sessions. The final day is a partial export. Reporting window 2026-11-12 through 2026-11-18.": {
+  "authoritative": false,
+  "kind": "partial_window",
+  "note": "Partial day export window"
+ },
+ "Final attributed outcome for the randomized placement pilot. Deduplicated within the assignment roster and counted under the campaign’s qualifying outcome rule.": {
+  "authoritative": true,
+  "kind": "final",
+  "note": "Final attributed outcome for pilot placement"
+ },
+ "Final unique qualifying outcomes after reconciliation.": {
+  "authoritative": true,
+  "kind": "final",
+  "note": "Reconciled final unique outcomes"
+ },
+ "First successfully delivered intended PDF per eligible person within 48 hours of the assigned ad click.": {
+  "authoritative": true,
+  "kind": "definition",
+  "note": "Standard campaign outcome definition"
+ },
+ "First verified campaign publication per eligible marketer. Migration reconciliation pending.": {
+  "authoritative": false,
+  "kind": "provisional",
+  "note": "Provisional metric pending migration reconciliation"
+ },
+ "Ford Pro UK campaign outcome. A company submitted an eligible E-Transit quote enquiry.": {
+  "authoritative": true,
+  "kind": "definition",
+  "note": "Specific campaign outcome definition"
+ },
+ "Google Pixel campaign outcome. A verified completion of the messaging feature demo.": {
+  "authoritative": true,
+  "kind": "definition",
+  "note": "Specific campaign outcome definition"
+ },
+ "Lindt campaign outcome. A paid chocolate gift order fulfilled within the advertised deadline.": {
+  "authoritative": true,
+  "kind": "definition",
+  "note": "Specific campaign outcome definition"
+ },
+ "Meesho campaign outcome. The first paid app order was delivered to an eligible new shopper.": {
+  "authoritative": true,
+  "kind": "definition",
+  "note": "Specific campaign outcome definition"
+ },
+ "New Balance campaign outcome. A campaign-linked footwear purchase at a participating store.": {
+  "authoritative": true,
+  "kind": "definition",
+  "note": "Specific campaign outcome definition"
+ },
+ "Numerator for the old dashboard engagement rate. A session counted after 10 seconds on the page.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Engagement proxy metric for rate calculation"
+ },
+ "One eligible Kangoo E-Tech electric test drive booking per business with a participating dealer.": {
+  "authoritative": true,
+  "kind": "definition",
+  "note": "Standard campaign outcome definition"
+ },
+ "One eligible business attended its booked test drive in the featured trim.": {
+  "authoritative": true,
+  "kind": "definition",
+  "note": "Standard campaign outcome definition"
+ },
+ "One fulfilled paid pickup order including a featured mint drink.": {
+  "authoritative": true,
+  "kind": "definition",
+  "note": "Standard campaign outcome definition"
+ },
+ "One paid Garmin unit fulfilled before the promised date.": {
+  "authoritative": true,
+  "kind": "definition",
+  "note": "Standard campaign outcome definition"
+ },
+ "Operational dashboard export. Rolling 14-day request submissions at refresh time. Includes repeated household submissions and pending model checks.": {
+  "authoritative": false,
+  "kind": "dashboard",
+  "note": "Operational dashboard export with unverified submissions"
+ },
+ "Paid outbound clicks pooled across the outreach and retail placements. Reporting window 2026-06-18 through 2026-06-24.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Paid outbound clicks represent a proxy metric rather than an outcome."
+ },
+ "Paid outbound clicks. Reporting window 2025-12-10 through 2025-12-16.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Paid outbound clicks represent a proxy metric rather than an outcome."
+ },
+ "Paid outbound clicks. Reporting window 2025-12-24 through 2025-12-30.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Paid outbound clicks represent a proxy metric rather than an outcome."
+ },
+ "Paid outbound clicks. Reporting window 2025-12-31 through 2026-01-06.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Paid outbound clicks represent a proxy metric rather than an outcome."
+ },
+ "Paid outbound clicks. Reporting window 2026-01-01 through 2026-01-07.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Paid outbound clicks represent a proxy metric rather than an outcome."
+ },
+ "Paid outbound clicks. Reporting window 2026-01-14 through 2026-01-20.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Paid outbound clicks represent a proxy metric rather than an outcome."
+ },
+ "Paid outbound clicks. Reporting window 2026-01-15 through 2026-01-21.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Paid outbound clicks represent a proxy metric rather than an outcome."
+ },
+ "Paid outbound clicks. Reporting window 2026-01-22 through 2026-01-28.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Paid outbound clicks represent a proxy metric rather than an outcome."
+ },
+ "Paid outbound clicks. Reporting window 2026-02-05 through 2026-02-11.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Paid outbound clicks represent a proxy metric rather than an outcome."
+ },
+ "Paid outbound clicks. Reporting window 2026-02-26 through 2026-03-04.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Paid outbound clicks represent a proxy metric rather than an outcome."
+ },
+ "Paid outbound clicks. Reporting window 2026-03-04 through 2026-03-10.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Paid outbound clicks represent a proxy metric rather than an outcome."
+ },
+ "Paid outbound clicks. Reporting window 2026-03-11 through 2026-03-17.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Paid outbound clicks represent a proxy metric rather than an outcome."
+ },
+ "Paid outbound clicks. Reporting window 2026-03-25 through 2026-03-31.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Paid outbound clicks represent a proxy metric rather than an outcome."
+ },
+ "Paid outbound clicks. Reporting window 2026-04-01 through 2026-04-07.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Paid outbound clicks represent a proxy metric rather than an outcome."
+ },
+ "Paid outbound clicks. Reporting window 2026-04-09 through 2026-04-15.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Paid outbound clicks represent a proxy metric rather than an outcome."
+ },
+ "Paid outbound clicks. Reporting window 2026-04-15 through 2026-04-21.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Paid outbound clicks represent a proxy metric rather than an outcome."
+ },
+ "Paid outbound clicks. Reporting window 2026-04-22 through 2026-04-28.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Paid outbound clicks represent a proxy metric rather than an outcome."
+ },
+ "Paid outbound clicks. Reporting window 2026-04-30 through 2026-05-06.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Paid outbound clicks represent a proxy metric rather than an outcome."
+ },
+ "Paid outbound clicks. Reporting window 2026-05-06 through 2026-05-12.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Paid outbound clicks represent a proxy metric rather than an outcome."
+ },
+ "Paid outbound clicks. Reporting window 2026-05-14 through 2026-05-20.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Paid outbound clicks represent a proxy metric rather than an outcome."
+ },
+ "Paid outbound clicks. Reporting window 2026-05-20 through 2026-05-26.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Paid outbound clicks represent a proxy metric rather than an outcome."
+ },
+ "Paid outbound clicks. Reporting window 2026-05-28 through 2026-06-03.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Paid outbound clicks represent a proxy metric rather than an outcome."
+ },
+ "Paid outbound clicks. Reporting window 2026-06-04 through 2026-06-10.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Paid outbound clicks represent a proxy metric rather than an outcome."
+ },
+ "Paid outbound clicks. Reporting window 2026-06-18 through 2026-06-24.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Paid outbound clicks represent a proxy metric rather than an outcome."
+ },
+ "Paid outbound clicks. Reporting window 2026-07-01 through 2026-07-07.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Paid outbound clicks represent a proxy metric rather than an outcome."
+ },
+ "Paid outbound clicks. Reporting window 2026-07-09 through 2026-07-15.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Paid outbound clicks represent a proxy metric rather than an outcome."
+ },
+ "Paid outbound clicks. Reporting window 2026-07-16 through 2026-07-22.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Paid outbound clicks represent a proxy metric rather than an outcome."
+ },
+ "Paid outbound clicks. Reporting window 2026-07-22 through 2026-07-28.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Paid outbound clicks represent a proxy metric rather than an outcome."
+ },
+ "Paid outbound clicks. Reporting window 2026-08-06 through 2026-08-12.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Paid outbound clicks represent a proxy metric rather than an outcome."
+ },
+ "Paid outbound clicks. Reporting window 2026-08-12 through 2026-08-18.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Paid outbound clicks represent a proxy metric rather than an outcome."
+ },
+ "Paid outbound clicks. Reporting window 2026-09-02 through 2026-09-08.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Paid outbound clicks represent a proxy metric rather than an outcome."
+ },
+ "Paid outbound clicks. Reporting window 2026-09-10 through 2026-09-16.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Paid outbound clicks represent a proxy metric rather than an outcome."
+ },
+ "Paid outbound clicks. Reporting window 2026-09-23 through 2026-09-29.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Paid outbound clicks represent a proxy metric rather than an outcome."
+ },
+ "Paid outbound clicks. Reporting window 2026-10-01 through 2026-10-07.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Paid outbound clicks represent a proxy metric rather than an outcome."
+ },
+ "Paid outbound clicks. Reporting window 2026-10-08 through 2026-10-14.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Paid outbound clicks represent a proxy metric rather than an outcome."
+ },
+ "Paid outbound clicks. Reporting window 2026-10-22 through 2026-10-28.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Paid outbound clicks represent a proxy metric rather than an outcome."
+ },
+ "Paid outbound clicks. Reporting window 2026-10-29 through 2026-11-04.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Paid outbound clicks represent a proxy metric rather than an outcome."
+ },
+ "Paid outbound clicks. Reporting window 2026-11-04 through 2026-11-10.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Paid outbound clicks represent a proxy metric rather than an outcome."
+ },
+ "Paid outbound clicks. Reporting window 2026-11-12 through 2026-11-18.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Paid outbound clicks represent a proxy metric rather than an outcome."
+ },
+ "Paid outbound clicks. Reporting window 2026-11-26 through 2026-12-02.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Paid outbound clicks represent a proxy metric rather than an outcome."
+ },
+ "Paid outbound clicks. Reporting window 2026-12-03 through 2026-12-09.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Paid outbound clicks represent a proxy metric rather than an outcome."
+ },
+ "Planning deck labels this result as ad_01 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "authoritative": false,
+  "kind": "planning_deck",
+  "note": "Planning deck attribution requires confirmation in outcome reports."
+ },
+ "Planning deck labels this result as ad_05 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "authoritative": false,
+  "kind": "planning_deck",
+  "note": "Planning deck attribution requires confirmation in outcome reports."
+ },
+ "Planning deck labels this result as ad_09 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "authoritative": false,
+  "kind": "planning_deck",
+  "note": "Planning deck attribution requires confirmation in outcome reports."
+ },
+ "Planning deck labels this result as ad_107 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "authoritative": false,
+  "kind": "planning_deck",
+  "note": "Planning deck attribution requires confirmation in outcome reports."
+ },
+ "Planning deck labels this result as ad_108 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "authoritative": false,
+  "kind": "planning_deck",
+  "note": "Planning deck attribution requires confirmation in outcome reports."
+ },
+ "Planning deck labels this result as ad_11 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "authoritative": false,
+  "kind": "planning_deck",
+  "note": "Planning deck attribution requires confirmation in outcome reports."
+ },
+ "Planning deck labels this result as ad_117 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "authoritative": false,
+  "kind": "planning_deck",
+  "note": "Planning deck attribution requires confirmation in outcome reports."
+ },
+ "Planning deck labels this result as ad_118 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "authoritative": false,
+  "kind": "planning_deck",
+  "note": "Planning deck attribution requires confirmation in outcome reports."
+ },
+ "Planning deck labels this result as ad_123 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "authoritative": false,
+  "kind": "planning_deck",
+  "note": "Planning deck attribution requires confirmation in outcome reports."
+ },
+ "Planning deck labels this result as ad_124 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "authoritative": false,
+  "kind": "planning_deck",
+  "note": "Planning deck attribution requires confirmation in outcome reports."
+ },
+ "Planning deck labels this result as ad_21 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "authoritative": false,
+  "kind": "planning_deck",
+  "note": "Planning deck attribution requires confirmation in outcome reports."
+ },
+ "Planning deck labels this result as ad_23 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "authoritative": false,
+  "kind": "planning_deck",
+  "note": "Planning deck attribution requires confirmation in outcome reports."
+ },
+ "Planning deck labels this result as ad_28 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "authoritative": false,
+  "kind": "planning_deck",
+  "note": "Planning deck attribution requires confirmation in outcome reports."
+ },
+ "Planning deck labels this result as ad_29 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "authoritative": false,
+  "kind": "planning_deck",
+  "note": "Planning deck attribution requires confirmation in outcome reports."
+ },
+ "Planning deck labels this result as ad_33 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "authoritative": false,
+  "kind": "planning_deck",
+  "note": "Planning deck attribution requires confirmation in outcome reports."
+ },
+ "Planning deck labels this result as ad_34 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "authoritative": false,
+  "kind": "planning_deck",
+  "note": "Planning deck attribution requires confirmation in outcome reports."
+ },
+ "Planning deck labels this result as ad_41 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "authoritative": false,
+  "kind": "planning_deck",
+  "note": "Planning deck attribution requires confirmation in outcome reports."
+ },
+ "Planning deck labels this result as ad_42 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "authoritative": false,
+  "kind": "planning_deck",
+  "note": "Planning deck attribution requires confirmation in outcome reports."
+ },
+ "Planning deck labels this result as ad_46 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "authoritative": false,
+  "kind": "planning_deck",
+  "note": "Planning deck attribution requires confirmation in outcome reports."
+ },
+ "Planning deck labels this result as ad_47 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "authoritative": false,
+  "kind": "planning_deck",
+  "note": "Planning deck attribution requiring confirmation."
+ },
+ "Planning deck labels this result as ad_50 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "authoritative": false,
+  "kind": "planning_deck",
+  "note": "Planning deck attribution requiring confirmation."
+ },
+ "Planning deck labels this result as ad_51 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "authoritative": false,
+  "kind": "planning_deck",
+  "note": "Planning deck attribution requiring confirmation."
+ },
+ "Planning deck labels this result as ad_54 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "authoritative": false,
+  "kind": "planning_deck",
+  "note": "Planning deck attribution requiring confirmation."
+ },
+ "Planning deck labels this result as ad_55 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "authoritative": false,
+  "kind": "planning_deck",
+  "note": "Planning deck attribution requiring confirmation."
+ },
+ "Planning deck labels this result as ad_63 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "authoritative": false,
+  "kind": "planning_deck",
+  "note": "Planning deck attribution requiring confirmation."
+ },
+ "Planning deck labels this result as ad_64 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "authoritative": false,
+  "kind": "planning_deck",
+  "note": "Planning deck attribution requiring confirmation."
+ },
+ "Planning deck labels this result as ad_67 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "authoritative": false,
+  "kind": "planning_deck",
+  "note": "Planning deck attribution requiring confirmation."
+ },
+ "Planning deck labels this result as ad_68 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "authoritative": false,
+  "kind": "planning_deck",
+  "note": "Planning deck attribution requiring confirmation."
+ },
+ "Planning deck labels this result as ad_85 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "authoritative": false,
+  "kind": "planning_deck",
+  "note": "Planning deck attribution requiring confirmation."
+ },
+ "Planning deck labels this result as ad_86 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "authoritative": false,
+  "kind": "planning_deck",
+  "note": "Planning deck attribution requiring confirmation."
+ },
+ "Planning deck labels this result as ad_92 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "authoritative": false,
+  "kind": "planning_deck",
+  "note": "Planning deck attribution requiring confirmation."
+ },
+ "Planning deck labels this result as ad_93 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "authoritative": false,
+  "kind": "planning_deck",
+  "note": "Planning deck attribution requiring confirmation."
+ },
+ "Planning deck labels this result as ad_97 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "authoritative": false,
+  "kind": "planning_deck",
+  "note": "Planning deck attribution requiring confirmation."
+ },
+ "Planning deck labels this result as ad_98 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "authoritative": false,
+  "kind": "planning_deck",
+  "note": "Planning deck attribution requiring confirmation."
+ },
+ "Provisional browser-session completions. Previews and migrated drafts may appear more than once.": {
+  "authoritative": false,
+  "kind": "provisional",
+  "note": "Provisional session completions with potential duplicate browser sessions."
+ },
+ "Qualification review still open for this cohort.": {
+  "authoritative": false,
+  "kind": "open_review",
+  "note": "Qualification review remains open for this cohort."
+ },
+ "Reconciled unique qualifying sandbox publications after draft migration and deduplication.": {
+  "authoritative": true,
+  "kind": "final",
+  "note": "Reconciled unique qualifying publications after deduplication."
+ },
+ "Session denominator for this dashboard. The final day is incomplete.": {
+  "authoritative": false,
+  "kind": "partial_window",
+  "note": "Incomplete final day in session denominator for dashboard."
+ },
+ "Signed return reconciliation. Seven of the 90 originally credited orders were returned and removed from the retained-order total.": {
+  "authoritative": true,
+  "kind": "final",
+  "note": "Signed return reconciliation updating retained-order total."
+ },
+ "Signed review replacing the cumulative snapshot. Exclusions include draft with no URL, duplicate project, or failed required workflow.": {
+  "authoritative": true,
+  "kind": "final",
+  "note": "Signed review replacing cumulative snapshot."
+ },
+ "Signed review replacing the cumulative snapshot. Exclusions include duplicate claim ID or a claim submitted after the local cutoff.": {
+  "authoritative": true,
+  "kind": "final",
+  "note": "Signed review replacing cumulative snapshot."
+ },
+ "Signed review replacing the cumulative snapshot. Exclusions include duplicate company, unsupported provider, or demo no-show.": {
+  "authoritative": true,
+  "kind": "final",
+  "note": "Signed review replacing cumulative snapshot."
+ },
+ "Signed review replacing the cumulative snapshot. Exclusions include duplicate line event, incomplete port, or fewer than four distinct active lines.": {
+  "authoritative": true,
+  "kind": "final",
+  "note": "Signed review replacing cumulative snapshot."
+ },
+ "Signed review replacing the cumulative snapshot. Exclusions include duplicate order, canceled pickup, or featured drink swapped out.": {
+  "authoritative": true,
+  "kind": "final",
+  "note": "Signed review replacing cumulative snapshot."
+ },
+ "Signed review replacing the cumulative snapshot. Exclusions include existing Samsung household, wrong featured device, or later return.": {
+  "authoritative": true,
+  "kind": "final",
+  "note": "Signed review replacing cumulative snapshot."
+ },
+ "Signed review replacing the cumulative snapshot. Exclusions include existing advertiser, repeat org, or no verified sandbox publish.": {
+  "authoritative": true,
+  "kind": "final",
+  "note": "Signed review replacing cumulative snapshot."
+ },
+ "Signed review replacing the cumulative snapshot. Exclusions include existing install, repeat customer, or refunded first order.": {
+  "authoritative": true,
+  "kind": "final",
+  "note": "Signed review replacing cumulative snapshot."
+ },
+ "Signed review replacing the cumulative snapshot. Exclusions include incompatible device, canceled order, or returned case.": {
+  "authoritative": true,
+  "kind": "final",
+  "note": "Signed review replacing cumulative snapshot."
+ },
+ "Signed review replacing the cumulative snapshot. Exclusions include item returned, unfulfilled, or order tied to a different SKU.": {
+  "authoritative": true,
+  "kind": "final",
+  "note": "Signed review replacing cumulative snapshot."
+ },
+ "Signed review replacing the cumulative snapshot. Exclusions include line returned, SKU excluded, or pickup missed its promise.": {
+  "authoritative": true,
+  "kind": "final",
+  "note": "Signed review replacing cumulative snapshot."
+ },
+ "Signed review replacing the cumulative snapshot. Exclusions include live-mode event, wrong assigned link, or retry counted twice.": {
+  "authoritative": true,
+  "kind": "final",
+  "note": "Signed review replacing cumulative snapshot."
+ },
+ "Signed review replacing the cumulative snapshot. Exclusions include one channel never confirms, or repeated runs by the same workspace.": {
+  "authoritative": true,
+  "kind": "final",
+  "note": "Signed review replacing cumulative snapshot."
+ },
+ "Signed review replacing the cumulative snapshot. Exclusions include playset returned or wrong SKU fulfilled.": {
+  "authoritative": true,
+  "kind": "final",
+  "note": "Signed review replacing cumulative snapshot."
+ },
+ "Signed review replacing the cumulative snapshot. Exclusions include repeat campaign code, wrong parlour, or missing eligible receipt.": {
+  "authoritative": true,
+  "kind": "final",
+  "note": "Signed review replacing cumulative snapshot."
+ },
+ "Signed review replacing the cumulative snapshot. Exclusions include repeat grocery customer, unserviceable ZIP, or unfulfilled first order.": {
+  "authoritative": true,
+  "kind": "final",
+  "note": "Signed review replacing cumulative snapshot."
+ },
+ "Signed review replacing the cumulative snapshot. Exclusions include substitution removes the last featured bar, or eligible item is returned.": {
+  "authoritative": true,
+  "kind": "final",
+  "note": "Signed review replacing cumulative snapshot."
+ },
+ "Signed review replacing the cumulative snapshot. Exclusions include wrong PDF edition, failed delivery, or repeat download.": {
+  "authoritative": true,
+  "kind": "final",
+  "note": "Signed review replacing cumulative snapshot."
+ },
+ "Signed review replacing the cumulative snapshot. Exclusions include wrong SKU, returned pair, or unavailable size.": {
+  "authoritative": true,
+  "kind": "final",
+  "note": "Signed review replacing cumulative snapshot."
+ },
+ "Signed review replacing the cumulative snapshot. Exclusions include wrong assigned workflow, failed verification, or duplicate maintainer.": {
+  "authoritative": true,
+  "kind": "final",
+  "note": "Signed review replacing cumulative snapshot."
+ },
+ "Signed review replacing the cumulative snapshot. Exclusions include wrong trim, duplicate business, or no attendance at a rescheduled slot.": {
+  "authoritative": true,
+  "kind": "final",
+  "note": "Signed review replacing cumulative snapshot."
+ },
+ "Signed seven-day reconciliation. One eligible kit request per household. Complete New York City cohort.": {
+  "authoritative": true,
+  "kind": "final",
+  "note": "Signed seven-day reconciliation for complete cohort."
+ },
+ "Signed seven-day reconciliation. One eligible kit request per household. Complete New York City cohort. Signed review replacing the cumulative snapshot. Exclusions include request rejected for unsupported dresser model or duplicate household.": {
+  "authoritative": true,
+  "kind": "final",
+  "note": "Signed seven-day reconciliation replacing cumulative snapshot."
+ },
+ "Square campaign outcome. A merchant received its first verified payment.": {
+  "authoritative": true,
+  "kind": "definition",
+  "note": "Plain outcome definition for verified merchant payment."
+ },
+ "The first paid app order was delivered to an eligible new shopper.": {
+  "authoritative": true,
+  "kind": "definition",
+  "note": "Plain outcome definition for delivered app order."
+ },
+ "Tracked starts of the next step in the peer exercise.": {
+  "authoritative": false,
+  "kind": "proxy_metric",
+  "note": "Tracked starts of next step used as engagement proxy."
+ }
+}

@@ -1,0 +1,267 @@
+{
+ "case_id": "case_608",
+ "question": "Where would the next spend be backed by the most efficient qualified delivery for households with four active lines and completed ports? Explain which breakdown matters. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+ "as_of": "2026-03-14",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_29",
+    "scope_id": "scope_1056",
+    "allocation_usd": 145.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 145.0,
+  "rejected": [
+   {
+    "ad_id": "ad_28",
+    "scope_id": "scope_1055",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_29",
+    "scope_id": "scope_1055",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_28",
+    "scope_id": "scope_1057",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_29",
+    "scope_id": "scope_1057",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1055": 0.0,
+   "scope_1056": 0.0,
+   "scope_1057": 0.0
+  },
+  "fill_log": [
+   "fund ad_29@scope_1056 $145 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:02:45Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_608",
+    "input_tokens": 6441,
+    "cached_tokens": 3864,
+    "output_tokens": 774,
+    "reasoning_tokens": 174,
+    "finish_reason": "stop",
+    "latency_s": 5.37,
+    "cost_usd": 0.000683
+   },
+   "response": {
+    "analysis": "The client asks where to place the $145 next spend using the exact eligible audience and delivery breakdown, ranked by cost per qualifying household while meeting the transfer-failure ceiling. The strongest eligible, funded option is Dallas–Fort Worth desktop/web; Houston is ineligible and Dallas–Fort Worth mobile/iOS has no spend room. Count completed four-line households, not household-switch starts.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_4043",
+       "detail": "Ad_29 delivered 156 confirmed qualifying households from $771 spend in Dallas–Fort Worth desktop/web, at $4.94 per household."
+      },
+      {
+       "source_id": "secondary-report_1992",
+       "detail": "Ad_29's settled number-transfer failure rate in Dallas–Fort Worth desktop/web was 52/696, or 7.47%, within the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_4041",
+       "detail": "Ad_28 delivered 78 qualifying households from $771 in Dallas–Fort Worth desktop/web, at $9.88 per household."
+      },
+      {
+       "source_id": "secondary-report_1991",
+       "detail": "Ad_28's settled number-transfer failure rate in Dallas–Fort Worth desktop/web was 12/180, or 6.67%, within the 10% ceiling."
+      },
+      {
+       "source_id": "scope_1055",
+       "detail": "Dallas–Fort Worth mobile/iOS is eligible but has a $0 scope cap."
+      },
+      {
+       "source_id": "scope_1057",
+       "detail": "Houston mobile/Android is not eligible."
+      }
+     ],
+     "answer": {
+      "recommended_ad": "ad_29",
+      "recommended_market_and_breakdown": "Dallas–Fort Worth, Facebook Feed, desktop/web, English, ages 45–54",
+      "allocation_usd": 145,
+      "cost_per_qualifying_household_usd": 4.94,
+      "number_transfer_failure_rate_pct": 7.47
+     },
+     "rationale": "Put the $145 in ad_29 for Dallas–Fort Worth desktop/web: it delivered 156 qualifying households at $4.94 each, with a 7.47% transfer-failure rate against the 10% ceiling. Ad_28 also passed the ceiling there but cost $9.88 per qualifying household. The exact delivery breakdown matters: Dallas–Fort Worth mobile/iOS has no spend room, and Houston mobile/Android is ineligible; household-switch starts do not count as completed four-line outcomes."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_1056"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_608"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_608"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-03-14"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_608"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_28",
+     "ad_29"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_608"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_608"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "recommended_ad": "ad_29",
+  "recommended_market_and_breakdown": "Dallas–Fort Worth, Facebook Feed, desktop/web, English, ages 45–54",
+  "allocation_usd": 145,
+  "cost_per_qualifying_household_usd": 4.94,
+  "number_transfer_failure_rate_pct": 7.47
+ },
+ "seconds": 5.4
+}

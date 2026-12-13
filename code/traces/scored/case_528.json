@@ -1,0 +1,302 @@
+{
+ "case_id": "case_528",
+ "question": "Review the A/B report for fulfilled first app orders. Can the team apply the proposed creative edit in Colorado before the next flight? Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+ "as_of": "2026-10-17",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_174",
+    "scope_id": "scope_211",
+    "allocation_usd": 130.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 130.0,
+  "rejected": [
+   {
+    "ad_id": "ad_98",
+    "scope_id": "scope_212",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_211": 0.0,
+   "scope_212": 0.0
+  },
+  "fill_log": [
+   "fund ad_174@scope_211 $130 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:37:02Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_528",
+    "input_tokens": 6504,
+    "cached_tokens": 3949,
+    "output_tokens": 983,
+    "reasoning_tokens": 49,
+    "finish_reason": "stop",
+    "latency_s": 15.13,
+    "cost_usd": 0.007667
+   },
+   "response": {
+    "analysis": "The tested opening wins on fulfilled first orders and passes the uninstall limit, but the newly proposed line has not been tested. Fund the tested Colorado treatment and test the new line separately; timing and test cost are not established.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_174",
+       "element": "opening line of copy",
+       "proposed_change": "Test replacing the opening line with “Your first PUMA app order starts here—shop the drop,” keeping the rest of the ad unchanged.",
+       "reference": "Check the PUMA app for products you can order during the drop.",
+       "reason": "The tested opening produced 147 fulfilled first orders at $3.31 each and an 8.85% uninstall rate; the proposed replacement has no settled results.",
+       "source_id": "ad_174"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_528",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Added opening line"
+       ],
+       "held_fixed": [
+        "Colorado early-access mobile-shopper audience eligibility",
+        "Instagram feed placement",
+        "Delivery date",
+        "Media asset",
+        "Offer",
+        "Original body copy",
+        "Install Now CTA",
+        "$486.92 spend per arm"
+       ],
+       "finding": "The treatment, ad_174, produced 147 fulfilled first orders at $3.31 each and 70 uninstalls in 791, or 8.85%. The control, ad_97, produced 84 at $5.80 each and 63 uninstalls in 665, or 9.47%. Both pass the 10% ceiling and both results are settled. The isolated added opening line can be credited for the observed difference."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Current tested opening",
+        "Proposed first-order opening"
+       ],
+       "varied": [
+        "Opening line of copy"
+       ],
+       "held_fixed": [
+        "Colorado early-access mobile-shopper audience",
+        "Instagram feed placement",
+        "Image and original body copy",
+        "Install Now CTA",
+        "Offer",
+        "Equal spend per arm"
+       ],
+       "decision_rule": "Switch to the proposed opening if it lowers cost per fulfilled first app order and its seven-day uninstall rate is at or below 10% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_528",
+       "detail": "The randomized Colorado test isolated an added opening line and held the original copy, creative, offer, placement and spend fixed."
+      },
+      {
+       "source_id": "outcome-report_1360",
+       "detail": "The tested treatment had 147 confirmed fulfilled first app orders."
+      },
+      {
+       "source_id": "secondary-report_746",
+       "detail": "The treatment had 70 seven-day uninstalls in 791, or 8.85%."
+      },
+      {
+       "source_id": "outcome-report_1358",
+       "detail": "The control had 84 confirmed fulfilled first app orders."
+      },
+      {
+       "source_id": "secondary-report_745",
+       "detail": "The control had 63 seven-day uninstalls in 665, or 9.47%."
+      }
+     ],
+     "answer": {},
+     "sub_questions": [
+      {
+       "ask": "Review the A/B report for fulfilled first app orders.",
+       "answer": "The tested opening in ad_174 wins at $3.31 per fulfilled first order versus $5.80 for the control; both meet the uninstall ceiling."
+      },
+      {
+       "ask": "Can the team apply the proposed creative edit in Colorado before the next flight?",
+       "answer": "No. The proposed new opening is untested; run it against the current tested opening and switch only after both arms settle and it meets the decision rule. No test timing is available to establish readiness before the flight."
+      }
+     ],
+     "rationale": "Use the $130 Colorado budget on ad_174 with its tested opening. It delivered 147 fulfilled first app orders at $3.31 each and an 8.85% uninstall rate, versus 84 at $5.80 and 9.47% for the control; both pass the 10% ceiling. Do not apply the newly proposed opening before the next flight: it is untested, and no test timing establishes that results will settle in time. Test it against the current opening and switch only if it lowers cost per fulfilled first order while meeting the uninstall limit."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Can the team apply the proposed new opening line in Colorado before the next flight?",
+  "independent judge FAIL (The plan accurately evaluates the settled A/B test and allocates within the rules, but it does not answer whether the newly proposed creative edit can be applied before the next flight.): decision: The $130 allocation to eligible Colorado ad_174 is within the $130 scope cap and the winning tested variant satisfies the secondary limit, but the proposed edit was not tested. The plan applies the already-tested ad_174 opening rather than deciding whether the newly proposed opening, “Your first PUMA app order starts here—shop the drop,” may be used before the next flight. It therefore does not provide a clear decision on the requested creative edit.",
+  "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_174",
+    "scope": {
+     "scope_id": "scope_211"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_528"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_528"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-10-17"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_528"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_174",
+     "ad_97",
+     "ad_98"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_528"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_528"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 15.18
+}

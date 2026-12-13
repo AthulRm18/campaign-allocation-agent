@@ -1,0 +1,295 @@
+{
+ "case_id": "case_581",
+ "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should retailer availability appear before the festive montage? Placement approval requires the shipped creative to use festive get-together multipack video. Count each paid order for the featured multipack once it is fulfilled.",
+ "as_of": "2026-12-18",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_67",
+    "scope_id": "scope_1344",
+    "allocation_usd": 145.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 145.0,
+  "rejected": [
+   {
+    "ad_id": "ad_70",
+    "scope_id": "scope_1345",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1344": 0.0,
+   "scope_1345": 0.0
+  },
+  "fill_log": [
+   "fund ad_67@scope_1344 $145 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:01:55Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_581",
+    "input_tokens": 5943,
+    "cached_tokens": 3864,
+    "output_tokens": 494,
+    "reasoning_tokens": 302,
+    "finish_reason": "stop",
+    "latency_s": 4.31,
+    "cost_usd": 0.000494
+   },
+   "response": {
+    "analysis": "Fund an eligible campaign ad in Greater London that meets the settled cancellation ceiling and placement requirement. ad_67 and ad_68 tie on cost per fulfilled order, but ad_67 has the lower cancellation rate; West Midlands is ineligible. The creative question asks for a concrete visibility recommendation, not a proposed test. Use the served-video timeline to identify the festive montage and product reveal, and address whether availability should precede the montage.",
+    "tool_calls": [
+     {
+      "name": "inspect_media",
+      "args": {
+       "ad_id": "ad_67",
+       "question": "Confirm whether the served video shows the featured multipack, and identify the exact visible festive montage and product reveal details/timestamps. Placement requires festive get-together multipack video."
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:02:02Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_581",
+    "input_tokens": 6557,
+    "cached_tokens": 5940,
+    "output_tokens": 1226,
+    "reasoning_tokens": 503,
+    "finish_reason": "stop",
+    "latency_s": 7.22,
+    "cost_usd": 0.000734
+   },
+   "response": {
+    "analysis": "Fund the better of the two eligible Greater London ads: both have the same cost per fulfilled order and pass the cancellation limit, but ad_67 has the lower cancellation rate. The West Midlands scope is ineligible. The served ad_67 video is festive, but its visible product reveal shows two individual cans, not an identifiable multipack; do not claim the multipack requirement is visually verified. Recommend keeping the festive opening and product reveal, with retailer availability in the copy rather than ahead of the montage.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_67",
+       "element": "video opening and product reveal",
+       "proposed_change": "Keep the festive get-together montage first; do not place retailer-availability messaging before it. Keep a clearly identifiable featured multipack visible in the closing product shot (the current shot shows two individual cans).",
+       "reference": "00:00-00:00.500 | Two reindeer and two people with angel wings are dancing in a room decorated with Christmas lights.; 00:04-00:05.500 | A Red Bull Zero can and a Red Bull The Pink Edition can sit in a small sleigh.",
+       "reason": "ad_67 and ad_68 each cost $4.48 per fulfilled order and pass the 8% cancellation ceiling, but ad_67 has a lower cancellation rate (5% versus 6%). The served closing shot does not visibly establish that the featured multipack is shown, so replace or revise it to show the pack clearly while retaining the festive video.",
+       "source_id": "delivery_2325"
+      }
+     ],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_4883",
+       "detail": "ad_67 recorded 136 confirmed fulfilled featured-multipack orders on $609.76 spend, a reported $4.48 per outcome."
+      },
+      {
+       "source_id": "secondary-report_2341",
+       "detail": "ad_67's confirmed stock-related cancellation rate was 5% (24 of 480), meeting the 8% maximum."
+      },
+      {
+       "source_id": "outcome-report_4885",
+       "detail": "ad_68 recorded 136 confirmed fulfilled featured-multipack orders on $609.76 spend, a reported $4.48 per outcome."
+      },
+      {
+       "source_id": "secondary-report_2342",
+       "detail": "ad_68's confirmed stock-related cancellation rate was 6% (24 of 400), meeting the 8% maximum."
+      },
+      {
+       "source_id": "delivery_2325",
+       "detail": "The served ad_67 video is a festive dancing montage; its closing product shot shows a Red Bull Zero can and a Pink Edition can, not an identifiable multipack."
+      }
+     ],
+     "answer": {},
+     "rationale": "Use ad_67 in Greater London: it costs $4.48 per fulfilled order and has a 5% stock-related cancellation rate, below the 8% limit. ad_68 ties on cost and outcomes but has a 6% cancellation rate; West Midlands is ineligible. Keep the festive montage first and retailer availability in the copy, not ahead of it. The current closing shot shows two individual cans, so make the featured multipack clearly visible before shipping."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1344"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_581"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_581"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-18"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_581"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_67",
+     "ad_68",
+     "ad_70"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_581"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_581"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "inspect_media",
+   "args": {
+    "ad_id": "ad_67",
+    "question": "Confirm whether the served video shows the featured multipack, and identify the exact visible festive montage and product reveal details/timestamps. Placement requires festive get-together multipack video."
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "drop_non_edit_creative",
+   "args": {
+    "proposed_change": "Keep the festive get-together montage first; do not place retailer-availability messaging before it. Keep a clearly identifiable featured multipack visible in the closing product shot (the current sho"
+   },
+   "called_by": "writer",
+   "result_summary": "dropped"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 11.55
+}

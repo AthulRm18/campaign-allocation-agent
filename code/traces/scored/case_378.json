@@ -1,0 +1,276 @@
+{
+ "case_id": "case_378",
+ "question": "The account team credits a single creative edit for the improvement in fulfilled paid featured-drink orders. What can we claim and where could we repeat it? Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+ "as_of": "2026-07-25",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_175",
+    "scope_id": "scope_215",
+    "allocation_usd": 135.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 135.0,
+  "rejected": [
+   {
+    "ad_id": "ad_101",
+    "scope_id": "scope_216",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_215": 0.0,
+   "scope_216": 0.0
+  },
+  "fill_log": [
+   "fund ad_175@scope_215 $135 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:56:33Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_378",
+    "input_tokens": 6409,
+    "cached_tokens": 3864,
+    "output_tokens": 1058,
+    "reasoning_tokens": 207,
+    "finish_reason": "stop",
+    "latency_s": 7.74,
+    "cost_usd": 0.000822
+   },
+   "response": {
+    "analysis": "The randomized Los Angeles test changed only the opening copy line and held the audience, placement, offer, asset, and spend fixed, so the improvement can be credited to that edit. Use fulfilled paid featured-drink orders, not the larger order-placed funnel counts. Los Angeles is eligible; Orange County is not.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_175",
+       "element": "opening line of the copy",
+       "proposed_change": "Open with: “Picking up one tiramisu tea? Check which drinks your shop has available.” Keep the original body copy unchanged.",
+       "reference": "“Picking up one tiramisu tea? Check which drinks your shop has available.”",
+       "reason": "In the Los Angeles test, the opening-line treatment delivered 162 fulfilled paid orders at $3.93 per order versus 78 at $8.17 for the control; both cancellation rates passed the 8% limit.",
+       "source_id": "ad_175"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_378",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Opening line of the copy: control opened “Which tiramisu tea are you picking up?”; treatment added “Picking up one tiramisu tea? Check which drinks your shop has available.”"
+       ],
+       "held_fixed": [
+        "Los Angeles audience eligibility",
+        "Instagram feed placement",
+        "delivery date",
+        "media asset",
+        "offer",
+        "original body copy",
+        "CTA label",
+        "$637.14 spend per arm"
+       ],
+       "finding": "The treatment (arm_02, ad_175) produced 162 confirmed fulfilled paid featured-drink orders at $3.93 each, versus 78 at $8.17 for the control (arm_01, ad_102). Treatment cancellation was 40/540 (7.41%) and control was 35/530 (6.6%); both pass the <=8% limit. The reported outcomes are confirmed. Because the opening line was the sole change, the improvement can be credited to that edit; the larger order-placed funnel counts are not qualifying outcomes."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_378",
+       "detail": "The randomized Los Angeles arms changed the opening line and held audience eligibility, placement, delivery date, asset, offer, original body copy, CTA label, and arm spend fixed."
+      },
+      {
+       "source_id": "outcome-report_1372",
+       "detail": "The treatment recorded 162 confirmed qualifying fulfilled paid featured-drink orders."
+      },
+      {
+       "source_id": "outcome-report_1370",
+       "detail": "The control recorded 78 confirmed qualifying fulfilled paid featured-drink orders."
+      },
+      {
+       "source_id": "secondary-report_753",
+       "detail": "Treatment paid-pickup cancellation rate was 40/540 (7.41%), below the 8% ceiling."
+      },
+      {
+       "source_id": "secondary-report_752",
+       "detail": "Control paid-pickup cancellation rate was 35/530 (6.6%), below the 8% ceiling."
+      },
+      {
+       "source_id": "scope_215",
+       "detail": "Los Angeles Instagram feed, iOS, English, age 25–34 scope is eligible and has a $135 cap."
+      },
+      {
+       "source_id": "scope_216",
+       "detail": "The Orange County Instagram feed, Android, English, age 25–34 scope is ineligible."
+      }
+     ],
+     "answer": {},
+     "rationale": "Repeat the opening-line treatment in Los Angeles, the eligible scope: it delivered 162 fulfilled paid orders at $3.93 each versus 78 at $8.17 for the control, with both cancellation rates under the 8% limit. The test isolated the added opening line, so that edit—not a different creative element—can be credited for the improvement. Orange County is ineligible for this booking."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_175",
+    "scope": {
+     "scope_id": "scope_215"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_378"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_378"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-07-25"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_378"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_101",
+     "ad_102",
+     "ad_175"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_378"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_378"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 7.79
+}

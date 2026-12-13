@@ -1,0 +1,325 @@
+{
+ "case_id": "case_237",
+ "question": "We need a London Cadbury Secret Santa placement that works without sound. Check the signed production note against what is actually visible in the first seconds. Which version is bookable, and which on-screen wording must be retained? A claim counts after an eligible participant receives confirmation that their bar will be sent.",
+ "as_of": "2026-12-11",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_21",
+    "scope_id": "scope_1181",
+    "allocation_usd": 135.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 135.0,
+  "rejected": [
+   {
+    "ad_id": "ad_18",
+    "scope_id": "scope_1182",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1181": 0.0,
+   "scope_1182": 0.0
+  },
+  "fill_log": [
+   "fund ad_21@scope_1181 $135 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:53:09Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_237",
+    "input_tokens": 8134,
+    "cached_tokens": 3864,
+    "output_tokens": 215,
+    "reasoning_tokens": 46,
+    "finish_reason": "stop",
+    "latency_s": 5.22,
+    "cost_usd": 0.005538
+   },
+   "response": {
+    "analysis": "The signed London placement requires a silent graphic with both specified lines visible in the first second. The draft selects a live-performer cut that fails; exclude that pair and fund the compliant cut instead.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_21@scope_1181"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:53:19Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_237",
+    "input_tokens": 8491,
+    "cached_tokens": 8131,
+    "output_tokens": 705,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 9.94,
+    "cost_usd": 0.004292
+   },
+   "response": {
+    "analysis": "Book the compliant silent graphic in London; the equally efficient live-performer cut fails the current signed opening requirement. Retain both first-second lines, and count confirmed gift claims rather than starts.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_21@scope_1181"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_23",
+       "element": "first-second on-screen wording",
+       "proposed_change": "Retain both “Send a free gift secretly to someone special.” and “Search Cadbury Secret Santa” on screen in the first second.",
+       "reference": "00:00–00:01",
+       "reason": "Both lines satisfy the signed silent-placement requirement; the ad delivered 108 confirmed claims at $5.14 each and a 4.55% rejection rate.",
+       "source_id": "ad_23"
+      }
+     ],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_674",
+       "detail": "The current London sign-off requires a silent graphic, the gift promise and search line in the first second, and no live performer opening."
+      },
+      {
+       "source_id": "ad-limit_677",
+       "detail": "The same current placement requirement applies to ad_21."
+      },
+      {
+       "source_id": "video-segment_455",
+       "detail": "The served ad_23 opening covers 00:00–00:01.2; both required lines are visible at 00:00."
+      },
+      {
+       "source_id": "video-segment_452",
+       "detail": "The served ad_21 opening covers 00:00–00:01.5; the first second lacks the required gift promise and search line, and a live performer appears at 00:00.500."
+      },
+      {
+       "source_id": "outcome-report_4414",
+       "detail": "ad_23 delivered 108 confirmed eligible gift claims at $5.14 per claim."
+      },
+      {
+       "source_id": "secondary-report_2150",
+       "detail": "ad_23 had 12 rejected claims in 264 starts, a 4.55% rate against the 8% ceiling."
+      },
+      {
+       "source_id": "outcome-report_4412",
+       "detail": "ad_21 also delivered 108 confirmed claims at $5.14 per claim."
+      },
+      {
+       "source_id": "secondary-report_2149",
+       "detail": "ad_21 had 18 rejected claims in 360 starts, a 5% rate against the 8% ceiling."
+      },
+      {
+       "source_id": "ad-limit_675",
+       "detail": "The later live-booth talent-clearance review is dated 2026-12-12 and was not published at the cutoff."
+      }
+     ],
+     "answer": {
+      "ad_23 London booking USD": 135,
+      "Unallocated budget USD": 0
+     },
+     "rationale": "Book ad_23 for $135 in Greater London and retain “Send a free gift secretly to someone special.” and “Search Cadbury Secret Santa” in the first second. It cost $5.14 per confirmed claim and passed the 8% rejection ceiling at 4.55%. Ad_21 had the same cost but its first second lacks both required lines and includes a live performer; later talent clearance is dated December 12 and does not change today’s booking."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_21@scope_1181"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_1181"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_237"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_237"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-11"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_237"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_18",
+     "ad_21",
+     "ad_23"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_237"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_237"
+   },
+   "called_by": "suggest",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_21@scope_1181"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_21@scope_1181"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "2 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_23 London booking USD": 135,
+  "Unallocated budget USD": 0
+ },
+ "seconds": 15.19
+}

@@ -1,0 +1,252 @@
+{
+ "case_id": "case_431",
+ "question": "Which Postman guide ad can we reserve against the signed US audience audit today? Rank ads that pass the floor by cost per confirmed intended-guide download. The general and finance guides each count only when the advertised PDF is delivered once to an eligible person. The audited rate must be at least 84%. Divide audited successful PDF deliveries to people whose role fits the advertised guide by all audited successful PDF deliveries. The audit combines role verification with the guide’s audience list. It excludes failed deliveries from the denominator.",
+ "as_of": "2026-02-20",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_24",
+    "scope_id": "scope_550",
+    "allocation_usd": 140.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 140.0,
+  "rejected": [
+   {
+    "ad_id": "ad_25",
+    "scope_id": "scope_550",
+    "reason": "secondary 78.69% fails >= 84% limit"
+   },
+   {
+    "ad_id": "ad_24",
+    "scope_id": "scope_551",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_550": 0.0,
+   "scope_551": 0.0
+  },
+  "fill_log": [
+   "fund ad_24@scope_550 $140 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:58:12Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_431",
+    "input_tokens": 5738,
+    "cached_tokens": 3864,
+    "output_tokens": 687,
+    "reasoning_tokens": 120,
+    "finish_reason": "stop",
+    "latency_s": 4.59,
+    "cost_usd": 0.00057
+   },
+   "response": {
+    "analysis": "Rank campaign ads in the eligible US scope by cost per confirmed intended-guide download, but only after applying the signed audit floor. Ad_24 passes at 85.71% and costs $9.44 per download. Ad_25 is cheaper but its settled 78.69% audit fails; its later report is not visible at the cutoff and cannot change today’s booking. The draft allocation funds the sole passing ad.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "secondary-report_2503",
+       "detail": "Ad_24’s audited intended-audience share is 108 of 126 delivered guides (85.71%), above the 84% floor."
+      },
+      {
+       "source_id": "outcome-report_2405",
+       "detail": "Ad_24 has 55 confirmed qualifying downloads at $9.44 per outcome in the US scope."
+      },
+      {
+       "source_id": "secondary-report_2504",
+       "detail": "Ad_25’s settled audited intended-audience share is 96 of 122 delivered guides (78.69%), below the 84% floor."
+      },
+      {
+       "source_id": "outcome-report_2404",
+       "detail": "Ad_25 has 75 confirmed qualifying downloads at $6.92 per outcome, but does not pass the audit floor."
+      },
+      {
+       "source_id": "secondary-report_2505",
+       "detail": "Ad_25’s later audit report is reported for 2026-02-22 and is not visible at the 2026-02-20 cutoff."
+      }
+     ],
+     "answer": {
+      "rank_1_ad": "ad_24",
+      "rank_1_market": "United States",
+      "rank_1_cost_per_confirmed_download_usd": 9.44,
+      "rank_1_audited_share_pct": 85.71,
+      "rank_2_ad": null
+     },
+     "rationale": "Reserve ad_24 for the United States: its 55 confirmed intended-guide downloads cost $9.44 each, and its audited audience share is 85.71% (108 of 126), above the 84% floor. Ad_25 is cheaper at $6.92 per download but fails the floor at 78.69% (96 of 122). Its later audit report lands February 22, after today’s cutoff, so it cannot change this booking."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_550"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_431"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_431"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-02-20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_431"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_24",
+     "ad_25"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_431"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_431"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "rank_1_ad": "ad_24",
+  "rank_1_market": "United States",
+  "rank_1_cost_per_confirmed_download_usd": 9.44,
+  "rank_1_audited_share_pct": 85.71,
+  "rank_2_ad": null
+ },
+ "seconds": 4.6
+}

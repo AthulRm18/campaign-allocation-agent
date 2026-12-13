@@ -1,0 +1,257 @@
+{
+ "case_id": "case_240",
+ "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for first submitted reviews of passing agent changes? Use delivery_2106 as the reference extract for this review. Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+ "as_of": "2026-10-10",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_135",
+    "scope_id": "scope_1184",
+    "allocation_usd": 125.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_135",
+    "scope_id": "scope_1183",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_136",
+    "scope_id": "scope_1185",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1183": 0.0,
+   "scope_1184": 0.0,
+   "scope_1185": 0.0
+  },
+  "fill_log": [
+   "fund ad_135@scope_1184 $125 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:53:15Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_240",
+    "input_tokens": 6602,
+    "cached_tokens": 3864,
+    "output_tokens": 853,
+    "reasoning_tokens": 282,
+    "finish_reason": "stop",
+    "latency_s": 5.6,
+    "cost_usd": 0.000739
+   },
+   "response": {
+    "analysis": "The client asks whether delivery_2106 is a comparable, usable benchmark and where to allocate today for confirmed first submitted reviews. Its reports contain funnel engagement and session counts only—not the requested success event or a settled secondary rate. Fund only the eligible Northeast scope; the comparable confirmed results there show ad_135 passes the failure-rate ceiling and is more efficient than ad_136.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_2106",
+       "detail": "The reference extract is for Northeast / Facebook / desktop / web / en-US / 18+, but that exact scope is ineligible for today's booking."
+      },
+      {
+       "source_id": "outcome-report_4424",
+       "detail": "The reference delivery reports 168 engaged sessions, a funnel event—not a qualifying first submitted review."
+      },
+      {
+       "source_id": "outcome-report_4425",
+       "detail": "The reference delivery reports 3,096 landing-page sessions, a funnel denominator, not qualifying reviews."
+      },
+      {
+       "source_id": "outcome-report_4418",
+       "detail": "Ad_135 in the eligible Northeast scope produced 76 confirmed qualifying reviews on $425.60 spend, or $5.60 per review."
+      },
+      {
+       "source_id": "secondary-report_2152",
+       "detail": "Ad_135's settled failure rate was 10.0% (16/160), meeting the <=12% limit."
+      },
+      {
+       "source_id": "outcome-report_4420",
+       "detail": "Ad_136 in the eligible Northeast scope produced 60 confirmed qualifying reviews on $425.60 spend, or $7.09 per review."
+      },
+      {
+       "source_id": "secondary-report_2153",
+       "detail": "Ad_136's settled failure rate was 9.8% (20/204), also meeting the <=12% limit."
+      }
+     ],
+     "answer": {},
+     "rationale": "Use ad_135 in Northeast, Facebook desktop, for the $125 booking. Its confirmed rate was $5.60 per first submitted review and its settled test-failure rate was 10.0% (16/160), within the 12% ceiling; ad_136 also passed at 9.8% but cost $7.09 per review. Delivery_2106 is not a usable outcome benchmark: its 168 engaged sessions and 3,096 sessions are funnel measures, and it has no settled failure-rate report; its exact scope is also ineligible today."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1184"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_240"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_240"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-10-10"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_240"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_135",
+     "ad_136"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_240"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2106"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_240"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 5.61
+}

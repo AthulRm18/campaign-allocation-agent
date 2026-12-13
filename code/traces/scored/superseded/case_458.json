@@ -1,0 +1,402 @@
+{
+ "case_id": "case_458",
+ "question": "Review the A/B report for net contribution from retained eligible playsets. Can the team apply the proposed creative edit in Northeast before the next flight? Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+ "as_of": "2026-12-19",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_159",
+    "scope_id": "scope_169",
+    "allocation_usd": 125.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_51",
+    "scope_id": "scope_170",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_169": 0.0,
+   "scope_170": 0.0
+  },
+  "fill_log": [
+   "fund ad_159@scope_169 $125 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:59:08Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_458",
+    "input_tokens": 7242,
+    "cached_tokens": 3864,
+    "output_tokens": 1136,
+    "reasoning_tokens": 310,
+    "finish_reason": "stop",
+    "latency_s": 6.59,
+    "cost_usd": 0.000944
+   },
+   "response": {
+    "analysis": "The client asks whether the Northeast opening-copy edit should be used, based on the completed A/B test’s net contribution from retained, eligible playset orders. Compare confirmed qualifying outcomes and net value, and verify the late-delivery limit for both arms. Do not substitute the larger playset_order_placed funnel counts for retained orders.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_159",
+       "element": "opening copy line",
+       "proposed_change": "Open with “Check when the Cozy Cottage playset can arrive before ordering.”",
+       "reference": "Check when the Cozy Cottage playset can arrive before ordering.",
+       "reason": "In the Northeast test, the treatment produced 161 confirmed retained eligible orders and $3,457.72 net value, versus 98 orders and $1,819.72 for control; both arms met the 8% late-delivery limit.",
+       "source_id": "ad_159"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_458",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Opening copy line"
+       ],
+       "held_fixed": [
+        "Audience eligibility",
+        "Instagram feed placement and Northeast market",
+        "Delivery dates",
+        "Media asset",
+        "Offer",
+        "Original body copy",
+        "CTA label",
+        "Total arm spend"
+       ],
+       "finding": "Treatment (arm_02) had 161 confirmed retained eligible playset orders and $3,457.72 net value on $728.28 spend; its late-gift delivery rate was 7.08% (48/678), meeting the <=8% limit. Control (arm_01) had 98 confirmed retained eligible orders and $1,819.72 net value on $728.28 spend; its rate was 7.14% (43/602), also meeting the limit. The test isolates the opening copy, so the treatment’s result supports applying that edit; the larger order-placed funnel counts are not the qualifying outcome."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_458",
+       "detail": "The Northeast randomized A/B test varied the opening copy and held audience eligibility, placement, dates, media asset, offer, original body copy, CTA label, and total arm spend fixed."
+      },
+      {
+       "source_id": "outcome-report_1232",
+       "detail": "Treatment reported 161 confirmed qualifying retained eligible playset orders."
+      },
+      {
+       "source_id": "outcome-report_1230",
+       "detail": "Control reported 98 confirmed qualifying retained eligible playset orders."
+      },
+      {
+       "source_id": "secondary-report_679",
+       "detail": "Treatment late-gift delivery rate was 7.08% (48/678), within the 8% ceiling."
+      },
+      {
+       "source_id": "secondary-report_678",
+       "detail": "Control late-gift delivery rate was 7.14% (43/602), within the 8% ceiling."
+      }
+     ],
+     "answer": {
+      "Northeast treatment net value (USD)": 3457.72,
+      "Northeast control net value (USD)": 1819.72,
+      "Northeast treatment retained eligible orders": 161,
+      "Northeast control retained eligible orders": 98,
+      "today's Northeast allocation (USD)": 125
+     },
+     "rationale": "Apply ad_159’s opening line in Northeast before the next flight. It delivered $3,457.72 net value from 161 retained eligible orders, versus $1,819.72 and 98 orders for control; both late-delivery rates passed the 8% limit. The $125 Northeast booking goes to ad_159; placed-order funnel counts are not counted as retained orders."
+    }
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:59:15Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_458",
+    "input_tokens": 8099,
+    "cached_tokens": 7239,
+    "output_tokens": 1164,
+    "reasoning_tokens": 194,
+    "finish_reason": "stop",
+    "latency_s": 6.13,
+    "cost_usd": 0.00074
+   },
+   "response": {
+    "analysis": "The completed Northeast A/B test supports the opening-copy edit: treatment had higher net value and confirmed retained eligible orders, and both arms met the late-delivery ceiling. Include the completed comparison and a proposed one-element follow-up test, as requested by the reviewer. No test price or schedule is stated, so omit a quote.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_159",
+       "element": "opening copy line",
+       "proposed_change": "Use the opening line “Check when the Cozy Cottage playset can arrive before ordering.”",
+       "reference": "Check when the Cozy Cottage playset can arrive before ordering.",
+       "reason": "The completed Northeast treatment produced 161 confirmed retained eligible orders and $3,457.72 net value, versus 98 orders and $1,819.72 for control; both arms met the 8% late-delivery limit.",
+       "source_id": "ad_159"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_458",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Opening copy line"
+       ],
+       "held_fixed": [
+        "Audience eligibility",
+        "Instagram feed placement and Northeast market",
+        "Delivery dates",
+        "Media asset",
+        "Offer",
+        "Original body copy",
+        "CTA label",
+        "Total arm spend"
+       ],
+       "finding": "Treatment (arm_02) had 161 confirmed retained eligible playset orders and $3,457.72 net value on $728.28 spend; its late-gift delivery rate was 7.08% (48/678), meeting the <=8% limit. Control (arm_01) had 98 confirmed retained eligible orders and $1,819.72 net value on $728.28 spend; its rate was 7.14% (43/602), also meeting the limit. The test isolates the opening copy. The larger playset_order_placed funnel counts are not qualifying outcomes."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "current opening: “Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.”",
+        "order-ahead opening: “Check when the Cozy Cottage playset can arrive before ordering.”"
+       ],
+       "varied": [
+        "Opening copy line only"
+       ],
+       "held_fixed": [
+        "Northeast audience",
+        "Instagram feed placement",
+        "Body copy after the opening line",
+        "CTA",
+        "Offer",
+        "Media asset",
+        "Spend per arm"
+       ],
+       "decision_rule": "Switch to the order-ahead opening if it produces higher net value from confirmed retained eligible playset orders and its settled late-gift delivery rate remains at or below 8% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_458",
+       "detail": "The Northeast randomized A/B test varied the opening copy and held audience eligibility, placement, dates, media asset, offer, original body copy, CTA label, and total arm spend fixed."
+      },
+      {
+       "source_id": "outcome-report_1232",
+       "detail": "Treatment reported 161 confirmed qualifying retained eligible playset orders."
+      },
+      {
+       "source_id": "outcome-report_1230",
+       "detail": "Control reported 98 confirmed qualifying retained eligible playset orders."
+      },
+      {
+       "source_id": "secondary-report_679",
+       "detail": "Treatment late-gift delivery rate was 7.08% (48/678), within the 8% ceiling."
+      },
+      {
+       "source_id": "secondary-report_678",
+       "detail": "Control late-gift delivery rate was 7.14% (43/602), within the 8% ceiling."
+      }
+     ],
+     "answer": {
+      "Northeast treatment net value (USD)": 3457.72,
+      "Northeast control net value (USD)": 1819.72,
+      "Northeast treatment retained eligible orders": 161,
+      "Northeast control retained eligible orders": 98,
+      "today's Northeast allocation (USD)": 125
+     },
+     "rationale": "Apply ad_159’s opening line in Northeast before the next flight. It delivered $3,457.72 net value from 161 retained eligible orders, versus $1,819.72 and 98 orders for control; both late-delivery rates passed the 8% limit. The $125 Northeast booking goes to ad_159; placed-order funnel counts are not counted as retained orders."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "repair_request": [
+  "the question asks for a proposed test but comparisons has no status=proposed entry"
+ ],
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_159",
+    "scope": {
+     "scope_id": "scope_169"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_458"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_458"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-19"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_458"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_159",
+     "ad_50",
+     "ad_51"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_458"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_458"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Northeast treatment net value (USD)": 3457.72,
+  "Northeast control net value (USD)": 1819.72,
+  "Northeast treatment retained eligible orders": 161,
+  "Northeast control retained eligible orders": 98,
+  "today's Northeast allocation (USD)": 125
+ },
+ "seconds": 12.76
+}

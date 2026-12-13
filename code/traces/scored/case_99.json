@@ -1,0 +1,265 @@
+{
+ "case_id": "case_99",
+ "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for fulfilled featured multipack orders? Use delivery_2004 as the reference extract for this review. Count each paid order for the featured multipack once it is fulfilled.",
+ "as_of": "2026-12-20",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_67",
+    "scope_id": "scope_1111",
+    "allocation_usd": 145.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 145.0,
+  "rejected": [
+   {
+    "ad_id": "ad_67",
+    "scope_id": "scope_1110",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_68",
+    "scope_id": "scope_1112",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1110": 0.0,
+   "scope_1111": 0.0,
+   "scope_1112": 0.0
+  },
+  "fill_log": [
+   "fund ad_67@scope_1111 $145 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:46:25Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_99",
+    "input_tokens": 6543,
+    "cached_tokens": 3864,
+    "output_tokens": 749,
+    "reasoning_tokens": 171,
+    "finish_reason": "stop",
+    "latency_s": 10.98,
+    "cost_usd": 0.000681
+   },
+   "response": {
+    "analysis": "The client asks whether delivery_2004 is a comparable benchmark and how to allocate $145 for fulfilled featured multipack orders. That delivery is in an ineligible iOS scope and reports only funnel sessions, not fulfilled orders or cancellation outcomes, so it cannot benchmark the target metric. In the eligible Greater London scope, ad_67 has the lower confirmed cost per fulfilled order and passes the settled cancellation limit.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_2004",
+       "detail": "This extract is Greater London / Facebook / mobile / iOS / en-GB / 18+, an ineligible scope; its outcome reports are funnel-only landing sessions, not fulfilled featured multipack orders."
+      },
+      {
+       "source_id": "outcome-report_4210",
+       "detail": "Reports 322 engaged sessions, a funnel event rather than a qualifying fulfilled order."
+      },
+      {
+       "source_id": "outcome-report_4211",
+       "detail": "Reports 9,492 landing-page sessions, a funnel denominator rather than qualifying outcomes."
+      },
+      {
+       "source_id": "outcome-report_4204",
+       "detail": "Ad_67 in eligible Greater London has 252 confirmed fulfilled orders at $5.58 per order."
+      },
+      {
+       "source_id": "secondary-report_2065",
+       "detail": "Ad_67 has 28 stock-related cancellations among 630 starts: 4.44%, within the 8% maximum."
+      },
+      {
+       "source_id": "outcome-report_4206",
+       "detail": "Ad_68 in eligible Greater London has 196 confirmed fulfilled orders at $7.18 per order."
+      },
+      {
+       "source_id": "secondary-report_2066",
+       "detail": "Ad_68 has a 6.38% stock-related cancellation rate, within the 8% maximum."
+      }
+     ],
+     "answer": {
+      "allocation_ad_67_Greater_London_USD": 145,
+      "allocation_ad_68_USD": 0,
+      "unallocated_budget_USD": 0
+     },
+     "rationale": "Use ad_67 in Greater London and allocate the full $145. It delivered 252 fulfilled orders at $5.58 each, with a 4.44% stock-related cancellation rate against the 8% limit; ad_68 also passes but costs $7.18 per order. Delivery_2004 is not a usable benchmark: it ran in an ineligible iOS scope and reports landing-page funnel activity, not fulfilled orders."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1111"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_99"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_99"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_99"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_67",
+     "ad_68"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_99"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2004"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_99"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "allocation_ad_67_Greater_London_USD": 145,
+  "allocation_ad_68_USD": 0,
+  "unallocated_budget_USD": 0
+ },
+ "seconds": 61.09
+}

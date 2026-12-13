@@ -1,0 +1,363 @@
+{
+ "case_id": "case_25",
+ "question": "Lovable's West Coast reviewer is treating a result exactly at the quality floor as a rejection. Apply the operator in the request and reserve the supported spend. Then calculate the rate if one of the currently verified projects failed review with the cohort size held fixed. Count one first published project per builder after its URL and prescribed workflow are verified.",
+ "as_of": "2026-02-15",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_113",
+    "scope_id": "scope_94",
+    "allocation_usd": 65.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 106.0,
+  "budget_usd": 171.0,
+  "rejected": [
+   {
+    "ad_id": "ad_113",
+    "scope_id": "scope_15",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_115",
+    "scope_id": "scope_15",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_116",
+    "scope_id": "scope_15",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_114",
+    "scope_id": "scope_15",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_116",
+    "scope_id": "scope_53",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_114",
+    "scope_id": "scope_53",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_113",
+    "scope_id": "scope_53",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_115",
+    "scope_id": "scope_53",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_114",
+    "scope_id": "scope_85",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_116",
+    "scope_id": "scope_85",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_113",
+    "scope_id": "scope_85",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_115",
+    "scope_id": "scope_85",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_115",
+    "scope_id": "scope_94",
+    "reason": "secondary 80.95% fails >= 94% limit"
+   },
+   {
+    "ad_id": "ad_114",
+    "scope_id": "scope_94",
+    "reason": "secondary metric pending (settles 2026-02-16)"
+   },
+   {
+    "ad_id": "ad_116",
+    "scope_id": "scope_94",
+    "reason": "secondary 90.00% fails >= 94% limit"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_15": 0.0,
+   "scope_53": 0.0,
+   "scope_85": 0.0,
+   "scope_94": 0.0
+  },
+  "fill_log": [
+   "fund ad_113@scope_94 $65 (bound by scope_cap)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:42:39Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_25",
+    "input_tokens": 11818,
+    "cached_tokens": 3864,
+    "output_tokens": 220,
+    "reasoning_tokens": 89,
+    "finish_reason": "stop",
+    "latency_s": 3.27,
+    "cost_usd": 0.000944
+   },
+   "response": {
+    "analysis": "The West Coast ad_113 rate is exactly 94%, which passes the stated >= floor; the draft correctly reserves its supported $65 scope cap. The requested sensitivity holds the 50-project cohort fixed and removes one verified project from the numerator. Northeast has no spend room, and West Coast alternatives either fail the floor or are pending at cutoff.",
+    "tool_calls": [
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "(47-1)/50*100"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:42:43Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_25",
+    "input_tokens": 12001,
+    "cached_tokens": 11815,
+    "output_tokens": 551,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 4.28,
+    "cost_usd": 0.000412
+   },
+   "response": {
+    "analysis": "The West Coast ad_113 rate is exactly 94%, so it passes the request’s >= floor and supports the full available $65. If one of the 47 verified projects fails review while the 50-project cohort stays fixed, the rate falls to 92%. Other West Coast options fail the floor or are pending at cutoff; Northeast has a $0 cap.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "secondary-report_462",
+       "detail": "West Coast ad_113 has a confirmed published-workflow verification rate of 47/50 = 94.0%, meeting the >= 94.0% floor exactly."
+      },
+      {
+       "source_id": "delivery_414",
+       "detail": "West Coast ad_113 spend is $50 for 15 qualifying verified first published projects; its cost per outcome is $3.33."
+      },
+      {
+       "source_id": "secondary-report_463",
+       "detail": "West Coast ad_114's secondary metric is pending at cutoff and is due 2026-02-16; it cannot affect today's booking."
+      },
+      {
+       "source_id": "secondary-report_461",
+       "detail": "West Coast ad_115's confirmed rate is 80.95%, below the >= 94.0% floor."
+      },
+      {
+       "source_id": "secondary-report_465",
+       "detail": "West Coast ad_116's confirmed rate is 90.0%, below the >= 94.0% floor."
+      },
+      {
+       "source_id": "scope_94",
+       "detail": "West Coast is eligible with a $65 scope cap."
+      },
+      {
+       "source_id": "scope_53",
+       "detail": "Northeast is eligible but has a $0 scope cap, leaving no spend room."
+      }
+     ],
+     "answer": {
+      "West Coast supported spend (USD)": 65,
+      "Verification rate after one failure in a fixed 50-project cohort (%)": 92
+     },
+     "rationale": "Reserve $65 for ad_113 in West Coast: its confirmed rate is exactly 94% (47 of 50), which passes the >= 94% floor. If one verified project fails review with the cohort still at 50, the rate becomes 92% (46 of 50), below the floor. The other West Coast ads fail or have a pending report due 2026-02-16, and Northeast has no spend room."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_94"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 106
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_25"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_25"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-02-15"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "16 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_25"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_113",
+     "ad_114",
+     "ad_115",
+     "ad_116"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "orchestrator",
+   "result_summary": "16 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_25"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_25"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "(47-1)/50*100"
+   },
+   "called_by": "agent",
+   "result_summary": 92.0
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "writer",
+   "result_summary": "16 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "West Coast supported spend (USD)": 65,
+  "Verification rate after one failure in a fixed 50-project cohort (%)": 92
+ },
+ "seconds": 7.57
+}

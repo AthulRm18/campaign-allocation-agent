@@ -1,0 +1,265 @@
+{
+ "case_id": "case_303",
+ "question": "Product wants to show DailyObjects shoppers the color choices before the fit detail. With the Mumbai slot in the current placement note, can we use the existing gallery or only the in-hand shot? Give the amount and which cards should survive a refresh. A kept eligible paid and fulfilled Stack Leatherette order is one success.",
+ "as_of": "2026-05-15",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_33",
+    "scope_id": "scope_1225",
+    "allocation_usd": 150.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 150.0,
+  "rejected": [
+   {
+    "ad_id": "ad_153",
+    "scope_id": "scope_1226",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1225": 0.0,
+   "scope_1226": 0.0
+  },
+  "fill_log": [
+   "fund ad_33@scope_1225 $150 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:54:52Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_303",
+    "input_tokens": 7210,
+    "cached_tokens": 3864,
+    "output_tokens": 634,
+    "reasoning_tokens": 41,
+    "finish_reason": "stop",
+    "latency_s": 10.15,
+    "cost_usd": 0.006709
+   },
+   "response": {
+    "analysis": "The signed Mumbai placement requires the full gallery, with the color card first and a later in-hand card. The single-image alternative fails despite passing the return limit. The May 16 revision is not visible at the cutoff.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_34@scope_1225"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_33",
+       "element": "gallery card order",
+       "proposed_change": "Retain the full gallery in the refresh: lead with the multi-color case card and keep the dark-red in-hand card later, before making fit details prominent.",
+       "reference": "Card 1: black, navy, red and beige cases stacked together; card 3: dark-red case held in a person's hand.",
+       "reason": "The current Mumbai sign-off requires both cards in that order; the gallery produced 112 retained eligible orders at $4.42 each and an 8% return rate.",
+       "source_id": "ad_33"
+      }
+     ],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_668",
+       "detail": "The current signed Mumbai booking requires the full gallery, starting with several colors and including a later dark-red in-hand frame."
+      },
+      {
+       "source_id": "ad-limit_671",
+       "detail": "A standalone tile does not satisfy the current Mumbai placement sign-off."
+      },
+      {
+       "source_id": "outcome-report_4538",
+       "detail": "The gallery recorded 112 confirmed retained eligible orders at $4.42 per order."
+      },
+      {
+       "source_id": "secondary-report_2200",
+       "detail": "The gallery had 28 returns in 350 eligible case orders, an 8% return rate."
+      },
+      {
+       "source_id": "secondary-report_2201",
+       "detail": "The single image had 28 returns in 371 eligible case orders, a 7.55% return rate."
+      },
+      {
+       "source_id": "ad-limit_669",
+       "detail": "The next account review withdraws the cover slot effective May 16; it was not published at the cutoff."
+      }
+     ],
+     "answer": {
+      "Mumbai allocation to ad_33, USD": 150,
+      "Unallocated budget, USD": 0
+     },
+     "rationale": "Use $150 on ad_33’s full Mumbai gallery, opening with the multi-color card and retaining the dark-red in-hand card later. It delivered 112 retained eligible orders at $4.42 each and an 8% return rate, below the 10% limit. The standalone ad_34 also passes the return limit but cannot use this signed swipe booking; revisit the placement after the May 16 revision lands."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_34@scope_1225"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1225"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_303"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_303"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-05-15"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_303"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_153",
+     "ad_33",
+     "ad_34"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_303"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_303"
+   },
+   "called_by": "suggest",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_34@scope_1225"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Mumbai allocation to ad_33, USD": 150,
+  "Unallocated budget, USD": 0
+ },
+ "seconds": 10.16
+}

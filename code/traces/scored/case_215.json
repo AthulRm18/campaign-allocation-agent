@@ -1,0 +1,273 @@
+{
+ "case_id": "case_215",
+ "question": "Where would the next spend be backed by the most efficient qualified delivery for fulfilled first grocery orders? Explain which breakdown matters. Count one paid and fulfilled first grocery order per eligible customer.",
+ "as_of": "2026-07-04",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_82",
+    "scope_id": "scope_781",
+    "allocation_usd": 160.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 160.0,
+  "rejected": [
+   {
+    "ad_id": "ad_81",
+    "scope_id": "scope_780",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_82",
+    "scope_id": "scope_780",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_81",
+    "scope_id": "scope_782",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_82",
+    "scope_id": "scope_782",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_780": 0.0,
+   "scope_781": 0.0,
+   "scope_782": 0.0
+  },
+  "fill_log": [
+   "fund ad_82@scope_781 $160 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:52:31Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_215",
+    "input_tokens": 6477,
+    "cached_tokens": 3864,
+    "output_tokens": 821,
+    "reasoning_tokens": 188,
+    "finish_reason": "stop",
+    "latency_s": 4.91,
+    "cost_usd": 0.00071
+   },
+   "response": {
+    "analysis": "Fund the most efficient confirmed delivery only within an eligible exact audience/platform/device/OS/language/age scope. Atlanta mobile’s lower ad_81 cost is not actionable because that scope is ineligible; Chicago is also ineligible. In eligible Atlanta desktop/web, ad_82 has the lowest cost per fulfilled first order and passes the substitution limit.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "scope_781",
+       "detail": "Atlanta Facebook desktop/web, English, ages 35–54 is eligible and has a $160 scope cap."
+      },
+      {
+       "source_id": "scope_780",
+       "detail": "Atlanta Facebook mobile/iOS is ineligible."
+      },
+      {
+       "source_id": "scope_782",
+       "detail": "Chicago Facebook mobile/Android is ineligible."
+      },
+      {
+       "source_id": "outcome-report_3184",
+       "detail": "Ad_82 in eligible Atlanta desktop/web recorded 115 confirmed fulfilled first grocery orders from $479.75 spend, or $4.17 per order."
+      },
+      {
+       "source_id": "secondary-report_1583",
+       "detail": "Ad_82 in eligible Atlanta desktop/web had 20 substitutions among 265, a 7.55% substitution rate, below the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_3182",
+       "detail": "Ad_81 in eligible Atlanta desktop/web recorded 50 confirmed fulfilled first grocery orders from $479.75 spend, or $9.60 per order."
+      },
+      {
+       "source_id": "secondary-report_1582",
+       "detail": "Ad_81 in eligible Atlanta desktop/web had a 7.32% substitution rate, within the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_3178",
+       "detail": "Ad_81 in Atlanta mobile/iOS recorded 95 confirmed fulfilled first grocery orders at $5.05 each, but that scope is ineligible."
+      }
+     ],
+     "answer": {
+      "allocation_ad_82_atlanta_eligible_desktop_web_usd": 160,
+      "ad_82_cost_per_qualified_order_usd": 4.17,
+      "ad_82_confirmed_qualified_orders": 115,
+      "ad_82_substitution_rate_pct": 7.55
+     },
+     "rationale": "Put the $160 next spend behind ad_82 in Atlanta desktop/web: it delivered confirmed fulfilled first orders at $4.17 each, with a 7.55% substitution rate against the 10% ceiling. Ad_81 in that same eligible breakdown also passes, but costs $9.60 per order. The lower $5.05 result for ad_81 is Atlanta mobile/iOS, which is ineligible; Chicago’s reported mobile results are ineligible too."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_781"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_215"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_215"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-07-04"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_215"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_81",
+     "ad_82"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_215"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_215"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "allocation_ad_82_atlanta_eligible_desktop_web_usd": 160,
+  "ad_82_cost_per_qualified_order_usd": 4.17,
+  "ad_82_confirmed_qualified_orders": 115,
+  "ad_82_substitution_rate_pct": 7.55
+ },
+ "seconds": 4.93
+}

@@ -1,0 +1,411 @@
+{
+ "case_id": "case_138",
+ "question": "Cadbury’s Secret Santa team wants to try an earlier prompt to find a participating poster. Fund the supported London and West Midlands rollout first. Price the London video experiment from the signed production note and say whether both arms can settle by December 13. Count a gift claim once an eligible participant receives confirmation that their bar will be sent.",
+ "as_of": "2026-12-09",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_21",
+    "scope_id": "scope_295",
+    "allocation_usd": 58.0,
+    "bound_by": "ad_limit"
+   },
+   {
+    "ad_id": "ad_23",
+    "scope_id": "scope_296",
+    "allocation_usd": 77.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 46.0,
+  "budget_usd": 181.0,
+  "rejected": [
+   {
+    "ad_id": "ad_23",
+    "scope_id": "scope_295",
+    "reason": "secondary 10.17% fails <= 8% limit"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_295": 18.0,
+   "scope_296": 0.0
+  },
+  "fill_log": [
+   "fund ad_21@scope_295 $58 (bound by ad_limit)",
+   "fund ad_23@scope_296 $77 (bound by scope_cap)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:47:40Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_138",
+    "input_tokens": 6398,
+    "cached_tokens": 3864,
+    "output_tokens": 452,
+    "reasoning_tokens": 243,
+    "finish_reason": "stop",
+    "latency_s": 5.98,
+    "cost_usd": 0.000518
+   },
+   "response": {
+    "analysis": "Fund the eligible London and West Midlands rollout using settled confirmed gift claims and the in-force limits; the London video’s cheaper-looking alternative is blocked by its settled secondary rate. Price a two-arm London test from the signed current quote and check whether the arms can settle by December 13. The test should move the poster-finding prompt earlier, changing only that element.",
+    "tool_calls": [
+     {
+      "name": "test_feasibility",
+      "args": {
+       "quote": {
+        "per_arm_media_usd": 23,
+        "setup_fee_usd": 0,
+        "arms": 2,
+        "sample_per_arm": 19,
+        "available_per_arm": 24,
+        "delivered_per_arm_per_day": 21,
+        "start_date": "2026-12-09",
+        "review_days": 2,
+        "result_needed_by": "2026-12-13",
+        "source_id": "ad-limit_22"
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:47:50Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_138",
+    "input_tokens": 6764,
+    "cached_tokens": 6395,
+    "output_tokens": 1018,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 9.47,
+    "cost_usd": 0.00061
+   },
+   "response": {
+    "analysis": "Fund the supported rollout first: ad_21 in Greater London is limited to $58 by the current signed clearance, and ad_23 in West Midlands has $77 of eligible scope room. The London test costs $46 for two arms, exactly the $46 left after rollout. Starting December 9, one full delivery day covers 19 people per arm, followed by two full review days; the result lands December 12, before December 13.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_21",
+       "element": "video prompt timing",
+       "proposed_change": "Test an edit that brings the poster-finding prompt into the opening, before the existing invitation to send a secret gift; keep the current booth cut as the control.",
+       "reference": "00:01-00:04",
+       "reason": "The rollout funds the booth cut in London at $4.67 per confirmed gift claim, with a 5.88% rejected eligible-area claim rate against the 8% ceiling. The $46 two-arm test fits the remaining budget and can settle before December 13.",
+       "source_id": "ad-limit_22"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "current booth opening",
+        "poster-finding prompt first"
+       ],
+       "varied": [
+        "video prompt timing: move the poster-finding prompt ahead of the secret-gift invitation"
+       ],
+       "held_fixed": [
+        "Greater London audience and market",
+        "copy and CTA",
+        "offer",
+        "Facebook mobile iOS placement",
+        "$23 media per arm",
+        "same video except for prompt order"
+       ],
+       "decision_rule": "Switch to the poster-finding-prompt-first edit if it lowers cost per confirmed eligible gift claim and its settled rejected eligible-area claim rate is at or below 8% after both arms settle.",
+       "test_quote": {
+        "per_arm_media_usd": 23,
+        "setup_fee_usd": 0,
+        "arms": 2,
+        "sample_per_arm": 19,
+        "available_per_arm": 24,
+        "delivered_per_arm_per_day": 21,
+        "start_date": "2026-12-09",
+        "review_days": 2,
+        "result_needed_by": "2026-12-13",
+        "source_id": "ad-limit_22"
+       }
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_22",
+       "detail": "The in-force London clearance limits ad_21 to $58 and states $23 media per arm, no setup charge, 19 unique eligible people per arm, 24 available per arm, and two days for claims review."
+      },
+      {
+       "source_id": "delivery_762",
+       "detail": "London ad_21 recorded 24 confirmed eligible gift claims from $112 spend ($4.67 each); its rejected eligible-area claim rate was 3/51, or 5.88%, below the 8% ceiling."
+      },
+      {
+       "source_id": "secondary-report_831",
+       "detail": "London ad_21's settled rejected eligible-area claim rate is 5.88% (3/51), meeting the <=8% limit."
+      },
+      {
+       "source_id": "delivery_763",
+       "detail": "West Midlands ad_23 recorded 18 confirmed eligible gift claims from $112 spend ($6.22 each); its settled rejected eligible-area claim rate was 3/48, or 6.25%, meeting the 8% ceiling."
+      },
+      {
+       "source_id": "scope_296",
+       "detail": "West Midlands is eligible and has a $77 scope cap."
+      },
+      {
+       "source_id": "delivery_764",
+       "detail": "London ad_23 recorded 31 confirmed eligible gift claims at $3.61 each but its settled rejected eligible-area claim rate was 6/59, or 10.17%, above the 8% ceiling."
+      }
+     ],
+     "answer": {
+      "rollout_total_usd": 135,
+      "rollout_unallocated_after_rollout_usd": 46,
+      "London_test_estimated_cost_usd": 46,
+      "London_test_available_for_test_usd": 46,
+      "London_test_fits_budget": "yes",
+      "London_test_settlement_date": "2026-12-12",
+      "settles_by_December_13": "yes"
+     },
+     "rationale": "Use ad_21 for Greater London at $58 and ad_23 for West Midlands at $77; they deliver 24 and 18 confirmed gift claims, respectively, and both pass the 8% rejected-area limit. London ad_23 is cheaper at $3.61 per claim but fails at 10.17%, so it cannot run there. The London prompt-timing test costs $46, exactly the post-rollout balance, and can settle December 12, before December 13."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_295"
+    },
+    "allocation_usd": 58
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_296"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated_budget_usd": 46
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_138"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_138"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-09"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_138"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_21",
+     "ad_23"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_138"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_138"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "verify_quote",
+   "args": {
+    "dropped": [
+     "start_date"
+    ]
+   },
+   "called_by": "verifier",
+   "result_summary": "dropped"
+  },
+  {
+   "tool": "test_feasibility",
+   "args": {
+    "quote": {
+     "per_arm_media_usd": 23,
+     "setup_fee_usd": 0,
+     "arms": 2,
+     "sample_per_arm": 19,
+     "available_per_arm": 24,
+     "delivered_per_arm_per_day": 21,
+     "review_days": 2,
+     "result_needed_by": "2026-12-13",
+     "source_id": "ad-limit_22"
+    },
+    "available_usd": 46.0
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "verify_quote",
+   "args": {
+    "dropped": [
+     "start_date"
+    ]
+   },
+   "called_by": "verifier",
+   "result_summary": "dropped"
+  },
+  {
+   "tool": "test_feasibility",
+   "args": {
+    "quote": {
+     "per_arm_media_usd": 23,
+     "setup_fee_usd": 0,
+     "arms": 2,
+     "sample_per_arm": 19,
+     "available_per_arm": 24,
+     "delivered_per_arm_per_day": 21,
+     "review_days": 2,
+     "result_needed_by": "2026-12-13",
+     "source_id": "ad-limit_22"
+    },
+    "available_usd": 46.0
+   },
+   "called_by": "writer",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "rollout_total_usd": 135,
+  "rollout_unallocated_after_rollout_usd": 46,
+  "London_test_estimated_cost_usd": 46,
+  "London_test_available_for_test_usd": 46,
+  "London_test_fits_budget": "yes",
+  "London_test_settlement_date": "2026-12-12",
+  "settles_by_December_13": "yes"
+ },
+ "seconds": 15.48
+}

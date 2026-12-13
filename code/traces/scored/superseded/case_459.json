@@ -1,0 +1,384 @@
+{
+ "case_id": "case_459",
+ "question": "Can the Postman team run a meaningful opening-copy test by the February 25 readout after funding the supported US general guide? Use the latest eligible enrollment roster and approved slot quotes. Preserve the PDF, CTA and placement. Choose the larger sample if both fit. Count one successfully delivered intended guide per eligible downloader.",
+ "as_of": "2026-02-22",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_24",
+    "scope_id": "scope_1306",
+    "allocation_usd": 110.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 30.0,
+  "budget_usd": 140.0,
+  "rejected": [
+   {
+    "ad_id": "ad_24",
+    "scope_id": "scope_1305",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_25",
+    "scope_id": "scope_1307",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1305": 0.0,
+   "scope_1306": 0.0,
+   "scope_1307": 0.0
+  },
+  "fill_log": [
+   "fund ad_24@scope_1306 $110 (bound by scope_cap)",
+   "skip ad_25@scope_1306: no room ({'budget': 30.0, 'scope_cap': 0.0})"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:59:16Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_459",
+    "input_tokens": 6493,
+    "cached_tokens": 3864,
+    "output_tokens": 488,
+    "reasoning_tokens": 275,
+    "finish_reason": "stop",
+    "latency_s": 3.87,
+    "cost_usd": 0.000546
+   },
+   "response": {
+    "analysis": "The request is whether a meaningful opening-copy test can read by February 25 after the supported US guide rollout. Ad_24 is the only supported eligible general-guide option; the current standard slot can meet its sample minimum, while the accelerated slot cannot meet its minimum with the approved roster. Check the standard quote’s budget and timing; the later roster refresh is not valid at cutoff.",
+    "tool_calls": [
+     {
+      "name": "test_feasibility",
+      "args": {
+       "quote": {
+        "setup_fee_usd": 28,
+        "arms": 2,
+        "sample_per_arm": 24,
+        "available_per_arm": 30,
+        "delivered_per_arm_per_day": 12,
+        "start_date": "2026-02-22",
+        "review_days": 2,
+        "result_needed_by": "2026-02-25",
+        "source_id": "ad-limit_701"
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:59:21Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_459",
+    "input_tokens": 6898,
+    "cached_tokens": 6490,
+    "output_tokens": 958,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 5.32,
+    "cost_usd": 0.000585
+   },
+   "response": {
+    "analysis": "The supported rollout funds ad_24 in the eligible US general-guide scope up to its $110 cap. A standard opening-copy test fits the remaining $30 and its sample, but its confirmed readout arrives February 26, after the February 25 deadline. The approved accelerated roster has only 13 users per arm, below its 16-person minimum; the later roster refresh is unavailable at cutoff.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_24",
+       "element": "opening copy",
+       "proposed_change": "Test the current opening, “Teams building the same API twice?” against “Building APIs twice? Govern API ownership with Postman.”",
+       "reference": "Teams building the same API twice?",
+       "reason": "Ad_24 is the supported US general-guide ad at $5.29 per confirmed download, with a 4.65% failed-delivery rate against the 8% limit. Keep the PDF, CTA, and placement unchanged; the test cannot answer by the requested readout date.",
+       "source_id": "ad_24"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "current opening: “Teams building the same API twice?”",
+        "concise opening: “Building APIs twice? Govern API ownership with Postman.”"
+       ],
+       "varied": [
+        "opening copy only"
+       ],
+       "held_fixed": [
+        "US platform engineering leads audience",
+        "same general-guide PDF",
+        "same Download CTA",
+        "same Facebook Feed mobile iOS placement",
+        "same spend per arm",
+        "same remaining ad copy"
+       ],
+       "decision_rule": "Switch to the concise opening only if it lowers cost per successfully delivered intended guide download and its settled failed-guide-delivery rate stays at or below 8% after both arms settle.",
+       "test_quote": {
+        "setup_fee_usd": 28,
+        "arms": 2,
+        "sample_per_arm": 24,
+        "available_per_arm": 30,
+        "delivered_per_arm_per_day": 12,
+        "start_date": "2026-02-22",
+        "review_days": 2,
+        "result_needed_by": "2026-02-25",
+        "source_id": "ad-limit_701"
+       }
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "scope_1306",
+       "detail": "The US platform engineering leads Facebook Feed mobile iOS English scope is eligible and has a $110 cap."
+      },
+      {
+       "source_id": "outcome-report_4771",
+       "detail": "Ad_24 recorded 14 qualifying confirmed guide downloads from $74.04 spend, or $5.29 per outcome."
+      },
+      {
+       "source_id": "secondary-report_2296",
+       "detail": "Ad_24's failed-delivery rate was 2/43 = 4.65%, passing the 8% ceiling."
+      },
+      {
+       "source_id": "ad-limit_701",
+       "detail": "The in-force standard test requires 24 assigned users per arm, has 30 available per arm, costs a $28 setup fee, starts February 22, and allows two full review days after delivery."
+      },
+      {
+       "source_id": "ad-limit_700",
+       "detail": "The $19-per-arm accelerated quote was superseded and is not the approved quote at cutoff."
+      },
+      {
+       "source_id": "ad-limit_702",
+       "detail": "The refreshed roster is too late for the current cutoff and is not an approved current quote."
+      }
+     ],
+     "answer": {
+      "rollout_allocation_usd": 110,
+      "unallocated_budget_usd": 30,
+      "standard_test_estimated_cost_usd": 28,
+      "standard_test_budget_left_usd": 2,
+      "standard_test_result_ready_on": "2026-02-26",
+      "standard_test_fits_february_25_deadline": "no",
+      "accelerated_approved_unique_users_per_arm": 13,
+      "accelerated_minimum_users_per_arm": 16
+     },
+     "rationale": "Fund ad_24 for the US general guide up to the $110 scope cap; it costs $5.29 per confirmed download and its 4.65% failed-delivery rate passes the 8% limit. The standard opening-copy test fits the $30 balance and its 24-per-arm sample, but the readout is February 26, one day late. The approved accelerated roster has only 13 users per arm against a 16-person minimum, so a meaningful test cannot read by February 25."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_1306"
+    },
+    "allocation_usd": 110
+   }
+  ],
+  "unallocated_budget_usd": 30
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_459"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_459"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-02-22"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_459"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_24",
+     "ad_25"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_459"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_459"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "test_feasibility",
+   "args": {
+    "quote": {
+     "setup_fee_usd": 28,
+     "arms": 2,
+     "sample_per_arm": 24,
+     "available_per_arm": 30,
+     "delivered_per_arm_per_day": 12,
+     "start_date": "2026-02-22",
+     "review_days": 2,
+     "result_needed_by": "2026-02-25",
+     "source_id": "ad-limit_701"
+    },
+    "available_usd": 30.0
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "test_feasibility",
+   "args": {
+    "quote": {
+     "setup_fee_usd": 28,
+     "arms": 2,
+     "sample_per_arm": 24,
+     "available_per_arm": 30,
+     "delivered_per_arm_per_day": 12,
+     "start_date": "2026-02-22",
+     "review_days": 2,
+     "result_needed_by": "2026-02-25",
+     "source_id": "ad-limit_701"
+    },
+    "available_usd": 30.0
+   },
+   "called_by": "writer",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "rollout_allocation_usd": 110,
+  "unallocated_budget_usd": 30,
+  "standard_test_estimated_cost_usd": 28,
+  "standard_test_budget_left_usd": 2,
+  "standard_test_result_ready_on": "2026-02-26",
+  "standard_test_fits_february_25_deadline": "no",
+  "accelerated_approved_unique_users_per_arm": 13,
+  "accelerated_minimum_users_per_arm": 16
+ },
+ "seconds": 9.21
+}

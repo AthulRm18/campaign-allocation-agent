@@ -1,0 +1,252 @@
+{
+ "case_id": "case_111",
+ "question": "Which creative earns the next $130 when the client is optimizing for first verified assigned workflows after install and caps the workflow verification failure rate at 12%? Count the first assigned workflow after an attributed new install if its output matches the expected result.",
+ "as_of": "2026-11-15",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_140",
+    "scope_id": "scope_370",
+    "allocation_usd": 130.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 130.0,
+  "rejected": [
+   {
+    "ad_id": "ad_139",
+    "scope_id": "scope_370",
+    "reason": "secondary 13.00% fails <= 12% limit"
+   },
+   {
+    "ad_id": "ad_139",
+    "scope_id": "scope_371",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_370": 0.0,
+   "scope_371": 0.0
+  },
+  "fill_log": [
+   "fund ad_140@scope_370 $130 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:46:41Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_111",
+    "input_tokens": 6203,
+    "cached_tokens": 3864,
+    "output_tokens": 627,
+    "reasoning_tokens": 123,
+    "finish_reason": "stop",
+    "latency_s": 6.97,
+    "cost_usd": 0.000586
+   },
+   "response": {
+    "analysis": "Allocate the $130 to the eligible Northeast placement. ad_140 is the only passing option there: its confirmed workflow verification failure rate is 10%, within the 12% ceiling, while ad_139 is at 13%. West Coast is ineligible, despite ad_139 passing there. Use the served-copy line to identify the funded creative; installs are funnel counts, not qualifying outcomes.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "secondary-report_947",
+       "detail": "ad_140's settled workflow verification failure rate is 42/420 = 10%, meeting the <=12% limit."
+      },
+      {
+       "source_id": "outcome-report_1776",
+       "detail": "ad_140 has 80 confirmed qualifying first verified assigned workflows from $440.05 spend, at $5.50 per outcome."
+      },
+      {
+       "source_id": "secondary-report_946",
+       "detail": "ad_139's settled workflow verification failure rate is 39/300 = 13%, above the 12% ceiling."
+      },
+      {
+       "source_id": "scope_371",
+       "detail": "The West Coast scope is marked ineligible."
+      },
+      {
+       "source_id": "ad_140",
+       "detail": "Funded creative copy: “Install the GitHub Copilot app, open the assigned workflow in your practice organization, and verify its output.”"
+      }
+     ],
+     "answer": {
+      "funded_ad": "ad_140",
+      "market": "Northeast",
+      "allocation_usd": 130,
+      "workflow_verification_failure_rate_pct": 10,
+      "cost_per_qualifying_outcome_usd": 5.5
+     },
+     "rationale": "Use ad_140 in Northeast for the next $130. Its confirmed cost is $5.50 per first verified assigned workflow and its 10% verification failure rate passes the 12% cap. ad_139 is cheaper at $4.19 per workflow, but its 13% failure rate misses the cap; its West Coast result cannot be used because that scope is ineligible."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_370"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_111"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_111"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-11-15"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_111"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_139",
+     "ad_140"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_111"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_111"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "funded_ad": "ad_140",
+  "market": "Northeast",
+  "allocation_usd": 130,
+  "workflow_verification_failure_rate_pct": 10,
+  "cost_per_qualifying_outcome_usd": 5.5
+ },
+ "seconds": 7.02
+}

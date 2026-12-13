@@ -1,0 +1,267 @@
+{
+ "case_id": "case_432",
+ "question": "The client asks whether to revise the next creative after a disappointing launch for confirmed free-gift claims. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_21 only if the current cohort has a settled count of zero. A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+ "as_of": "2026-12-09",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_23",
+    "scope_id": "scope_552",
+    "allocation_usd": 67.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 68.0,
+  "budget_usd": 135.0,
+  "rejected": [
+   {
+    "ad_id": "ad_21",
+    "scope_id": "scope_552",
+    "reason": "primary outcome pending"
+   },
+   {
+    "ad_id": "ad_21",
+    "scope_id": "scope_553",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_552": null,
+   "scope_553": 0.0
+  },
+  "fill_log": [
+   "fund ad_23@scope_552 $67 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:35:46Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_432",
+    "input_tokens": 6230,
+    "cached_tokens": 3949,
+    "output_tokens": 702,
+    "reasoning_tokens": 54,
+    "finish_reason": "stop",
+    "latency_s": 10.72,
+    "cost_usd": 0.005988
+   },
+   "response": {
+    "analysis": "The follow-up test is conditional on a settled zero for ad_21; its Greater London result is pending, not zero. The proven ad_23 can receive only its approved ceiling. The future report arrives after the decision deadline, and West Midlands is ineligible.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2410",
+       "detail": "Ad_23 recorded 50 confirmed eligible gift claims at $8.13 per claim in Greater London."
+      },
+      {
+       "source_id": "secondary-report_1224",
+       "detail": "Ad_23 had 30 rejected eligible-area claims out of 495 starts, a 6.06% rate."
+      },
+      {
+       "source_id": "ad-limit_112",
+       "detail": "Ad_23 has a current approved $67 delivery-line ceiling."
+      },
+      {
+       "source_id": "outcome-report_2411",
+       "detail": "Ad_21's Greater London confirmed-claim count is pending."
+      },
+      {
+       "source_id": "outcome-report_2412",
+       "detail": "The subsequent ad_21 outcome report is due December 13, after the December 11 decision deadline."
+      },
+      {
+       "source_id": "secondary-report_1223",
+       "detail": "Ad_21 had 40 rejected eligible-area claims out of 670 starts, a 5.97% rate."
+      },
+      {
+       "source_id": "scope_553",
+       "detail": "The West Midlands audience and placement are not eligible for this booking."
+      }
+     ],
+     "answer": {
+      "Committed spend USD": 67,
+      "Unallocated budget USD": 68
+     },
+     "sub_questions": [
+      {
+       "ask": "What can be committed now?",
+       "answer": "Commit $67 to ad_23 in Greater London and leave $68 unallocated. Its 50 confirmed claims cost $8.13 each, and its 6.06% rejection rate passes the 8% ceiling."
+      },
+      {
+       "ask": "Should the next creative be revised, and what should happen to the test?",
+       "answer": "Defer a revision and do not propose the conditional ad_21 test yet: its Greater London confirmed count is pending, not a settled zero. Revisit after the December 13 report; propose a follow-up test only if that cohort settles at zero."
+      }
+     ],
+     "rationale": "Use ad_23 for $67 in Greater London; its 50 confirmed claims cost $8.13 each and its 6.06% rejection rate passes the 8% limit. Leave $68 unallocated because the approved ad_23 ceiling is $67 and ad_21's Greater London confirmed-claim count is pending; its 670 starts are not confirmed claims. Defer the creative test unless that cohort settles at zero: the report lands December 13, after the December 11 decision deadline. West Midlands is ineligible for this booking."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_552"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated_budget_usd": 68
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_432"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_432"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-09"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_432"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_21",
+     "ad_23"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_432"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_432"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Committed spend USD": 67,
+  "Unallocated budget USD": 68
+ },
+ "seconds": 10.76
+}

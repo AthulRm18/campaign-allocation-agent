@@ -1,0 +1,256 @@
+{
+ "case_id": "case_358",
+ "question": "Which GitHub creative can we extend for developers in the Northeast? The practice workspace quality floor governs eligibility. Then rank on cost per verified first assigned workflow after an attributed install. The audited rate must be at least 82%. Divide audited first workflow starts in the developer’s assigned practice organization by all audited first workflow starts after attributed installs. The audit includes starts that never reach verification.",
+ "as_of": "2026-11-13",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_140",
+    "scope_id": "scope_509",
+    "allocation_usd": 130.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 130.0,
+  "rejected": [
+   {
+    "ad_id": "ad_139",
+    "scope_id": "scope_509",
+    "reason": "secondary 78.16% fails >= 82% limit"
+   },
+   {
+    "ad_id": "ad_139",
+    "scope_id": "scope_510",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_509": 0.0,
+   "scope_510": 0.0
+  },
+  "fill_log": [
+   "fund ad_140@scope_509 $130 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:56:01Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_358",
+    "input_tokens": 6283,
+    "cached_tokens": 3864,
+    "output_tokens": 823,
+    "reasoning_tokens": 259,
+    "finish_reason": "stop",
+    "latency_s": 6.39,
+    "cost_usd": 0.000692
+   },
+   "response": {
+    "analysis": "Extend the eligible Northeast YouTube creative that passes the practice-workspace quality floor. Compare the confirmed cost per verified first assigned workflow, not installs or other funnel events; ad_139 is cheaper but its audited rate falls below the 82% minimum. Cite the served creative detail without proposing an edit.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "secondary-report_2521",
+       "detail": "ad_140's audited correct-practice-organization share was 76/90 = 84.44%, above the 82% floor."
+      },
+      {
+       "source_id": "secondary-report_2520",
+       "detail": "ad_139's audited correct-practice-organization share was 68/87 = 78.16%, below the 82% floor."
+      },
+      {
+       "source_id": "outcome-report_2265",
+       "detail": "ad_140 recorded 90 confirmed qualifying first verified assigned workflows on $496 spend, at $5.51 per outcome."
+      },
+      {
+       "source_id": "outcome-report_2263",
+       "detail": "ad_139 recorded 120 confirmed qualifying first verified assigned workflows on $496 spend, at $4.13 per outcome."
+      },
+      {
+       "source_id": "ad_140",
+       "detail": "The served video shows the workflow prompt being entered at 00:04–00:07."
+      }
+     ],
+     "answer": {
+      "funded_ad": "ad_140",
+      "market": "Northeast",
+      "allocation_usd": 130,
+      "ad_140_audited_rate_pct": 84.44,
+      "ad_140_cost_per_verified_workflow_usd": 5.51,
+      "ad_139_audited_rate_pct": 78.16,
+      "ad_139_cost_per_verified_workflow_usd": 4.13
+     },
+     "rationale": "Use ad_140 for Northeast. Its video enters the assigned-workflow prompt at 00:04–00:07, and it passes the practice-organization floor at 84.44% (76 of 90), with 90 confirmed workflows at $5.51 each. Ad_139 is cheaper at $4.13 per workflow, but its 78.16% audited rate (68 of 87) misses the 82% floor, so it cannot be extended."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_509"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_358"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_358"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-11-13"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_358"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_139",
+     "ad_140"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_358"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_358"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "funded_ad": "ad_140",
+  "market": "Northeast",
+  "allocation_usd": 130,
+  "ad_140_audited_rate_pct": 84.44,
+  "ad_140_cost_per_verified_workflow_usd": 5.51,
+  "ad_139_audited_rate_pct": 78.16,
+  "ad_139_cost_per_verified_workflow_usd": 4.13
+ },
+ "seconds": 6.41
+}

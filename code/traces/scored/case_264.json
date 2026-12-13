@@ -1,0 +1,384 @@
+{
+ "case_id": "case_264",
+ "question": "The client has $140 left. How many dollars can go into next week’s budget to support unique intended PDF downloads, and how would you test the second variant later? The shared cap covers ad_24 and ad_25 together. The shared cap published and effective on 2026-02-11 was $148. The shared cap published and effective on 2026-02-17 is $140. The draft creative question is ‘could finance-specific examples make the right guide easier to recognize?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Credit one download per eligible person when delivery of the guide advertised to them is confirmed.",
+ "as_of": "2026-02-18",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_24",
+    "scope_id": "scope_1400",
+    "allocation_usd": 80.0,
+    "bound_by": "ad_limit"
+   },
+   {
+    "ad_id": "ad_25",
+    "scope_id": "scope_1401",
+    "allocation_usd": 60.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 140.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_1400": 35.0,
+   "scope_1401": 80.0
+  },
+  "fill_log": [
+   "fund ad_24@scope_1400 $80 (bound by ad_limit)",
+   "fund ad_25@scope_1401 $60 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:53:56Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_264",
+    "input_tokens": 5994,
+    "cached_tokens": 3864,
+    "output_tokens": 229,
+    "reasoning_tokens": 34,
+    "finish_reason": "stop",
+    "latency_s": 4.49,
+    "cost_usd": 0.003468
+   },
+   "response": {
+    "analysis": "Allocate by confirmed intended-guide download efficiency, respecting current ad clearances and the $140 shared cap. The existing variants ran in different markets and advertised different guides, so they do not isolate finance-specific examples. Propose a controlled test, subject to approval.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "shared_caps": [
+         {
+          "ad_ids": [
+           "ad_24",
+           "ad_25"
+          ],
+          "scope_ids": null,
+          "cap_usd": 140
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:54:07Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_264",
+    "input_tokens": 6389,
+    "cached_tokens": 5991,
+    "output_tokens": 790,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 10.54,
+    "cost_usd": 0.004648
+   },
+   "response": {
+    "analysis": "The current $140 shared cap and signed ad clearances support the full rollout. The existing ads differ in market and advertised guide, so they cannot isolate the effect of finance-specific examples. A later test requires approval and separate funding.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "shared_caps": [
+       {
+        "ad_ids": [
+         "ad_24",
+         "ad_25"
+        ],
+        "scope_ids": null,
+        "cap_usd": 140
+       }
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_25",
+       "element": "copy example",
+       "proposed_change": "Test replacing the second sentence with “Get the FinServ edition of Postman's guide, with examples for banking APIs, to manage API sprawl and avoid unexpected changes.”",
+       "reference": "Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes.",
+       "reason": "The finance variant produced 42 unique confirmed intended-guide downloads at $8.00 each; a controlled copy test can establish whether a specific example improves recognition.",
+       "source_id": "ad_25"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "Current FinServ copy",
+        "FinServ copy with a banking API example"
+       ],
+       "varied": [
+        "Second sentence of copy"
+       ],
+       "held_fixed": [
+        "Canada API owners who visited the governance guide page",
+        "LinkedIn mobile feed on Android, en-CA, age 18+",
+        "First sentence of copy",
+        "FinServ guide and offer",
+        "Image",
+        "Download CTA",
+        "Equal media spend per arm"
+       ],
+       "decision_rule": "After both arms settle, switch to the banking-example copy if it lowers cost per unique confirmed intended-guide download and its failed guide delivery rate is at or below 8%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_5036",
+       "detail": "The US ad recorded 60 qualifying downloads at $5.60 each."
+      },
+      {
+       "source_id": "secondary-report_2411",
+       "detail": "The US ad had 12 failed deliveries in 261 submissions, a 4.6% rate."
+      },
+      {
+       "source_id": "outcome-report_5038",
+       "detail": "The Canada ad recorded 42 qualifying downloads at $8.00 each."
+      },
+      {
+       "source_id": "secondary-report_2412",
+       "detail": "The Canada ad had 15 failed deliveries in 264 submissions, a 5.68% rate."
+      },
+      {
+       "source_id": "ad-limit_526",
+       "detail": "The current signed US clearance is $80."
+      },
+      {
+       "source_id": "ad-limit_527",
+       "detail": "The current signed Canada clearance is $60."
+      },
+      {
+       "source_id": "ad-limit_528",
+       "detail": "The $140 US clearance applies to the next window, effective February 22."
+      }
+     ],
+     "answer": {
+      "US ad_24 rollout allocation_usd": 80,
+      "Canada ad_25 rollout allocation_usd": 60,
+      "Total rollout allocation_usd": 140,
+      "Unallocated budget_usd": 0
+     },
+     "rationale": "Allocate $80 to ad_24 in the United States and $60 to ad_25 in Canada: both pass the 8% failed-delivery limit, and ad_24 is cheaper at $5.60 versus $8.00 per confirmed intended-guide download. The current shared cap is $140, and the signed ad clearances limit the allocation; form submissions are not qualifying downloads. The existing ads differ in market and advertised guide, so they do not establish whether finance examples improve recognition. Test the copy change later, subject to approval and separate funding; the rollout leaves no test budget."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [
+   {
+    "ad_ids": [
+     "ad_24",
+     "ad_25"
+    ],
+    "scope_ids": null,
+    "cap_usd": 140
+   }
+  ],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_1400"
+    },
+    "allocation_usd": 80
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_1401"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_264"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_264"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-02-18"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_264"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_24",
+     "ad_25"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_264"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_264"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "shared_caps": [
+      {
+       "ad_ids": [
+        "ad_24",
+        "ad_25"
+       ],
+       "scope_ids": null,
+       "cap_usd": 140
+      }
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "shared_caps": [
+      {
+       "ad_ids": [
+        "ad_24",
+        "ad_25"
+       ],
+       "scope_ids": null,
+       "cap_usd": 140
+      }
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "US ad_24 rollout allocation_usd": 80,
+  "Canada ad_25 rollout allocation_usd": 60,
+  "Total rollout allocation_usd": 140,
+  "Unallocated budget_usd": 0
+ },
+ "seconds": 15.05
+}

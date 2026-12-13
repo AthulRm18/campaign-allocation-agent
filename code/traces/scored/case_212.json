@@ -1,0 +1,260 @@
+{
+ "case_id": "case_212",
+ "question": "The latest performance deck credits one creative for net contribution from retained Coastal Collection orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+ "as_of": "2026-06-18",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_123",
+    "scope_id": "scope_772",
+    "allocation_usd": 77.0,
+    "bound_by": "scope_cap"
+   },
+   {
+    "ad_id": "ad_124",
+    "scope_id": "scope_773",
+    "allocation_usd": 35.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 43.0,
+  "budget_usd": 155.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_772": 0.0,
+   "scope_773": 0.0
+  },
+  "fill_log": [
+   "fund ad_123@scope_772 $77 (bound by scope_cap)",
+   "skip ad_124@scope_772: no room ({'budget': 78.0, 'scope_cap': 0.0, 'ad_limit': 77.0})",
+   "fund ad_124@scope_773 $35 (bound by scope_cap)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:52:25Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_212",
+    "input_tokens": 5917,
+    "cached_tokens": 3864,
+    "output_tokens": 918,
+    "reasoning_tokens": 333,
+    "finish_reason": "stop",
+    "latency_s": 5.58,
+    "cost_usd": 0.000703
+   },
+   "response": {
+    "analysis": "Fund the campaign ads in the exact approved scopes using confirmed retained eligible orders, the settled return-rate ceiling, and the current placement limits. The draft plan fills the available scope room with ad_123 in New York and ad_124 in Massachusetts; the remaining budget cannot be placed because those scopes are capped. Cite the served creative details to distinguish the versions.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_3149",
+       "detail": "ad_123 in New York had 176 confirmed qualifying retained eligible orders; reported net value was $6,158.24."
+      },
+      {
+       "source_id": "secondary-report_1566",
+       "detail": "ad_123 in New York had 66 returns among 1,056 orders, a 6.25% return rate, below the 8% ceiling."
+      },
+      {
+       "source_id": "ad-limit_217",
+       "detail": "ad_123 had a $77 current placement limit in the approved New York scope, effective June 17, 2026."
+      },
+      {
+       "source_id": "outcome-report_3151",
+       "detail": "ad_124 in Massachusetts had 77 confirmed qualifying retained eligible orders; reported net value was $1,923.13."
+      },
+      {
+       "source_id": "secondary-report_1567",
+       "detail": "ad_124 in Massachusetts had 33 returns among 726 orders, a 4.55% return rate, below the 8% ceiling."
+      },
+      {
+       "source_id": "MEDIA_1",
+       "detail": "ad_123 creative shows blue Bose Sport Open Earbuds; on-image text includes “Sport Open Earbuds”."
+      },
+      {
+       "source_id": "MEDIA_2",
+       "detail": "ad_124 opens at 00:00-00:01.500 with the Coastal Limited-Edition Collection product lineup."
+      }
+     ],
+     "answer": {
+      "New York ad_123 allocation (USD)": 77,
+      "Massachusetts ad_124 allocation (USD)": 35,
+      "Unallocated budget (USD)": 43
+     },
+     "rationale": "Use ad_123 in New York for $77 and ad_124 in Massachusetts for $35. Both settled return rates pass the 8% ceiling: 6.25% for ad_123 and 4.55% for ad_124; the versions are the Sport Open Earbuds image and the Coastal Collection video opening with the product lineup. The approved market room is fully used, leaving $43 unallocated."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_772"
+    },
+    "allocation_usd": 77
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_773"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 43
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_212"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_212"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-06-18"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_212"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_123",
+     "ad_124"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_212"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_212"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "New York ad_123 allocation (USD)": 77,
+  "Massachusetts ad_124 allocation (USD)": 35,
+  "Unallocated budget (USD)": 43
+ },
+ "seconds": 5.58
+}

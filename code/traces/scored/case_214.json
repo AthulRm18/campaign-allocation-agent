@@ -1,0 +1,261 @@
+{
+ "case_id": "case_214",
+ "question": "Where would the next spend be backed by the most efficient qualified delivery for first paid delivered eligible app orders? Explain which breakdown matters. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+ "as_of": "2026-11-20",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_86",
+    "scope_id": "scope_778",
+    "allocation_usd": 120.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 120.0,
+  "rejected": [
+   {
+    "ad_id": "ad_85",
+    "scope_id": "scope_777",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_86",
+    "scope_id": "scope_777",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_85",
+    "scope_id": "scope_779",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_86",
+    "scope_id": "scope_779",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_777": 0.0,
+   "scope_778": 0.0,
+   "scope_779": 0.0
+  },
+  "fill_log": [
+   "fund ad_86@scope_778 $120 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:52:30Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_214",
+    "input_tokens": 6011,
+    "cached_tokens": 3864,
+    "output_tokens": 621,
+    "reasoning_tokens": 129,
+    "finish_reason": "stop",
+    "latency_s": 4.24,
+    "cost_usd": 0.000564
+   },
+   "response": {
+    "analysis": "Fund the most efficient eligible ad-scope pair for confirmed first paid, delivered, eligible app orders, subject to the delivery-failure limit. The exact scope breakdown matters: Hyderabad Android on Facebook is eligible; Hyderabad iOS and Pune Facebook Feed are not, regardless of their reported performance. Count qualifying orders, not app-order starts.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "scope_778",
+       "detail": "Hyderabad Android Facebook app-acquisition scope is eligible and has a $120 cap."
+      },
+      {
+       "source_id": "outcome-report_3172",
+       "detail": "ad_86 in Hyderabad Android recorded 230 confirmed qualifying first paid, delivered, eligible app orders from $956.30 spend; cost per outcome is $4.16."
+      },
+      {
+       "source_id": "secondary-report_1577",
+       "detail": "ad_86 in Hyderabad Android had a confirmed 7.73% first-order delivery-failure rate, below the 10% ceiling."
+      },
+      {
+       "source_id": "scope_777",
+       "detail": "Hyderabad iOS scope is ineligible, despite ad_85's $5.03 cost per qualifying outcome there."
+      },
+      {
+       "source_id": "scope_779",
+       "detail": "Pune Facebook Feed scope is ineligible."
+      }
+     ],
+     "answer": {
+      "allocation_usd": 120,
+      "cost_per_qualifying_outcome_usd": 4.16,
+      "confirmed_qualifying_outcomes_in_reference_delivery": 230,
+      "first_order_delivery_failure_rate_pct": 7.73
+     },
+     "rationale": "Use ad_86 for Hyderabad Android. It delivered 230 confirmed qualifying orders at $4.16 each, and its 7.73% delivery-failure rate passes the 10% limit; allocate the $120 available there. The cheaper-looking Hyderabad iOS result is in an ineligible scope, and Pune is also ineligible. The 1,940 app-order starts are funnel events, not qualifying outcomes."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_778"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_214"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_214"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-11-20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_214"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_85",
+     "ad_86"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_214"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_214"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "allocation_usd": 120,
+  "cost_per_qualifying_outcome_usd": 4.16,
+  "confirmed_qualifying_outcomes_in_reference_delivery": 230,
+  "first_order_delivery_failure_rate_pct": 7.73
+ },
+ "seconds": 4.26
+}

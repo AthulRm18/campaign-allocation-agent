@@ -1,0 +1,243 @@
+{
+ "case_id": "case_65",
+ "question": "The client asks why announcements scheduled and the final result disagree. Where should the next $135 go? A workspace counts once its first announcement is confirmed live on both assigned channels.",
+ "as_of": "2026-04-09",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_58",
+    "scope_id": "scope_347",
+    "allocation_usd": 135.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 135.0,
+  "rejected": [
+   {
+    "ad_id": "ad_58",
+    "scope_id": "scope_348",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_347": 0.0,
+   "scope_348": 0.0
+  },
+  "fill_log": [
+   "fund ad_58@scope_347 $135 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:44:08Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_65",
+    "input_tokens": 5126,
+    "cached_tokens": 3864,
+    "output_tokens": 665,
+    "reasoning_tokens": 119,
+    "finish_reason": "stop",
+    "latency_s": 4.56,
+    "cost_usd": 0.000497
+   },
+   "response": {
+    "analysis": "The client asks why scheduled announcements exceed confirmed cross-post outcomes and where to place $135. Count only workspaces with a confirmed first publication on both channels, not scheduled announcements. The eligible Eastern scope has room for $135; Sydney is ineligible. Ad_58 is the cheaper qualifying option and passes the settled failure-rate limit. A later ad_58 outcome report is not visible at the cutoff.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_1686",
+       "detail": "Ad_58 in US Eastern has 69 confirmed first two-channel cross-posts; its 288 scheduled announcements are funnel activity, not qualifying outcomes."
+      },
+      {
+       "source_id": "secondary-report_909",
+       "detail": "Ad_58's settled two-channel publication failure rate is 27/288, or 9.38%, below the 12% ceiling."
+      },
+      {
+       "source_id": "outcome-report_1688",
+       "detail": "Ad_61 in US Eastern has 51 confirmed outcomes at $5.90 each, versus ad_58 at $4.36 each."
+      },
+      {
+       "source_id": "secondary-report_910",
+       "detail": "Ad_61's settled failure rate is 24/258, or 9.3%, and passes the 12% ceiling."
+      },
+      {
+       "source_id": "scope_347",
+       "detail": "US Eastern is eligible and has a $135 scope cap."
+      },
+      {
+       "source_id": "scope_348",
+       "detail": "Sydney is marked ineligible, so its stronger ad_58 result cannot be funded there."
+      },
+      {
+       "source_id": "outcome-report_1689",
+       "detail": "An additional ad_58 outcome report is dated 2026-04-10 and was not visible at the 2026-04-09 cutoff."
+      }
+     ],
+     "answer": {},
+     "rationale": "Use ad_58 for US Eastern. The 288 scheduled announcements are not the success event: only 69 workspaces had a first cross-post confirmed live on both channels, at $4.36 each; its 9.38% failure rate passes the 12% ceiling. Ad_61 also passes but costs $5.90 per confirmed cross-post, and Sydney is ineligible. The later ad_58 report lands April 10 and cannot change this booking."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_347"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_65"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_65"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-04-09"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_65"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_58",
+     "ad_61"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_65"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_65"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 4.57
+}

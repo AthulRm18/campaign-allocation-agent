@@ -1,0 +1,437 @@
+{
+ "case_id": "case_72",
+ "question": "Can we use Meesho to set an engagement target for the next creative test? Which client spend still makes sense for first paid delivered eligible app orders? Use delivery_1984 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+ "as_of": "2026-11-21",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_85",
+    "scope_id": "scope_1097",
+    "allocation_usd": 120.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 120.0,
+  "rejected": [
+   {
+    "ad_id": "ad_86",
+    "scope_id": "scope_1098",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1097": 0.0,
+   "scope_1098": 0.0
+  },
+  "fill_log": [
+   "fund ad_85@scope_1097 $120 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:44:18Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_72",
+    "input_tokens": 6138,
+    "cached_tokens": 3864,
+    "output_tokens": 361,
+    "reasoning_tokens": 214,
+    "finish_reason": "stop",
+    "latency_s": 3.92,
+    "cost_usd": 0.000447
+   },
+   "response": {
+    "analysis": "Assess whether the peer delivery’s engagement count can set a test target, allocate eligible client spend for confirmed first paid, delivered, eligible app orders under the settled delivery-failure limit, and suggest a peer-inspired creative test. The peer is not a client ad, its engagement count includes clicks and reactions, and Pune is ineligible; do not treat funnel interactions or app-order counts as equivalent engagement evidence.",
+    "tool_calls": [
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "7868/312970*100"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:44:28Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_72",
+    "input_tokens": 6330,
+    "cached_tokens": 6135,
+    "output_tokens": 1651,
+    "reasoning_tokens": 727,
+    "finish_reason": "stop",
+    "latency_s": 10.13,
+    "cost_usd": 0.000906
+   },
+   "response": {
+    "analysis": "Meesho provides a descriptive engagement rate, not a comparable client target: its reported interactions include clicks and reactions, and it is a peer campaign. Fund the best eligible client ad for confirmed first paid, delivered, eligible app orders; propose a one-element, offer-led copy test, with app-order cost and delivery-failure rate as the decision criteria.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_85",
+       "element": "first sentence of the copy",
+       "proposed_change": "Test: “New to Flipkart? Start with your first-order offer.” Use only the offer wording approved for Flipkart.",
+       "reference": "“Get up to 35% off on your first order! Also enjoy 🚚 Free Delivery 💸 Cash-on-delivery ↩️ Easy returns”",
+       "reason": "The peer leads with its first-order offer and stacks benefits in the copy. Adapt the offer-led structure, not Meesho’s unverified-for-Flipkart discount or benefits; ad_85 has 147 confirmed qualifying orders at $5.23 each and a 6.25% delivery-failure rate.",
+       "source_id": "ad_91"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "current first sentence: “New to Flipkart?”",
+        "offer-led first sentence: “New to Flipkart? Start with your first-order offer.”"
+       ],
+       "varied": [
+        "first sentence of the copy"
+       ],
+       "held_fixed": [
+        "Hyderabad first-time app shoppers browsing clothes with the welcome offer",
+        "Facebook feed, mobile, iOS, en-IN, age 18+",
+        "remaining ad copy, image, CTA, and approved offer",
+        "spend per arm"
+       ],
+       "decision_rule": "Switch to the offer-led copy only if, after both arms settle, it lowers cost per first paid, delivered, eligible app order and its first-order delivery-failure rate remains at or below 10%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_1984",
+       "detail": "The Meesho peer delivery recorded 7,868 interactions from 312,970 impressions; this is the reference delivery, not a client campaign delivery."
+      },
+      {
+       "source_id": "outcome-report_4169",
+       "detail": "Meesho's 7,868 engagement interactions include clicks and reactions and are labeled funnel-stage, not authoritative qualifying app orders."
+      },
+      {
+       "source_id": "outcome-report_4170",
+       "detail": "The peer report records 154 first paid, delivered, eligible app orders; it is a Meesho campaign outcome, not a client result."
+      },
+      {
+       "source_id": "outcome-report_4163",
+       "detail": "ad_85 has 147 confirmed qualifying client orders in Hyderabad at $5.23 per order."
+      },
+      {
+       "source_id": "secondary-report_2047",
+       "detail": "ad_85's settled delivery-failure rate is 14/224, or 6.25%, meeting the 10% maximum."
+      },
+      {
+       "source_id": "scope_1097",
+       "detail": "Hyderabad is eligible for this campaign with a $120 scope cap."
+      },
+      {
+       "source_id": "scope_1098",
+       "detail": "Pune is ineligible for this campaign."
+      }
+     ],
+     "answer": {
+      "Meesho interactions per impression (%)": 2.513979,
+      "client spend recommended (USD)": 120,
+      "recommended client ad": "ad_85",
+      "unallocated budget (USD)": 0
+     },
+     "rationale": "Use ad_85 in Hyderabad for the $120 booking: it delivered 147 confirmed first paid, delivered, eligible app orders at $5.23 each, with a 6.25% delivery-failure rate against the 10% limit. Meesho’s reference delivery had 7,868 interactions from 312,970 impressions (2.51%), but those interactions include clicks and reactions, so use that only as a directional peer observation—not a client engagement target. Test an offer-led first sentence against the current copy, and switch only if cost per qualifying order improves while the settled failure rate stays within the limit."
+    }
+   }
+  },
+  {
+   "turn": 2,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:44:34Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_72",
+    "input_tokens": 7306,
+    "cached_tokens": 6327,
+    "output_tokens": 1184,
+    "reasoning_tokens": 241,
+    "finish_reason": "stop",
+    "latency_s": 6.25,
+    "cost_usd": 0.000753
+   },
+   "response": {
+    "analysis": "Assess whether the Meesho peer delivery can set an engagement target, which eligible client spend can support confirmed first paid, delivered, eligible app orders, and a peer-inspired creative idea. The peer’s interactions include clicks and reactions, so they are not a clean client engagement target or qualifying app orders. Pune is ineligible; Hyderabad’s ad_85 meets the settled delivery-failure limit.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_85",
+       "element": "first sentence of the copy",
+       "proposed_change": "Test: “New to Flipkart? Start with your first-order offer.” Use only offer wording approved for Flipkart.",
+       "reference": "Peer ad_91 copy: “Get up to 35% off on your first order!”",
+       "reason": "The peer creative leads with its first-order offer. Adapt that offer-led structure, not Meesho’s unverified-for-Flipkart discount; ad_85 has 147 confirmed qualifying orders at $5.23 each and a 6.25% delivery-failure rate.",
+       "source_id": "ad_91"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "current first sentence: “New to Flipkart?”",
+        "offer-led first sentence: “New to Flipkart? Start with your first-order offer.”"
+       ],
+       "varied": [
+        "first sentence of the copy"
+       ],
+       "held_fixed": [
+        "Hyderabad first-time app shoppers browsing clothes with the welcome offer",
+        "Facebook feed, mobile, iOS, en-IN, age 18+",
+        "remaining ad copy, image, CTA, and approved offer",
+        "spend per arm"
+       ],
+       "decision_rule": "Switch to the offer-led copy only if, after both arms settle, it lowers cost per first paid, delivered, eligible app order and its first-order delivery-failure rate remains at or below 10%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_1984",
+       "detail": "The Meesho peer delivery recorded 7,868 interactions from 312,970 impressions; it is the reference delivery, not a client campaign delivery."
+      },
+      {
+       "source_id": "outcome-report_4169",
+       "detail": "The 7,868 engagement interactions include clicks and reactions and are labeled funnel-stage, not authoritative qualifying app orders."
+      },
+      {
+       "source_id": "outcome-report_4170",
+       "detail": "The peer report records 154 first paid, delivered, eligible app orders; this is a Meesho campaign outcome, not a client result."
+      },
+      {
+       "source_id": "ad_91",
+       "detail": "The peer ad copy says, “Get up to 35% off on your first order!”; this is the offer-led copy detail inspiring the suggested structure."
+      },
+      {
+       "source_id": "outcome-report_4163",
+       "detail": "ad_85 has 147 confirmed qualifying client orders in Hyderabad at $5.23 per order."
+      },
+      {
+       "source_id": "secondary-report_2047",
+       "detail": "ad_85's settled delivery-failure rate is 14/224, or 6.25%, meeting the 10% maximum."
+      },
+      {
+       "source_id": "scope_1097",
+       "detail": "Hyderabad is eligible for this campaign with a $120 scope cap."
+      },
+      {
+       "source_id": "scope_1098",
+       "detail": "Pune is ineligible for this campaign."
+      }
+     ],
+     "answer": {
+      "Meesho interactions per impression (%)": 2.513979,
+      "client spend recommended (USD)": 120,
+      "recommended client ad": "ad_85",
+      "unallocated budget (USD)": 0
+     },
+     "rationale": "Use ad_85 in Hyderabad for the $120 booking: it delivered 147 confirmed first paid, delivered, eligible app orders at $5.23 each, with a 6.25% delivery-failure rate against the 10% limit. Meesho’s reference delivery had 7,868 interactions from 312,970 impressions (2.51%), but those interactions include clicks and reactions, so they are not a sound client engagement target or qualifying app orders. Test an offer-led first sentence against the current copy, and switch only if cost per qualifying order improves while the settled failure rate stays within the limit."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "repair_request": [
+  "reference quotes \"Get up to 35% off on your first order! Also enjoy \" but that line is not in ad_85's copy or on-media text; quote it verbatim or describe the image detail"
+ ],
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1097"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_72"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_72"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-11-21"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_72"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_85",
+     "ad_86",
+     "ad_91"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_72"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1984"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_72"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "7868/312970*100"
+   },
+   "called_by": "agent",
+   "result_summary": 2.513979
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Meesho interactions per impression (%)": 2.513979,
+  "client spend recommended (USD)": 120,
+  "recommended client ad": "ad_85",
+  "unallocated budget (USD)": 0
+ },
+ "seconds": 20.34
+}

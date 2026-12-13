@@ -1,0 +1,408 @@
+{
+ "case_id": "case_375",
+ "question": "The client has $145 left. How many dollars can go into next week’s budget to support verified first published working projects, and how would you test the second variant later? The shared cap covers ad_113 and ad_114 together. The shared cap published and effective on 2026-01-28 was $153. The shared cap published and effective on 2026-02-03 is $130. The draft creative question is ‘when should the workflow check appear in the ad?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one first published project per builder after its URL and prescribed workflow are verified.",
+ "as_of": "2026-02-04",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_113",
+    "scope_id": "scope_1415",
+    "allocation_usd": 82.0,
+    "bound_by": "ad_limit"
+   },
+   {
+    "ad_id": "ad_114",
+    "scope_id": "scope_1416",
+    "allocation_usd": 63.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 145.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_1415": 28.0,
+   "scope_1416": 27.0
+  },
+  "fill_log": [
+   "fund ad_113@scope_1415 $82 (bound by ad_limit)",
+   "fund ad_114@scope_1416 $63 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:35:05Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_375",
+    "input_tokens": 6182,
+    "cached_tokens": 3949,
+    "output_tokens": 277,
+    "reasoning_tokens": 75,
+    "finish_reason": "stop",
+    "latency_s": 7.49,
+    "cost_usd": 0.003815
+   },
+   "response": {
+    "analysis": "The current $130 shared cap supersedes $153, so the draft overallocates. The future ad clearance does not itself lift the scope or shared caps. The shared video does not visibly demonstrate a workflow check, so a timing test needs two explicit check placements rather than assuming one exists.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "shared_caps": [
+         {
+          "ad_ids": [
+           "ad_113",
+           "ad_114"
+          ],
+          "scope_ids": null,
+          "cap_usd": 130
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:35:22Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_375",
+    "input_tokens": 6586,
+    "cached_tokens": 6179,
+    "output_tokens": 1137,
+    "reasoning_tokens": 90,
+    "finish_reason": "stop",
+    "latency_s": 16.16,
+    "cost_usd": 0.006401
+   },
+   "response": {
+    "analysis": "The current $130 shared cap limits the $145 booking. Both ads pass the failure-rate limit, but ad_113 is more efficient. The later $145 ad clearance does not override other caps. A timing test needs an explicit workflow-check shot in both arms.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "shared_caps": [
+       {
+        "ad_ids": [
+         "ad_113",
+         "ad_114"
+        ],
+        "scope_ids": null,
+        "cap_usd": 130
+       }
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_113",
+       "element": "workflow-check timing",
+       "proposed_change": "Create two versions with the same explicit shot of the prescribed workflow being checked: place it early in one and later in the other. Keep the remaining footage and copy consistent.",
+       "reference": "00:05-00:09.500",
+       "reason": "The current dashboard sequence does not visibly show the prescribed workflow check. An explicit check in both arms isolates its timing; ad_113 produced 102 verified projects at $6.51 each.",
+       "source_id": "ad_113"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "Workflow-check shot early",
+        "Same workflow-check shot later"
+       ],
+       "varied": [
+        "Timing of the workflow-check shot"
+       ],
+       "held_fixed": [
+        "Northeast new Lovable users with an unpublished draft",
+        "YouTube in-feed mobile iOS placement",
+        "English-language copy",
+        "CTA",
+        "Offer",
+        "Workflow-check shot and remaining footage",
+        "Equal spend per arm"
+       ],
+       "decision_rule": "After both arms settle, switch to the later-check version if it has a lower cost per verified first published working project and its post-publish verification failure rate is at or below 10%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_5076",
+       "detail": "ad_113 recorded 102 verified first published projects at $6.51 per project."
+      },
+      {
+       "source_id": "secondary-report_2431",
+       "detail": "ad_113 had 42 failures in 546 checks, or 7.69%."
+      },
+      {
+       "source_id": "outcome-report_5078",
+       "detail": "ad_114 recorded 66 verified first published projects at $10.06 per project."
+      },
+      {
+       "source_id": "secondary-report_2432",
+       "detail": "ad_114 had 42 failures in 564 checks, or 7.45%."
+      },
+      {
+       "source_id": "ad-limit_554",
+       "detail": "The current signed clearance for ad_113 is $82."
+      },
+      {
+       "source_id": "ad-limit_555",
+       "detail": "The current signed clearance for ad_114 is $63."
+      },
+      {
+       "source_id": "ad-limit_556",
+       "detail": "A $145 ad_113 clearance applies from February 8, after the current booking."
+      },
+      {
+       "source_id": "ad_113",
+       "detail": "The shared video shows a scheduling dashboard at 00:05-00:09.500, not an explicit prescribed-workflow check."
+      }
+     ],
+     "answer": {
+      "current_rollout_usd": 130,
+      "ad_113_northeast_usd": 82,
+      "ad_114_west_coast_usd": 48,
+      "unallocated_usd": 15,
+      "future_ad_113_clearance_usd": 145
+     },
+     "sub_questions": [
+      {
+       "ask": "How many dollars can go into next week’s budget to support verified first published working projects?",
+       "answer": "Book $130 now: $82 for ad_113 in the Northeast and $48 for ad_114 on the West Coast; leave $15 unallocated under the current shared cap."
+      },
+      {
+       "ask": "How would you test the second variant later, and does the comparison address when the workflow check should appear?",
+       "answer": "Subject to approval, compare the same explicit workflow-check shot early versus later in otherwise matched versions. This isolates timing; switch to the later version only if it lowers cost per verified project and meets the 10% failure ceiling after both arms settle."
+      },
+      {
+       "ask": "Give the current rollout allocation.",
+       "answer": "Allocate $82 to ad_113 in the Northeast and $48 to ad_114 on the West Coast."
+      }
+     ],
+     "rationale": "Book $130 for next week: $82 for ad_113 in the Northeast and $48 for ad_114 on the West Coast; the current $130 shared cap leaves $15 unallocated. Both pass the 10% failure limit, but ad_113 is cheaper at $6.51 per verified project versus $10.06. The $145 ad_113 clearance starts February 8 and does not by itself lift the scope or shared caps. Once approved, test the same explicit workflow check early versus later in otherwise matched versions, switching only after settled results show a lower cost per verified project and a failure rate no higher than 10%."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: How many dollars can go into next week's budget to support verified first published working projects?",
+  "independent judge FAIL (The current $82/$48 rollout is compliant and the proposed comparison is mostly appropriate, but the plan does not answer the requested next-week dollar amount and bases the creative change on a workfl): decision: The current allocation is valid, but the plan fails to state the supported next-week amount: the pack provides a $145 future-window limit for ad_113 effective 2026-02-08, so up to $145 can go into that next allocation window, subject to the overall budget and eligibility. The proposed test is directionally sound but should first create or confirm a variant that actually changes the workflow-check timing in the video."
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [
+   {
+    "ad_ids": [
+     "ad_113",
+     "ad_114"
+    ],
+    "scope_ids": null,
+    "cap_usd": 130
+   }
+  ],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1415"
+    },
+    "allocation_usd": 82
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_1416"
+    },
+    "allocation_usd": 48
+   }
+  ],
+  "unallocated_budget_usd": 15
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_375"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_375"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-02-04"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_375"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_113",
+     "ad_114"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_375"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_375"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "shared_caps": [
+      {
+       "ad_ids": [
+        "ad_113",
+        "ad_114"
+       ],
+       "scope_ids": null,
+       "cap_usd": 130
+      }
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "shared_caps": [
+      {
+       "ad_ids": [
+        "ad_113",
+        "ad_114"
+       ],
+       "scope_ids": null,
+       "cap_usd": 130
+      }
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "current_rollout_usd": 130,
+  "ad_113_northeast_usd": 82,
+  "ad_114_west_coast_usd": 48,
+  "unallocated_usd": 15,
+  "future_ad_113_clearance_usd": 145
+ },
+ "seconds": 23.71
+}

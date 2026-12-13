@@ -1,0 +1,338 @@
+{
+ "case_id": "case_01",
+ "question": "Boston's cheaper Starbucks video is on the booking list and Seattle has a video and a text ad under review. Divide the $180 using the completed Boston comparison and the Seattle reports visible at cutoff. Explain why the pending Seattle text result cannot change today's booking, then propose a single opening-shot test with a timestamp. Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+ "as_of": "2026-06-05",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_13",
+    "scope_id": "scope_29",
+    "allocation_usd": 110.0,
+    "bound_by": "scope_cap"
+   },
+   {
+    "ad_id": "ad_12",
+    "scope_id": "scope_110",
+    "allocation_usd": 55.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 15.0,
+  "budget_usd": 180.0,
+  "rejected": [
+   {
+    "ad_id": "ad_13",
+    "scope_id": "scope_110",
+    "reason": "secondary 12.00% fails <= 10% limit"
+   },
+   {
+    "ad_id": "ad_12",
+    "scope_id": "scope_29",
+    "reason": "secondary metric pending (settles 2026-06-08)"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_29": 0.0,
+   "scope_110": 15.0
+  },
+  "fill_log": [
+   "fund ad_13@scope_29 $110 (bound by scope_cap)",
+   "fund ad_12@scope_110 $55 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T20:18:04Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_01",
+    "input_tokens": 6976,
+    "cached_tokens": 0,
+    "output_tokens": 1355,
+    "reasoning_tokens": 60,
+    "finish_reason": "stop",
+    "latency_s": 16.93,
+    "cost_usd": 0.013751
+   },
+   "response": {
+    "analysis": "Allocate by settled cost per fulfilled order subject to the uninstall limit and current caps. The Seattle text report is pending beyond both cutoff and deadline. The requested opening-shot test is unpriced and does not change today’s booking.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_13",
+       "element": "video opening",
+       "proposed_change": "Test opening with the existing smartphone-and-car-keys order-ahead shot instead of the woman holding the drink.",
+       "reference": "00:02–00:04",
+       "reason": "The overlapping 00:03–00:04 segment had 5.22 CTA clicks per 100 starting playbacks versus 1.19 in 00:00–00:03; the test must establish whether changing the opening improves fulfilled orders.",
+       "source_id": "video-segment_02"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_01",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Video attachment versus text only"
+       ],
+       "held_fixed": [
+        "Boston new eligible iPhone audience",
+        "Facebook feed placement",
+        "Copy",
+        "CTA",
+        "Offer",
+        "Delivery dates",
+        "$72 spend per arm"
+       ],
+       "finding": "Video produced 12 fulfilled orders at $6 each but failed the 10% uninstall limit at 3 of 25 installs, or 12%. Text produced 8 at $9 each and passed at 1 of 25, or 4%. Both results are settled; the isolated comparison supports crediting the attachment-format change, not a particular shot."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Current woman-with-drink opening",
+        "Smartphone-and-car-keys order-ahead shot first"
+       ],
+       "varied": [
+        "Opening shot"
+       ],
+       "held_fixed": [
+        "Seattle new eligible iPhone audience",
+        "Remaining video",
+        "Copy",
+        "Install Now CTA",
+        "Offer",
+        "Facebook feed placement",
+        "Equal spend per arm"
+       ],
+       "decision_rule": "After both arms settle, switch to the order-ahead opening if it lowers cost per first fulfilled attributed app order and its seven-day uninstall rate is at or below 10%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_01",
+       "detail": "The completed randomized Boston comparison held copy, CTA, offer, audience, placement, dates and spend fixed."
+      },
+      {
+       "source_id": "ad-limit_01",
+       "detail": "Boston text has a current $55 additional-spend limit."
+      },
+      {
+       "source_id": "outcome-report_06",
+       "detail": "Seattle video produced 15 qualifying orders on $90 spend."
+      },
+      {
+       "source_id": "secondary-report_03",
+       "detail": "Seattle video had one uninstall in 30 installs, or 3.33%."
+      },
+      {
+       "source_id": "secondary-report_04",
+       "detail": "Seattle text’s seven-day uninstall result is pending until June 8."
+      },
+      {
+       "source_id": "video-segment_01",
+       "detail": "The 00:00–00:03 segment recorded 1.19 CTA clicks per 100 starting playbacks."
+      },
+      {
+       "source_id": "video-segment_02",
+       "detail": "The 00:03–00:04 segment recorded 5.22 CTA clicks per 100 starting playbacks."
+      }
+     ],
+     "answer": {
+      "Boston ad_12 allocation USD": 55,
+      "Seattle ad_13 allocation USD": 110,
+      "Unallocated USD": 15
+     },
+     "sub_questions": [
+      {
+       "ask": "Divide the $180 using the completed Boston comparison and Seattle reports visible at cutoff.",
+       "answer": "Allocate $55 to Boston text and $110 to Seattle video; leave $15 unallocated."
+      },
+      {
+       "ask": "Explain why the pending Seattle text result cannot change today's booking.",
+       "answer": "Its uninstall rate is pending until June 8, after the June 5 cutoff and June 7 decision deadline, so it cannot establish compliance with the 10% limit today."
+      },
+      {
+       "ask": "Propose a single opening-shot test with a timestamp.",
+       "answer": "Test the current opening against the smartphone-and-car-keys shot from 00:02–00:04 as the opening, holding the other elements fixed."
+      }
+     ],
+     "rationale": "Use $55 for Boston text and $110 for Seattle video; leave $15 unallocated because Boston text is capped at $55. Boston video is cheaper at $6 per fulfilled order versus $9 for text, but its 12% uninstall rate fails the 10% limit; text passes at 4%. Seattle video costs $6 per fulfilled order and passes at 3.33%. Seattle text’s uninstall result is pending until June 8, after the June 5 cutoff and June 7 deadline, so it cannot qualify for today’s booking. Test the current opening against the 00:02–00:04 smartphone-and-car-keys shot first, switching only if settled cost per fulfilled order improves and uninstall rate remains at or below 10%."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Explain why the pending Seattle text result cannot change today's booking"
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_29"
+    },
+    "allocation_usd": 110
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_110"
+    },
+    "allocation_usd": 55
+   }
+  ],
+  "unallocated_budget_usd": 15
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_01"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_01"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-06-05"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_01"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_12",
+     "ad_13"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_01"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_01"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "1 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Boston ad_12 allocation USD": 55,
+  "Seattle ad_13 allocation USD": 110,
+  "Unallocated USD": 15
+ },
+ "seconds": 16.96
+}

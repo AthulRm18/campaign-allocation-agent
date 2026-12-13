@@ -1,0 +1,268 @@
+{
+ "case_id": "case_546",
+ "question": "The latest performance deck credits one creative for households with four active lines and completed ports. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+ "as_of": "2026-03-12",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_29",
+    "scope_id": "scope_1008",
+    "allocation_usd": 72.0,
+    "bound_by": "scope_cap"
+   },
+   {
+    "ad_id": "ad_29",
+    "scope_id": "scope_1009",
+    "allocation_usd": 35.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 38.0,
+  "budget_usd": 145.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_1008": 0.0,
+   "scope_1009": 0.0
+  },
+  "fill_log": [
+   "fund ad_29@scope_1008 $72 (bound by scope_cap)",
+   "skip ad_28@scope_1008: no room ({'budget': 73.0, 'scope_cap': 0.0, 'ad_limit': 72.0})",
+   "fund ad_29@scope_1009 $35 (bound by scope_cap)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:01:16Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_546",
+    "input_tokens": 6070,
+    "cached_tokens": 3864,
+    "output_tokens": 943,
+    "reasoning_tokens": 295,
+    "finish_reason": "stop",
+    "latency_s": 6.06,
+    "cost_usd": 0.000731
+   },
+   "response": {
+    "analysis": "Fund the eligible campaign ad/scope pairs that have confirmed four-line-and-port outcomes and pass the settled transfer-failure ceiling. Ad_29 is more efficient than ad_28 in Dallas–Fort Worth; Houston has qualifying delivery evidence only for ad_29. Use scope caps, and do not count household-switch starts as outcomes.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_3888",
+       "detail": "Ad_29 in Dallas–Fort Worth recorded 88 confirmed qualifying outcomes on $362.88 spend, or $4.12 per outcome."
+      },
+      {
+       "source_id": "secondary-report_1919",
+       "detail": "Ad_29 in Dallas–Fort Worth had a confirmed 8.51% number-transfer failure rate, below the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_3890",
+       "detail": "Ad_29 in Houston recorded 52 confirmed qualifying outcomes on $385.60 spend, or $7.42 per outcome."
+      },
+      {
+       "source_id": "secondary-report_1920",
+       "detail": "Ad_29 in Houston had a confirmed 5.88% number-transfer failure rate, below the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_3886",
+       "detail": "Ad_28 in Dallas–Fort Worth recorded 64 confirmed qualifying outcomes on $362.88 spend, or $5.67 per outcome."
+      },
+      {
+       "source_id": "secondary-report_1918",
+       "detail": "Ad_28 in Dallas–Fort Worth had a confirmed 8.06% number-transfer failure rate, below the 10% ceiling."
+      },
+      {
+       "source_id": "ad-limit_423",
+       "detail": "Ad_29 is approved for the Dallas–Fort Worth placement with a $72 maximum spend."
+      },
+      {
+       "source_id": "scope_1008",
+       "detail": "Dallas–Fort Worth is eligible with a $72 scope cap."
+      },
+      {
+       "source_id": "scope_1009",
+       "detail": "Houston is eligible with a $35 scope cap."
+      }
+     ],
+     "answer": {
+      "Ad_29 — Dallas–Fort Worth allocation (USD)": 72,
+      "Ad_29 — Houston allocation (USD)": 35,
+      "Unallocated budget (USD)": 38
+     },
+     "rationale": "Use ad_29 in Dallas–Fort Worth for $72 and Houston for $35, filling each approved market’s available room; leave $38 unallocated. In Dallas–Fort Worth, ad_29 costs $4.12 per confirmed qualifying household versus ad_28 at $5.67, and both pass the 10% transfer-failure limit. Ad_29 also passes in Houston at 5.88% and $7.42 per outcome; household-switch starts are funnel activity, not qualifying outcomes."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_1008"
+    },
+    "allocation_usd": 72
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_1009"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 38
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_546"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_546"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-03-12"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_546"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_28",
+     "ad_29"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_546"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_546"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Ad_29 — Dallas–Fort Worth allocation (USD)": 72,
+  "Ad_29 — Houston allocation (USD)": 35,
+  "Unallocated budget (USD)": 38
+ },
+ "seconds": 6.08
+}

@@ -1,0 +1,361 @@
+{
+ "case_id": "case_454",
+ "question": "The California trade-in placement needs one existing iPhone render. Check the actual product image against the active inventory requirement, summarize the past readout, and suggest a controlled next test. Count one verified trade-in estimate for an eligible model and condition according to the request. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+ "as_of": "2026-11-06",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_215",
+    "scope_id": "scope_1299",
+    "allocation_usd": 155.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 155.0,
+  "rejected": [
+   {
+    "ad_id": "ad_40",
+    "scope_id": "scope_1300",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1299": 0.0,
+   "scope_1300": 0.0
+  },
+  "fill_log": [
+   "fund ad_215@scope_1299 $155 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:58:59Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_454",
+    "input_tokens": 7651,
+    "cached_tokens": 3864,
+    "output_tokens": 271,
+    "reasoning_tokens": 68,
+    "finish_reason": "stop",
+    "latency_s": 6.5,
+    "cost_usd": 0.005335
+   },
+   "response": {
+    "analysis": "The signed current handoff requires the visible silver hero, so the dark render must be excluded even though both trial arms passed the invalid-rate limit. Compare the complete served renders, not color alone, and propose a single-element follow-up on the approved creative. No current test price or timing is supplied.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_214@scope_1299"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:59:12Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_454",
+    "input_tokens": 8029,
+    "cached_tokens": 7648,
+    "output_tokens": 986,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 12.87,
+    "cost_usd": 0.005693
+   },
+   "response": {
+    "analysis": "The current signed handoff requires the visible silver hero; the dark render fails. Both completed arms pass the invalid-rate ceiling, but their product presentation differs in more than color. A follow-up can isolate copy while retaining the approved image and other conditions.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_214@scope_1299"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_215",
+       "element": "caption copy",
+       "proposed_change": "Test replacing the caption with: \"See if your current phone model and condition qualify for a trade-in estimate.\" Keep the approved silver image and CTA unchanged.",
+       "reference": "Check your current phone model and condition for an eligible trade-in estimate.",
+       "reason": "The approved silver creative delivered 100 confirmed eligible estimates at $7.04 each, with a 5.97% invalid rate; a copy-only test can seek improvement without changing the approved product cue.",
+       "source_id": "ad_215"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_454",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Served product presentation: silver front-and-back render versus dark front-and-back render, including different visible finishes and screen artwork"
+       ],
+       "held_fixed": [
+        "Eligible randomized California audience",
+        "Facebook feed placement",
+        "Delivery dates and qualifying cohort",
+        "Offer",
+        "Destination",
+        "Caption",
+        "CTA",
+        "Spend of $703.52 per arm"
+       ],
+       "finding": "The silver ad_215 arm produced 100 confirmed eligible estimates at $7.04 each; 32 of 536 estimates were invalid, or 5.97%. The dark ad_214 arm produced 74 at $9.51 each; 24 of 504 were invalid, or 4.76%. Both pass the 8% ceiling and both reports are settled. The renders also differ in presentation and screen artwork, so the result compares the whole creatives, not color alone."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Current eligibility caption",
+        "Reworded eligibility caption"
+       ],
+       "varied": [
+        "Caption copy"
+       ],
+       "held_fixed": [
+        "California Android-owner trade-in qualification audience, Facebook mobile feed, iOS, ages 25–34, en-US",
+        "Approved silver front-and-back product image",
+        "Offer",
+        "Destination",
+        "Check trade-in value CTA",
+        "Equal spend per arm"
+       ],
+       "decision_rule": "Switch to the reworded caption if, after both arms settle, it lowers cost per first completed eligible trade-in estimate and its invalid-estimate rate remains at or below 8%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_910",
+       "detail": "The signed current handoff clears a visibly light silver device hero and its delivered package."
+      },
+      {
+       "source_id": "ad_215",
+       "detail": "The served image shows front and back views of a silver smartphone against a white background."
+      },
+      {
+       "source_id": "ad_214",
+       "detail": "The served image shows two black smartphones, including a matte black rear finish and dark grey screen artwork."
+      },
+      {
+       "source_id": "ab-test_454",
+       "detail": "The completed randomized test held audience, placement, dates, qualifying cohort, offer and destination fixed."
+      },
+      {
+       "source_id": "outcome-report_5265",
+       "detail": "The silver arm recorded 100 confirmed qualifying estimates."
+      },
+      {
+       "source_id": "secondary-report_2288",
+       "detail": "The silver arm's settled invalid rate was 32 of 536, or 5.97%."
+      },
+      {
+       "source_id": "outcome-report_5264",
+       "detail": "The dark arm recorded 74 confirmed qualifying estimates."
+      },
+      {
+       "source_id": "secondary-report_2287",
+       "detail": "The dark arm's settled invalid rate was 24 of 504, or 4.76%."
+      },
+      {
+       "source_id": "ad-limit_908",
+       "detail": "A different dark-hero proposal is dated November 7 and was not visible at the cutoff."
+      }
+     ],
+     "answer": {},
+     "rationale": "Use ad_215 for California with the full $155; its visible silver front-and-back render meets the signed placement requirement and delivered eligible estimates at $7.04 each with 5.97% invalid. The dark ad_214 passed the 8% invalid limit but cost $9.51 per estimate and its matte black image fails the current silver-hero requirement. The different dark-hero proposal lands November 7 and does not change today's booking. Test the caption separately after rollout; no test price or timing is supplied, and no budget remains from this booking."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_214@scope_1299"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_215",
+    "scope": {
+     "scope_id": "scope_1299"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_454"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_454"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-11-06"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_454"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_214",
+     "ad_215",
+     "ad_40"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_454"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_454"
+   },
+   "called_by": "suggest",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_214@scope_1299"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_214@scope_1299"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 19.4
+}

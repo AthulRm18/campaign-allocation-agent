@@ -1,0 +1,292 @@
+{
+ "case_id": "case_411",
+ "question": "The account team credits a single creative edit for the improvement in first paid delivered eligible app orders. What can we claim and where could we repeat it? A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+ "as_of": "2026-11-20",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_171",
+    "scope_id": "scope_202",
+    "allocation_usd": 120.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 120.0,
+  "rejected": [
+   {
+    "ad_id": "ad_86",
+    "scope_id": "scope_203",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_202": 0.0,
+   "scope_203": 0.0
+  },
+  "fill_log": [
+   "fund ad_171@scope_202 $120 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:57:42Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_411",
+    "input_tokens": 6057,
+    "cached_tokens": 3864,
+    "output_tokens": 1177,
+    "reasoning_tokens": 182,
+    "finish_reason": "stop",
+    "latency_s": 6.45,
+    "cost_usd": 0.000846
+   },
+   "response": {
+    "analysis": "The question asks what the randomized creative test supports and where its winning edit can be repeated. The test isolates the added opening line, with audience, placement, offer, body copy, CTA, asset, dates, and arm spend held fixed; both arms pass the settled delivery-failure limit. Repeat only in the eligible Hyderabad scope. Pune’s stronger results are not actionable because that exact scope is ineligible. Count paid, delivered, eligible first orders—not app-order starts.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_171",
+       "element": "opening line of the copy",
+       "proposed_change": "Keep the added opening line: “Check delivery for your PIN code before browsing the first-order offer.”",
+       "reference": "Check delivery for your PIN code before browsing the first-order offer.",
+       "reason": "In the randomized Hyderabad test, the version with this opening produced 168 confirmed qualifying orders at $3.81 each versus 84 at $7.63 for control; both arms met the 10% delivery-failure ceiling.",
+       "source_id": "delivery_638"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_411",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Added opening line to existing ad copy: control opened “New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your…”; treatment opened “Check delivery for your PIN code before browsing the first-order offer.”"
+       ],
+       "held_fixed": [
+        "Randomized Hyderabad audience eligibility",
+        "Google display platform and placement",
+        "Delivery dates",
+        "Media asset",
+        "Offer",
+        "Original body copy",
+        "CTA label, “Shop Now”",
+        "Total arm spend: $640.80 per arm"
+       ],
+       "finding": "Treatment (arm_02) recorded 168 confirmed qualifying orders from $640.80 ($3.81 per order) and a confirmed 9.09% delivery-failure rate (66/726), passing the <=10% limit. Control (arm_01) recorded 84 confirmed qualifying orders from $640.80 ($7.63 per order) and a confirmed 9.09% rate (60/660), also passing. The result supports crediting the added opening line in this tested setup; no secondary result is pending. App-order-start counts are funnel events, not qualifying outcomes."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_411",
+       "detail": "The randomized Hyderabad comparison changed the opening line and held audience eligibility, placement, dates, asset, offer, original body copy, CTA, and arm spend fixed."
+      },
+      {
+       "source_id": "outcome-report_1330",
+       "detail": "Control recorded 84 confirmed qualifying first paid, delivered, eligible app orders."
+      },
+      {
+       "source_id": "outcome-report_1332",
+       "detail": "Treatment recorded 168 confirmed qualifying first paid, delivered, eligible app orders."
+      },
+      {
+       "source_id": "secondary-report_731",
+       "detail": "Control delivery-failure rate was confirmed at 9.09% (60/660), within the <=10% limit."
+      },
+      {
+       "source_id": "secondary-report_732",
+       "detail": "Treatment delivery-failure rate was confirmed at 9.09% (66/726), within the <=10% limit."
+      },
+      {
+       "source_id": "scope_202",
+       "detail": "Hyderabad is eligible and has $120 scope room for the booking."
+      },
+      {
+       "source_id": "scope_203",
+       "detail": "Pune is marked ineligible, so its performance cannot support a booking there."
+      }
+     ],
+     "answer": {
+      "control_cost_per_qualifying_order_usd": 7.63,
+      "treatment_cost_per_qualifying_order_usd": 3.81,
+      "control_confirmed_qualifying_orders": 84,
+      "treatment_confirmed_qualifying_orders": 168,
+      "control_delivery_failure_rate_pct": 9.09,
+      "treatment_delivery_failure_rate_pct": 9.09,
+      "Hyderabad_booking_usd": 120
+     },
+     "rationale": "Repeat the added PIN-code delivery opening in Hyderabad; fund ad_171 there with the $120 booking. In the randomized test, it delivered 168 qualifying orders at $3.81 each versus control’s 84 at $7.63, and both arms passed the 10% delivery-failure limit at 9.09%. Pune is ineligible, despite its stronger results, so do not repeat the edit there."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_171",
+    "scope": {
+     "scope_id": "scope_202"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_411"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_411"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-11-20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_411"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_171",
+     "ad_85",
+     "ad_86"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_411"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_411"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "control_cost_per_qualifying_order_usd": 7.63,
+  "treatment_cost_per_qualifying_order_usd": 3.81,
+  "control_confirmed_qualifying_orders": 84,
+  "treatment_confirmed_qualifying_orders": 168,
+  "control_delivery_failure_rate_pct": 9.09,
+  "treatment_delivery_failure_rate_pct": 9.09,
+  "Hyderabad_booking_usd": 120
+ },
+ "seconds": 6.47
+}

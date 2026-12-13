@@ -1,0 +1,402 @@
+{
+ "case_id": "case_216",
+ "question": "The California Fold8 team wants to renew one of the two edits actually shown to switchers. Check the video playback window and check the current brief for the placement. How much of the observed lift can the team use, and what should a follow-up isolate? Count one paid, fulfilled Fold8 switcher order per eligible household after the returns window. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+ "as_of": "2026-03-26",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_195",
+    "scope_id": "scope_1169",
+    "allocation_usd": 160.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 160.0,
+  "rejected": [
+   {
+    "ad_id": "ad_45",
+    "scope_id": "scope_1170",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1169": 0.0,
+   "scope_1170": 0.0
+  },
+  "fill_log": [
+   "fund ad_195@scope_1169 $160 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:52:35Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_216",
+    "input_tokens": 8537,
+    "cached_tokens": 3864,
+    "output_tokens": 317,
+    "reasoning_tokens": 50,
+    "finish_reason": "stop",
+    "latency_s": 6.44,
+    "cost_usd": 0.006451
+   },
+   "response": {
+    "analysis": "The signed current placement requires the visible cast-led introduction, so the later playback edit is excluded. The randomized result supports a whole-edit comparison, not attribution to a particular shot. Quantify the lift and propose a single-element follow-up on the compliant edit.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_194@scope_1169"
+        ]
+       }
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "(93-69)/69*100"
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "(11.24-8.34)/11.24*100"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:52:51Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_216",
+    "input_tokens": 9076,
+    "cached_tokens": 8534,
+    "output_tokens": 1137,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 16.25,
+    "cost_usd": 0.006654
+   },
+   "response": {
+    "analysis": "The signed placement requires the cast-led introduction. The compliant edit won the randomized comparison, but the observed lift belongs to the whole played edit, not an isolated creative element.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_194@scope_1169"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_195",
+       "element": "dialogue after the approved introduction",
+       "proposed_change": "Test replacing the man's “It's hot in here” dialogue with “Sharing with my friends matters to me,” keeping the picture and the approved introduction unchanged.",
+       "reference": "00:01.500-00:03 | A man sitting on a couch, looking at the woman. | audio: It's hot in here.",
+       "reason": "The completed test showed 93 versus 69 retained orders at equal spend, but changed the played window as a whole; a dialogue-only test can isolate this line.",
+       "source_id": "video-segment_523"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_216",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Played video window: ad_194 showed 00:07.8–00:12; ad_195 showed 00:00–00:05.2, changing the scenes and dialogue together."
+       ],
+       "held_fixed": [
+        "Eligible randomized California switcher audience",
+        "Facebook feed placement",
+        "Delivery dates and qualifying cohort",
+        "Offer",
+        "Destination",
+        "Caption",
+        "Learn More CTA",
+        "Spend of $775.44 per arm"
+       ],
+       "finding": "Ad_194 produced 69 retained orders at $11.24 each, with 40 returns in 536 orders (7.46%); ad_195 produced 93 at $8.34 each, with 28 returns in 427 orders (6.56%). Both pass the 10% return ceiling and both results are settled. At equal spend, ad_195 had 34.8% more retained orders and a 25.8% lower reported cost per order. This is evidence for the whole played edit, not the isolated effect of the introduction or any single shot."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Current dialogue after the introduction",
+        "Revised dialogue after the introduction"
+       ],
+       "varied": [
+        "The man's dialogue at 00:01.500–00:03"
+       ],
+       "held_fixed": [
+        "California iOS switchers aged 25–34, en-US",
+        "Facebook mobile feed placement",
+        "Visible Samsung presents introduction",
+        "All video imagery and other audio",
+        "Caption",
+        "Learn More CTA",
+        "Offer",
+        "Destination",
+        "Equal spend per arm"
+       ],
+       "decision_rule": "Switch to the revised dialogue only if it lowers cost per retained eligible Fold8 switcher order and its eligible return rate is at or below 10% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_783",
+       "detail": "The signed current handoff requires the cast-led opening and visible Samsung presents introduction in the served window."
+      },
+      {
+       "source_id": "ad-limit_784",
+       "detail": "The same current placement requirement applies to ad_194."
+      },
+      {
+       "source_id": "video-segment_522",
+       "detail": "Ad_195's served window starts at 00:00; the introduction is visible at 00:00.000–00:01.500."
+      },
+      {
+       "source_id": "video-segment_519",
+       "detail": "Ad_194's served window starts at 00:07.8, after the introduction; it shows the Quick Share portion instead."
+      },
+      {
+       "source_id": "ab-test_216",
+       "detail": "The mutually exclusive randomized arms used equal $775.44 spend and counted eligible outcomes after settlement."
+      },
+      {
+       "source_id": "outcome-report_5222",
+       "detail": "Ad_195 recorded 93 confirmed retained qualifying orders."
+      },
+      {
+       "source_id": "outcome-report_5223",
+       "detail": "Ad_194 recorded 69 confirmed retained qualifying orders; its 536 placed orders are not the qualifying outcome count."
+      },
+      {
+       "source_id": "ad-limit_780",
+       "detail": "A different Quick Share placement proposal is not visible at the cutoff and is dated March 27."
+      },
+      {
+       "source_id": "scope_1170",
+       "detail": "The Texas Android scope is ineligible."
+      }
+     ],
+     "answer": {
+      "California ad_195 allocation_usd": 160,
+      "Unallocated budget_usd": 0,
+      "Retained order lift_pct": 34.8,
+      "Reported cost per retained order reduction_pct": 25.8
+     },
+     "rationale": "Use ad_195 for the full $160 California booking: its 00:00.000–00:01.500 introduction satisfies the signed placement, and it delivered 93 retained orders at $8.34 each with a 6.56% return rate. Ad_194 delivered 69 at $11.24 with a 7.46% return rate, but its 00:07.8–00:12 playback misses the required introduction; the observed lift applies to the whole edits, not one isolated cue. The different placement proposal lands March 27 and cannot change today's booking. Test a single dialogue change on ad_195 after securing separate test funding; the rollout uses the entire current budget."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_194@scope_1169"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_195",
+    "scope": {
+     "scope_id": "scope_1169"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_216"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_216"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-03-26"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_216"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_194",
+     "ad_195",
+     "ad_45"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_216"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_216"
+   },
+   "called_by": "suggest",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_194@scope_1169"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "(93-69)/69*100"
+   },
+   "called_by": "agent",
+   "result_summary": 34.782609
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "(11.24-8.34)/11.24*100"
+   },
+   "called_by": "agent",
+   "result_summary": 25.800712
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_194@scope_1169"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "2 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "California ad_195 allocation_usd": 160,
+  "Unallocated budget_usd": 0,
+  "Retained order lift_pct": 34.8,
+  "Reported cost per retained order reduction_pct": 25.8
+ },
+ "seconds": 22.71
+}

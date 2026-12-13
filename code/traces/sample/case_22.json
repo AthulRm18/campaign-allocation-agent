@@ -1,0 +1,318 @@
+{
+ "case_id": "case_22",
+ "question": "PUMA's early-access report ranks ads by installs. Find the variant with the most installs in each approved market and check whether those install leaders qualify for a first-order buy. Then allocate the remaining money using the settled Texas and Colorado results. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+ "as_of": "2026-10-16",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_99",
+    "scope_id": "scope_23",
+    "allocation_usd": 78.0,
+    "bound_by": "scope_cap"
+   },
+   {
+    "ad_id": "ad_100",
+    "scope_id": "scope_109",
+    "allocation_usd": 78.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 44.0,
+  "budget_usd": 200.0,
+  "rejected": [
+   {
+    "ad_id": "ad_100",
+    "scope_id": "scope_106",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_99",
+    "scope_id": "scope_106",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_97",
+    "scope_id": "scope_106",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_98",
+    "scope_id": "scope_106",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_98",
+    "scope_id": "scope_109",
+    "reason": "secondary 18.18% fails <= 8% limit"
+   },
+   {
+    "ad_id": "ad_97",
+    "scope_id": "scope_109",
+    "reason": "secondary metric pending (settles 2026-10-17)"
+   },
+   {
+    "ad_id": "ad_100",
+    "scope_id": "scope_23",
+    "reason": "secondary 18.37% fails <= 8% limit"
+   },
+   {
+    "ad_id": "ad_97",
+    "scope_id": "scope_23",
+    "reason": "secondary metric pending (settles 2026-10-17)"
+   },
+   {
+    "ad_id": "ad_100",
+    "scope_id": "scope_87",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_99",
+    "scope_id": "scope_87",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_98",
+    "scope_id": "scope_87",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_97",
+    "scope_id": "scope_87",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_23": 0.0,
+   "scope_87": 0.0,
+   "scope_106": 0.0,
+   "scope_109": 0.0
+  },
+  "fill_log": [
+   "fund ad_99@scope_23 $78 (bound by scope_cap)",
+   "fund ad_100@scope_109 $78 (bound by scope_cap)",
+   "skip ad_99@scope_109: no room ({'budget': 44.0, 'scope_cap': 0.0})",
+   "skip ad_98@scope_23: no room ({'budget': 44.0, 'scope_cap': 0.0})"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:42:36Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_22",
+    "input_tokens": 8339,
+    "cached_tokens": 3864,
+    "output_tokens": 820,
+    "reasoning_tokens": 246,
+    "finish_reason": "stop",
+    "latency_s": 5.68,
+    "cost_usd": 0.000896
+   },
+   "response": {
+    "analysis": "The question asks which eligible-market ads lead on installs, whether those leaders pass the settled uninstall limit, and how to allocate the $200 using qualifying fulfilled first orders. Installs are a funnel metric, not the success event. Colorado’s install leader has a pending uninstall report at cutoff, so it cannot qualify today; the draft allocation uses settled, eligible results and leaves money unallocated because both market caps are reached.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "secondary-report_396",
+       "detail": "Colorado ad_97's seven-day uninstall metric is pending at cutoff and is scheduled to settle on 2026-10-17; it cannot qualify for today's booking."
+      },
+      {
+       "source_id": "secondary-report_407",
+       "detail": "Texas ad_98 has 1 uninstall among 51 installs (1.96%), below the 8% ceiling."
+      },
+      {
+       "source_id": "outcome-report_724",
+       "detail": "Texas ad_99 produced 17 qualifying fulfilled first app orders on $66 spend, or $3.88 per outcome."
+      },
+      {
+       "source_id": "outcome-report_712",
+       "detail": "Colorado ad_100 produced 12 qualifying fulfilled first app orders on $52 spend, or $4.33 per outcome."
+      }
+     ],
+     "answer": {
+      "Colorado install leader": "ad_97: 48 installs; does not qualify today because its uninstall report is pending",
+      "Texas install leader": "ad_98: 51 installs; qualifies at 1.96% seven-day uninstall rate",
+      "Texas allocation": 78,
+      "Colorado allocation": 78,
+      "Unallocated budget": 44
+     },
+     "rationale": "Use ad_99 in Texas and ad_100 in Colorado, allocating $78 to each market cap. Texas’s install leader, ad_98, passes the 8% uninstall limit at 1.96%, but ad_99 is more efficient on fulfilled first orders at $3.88 each versus $5.40. Colorado’s install leader, ad_97, has a pending uninstall report due October 17, so it cannot qualify today; ad_100 costs $4.33 per fulfilled first order, narrowly beating ad_99 at $4.35. Installs do not count as the requested first-order outcome; $44 remains unallocated because both scope caps are full."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_99",
+    "scope": {
+     "scope_id": "scope_23"
+    },
+    "allocation_usd": 78
+   },
+   {
+    "ad_variant_id": "ad_100",
+    "scope": {
+     "scope_id": "scope_109"
+    },
+    "allocation_usd": 78
+   }
+  ],
+  "unallocated_budget_usd": 44
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_22"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_22"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-10-16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "16 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_22"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_100",
+     "ad_97",
+     "ad_98",
+     "ad_99"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_22"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_22"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Colorado install leader": "ad_97: 48 installs; does not qualify today because its uninstall report is pending",
+  "Texas install leader": "ad_98: 51 installs; qualifies at 1.96% seven-day uninstall rate",
+  "Texas allocation": 78,
+  "Colorado allocation": 78,
+  "Unallocated budget": 44
+ },
+ "seconds": 5.69
+}

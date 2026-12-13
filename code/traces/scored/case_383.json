@@ -1,0 +1,311 @@
+{
+ "case_id": "case_383",
+ "question": "The client has $120 left. How many dollars can go into next week’s budget to support first paid delivered eligible app orders, and how would you test the second variant later? The shared cap covers ad_85 and ad_86 together. The shared cap published and effective on 2026-11-10 was $128. The shared cap published and effective on 2026-11-16 is $120. The draft creative question is ‘would stating PIN-code eligibility reduce mismatched clicks?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+ "as_of": "2026-11-17",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_85",
+    "scope_id": "scope_1417",
+    "allocation_usd": 70.0,
+    "bound_by": "ad_limit"
+   },
+   {
+    "ad_id": "ad_86",
+    "scope_id": "scope_1418",
+    "allocation_usd": 50.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 120.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_1417": 50.0,
+   "scope_1418": 70.0
+  },
+  "fill_log": [
+   "fund ad_85@scope_1417 $70 (bound by ad_limit)",
+   "fund ad_86@scope_1418 $50 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:35:29Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_383",
+    "input_tokens": 6071,
+    "cached_tokens": 3949,
+    "output_tokens": 1074,
+    "reasoning_tokens": 69,
+    "finish_reason": "stop",
+    "latency_s": 16.19,
+    "cost_usd": 0.007689
+   },
+   "response": {
+    "analysis": "The current $120 rollout fits the effective shared cap and both signed ad clearances. The later $120 clearance for ad_85 is not effective for this booking. The PIN-code question requires a single-element test within the same audience, not a comparison across the two markets.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_86",
+       "element": "PIN-code eligibility wording",
+       "proposed_change": "Test the current copy against: \"Start with something for your home. Review the first-order offer in the Flipkart app.\"",
+       "reference": "Start with something for your home. Check delivery to your PIN code and review the first-order offer in the Flipkart app.",
+       "reason": "Both versions isolate the PIN-code statement. The existing ad has 168 qualifying orders at $2.72 each and a 7.79% delivery failure rate.",
+       "source_id": "ad_86"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "Current copy with PIN-code delivery check",
+        "Copy without PIN-code delivery check"
+       ],
+       "varied": [
+        "PIN-code eligibility wording"
+       ],
+       "held_fixed": [
+        "Pune first-time Flipkart customer audience, Android, en-IN, age 18+",
+        "Facebook mobile feed placement",
+        "Exercise-disc image",
+        "First-order offer",
+        "Shop Now CTA",
+        "Equal media spend per arm",
+        "All other copy"
+       ],
+       "decision_rule": "After both arms settle, switch to the treatment if it lowers cost per first paid, delivered eligible app order and its delivery failure rate is at or below 10%; also report mismatched clicks if a reliable measure is available."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_5080",
+       "detail": "ad_85 produced 216 qualifying orders at $2.12 per order."
+      },
+      {
+       "source_id": "secondary-report_2433",
+       "detail": "ad_85 had 80 delivery failures in 1,004 starts, a 7.97% rate."
+      },
+      {
+       "source_id": "outcome-report_5082",
+       "detail": "ad_86 produced 168 qualifying orders at $2.72 per order."
+      },
+      {
+       "source_id": "secondary-report_2434",
+       "detail": "ad_86 had 48 delivery failures in 616 starts, a 7.79% rate."
+      },
+      {
+       "source_id": "ad-limit_558",
+       "detail": "The current signed ad_85 clearance is $70."
+      },
+      {
+       "source_id": "ad-limit_559",
+       "detail": "The current signed ad_86 clearance is $50."
+      },
+      {
+       "source_id": "ad-limit_560",
+       "detail": "The $120 ad_85 clearance takes effect on 2026-11-21, after the current booking closes."
+      }
+     ],
+     "answer": {
+      "Next-week rollout budget, USD": 120,
+      "ad_85 Hyderabad allocation, USD": 70,
+      "ad_86 Pune allocation, USD": 50,
+      "Unallocated current budget, USD": 0,
+      "Remaining current budget available for a later test, USD": 0
+     },
+     "sub_questions": [
+      {
+       "ask": "How many dollars can go into next week's budget to support first paid delivered eligible app orders?",
+       "answer": "Allocate the full $120: $70 to ad_85 in Hyderabad and $50 to ad_86 in Pune."
+      },
+      {
+       "ask": "How would the second variant be tested later?",
+       "answer": "After approval and with new test funding, split equal media spend between ad_86's current copy and a version omitting only the PIN-code sentence. No test price or approved start date is supplied; the current rollout leaves $0 for it."
+      },
+      {
+       "ask": "Give the current rollout allocation and recommend a comparison if it addresses the question.",
+       "answer": "Book $70 for ad_85 and $50 for ad_86. The proposed within-Pune copy test isolates PIN-code wording; the existing ads cannot isolate it across different markets and creatives."
+      }
+     ],
+     "rationale": "Put the full $120 into next week's rollout: $70 for ad_85 in Hyderabad and $50 for ad_86 in Pune, within the current shared cap. Hyderabad costs $2.12 per qualifying order versus Pune's $2.72; both delivery failure rates pass the 10% limit. The $120 Hyderabad clearance effective November 21 does not apply to today's booking. After test approval and with new funding, split equal spend between ad_86's current copy and a version without the PIN-code wording; no test price or start date is approved, and the rollout leaves $0 for testing."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: How many dollars can go into next week's budget to support first paid delivered eligible app orders? | How would the second variant be tested later, including a clear later test allocation or timing?",
+  "independent judge FAIL (The current allocation and creative comparison are largely sound, but the plan fails to clearly answer the distinct next-week budget question and does not provide a concrete later-test budget or timin): decision: The current $70/$50 allocation is valid for the in-force 2026-11-16 clearances and exactly uses the $120 shared cap. However, the request separately asks how much can go into next week's budget; the plan only clearly allocates the current rollout and does not explicitly state the next-week amount, even though ad_85 has a $120 limit effective 2026-11-21 and the shared cap is $120."
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1417"
+    },
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_1418"
+    },
+    "allocation_usd": 50
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_383"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_383"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-11-17"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_383"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_85",
+     "ad_86"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_383"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_383"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Next-week rollout budget, USD": 120,
+  "ad_85 Hyderabad allocation, USD": 70,
+  "ad_86 Pune allocation, USD": 50,
+  "Unallocated current budget, USD": 0,
+  "Remaining current budget available for a later test, USD": 0
+ },
+ "seconds": 16.22
+}

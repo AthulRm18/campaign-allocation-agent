@@ -1,0 +1,299 @@
+{
+ "case_id": "case_402",
+ "question": "How should we split $145 across the two approved markets for fulfilled featured multipack orders? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘should retailer availability appear before the festive montage?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count each paid order for the featured multipack once it is fulfilled.",
+ "as_of": "2026-12-16",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_67",
+    "scope_id": "scope_1425",
+    "allocation_usd": 52.0,
+    "bound_by": "ad_limit"
+   },
+   {
+    "ad_id": "ad_68",
+    "scope_id": "scope_1426",
+    "allocation_usd": 83.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 10.0,
+  "budget_usd": 145.0,
+  "rejected": [
+   {
+    "ad_id": "ad_70",
+    "scope_id": "scope_1425",
+    "reason": "secondary 13.04% fails <= 8% limit"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1425": 93.0,
+   "scope_1426": 62.0
+  },
+  "fill_log": [
+   "fund ad_67@scope_1425 $52 (bound by ad_limit)",
+   "fund ad_68@scope_1426 $83 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:57:32Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_402",
+    "input_tokens": 6450,
+    "cached_tokens": 3864,
+    "output_tokens": 1157,
+    "reasoning_tokens": 316,
+    "finish_reason": "stop",
+    "latency_s": 8.61,
+    "cost_usd": 0.000876
+   },
+   "response": {
+    "analysis": "Allocate the $145 across eligible markets using confirmed fulfilled featured-multipack orders and only ads passing the settled cancellation-rate ceiling. The draft is supported: current signed limits cap the passing ads at $52 and $83, leaving $10 unallocated; ad_70 fails the secondary limit. The comparison is awaiting approval, so it cannot change today’s booking; propose a one-element opening test with no invented price or timing.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_67",
+       "element": "video opening",
+       "proposed_change": "Replace the opening dance shot with a brief retailer-availability card reading “Check availability at participating retailers,” then continue with the existing festive montage.",
+       "reference": "00:00-00:00.500 | Two reindeer and two people with angel wings are dancing in a room decorated with Christmas lights.",
+       "reason": "Test whether retailer availability before the festive montage improves cost per fulfilled featured-multipack order while keeping stock-related cancellations at or below 8%.",
+       "source_id": "ad_67"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "current festive-montage opening",
+        "retailer-availability card first"
+       ],
+       "varied": [
+        "video opening: current festive montage versus retailer-availability card before the montage"
+       ],
+       "held_fixed": [
+        "Greater London audience and market",
+        "copy",
+        "CTA",
+        "offer",
+        "Instagram Feed placement",
+        "spend per arm"
+       ],
+       "decision_rule": "Switch to the retailer-availability opening if it lowers cost per fulfilled featured-multipack order and its settled stock-related cancellation rate remains at or below 8% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_5096",
+       "detail": "ad_67 in Greater London recorded 231 confirmed qualifying outcomes; pooled cost per outcome is $7.02."
+      },
+      {
+       "source_id": "secondary-report_2441",
+       "detail": "ad_67's settled stock-related cancellation rate is 5.33% (44 of 825), meeting the <=8% limit."
+      },
+      {
+       "source_id": "ad-limit_574",
+       "detail": "ad_67's current signed Greater London spend clearance is $52; the later $145 limit is not effective until December 20."
+      },
+      {
+       "source_id": "outcome-report_5098",
+       "detail": "ad_68 in West Midlands recorded 154 confirmed qualifying outcomes; pooled cost per outcome is $10.54."
+      },
+      {
+       "source_id": "secondary-report_2442",
+       "detail": "ad_68's settled stock-related cancellation rate is 4.88% (44 of 902), meeting the <=8% limit."
+      },
+      {
+       "source_id": "ad-limit_575",
+       "detail": "ad_68's current signed West Midlands spend clearance is $83."
+      },
+      {
+       "source_id": "secondary-report_2443",
+       "detail": "ad_70's settled cancellation rate is 13.04%, above the <=8% limit."
+      },
+      {
+       "source_id": "MEDIA_1",
+       "detail": "The served ad_67 video opens on the festive dance montage during 00:00-00:00.500."
+      }
+     ],
+     "answer": {
+      "Greater London allocation (USD)": 52,
+      "West Midlands allocation (USD)": 83,
+      "Unallocated budget (USD)": 10
+     },
+     "rationale": "Use ad_67 for Greater London pickup and ad_68 for West Midlands: allocate $52 and $83 under their current signed clearances. Both pass the 8% stock-related cancellation limit, at 5.33% and 4.88%, respectively; ad_70’s 13.04% fails. Leave $10 unallocated, and keep today’s spend unchanged by the awaiting-approval creative comparison."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1425"
+    },
+    "allocation_usd": 52
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1426"
+    },
+    "allocation_usd": 83
+   }
+  ],
+  "unallocated_budget_usd": 10
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_402"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_402"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_402"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_67",
+     "ad_68",
+     "ad_70"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_402"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_402"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Greater London allocation (USD)": 52,
+  "West Midlands allocation (USD)": 83,
+  "Unallocated budget (USD)": 10
+ },
+ "seconds": 8.62
+}

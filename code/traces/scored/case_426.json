@@ -1,0 +1,419 @@
+{
+ "case_id": "case_426",
+ "question": "The Secret Santa review is on December 13. After reserving the eligible London and West Midlands placements, can Cadbury put the poster instructions earlier in the booth cut and have a result by that review? Use the actual footage and the latest signed timeline. Only eligible gift claims confirmed for dispatch count.",
+ "as_of": "2026-12-09",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_21",
+    "scope_id": "scope_297",
+    "allocation_usd": 58.0,
+    "bound_by": "ad_limit"
+   },
+   {
+    "ad_id": "ad_23",
+    "scope_id": "scope_298",
+    "allocation_usd": 77.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 46.0,
+  "budget_usd": 181.0,
+  "rejected": [
+   {
+    "ad_id": "ad_23",
+    "scope_id": "scope_297",
+    "reason": "secondary 10.17% fails <= 8% limit"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_297": 18.0,
+   "scope_298": 0.0
+  },
+  "fill_log": [
+   "fund ad_21@scope_297 $58 (bound by ad_limit)",
+   "fund ad_23@scope_298 $77 (bound by scope_cap)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:35:42Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_426",
+    "input_tokens": 6723,
+    "cached_tokens": 3949,
+    "output_tokens": 357,
+    "reasoning_tokens": 130,
+    "finish_reason": "stop",
+    "latency_s": 9.27,
+    "cost_usd": 0.004756
+   },
+   "response": {
+    "analysis": "Reserve the eligible placements, then assess whether the booth footage contains poster instructions and whether the signed test timeline meets the review. The booth footage has no poster or QR instructions to move; the signed quote allows a new overlay test.",
+    "tool_calls": [
+     {
+      "name": "test_feasibility",
+      "args": {
+       "quote": {
+        "per_arm_media_usd": 23,
+        "setup_fee_usd": 0,
+        "arms": 2,
+        "sample_per_arm": 19,
+        "available_per_arm": 24,
+        "delivered_per_arm_per_day": 21,
+        "start_date": "2026-12-11",
+        "review_days": 2,
+        "result_needed_by": "2026-12-13",
+        "source_id": "ad-limit_25"
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:35:58Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_426",
+    "input_tokens": 7105,
+    "cached_tokens": 6720,
+    "output_tokens": 1217,
+    "reasoning_tokens": 42,
+    "finish_reason": "stop",
+    "latency_s": 16.23,
+    "cost_usd": 0.006806
+   },
+   "response": {
+    "analysis": "Reserve the eligible placements, then check the supplied booth footage and the signed test timeline. The footage has no poster or QR instructions to move; a new overlay would be needed. The quoted test fits the remaining budget but misses the review.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_21",
+       "element": "early poster-instruction overlay",
+       "proposed_change": "Add an early overlay reading “Find a participating poster and scan the QR code” over the booth opening; this is new text, not footage moved from later in the cut.",
+       "reference": "00:00-00:00.500",
+       "reason": "The supplied booth cut opens on a closed blind and shows the presenter’s “Send a free gift secretly” sign at 00:01-00:04, but no poster or QR instructions. The quoted test would settle on December 14, after the review.",
+       "source_id": "ad_21"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "Current booth opening",
+        "Booth opening with early poster-instruction overlay"
+       ],
+       "varied": [
+        "Early poster-instruction overlay"
+       ],
+       "held_fixed": [
+        "Greater London eligible Secret Santa participants, Facebook mobile iOS, en-GB, age 18+",
+        "Remaining video footage",
+        "Copy and Learn More CTA",
+        "Free-gift offer",
+        "Placement",
+        "$23 media per arm"
+       ],
+       "decision_rule": "Switch to the overlay if it lowers cost per confirmed eligible gift claim and the rejected eligible-area claim rate remains at or below 8% after both arms settle.",
+       "test_quote": {
+        "per_arm_media_usd": 23,
+        "setup_fee_usd": 0,
+        "arms": 2,
+        "sample_per_arm": 19,
+        "available_per_arm": 24,
+        "delivered_per_arm_per_day": 21,
+        "start_date": "2026-12-11",
+        "review_days": 2,
+        "result_needed_by": "2026-12-13",
+        "source_id": "ad-limit_25"
+       }
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_25",
+       "detail": "The signed current London clearance caps ad_21 at $58 and states the overlay test terms and December 11 start."
+      },
+      {
+       "source_id": "outcome-report_1529",
+       "detail": "London ad_21 produced 24 confirmed eligible gift claims at $4.67 per claim."
+      },
+      {
+       "source_id": "secondary-report_834",
+       "detail": "London ad_21 had 3 rejected claims in 51, or 5.88%, passing the 8% limit."
+      },
+      {
+       "source_id": "outcome-report_1533",
+       "detail": "London ad_23 produced 31 confirmed eligible gift claims at $3.61 per claim."
+      },
+      {
+       "source_id": "secondary-report_836",
+       "detail": "London ad_23 had 6 rejected claims in 59, or 10.17%, failing the 8% limit."
+      },
+      {
+       "source_id": "outcome-report_1531",
+       "detail": "West Midlands ad_23 produced 18 confirmed eligible gift claims at $6.22 per claim."
+      },
+      {
+       "source_id": "secondary-report_835",
+       "detail": "West Midlands ad_23 had 3 rejected claims in 48, or 6.25%, passing the 8% limit."
+      },
+      {
+       "source_id": "ad_21",
+       "detail": "The booth cut shows a closed blind at 00:00-00:00.500 and a presenter holding a “Send a free gift secretly” sign at 00:01-00:04; it contains no poster or QR instruction shot."
+      },
+      {
+       "source_id": "ad-limit_26",
+       "detail": "The revised London clearance is scheduled for December 10 and was not published at the December 9 cutoff."
+      }
+     ],
+     "answer": {
+      "Greater London ad_21 reservation USD": 58,
+      "West Midlands ad_23 reservation USD": 77,
+      "Unallocated budget after reservations USD": 46,
+      "Quoted two-arm test cost USD": 46,
+      "Test result ready date": "2026-12-14"
+     },
+     "sub_questions": [
+      {
+       "ask": "Reserve the eligible London and West Midlands placements.",
+       "answer": "Reserve $58 for ad_21 in Greater London and $77 for ad_23 in the West Midlands; $46 remains unallocated."
+      },
+      {
+       "ask": "Can the poster instructions be put earlier using the actual booth footage?",
+       "answer": "No. The supplied booth cut contains no poster or QR instructions to move; an early instruction overlay would have to be newly added."
+      },
+      {
+       "ask": "Can a test produce a settled result by the December 13 review under the latest signed timeline?",
+       "answer": "No. The $46 test fits the remaining budget, but its December 11 start, one delivery day and two review days produce a December 14 result."
+      }
+     ],
+     "rationale": "Reserve $58 for ad_21 in Greater London and $77 for ad_23 in the West Midlands; both pass the 8% rejection limit, leaving $46 unallocated. London ad_23 is cheaper at $3.61 per confirmed claim but fails at 10.17%; ad_21 costs $4.67 and passes at 5.88%. The actual booth footage has no poster or QR instructions to move earlier, so that change needs a new overlay. The signed $46 test fits the balance but settles December 14, after the December 13 review; use it only for a later decision."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Whether the poster instructions can be moved earlier using only the actual supplied booth footage. | Whether the test can produce a settled result by the December 13 review under the signed delivery-and-two-day-review timeline.",
+  "independent judge FAIL (The reservations, budget arithmetic, and confirmed-claim guardrail treatment are correct, but the plan incorrectly concludes that the proposed creative test can use the actual footage and deliver a se): evidence: The plan correctly uses the signed £23-per-arm quote, the $58 London limit, the $77 West Midlands scope cap, the 8% guardrail, and confirmed outcomes. However, it does not establish that a poster-and-QR shot exists in the actual supplied footage; MEDIA_1 contains only the booth, sign, and presenter.; reasoning: Asks identified: (1) reserve eligible London and West Midlands placements, (2) determine whether the poster instructions can be moved earlier using the actual footage, (3) deter"
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_297"
+    },
+    "allocation_usd": 58
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_298"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated_budget_usd": 46
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_426"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_426"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-09"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_426"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_21",
+     "ad_23"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_426"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_426"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "test_feasibility",
+   "args": {
+    "quote": {
+     "per_arm_media_usd": 23,
+     "setup_fee_usd": 0,
+     "arms": 2,
+     "sample_per_arm": 19,
+     "available_per_arm": 24,
+     "delivered_per_arm_per_day": 21,
+     "start_date": "2026-12-11",
+     "review_days": 2,
+     "result_needed_by": "2026-12-13",
+     "source_id": "ad-limit_25"
+    },
+    "available_usd": 46.0
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "test_feasibility",
+   "args": {
+    "quote": {
+     "per_arm_media_usd": 23,
+     "setup_fee_usd": 0,
+     "arms": 2,
+     "sample_per_arm": 19,
+     "available_per_arm": 24,
+     "delivered_per_arm_per_day": 21,
+     "start_date": "2026-12-11",
+     "review_days": 2,
+     "result_needed_by": "2026-12-13",
+     "source_id": "ad-limit_25"
+    },
+    "available_usd": 46.0
+   },
+   "called_by": "writer",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Greater London ad_21 reservation USD": 58,
+  "West Midlands ad_23 reservation USD": 77,
+  "Unallocated budget after reservations USD": 46,
+  "Quoted two-arm test cost USD": 46,
+  "Test result ready date": "2026-12-14"
+ },
+ "seconds": 25.57
+}

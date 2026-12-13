@@ -1,0 +1,380 @@
+{
+ "case_id": "case_207",
+ "question": "The client has $120 left. How many dollars can go into next week’s budget to support verified first sandbox campaigns published, and how would you test the second variant later? The shared cap covers ad_131 and ad_132 together. The shared cap published and effective on 2026-08-18 was $128. The shared cap published and effective on 2026-08-24 is $105. The draft creative question is ‘should the draft-to-publish step appear before the high-level benefit?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+ "as_of": "2026-08-25",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_131",
+    "scope_id": "scope_1394",
+    "allocation_usd": 70.0,
+    "bound_by": "ad_limit"
+   },
+   {
+    "ad_id": "ad_132",
+    "scope_id": "scope_1395",
+    "allocation_usd": 50.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 120.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_1394": 35.0,
+   "scope_1395": 35.0
+  },
+  "fill_log": [
+   "fund ad_131@scope_1394 $70 (bound by ad_limit)",
+   "fund ad_132@scope_1395 $50 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:52:17Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_207",
+    "input_tokens": 5813,
+    "cached_tokens": 3864,
+    "output_tokens": 392,
+    "reasoning_tokens": 166,
+    "finish_reason": "stop",
+    "latency_s": 8.39,
+    "cost_usd": 0.004102
+   },
+   "response": {
+    "analysis": "The current $105 shared cap replaces the older $128 cap. Apply it across both ads, then test message order separately after approval; draft creation is not a qualifying published campaign.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "shared_caps": [
+         {
+          "ad_ids": [
+           "ad_131",
+           "ad_132"
+          ],
+          "scope_ids": null,
+          "cap_usd": 105
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:52:29Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_207",
+    "input_tokens": 6195,
+    "cached_tokens": 5810,
+    "output_tokens": 841,
+    "reasoning_tokens": 68,
+    "finish_reason": "stop",
+    "latency_s": 11.35,
+    "cost_usd": 0.004881
+   },
+   "response": {
+    "analysis": "The current $105 shared cap limits the rollout. A later test should isolate message order rather than compare the two existing ads, which differ in multiple elements.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "shared_caps": [
+       {
+        "ad_ids": [
+         "ad_131",
+         "ad_132"
+        ],
+        "scope_ids": null,
+        "cap_usd": 105
+       }
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_132",
+       "element": "copy message order",
+       "proposed_change": "Test “Use the sandbox exercise to take your first campaign from draft to published. Cut the bull$pend.” against the same two sentences in reverse order.",
+       "reference": "3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads",
+       "reason": "The existing New York ad costs $8.15 per verified first publish and has a 6.94% failure rate. Reordering identical sentences isolates whether the draft-to-publish step should lead.",
+       "source_id": "ad_132"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "Benefit first: “Cut the bull$pend. Use the sandbox exercise to take your first campaign from draft to published.”",
+        "Draft-to-publish first: “Use the sandbox exercise to take your first campaign from draft to published. Cut the bull$pend.”"
+       ],
+       "varied": [
+        "Order of the benefit and draft-to-publish sentences"
+       ],
+       "held_fixed": [
+        "New York new advertiser teams who opened the setup checklist",
+        "LinkedIn desktop feed, Linux, English, age 18+",
+        "Sentence wording",
+        "Image",
+        "CTA",
+        "Offer",
+        "Equal spend per arm"
+       ],
+       "decision_rule": "After both arms settle, switch to draft-to-publish first if it lowers cost per verified first sandbox campaign published and its first sandbox publish failure rate is at or below 10%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_5022",
+       "detail": "Texas ad_131 recorded 126 verified first publishes at $5.82 each."
+      },
+      {
+       "source_id": "secondary-report_2404",
+       "detail": "Texas ad_131 had 30 failures in 360 drafts, or 8.33%."
+      },
+      {
+       "source_id": "outcome-report_5024",
+       "detail": "New York ad_132 recorded 90 verified first publishes at $8.15 each."
+      },
+      {
+       "source_id": "secondary-report_2405",
+       "detail": "New York ad_132 had 30 failures in 432 drafts, or 6.94%."
+      },
+      {
+       "source_id": "ad-limit_514",
+       "detail": "The current signed Texas clearance for ad_131 is $70."
+      },
+      {
+       "source_id": "ad-limit_515",
+       "detail": "The current signed New York clearance for ad_132 is $50."
+      }
+     ],
+     "answer": {
+      "Texas ad_131 rollout USD": 70,
+      "New York ad_132 rollout USD": 35,
+      "Total rollout USD": 105,
+      "Unallocated USD": 15
+     },
+     "rationale": "Use $70 for ad_131 in Texas and $35 for ad_132 in New York; leave $15 unallocated under the current $105 shared cap. Texas is cheaper at $5.82 per verified first publish versus $8.15, and both failure rates pass the 10% limit. Drafts are not verified publishes. The proposed message-order test awaits approval; no test price or result date is provided."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [
+   {
+    "ad_ids": [
+     "ad_131",
+     "ad_132"
+    ],
+    "scope_ids": null,
+    "cap_usd": 105
+   }
+  ],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1394"
+    },
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_1395"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 15
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_207"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_207"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-08-25"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_207"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_131",
+     "ad_132"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_207"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_207"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "shared_caps": [
+      {
+       "ad_ids": [
+        "ad_131",
+        "ad_132"
+       ],
+       "scope_ids": null,
+       "cap_usd": 105
+      }
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "shared_caps": [
+      {
+       "ad_ids": [
+        "ad_131",
+        "ad_132"
+       ],
+       "scope_ids": null,
+       "cap_usd": 105
+      }
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Texas ad_131 rollout USD": 70,
+  "New York ad_132 rollout USD": 35,
+  "Total rollout USD": 105,
+  "Unallocated USD": 15
+ },
+ "seconds": 19.76
+}

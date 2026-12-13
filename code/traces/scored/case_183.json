@@ -1,0 +1,271 @@
+{
+ "case_id": "case_183",
+ "question": "Where would the next spend be backed by the most efficient qualified delivery for net contribution from retained eligible playsets? Explain which breakdown matters. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+ "as_of": "2026-12-19",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_50",
+    "scope_id": "scope_749",
+    "allocation_usd": 125.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_50",
+    "scope_id": "scope_750",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_51",
+    "scope_id": "scope_750",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_50",
+    "scope_id": "scope_751",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_51",
+    "scope_id": "scope_751",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_749": 0.0,
+   "scope_750": 0.0,
+   "scope_751": 0.0
+  },
+  "fill_log": [
+   "fund ad_50@scope_749 $125 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:50:18Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_183",
+    "input_tokens": 7184,
+    "cached_tokens": 3864,
+    "output_tokens": 919,
+    "reasoning_tokens": 302,
+    "finish_reason": "stop",
+    "latency_s": 6.11,
+    "cost_usd": 0.00083
+   },
+   "response": {
+    "analysis": "Fund the eligible, capped Northeast mobile/iOS playset audience, where ad_50 has the strongest confirmed net contribution among spendable scope breakdowns and passes the late-delivery limit. Do not use city/market-level pooled results: Northeast desktop has a zero cap and Midwest is ineligible. Count retained, fulfilled orders—not the larger order-placed funnel counts.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_3074",
+       "detail": "Ad_50 in Northeast mobile/iOS recorded 132 confirmed retained eligible-playset orders on $606.42 spend, with $2,825.58 net value."
+      },
+      {
+       "source_id": "secondary-report_1530",
+       "detail": "Ad_50's confirmed late-gift delivery rate in Northeast mobile/iOS was 3.57%, below the 8% ceiling."
+      },
+      {
+       "source_id": "outcome-report_3076",
+       "detail": "Ad_51 in Northeast mobile/iOS recorded 84 confirmed retained eligible-playset orders on the same $606.42 spend, with $1,577.58 net value."
+      },
+      {
+       "source_id": "secondary-report_1531",
+       "detail": "Ad_51's confirmed late-gift delivery rate in Northeast mobile/iOS was 5.88%, also below the 8% ceiling."
+      },
+      {
+       "source_id": "scope_750",
+       "detail": "Northeast desktop has a $0 scope cap, so it has no spend room."
+      },
+      {
+       "source_id": "scope_751",
+       "detail": "Midwest mobile/Android is marked ineligible."
+      }
+     ],
+     "answer": {
+      "market": "Northeast",
+      "device_os": "mobile/iOS",
+      "ad_id": "ad_50",
+      "allocation_usd": 125,
+      "retained_eligible_playset_orders": 132,
+      "net_value_usd": 2825.58,
+      "late_gift_delivery_rate_pct": 3.57
+     },
+     "rationale": "Put the next $125 behind ad_50 for Northeast mobile/iOS. It produced 132 retained, fulfilled eligible-playset orders and $2,825.58 net value on $606.42 spend; its 3.57% late-delivery rate passes the 8% ceiling. Ad_51 also passes at 5.88%, but delivered 84 qualifying orders and $1,577.58 net value on the same spend. The scope breakdown matters: Northeast desktop has no cap room, and Midwest is ineligible; order-placed funnel counts are not retained-order outcomes."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_749"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_183"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_183"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-19"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_183"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_50",
+     "ad_51"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_183"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_183"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "market": "Northeast",
+  "device_os": "mobile/iOS",
+  "ad_id": "ad_50",
+  "allocation_usd": 125,
+  "retained_eligible_playset_orders": 132,
+  "net_value_usd": 2825.58,
+  "late_gift_delivery_rate_pct": 3.57
+ },
+ "seconds": 6.12
+}

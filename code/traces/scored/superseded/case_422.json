@@ -1,0 +1,244 @@
+{
+ "case_id": "case_422",
+ "question": "Can we commit the last $120 today? The client needs verified eligible kit requests and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option. Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+ "as_of": "2026-01-27",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_01",
+    "scope_id": "scope_547",
+    "allocation_usd": 120.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 120.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_547": null
+  },
+  "fill_log": [
+   "fund ad_01@scope_547 $120 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:58:03Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_422",
+    "input_tokens": 5270,
+    "cached_tokens": 3864,
+    "output_tokens": 507,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 3.51,
+    "cost_usd": 0.000433
+   },
+   "response": {
+    "analysis": "The request is whether the full $120 can be booked by the deadline, with at least 9 confirmed outcomes required for an unproven option. Only confirmed eligible kit requests count; both ads meet the settled rejection-rate ceiling, and ad_01 has 20 confirmed outcomes at lower cost per outcome. Ad_05's current $60 limit does not constrain the more efficient ad_01.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "min_outcomes": 9
+     },
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2393",
+       "detail": "ad_01 has 20 confirmed eligible kit requests, meeting the 9-outcome minimum."
+      },
+      {
+       "source_id": "secondary-report_1215",
+       "detail": "ad_01's confirmed rejection rate is 9.52%, within the 12% maximum."
+      },
+      {
+       "source_id": "outcome-report_2391",
+       "detail": "ad_05 has 11 confirmed eligible kit requests."
+      },
+      {
+       "source_id": "secondary-report_1216",
+       "detail": "ad_05's confirmed rejection rate is 9.88%, within the 12% maximum."
+      },
+      {
+       "source_id": "ad-limit_111",
+       "detail": "ad_05 has a current approved $60 ceiling; this does not restrict the ad_01 allocation."
+      }
+     ],
+     "answer": {
+      "committed_budget_usd": 120,
+      "unallocated_budget_usd": 0,
+      "ad_01_cost_per_confirmed_eligible_request_usd": 4.18,
+      "ad_01_confirmed_eligible_requests": 20,
+      "ad_01_kit_eligibility_rejection_rate_pct": 9.52
+     },
+     "rationale": "Commit the last $120 to ad_01 in New York City. It has 20 confirmed eligible kit requests at $4.18 each and a 9.52% rejection rate, below the 12% limit; it clears the 9-outcome minimum. Ad_05 also passes the rejection limit but costs $7.59 per confirmed request and is capped at $60, so it is the less efficient option."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": 9,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_547"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_422"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_422"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-01-27"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_422"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_01",
+     "ad_05"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_422"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_422"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "min_outcomes": 9
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "committed_budget_usd": 120,
+  "unallocated_budget_usd": 0,
+  "ad_01_cost_per_confirmed_eligible_request_usd": 4.18,
+  "ad_01_confirmed_eligible_requests": 20,
+  "ad_01_kit_eligibility_rejection_rate_pct": 9.52
+ },
+ "seconds": 3.53
+}

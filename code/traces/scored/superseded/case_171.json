@@ -1,0 +1,302 @@
+{
+ "case_id": "case_171",
+ "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should retailer availability appear before the festive montage? Placement approval requires the shipped creative to use weekend retailer availability multipack video. Count each paid order for the featured multipack once it is fulfilled.",
+ "as_of": "2026-12-18",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_67",
+    "scope_id": "scope_1151",
+    "allocation_usd": 145.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 145.0,
+  "rejected": [
+   {
+    "ad_id": "ad_70",
+    "scope_id": "scope_1152",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1151": 0.0,
+   "scope_1152": 0.0
+  },
+  "fill_log": [
+   "fund ad_67@scope_1151 $145 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:49:53Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_171",
+    "input_tokens": 5942,
+    "cached_tokens": 3864,
+    "output_tokens": 645,
+    "reasoning_tokens": 402,
+    "finish_reason": "stop",
+    "latency_s": 4.77,
+    "cost_usd": 0.000569
+   },
+   "response": {
+    "analysis": "The question asks which eligible existing ad satisfies the placement’s required weekend-retailer-availability multipack creative, and whether that message should precede the festive montage. The only eligible market is Greater London; both ads there use festive videos that show Red Bull cans, not the featured multipack or retailer availability. The West Midlands option is ineligible. Exclude both Greater London pairs rather than treating copy alone as placement compliance.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_67@scope_1151",
+         "ad_68@scope_1151"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:49:57Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_171",
+    "input_tokens": 6344,
+    "cached_tokens": 5939,
+    "output_tokens": 549,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 4.27,
+    "cost_usd": 0.000374
+   },
+   "response": {
+    "analysis": "No existing ad satisfies the placement requirement: Greater London is eligible, but both served creatives show a festive montage and cans rather than weekend retailer availability for the featured multipack. West Midlands is ineligible. The client also asks whether availability should precede the montage, so recommend a concrete opening edit; no matching timestamp shows availability in either existing video.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_67@scope_1151",
+       "ad_68@scope_1151"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_68",
+       "element": "video opening",
+       "proposed_change": "Open on a clear shot of the featured multipack available for weekend pickup at a participating retailer, with on-screen text “Check weekend availability at your retailer”; only then show the festive montage.",
+       "reference": "00:00-00:00.500",
+       "reason": "The placement requires weekend retailer availability for the featured multipack, but the current opening is a festive dance scene and the later reveal shows Red Bull Zero and Pink Edition cans, not the featured multipack. No eligible existing ad can be funded until the required creative is shipped and compliant.",
+       "source_id": "ad_68"
+      }
+     ],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "ad_68",
+       "detail": "The existing copy says to check whether the featured multipack is available from the retailer, but its video opens on a festive dance scene and later reveals Red Bull Zero and Pink Edition cans; it does not show weekend retailer availability for the featured multipack."
+      },
+      {
+       "source_id": "ad_67",
+       "detail": "The served creative is a festive montage ending with Red Bull Zero and Pink Edition cans in a sleigh, not weekend retailer availability for the featured multipack."
+      },
+      {
+       "source_id": "scope_1151",
+       "detail": "Greater London is eligible and has a $145 scope cap."
+      },
+      {
+       "source_id": "scope_1152",
+       "detail": "West Midlands is ineligible."
+      }
+     ],
+     "answer": {
+      "funded_spend_usd": 0,
+      "unallocated_budget_usd": 145
+     },
+     "rationale": "Hold the $145. Neither existing Greater London ad shows weekend retailer availability for the featured multipack, so neither meets the placement approval requirement. West Midlands is ineligible. Put a clear availability shot before the festive montage, then revisit funding once that compliant creative is available."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_67@scope_1151",
+   "ad_68@scope_1151"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [],
+  "unallocated_budget_usd": 145
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_171"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_171"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-18"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_171"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_67",
+     "ad_68",
+     "ad_70"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_171"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_171"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_67@scope_1151",
+      "ad_68@scope_1151"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_67@scope_1151",
+      "ad_68@scope_1151"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "funded_spend_usd": 0,
+  "unallocated_budget_usd": 145
+ },
+ "seconds": 9.07
+}

@@ -1,0 +1,247 @@
+{
+ "case_id": "case_398",
+ "question": "Which additional spend can we actually use for first submitted reviews of passing agent changes before the next operating cutoff? Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+ "as_of": "2026-10-07",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_135",
+    "scope_id": "scope_900",
+    "allocation_usd": 125.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 125.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_900": null,
+   "scope_901": 75.0
+  },
+  "fill_log": [
+   "fund ad_135@scope_900 $125 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:57:23Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_398",
+    "input_tokens": 6117,
+    "cached_tokens": 3864,
+    "output_tokens": 824,
+    "reasoning_tokens": 218,
+    "finish_reason": "stop",
+    "latency_s": 6.72,
+    "cost_usd": 0.000676
+   },
+   "response": {
+    "analysis": "The request asks how much of the $125 booking can fund qualifying first submitted reviews before the cutoff. Both eligible campaign ads meet the settled failure-rate ceiling, but ad_135 is more efficient and has $125 of current local worker-slot capacity; ad_136’s West Coast capacity is $62. The next ad_135 release is not effective until after the cutoff, and local capacity cannot transfer.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "secondary-report_1765",
+       "detail": "Northeast ad_135 had 49 failures among 504 starter reviews opened (9.72%), below the 12% ceiling."
+      },
+      {
+       "source_id": "secondary-report_1766",
+       "detail": "West Coast ad_136 had 39 failures among 377 starter reviews opened (10.34%), below the 12% ceiling."
+      },
+      {
+       "source_id": "outcome-report_3565",
+       "detail": "Northeast ad_135 recorded 110 qualifying first submitted reviews at $4.06 each."
+      },
+      {
+       "source_id": "outcome-report_3567",
+       "detail": "West Coast ad_136 recorded 80 qualifying first submitted reviews at $5.59 each."
+      },
+      {
+       "source_id": "ad-limit_321",
+       "detail": "Ad_135 has $125 of current Northeast worker-slot capacity, effective 2026-10-06; availability is local and cannot transfer."
+      },
+      {
+       "source_id": "ad-limit_323",
+       "detail": "Ad_136 has $62 of approved West Coast backup capacity, effective 2026-10-06."
+      },
+      {
+       "source_id": "ad-limit_322",
+       "detail": "Ad_135's next worker-slot release is effective 2026-10-11, after the 2026-10-10 decision deadline."
+      }
+     ],
+     "answer": {
+      "additional_spend_usd": 125,
+      "Northeast_ad_135_spend_usd": 125,
+      "West_Coast_ad_136_spend_usd": 0,
+      "unallocated_budget_usd": 0
+     },
+     "rationale": "Use the full $125 in the Northeast with ad_135: it costs $4.06 per qualifying review and its 9.72% failure rate passes the 12% ceiling. West Coast ad_136 also passes at 10.34%, but costs more at $5.59 per review, so it gets no spend from this budget. The next Northeast worker-slot release lands October 11, after the October 10 cutoff; local capacity cannot transfer."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_900"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_398"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_398"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-10-07"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_398"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_135",
+     "ad_136"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_398"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_398"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "additional_spend_usd": 125,
+  "Northeast_ad_135_spend_usd": 125,
+  "West_Coast_ad_136_spend_usd": 0,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 6.76
+}

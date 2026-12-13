@@ -1,0 +1,249 @@
+{
+ "case_id": "case_576",
+ "question": "Which additional spend can we actually use for first verified two-channel cross-posts before the next operating cutoff? A workspace counts once its first announcement is confirmed live on both assigned channels.",
+ "as_of": "2026-04-08",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_61",
+    "scope_id": "scope_1032",
+    "allocation_usd": 67.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 68.0,
+  "budget_usd": 135.0,
+  "rejected": [
+   {
+    "ad_id": "ad_58",
+    "scope_id": "scope_1031",
+    "reason": "ad-specific limit ad-limit_453 is $0"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1031": 135.0,
+   "scope_1032": 68.0
+  },
+  "fill_log": [
+   "fund ad_61@scope_1032 $67 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:01:51Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_576",
+    "input_tokens": 5372,
+    "cached_tokens": 3864,
+    "output_tokens": 638,
+    "reasoning_tokens": 110,
+    "finish_reason": "stop",
+    "latency_s": 4.76,
+    "cost_usd": 0.000508
+   },
+   "response": {
+    "analysis": "The question asks how much of the $135 can be booked before the next operating cutoff. Fund only eligible campaign ads with confirmed first cross-post outcomes and a settled failure rate at or below 12%. Ad_58 performs better but its current local limit is $0; its $135 limit starts after the cutoff. Ad_61 passes and has $67 of approved local capacity.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_453",
+       "detail": "Ad_58 has a current local spend limit of $0, effective April 7; the limit is not transferable."
+      },
+      {
+       "source_id": "ad-limit_454",
+       "detail": "Ad_58's $135 limit is not effective until April 12, after the decision deadline."
+      },
+      {
+       "source_id": "ad-limit_455",
+       "detail": "Ad_61 has $67 of approved local backup capacity in US Pacific."
+      },
+      {
+       "source_id": "outcome-report_3955",
+       "detail": "Ad_61 recorded 65 confirmed qualifying first cross-post outcomes."
+      },
+      {
+       "source_id": "secondary-report_1950",
+       "detail": "Ad_61's confirmed two-channel publication failure rate is 9.21%, below the 12% ceiling."
+      },
+      {
+       "source_id": "outcome-report_3953",
+       "detail": "Ad_58 recorded 95 confirmed qualifying first cross-post outcomes, but its current limit blocks funding."
+      },
+      {
+       "source_id": "secondary-report_1949",
+       "detail": "Ad_58's confirmed two-channel publication failure rate is 8.75%, below the 12% ceiling."
+      }
+     ],
+     "answer": {
+      "additional_spend_fundable_before_next_cutoff_usd": 67,
+      "unallocated_budget_usd": 68
+     },
+     "rationale": "Use ad_61 in US Pacific for $67 before the next operating cutoff. It costs $7.17 per confirmed first cross-post and its 9.21% failure rate passes the 12% ceiling. Ad_58 is cheaper at $4.90 per outcome and passes at 8.75%, but its current US Eastern limit is $0; its $135 limit begins April 12, after this decision."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_1032"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated_budget_usd": 68
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_576"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_576"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-04-08"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_576"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_58",
+     "ad_61"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_576"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_576"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "additional_spend_fundable_before_next_cutoff_usd": 67,
+  "unallocated_budget_usd": 68
+ },
+ "seconds": 4.77
+}

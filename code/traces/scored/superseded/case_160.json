@@ -1,0 +1,326 @@
+{
+ "case_id": "case_160",
+ "question": "Can we use Lindt to set an engagement target for the next creative test? Which client spend still makes sense for confirmed free-gift claims? Use delivery_2050 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+ "as_of": "2026-12-13",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_21",
+    "scope_id": "scope_1144",
+    "allocation_usd": 135.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 135.0,
+  "rejected": [
+   {
+    "ad_id": "ad_23",
+    "scope_id": "scope_1145",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1144": 0.0,
+   "scope_1145": 0.0
+  },
+  "fill_log": [
+   "fund ad_21@scope_1144 $135 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:48:57Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_160",
+    "input_tokens": 6582,
+    "cached_tokens": 3864,
+    "output_tokens": 510,
+    "reasoning_tokens": 361,
+    "finish_reason": "stop",
+    "latency_s": 7.59,
+    "cost_usd": 0.000565
+   },
+   "response": {
+    "analysis": "The reference is a peer delivery, not a comparable confirmed-claim test: its interaction count is not the campaign success event. Calculate its interaction rate only as a descriptive benchmark. The client’s eligible London ad passes the settled rejection-rate limit and supports the $135 draft allocation; West Midlands is ineligible. Propose a one-element opening-shot test inspired by the peer image, without inventing test pricing.",
+    "tool_calls": [
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "2025/58023*100"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:49:02Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_160",
+    "input_tokens": 6775,
+    "cached_tokens": 6579,
+    "output_tokens": 846,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 5.62,
+    "cost_usd": 0.000508
+   },
+   "response": {
+    "analysis": "Lindt’s 3.49% interaction rate is only a descriptive benchmark, not a target for confirmed gift claims: its delivery is peer data in a different campaign, and interactions are not confirmed eligible claims. Fund the eligible Greater London ad at the $135 budget; its settled rejection rate passes the 8% ceiling. West Midlands is ineligible. Propose a single opening-shot change inspired by the peer’s wrapped gifts; no test quote is stated.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_21",
+       "element": "video opening",
+       "proposed_change": "Open on a close-up of a wrapped chocolate gift with a ribbon, then cut to the existing booth scene and its invitation to send a free gift secretly.",
+       "reference": "The image shows wrapped chocolate gift boxes at the base of a Christmas tree, with red and green wrapping and satin ribbon.",
+       "reason": "The Lindt reference has 2,025 interactions from 58,023 impressions (3.49%), but this peer delivery cannot set a confirmed-claim target; test the visual idea against confirmed eligible gift claims and the rejection-rate ceiling.",
+       "source_id": "delivery_2050"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "current booth opening",
+        "wrapped-gift close-up first"
+       ],
+       "varied": [
+        "video opening shot"
+       ],
+       "held_fixed": [
+        "Greater London Christmas gift shoppers checking how to claim a bar",
+        "Facebook mobile iOS en-GB, age 18+",
+        "copy",
+        "CTA",
+        "offer",
+        "placement",
+        "spend per arm"
+       ],
+       "decision_rule": "Switch to the wrapped-gift opening only if it lowers cost per confirmed eligible gift claim and its settled rejected eligible area claim rate is at or below 8% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_2050",
+       "detail": "The Lindt peer delivery recorded 2,025 interactions and 58,023 impressions; the interaction rate is 3.49%."
+      },
+      {
+       "source_id": "outcome-report_4308",
+       "detail": "The peer outcome was 72 fulfilled paid chocolate gift orders, not confirmed eligible Cadbury gift claims."
+      },
+      {
+       "source_id": "outcome-report_4307",
+       "detail": "The peer delivery recorded 1,539 outbound clicks, a funnel event rather than a qualifying campaign outcome."
+      },
+      {
+       "source_id": "secondary-report_2104",
+       "detail": "ad_21 in Greater London had 19 rejected area claims among 475 claims (4.0%), confirmed and below the 8% ceiling."
+      },
+      {
+       "source_id": "outcome-report_4301",
+       "detail": "ad_21 in Greater London recorded 140 confirmed qualifying outcomes on $1,135.40 spend, or $8.11 per outcome."
+      }
+     ],
+     "answer": {
+      "Lindt peer interaction rate (%)": 3.49,
+      "ad_21 Greater London cost per confirmed gift claim (USD)": 8.11,
+      "ad_21 Greater London rejected eligible area claim rate (%)": 4.0,
+      "Greater London allocation (USD)": 135,
+      "West Midlands eligible for funding": "No"
+     },
+     "rationale": "Use ad_21 in Greater London for $135: it recorded 140 confirmed claims at $8.11 each, with a 4.0% rejected-area rate against the 8% ceiling. Lindt’s 3.49% interaction rate is not a confirmed-claim target: delivery_2050 is a peer extract, and its clicks, interactions, and paid orders are not this campaign’s qualifying event. West Midlands is ineligible. Test the wrapped-gift opening against the current booth opening, deciding on confirmed-claim cost and the settled rejection-rate ceiling."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_1144"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_160"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_160"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-13"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_160"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_20",
+     "ad_21",
+     "ad_23"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_160"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2050"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_160"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "2025/58023*100"
+   },
+   "called_by": "agent",
+   "result_summary": 3.489995
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Lindt peer interaction rate (%)": 3.49,
+  "ad_21 Greater London cost per confirmed gift claim (USD)": 8.11,
+  "ad_21 Greater London rejected eligible area claim rate (%)": 4.0,
+  "Greater London allocation (USD)": 135,
+  "West Midlands eligible for funding": "No"
+ },
+ "seconds": 13.23
+}

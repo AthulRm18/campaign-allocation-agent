@@ -1,0 +1,314 @@
+{
+ "case_id": "case_382",
+ "question": "Stripe needs one US Eastern Payment Link booking. Require a clean live-mode audit and a first-attempt routing audit that passes the floor. Then minimize cost per merchant’s first completed checkout on the assigned test-mode link. The audited rate must be at least 95%. Divide audited merchants whose first checkout attempt used their assigned test-mode link by all audited merchants who attempted a checkout. A corrected retry can count as an eventual qualifying checkout but cannot pass this first-attempt check. Require zero live-mode misroutes in the separate live-mode routing review. The first-attempt floor and the zero-misroute requirement apply separately.",
+ "as_of": "2026-10-23",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_107",
+    "scope_id": "scope_525",
+    "allocation_usd": 140.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 140.0,
+  "rejected": [
+   {
+    "ad_id": "ad_108",
+    "scope_id": "scope_525",
+    "reason": "secondary 91.00% fails >= 95% limit"
+   },
+   {
+    "ad_id": "ad_107",
+    "scope_id": "scope_526",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_525": 0.0,
+   "scope_526": 0.0
+  },
+  "fill_log": [
+   "fund ad_107@scope_525 $140 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:35:13Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_382",
+    "input_tokens": 6762,
+    "cached_tokens": 3949,
+    "output_tokens": 232,
+    "reasoning_tokens": 41,
+    "finish_reason": "stop",
+    "latency_s": 5.8,
+    "cost_usd": 0.00417
+   },
+   "response": {
+    "analysis": "The separate live-mode review is unavailable, so neither ad can be booked despite ad_107 passing the first-attempt floor. Exclude both US Eastern pairs and rerun the allocator; test-mode checkout is not a proposed A/B test.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_107@scope_525",
+         "ad_108@scope_525"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:35:23Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_382",
+    "input_tokens": 7119,
+    "cached_tokens": 6759,
+    "output_tokens": 575,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 9.29,
+    "cost_usd": 0.003573
+   },
+   "response": {
+    "analysis": "Neither US Eastern ad has a documented separate live-mode routing review, so the required zero-misroute condition cannot be confirmed. Exclusions encode that booking requirement, not creative noncompliance. Ad_107 is the leading candidate if its live-mode review is clean.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_107@scope_525",
+       "ad_108@scope_525"
+      ]
+     },
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_1113",
+       "detail": "Ad_107 recorded 91 qualifying checkouts at $6.95 each; 95 of 100 audited merchants used the assigned link on their first attempt."
+      },
+      {
+       "source_id": "delivery_1114",
+       "detail": "Ad_108 recorded 119 qualifying checkouts at $5.31 each; 91 of 100 audited merchants used the assigned link on their first attempt."
+      },
+      {
+       "source_id": "scope_525",
+       "detail": "The eligible US Eastern placement has a $140 cap."
+      },
+      {
+       "source_id": "scope_526",
+       "detail": "The São Paulo placement is ineligible."
+      }
+     ],
+     "answer": {
+      "allocated_usd": 0,
+      "unallocated_usd": 140,
+      "ad_107_first_attempt_share_pct": 95,
+      "ad_108_first_attempt_share_pct": 91
+     },
+     "sub_questions": [
+      {
+       "ask": "Select one US Eastern booking that passes both audits and minimizes cost per qualifying checkout.",
+       "answer": "Hold the $140: no separate live-mode routing review is supplied. Ad_107 is the candidate to book if that review confirms zero live-mode misroutes."
+      },
+      {
+       "ask": "Apply the first-attempt routing floor separately from the live-mode review.",
+       "answer": "Ad_107 passes at 95 of 100, exactly 95%; ad_108 fails at 91 of 100. A corrected retry cannot repair the first-attempt result, and neither result establishes zero live-mode misroutes."
+      }
+     ],
+     "rationale": "Hold the $140 US Eastern booking until a separate live-mode review confirms zero misroutes; no review or arrival date is supplied. Ad_107 passes the first-attempt floor at 95 of 100 and costs $6.95 per qualifying checkout, making it the candidate if its live-mode review is clean. Ad_108 is cheaper at $5.31 but fails the separate 95% first-attempt floor at 91 of 100; corrected retries do not change that audit."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "independent judge FAIL (The selected allocation is numerically and eligibility-correct, but the required zero-live-mode-misroute audit is unsupported by the evidence pack.): evidence: The plan addresses the distinct asks to select one US Eastern booking, meet the first-attempt routing floor, minimize cost per completed checkout, and confirm zero live-mode misroutes, but the evidence pack contains no separate live-mode routing-review record supporting the zero-misroute claim.; decision: The allocation is otherwise justified by eligibility, the $140 cap, the first-attempt floor, and the cost objective, but the required clean live-mode audit cannot be established from "
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_107@scope_525",
+   "ad_108@scope_525"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [],
+  "unallocated_budget_usd": 140
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_382"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_382"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-10-23"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_382"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_107",
+     "ad_108"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_382"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_382"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_107@scope_525",
+      "ad_108@scope_525"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_107@scope_525",
+      "ad_108@scope_525"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "allocated_usd": 0,
+  "unallocated_usd": 140,
+  "ad_107_first_attempt_share_pct": 95,
+  "ad_108_first_attempt_share_pct": 91
+ },
+ "seconds": 15.15
+}

@@ -1,0 +1,252 @@
+{
+ "case_id": "case_330",
+ "question": "The latest performance deck credits one creative for confirmed free-gift claims. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+ "as_of": "2026-12-10",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_21",
+    "scope_id": "scope_848",
+    "allocation_usd": 67.0,
+    "bound_by": "scope_cap"
+   },
+   {
+    "ad_id": "ad_23",
+    "scope_id": "scope_849",
+    "allocation_usd": 35.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 33.0,
+  "budget_usd": 135.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_848": 0.0,
+   "scope_849": 0.0
+  },
+  "fill_log": [
+   "fund ad_21@scope_848 $67 (bound by scope_cap)",
+   "skip ad_23@scope_848: no room ({'budget': 68.0, 'scope_cap': 0.0, 'ad_limit': 67.0})",
+   "fund ad_23@scope_849 $35 (bound by scope_cap)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:55:23Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_330",
+    "input_tokens": 6161,
+    "cached_tokens": 3864,
+    "output_tokens": 781,
+    "reasoning_tokens": 287,
+    "finish_reason": "stop",
+    "latency_s": 4.89,
+    "cost_usd": 0.000659
+   },
+   "response": {
+    "analysis": "Fund the best-performing eligible campaign ad in each approved market, using delivery-level confirmed gift claims and the settled rejection-rate limit. Gift-claim starts are funnel events, not qualifying outcomes. The draft allocation uses both markets’ available room and leaves budget unallocated.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_3392",
+       "detail": "Ad 21 in Greater London recorded 140 confirmed eligible gift claims; its delivery cost was $6.47 per claim."
+      },
+      {
+       "source_id": "secondary-report_1682",
+       "detail": "Ad 21's rejected eligible-area claim rate was 4.08% (20/490), below the 8% ceiling."
+      },
+      {
+       "source_id": "outcome-report_3396",
+       "detail": "Ad 23 in the West Midlands recorded 50 confirmed eligible gift claims; its delivery cost was $19.24 per claim."
+      },
+      {
+       "source_id": "secondary-report_1684",
+       "detail": "Ad 23's West Midlands rejected eligible-area claim rate was 6.12% (30/490), below the 8% ceiling."
+      },
+      {
+       "source_id": "ad-limit_278",
+       "detail": "Ad 21 was approved for Greater London at the cutoff, with a $67 maximum spend."
+      }
+     ],
+     "answer": {
+      "Greater London — ad_21 allocation (USD)": 67,
+      "West Midlands — ad_23 allocation (USD)": 35,
+      "Unallocated budget (USD)": 33
+     },
+     "rationale": "Use ad_21 in Greater London for $67 and ad_23 in the West Midlands for $35; both delivery-level rejection rates pass the 8% ceiling. Ad_21 is more efficient in London at $6.47 per confirmed claim, while ad_23 costs $19.24 per confirmed claim in the West Midlands. The claim-start counts are not confirmed gift claims, and $33 remains unallocated because both markets’ approved room is filled."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_848"
+    },
+    "allocation_usd": 67
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_849"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 33
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_330"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_330"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-10"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_330"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_21",
+     "ad_23"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_330"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_330"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Greater London — ad_21 allocation (USD)": 67,
+  "West Midlands — ad_23 allocation (USD)": 35,
+  "Unallocated budget (USD)": 33
+ },
+ "seconds": 4.89
+}

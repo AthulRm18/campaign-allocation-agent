@@ -1,0 +1,261 @@
+{
+ "case_id": "case_173",
+ "question": "Where would the next spend be backed by the most efficient qualified delivery for fulfilled featured multipack orders? Explain which breakdown matters. Count each paid order for the featured multipack once it is fulfilled.",
+ "as_of": "2026-12-19",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_68",
+    "scope_id": "scope_736",
+    "allocation_usd": 145.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 145.0,
+  "rejected": [
+   {
+    "ad_id": "ad_67",
+    "scope_id": "scope_735",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_68",
+    "scope_id": "scope_735",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_67",
+    "scope_id": "scope_737",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_68",
+    "scope_id": "scope_737",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_735": 0.0,
+   "scope_736": 0.0,
+   "scope_737": 0.0
+  },
+  "fill_log": [
+   "fund ad_68@scope_736 $145 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:50:01Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_173",
+    "input_tokens": 6496,
+    "cached_tokens": 3864,
+    "output_tokens": 691,
+    "reasoning_tokens": 177,
+    "finish_reason": "stop",
+    "latency_s": 5.43,
+    "cost_usd": 0.000647
+   },
+   "response": {
+    "analysis": "Fund the most efficient confirmed qualifying delivery in an eligible exact scope. The key breakdown is not market alone: Greater London desktop/web is eligible, while its iOS mobile scope and West Midlands Android mobile scope are not. Use fulfilled featured-multipack orders—not retailer order starts—and confirm the settled cancellation rate passes the 8% ceiling.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "scope_736",
+       "detail": "Greater London Facebook Feed desktop/web, English, ages 25–44 is eligible and has a $145 scope cap."
+      },
+      {
+       "source_id": "outcome-report_3025",
+       "detail": "Ad_68 in the eligible Greater London desktop/web scope recorded 210 confirmed fulfilled featured-multipack orders on $929.60 spend, or $4.43 per order."
+      },
+      {
+       "source_id": "secondary-report_1506",
+       "detail": "Ad_68 in that scope had 40 stock-related cancellations among 744 started orders, a confirmed 5.38% rate, below the 8% ceiling."
+      },
+      {
+       "source_id": "scope_735",
+       "detail": "Greater London iOS mobile is ineligible; its performance cannot justify booking in that scope."
+      },
+      {
+       "source_id": "scope_737",
+       "detail": "West Midlands Android mobile is ineligible; its performance cannot justify booking in that scope."
+      }
+     ],
+     "answer": {
+      "next_spend_usd": 145,
+      "recommended_ad": "ad_68",
+      "recommended_market": "Greater London",
+      "cost_per_fulfilled_featured_multipack_order_usd": 4.43
+     },
+     "rationale": "Use ad_68 for Greater London desktop/web, funding the $145 available there. It delivered 210 fulfilled featured-multipack orders at $4.43 each, and its 5.38% stock-related cancellation rate passes the 8% limit. The exact audience, platform, OS, age, and language breakdown matters: Greater London iOS mobile and West Midlands Android mobile are ineligible, despite their reported delivery; order starts are not qualifying orders."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_736"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_173"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_173"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-19"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_173"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_67",
+     "ad_68"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_173"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_173"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "next_spend_usd": 145,
+  "recommended_ad": "ad_68",
+  "recommended_market": "Greater London",
+  "cost_per_fulfilled_featured_multipack_order_usd": 4.43
+ },
+ "seconds": 5.44
+}

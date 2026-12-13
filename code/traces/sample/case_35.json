@@ -1,0 +1,248 @@
+{
+ "case_id": "case_35",
+ "question": "The cheaper West Midlands Renault dealer has stopped taking appointments. Use the two signed ad limits to place today's $70. Then tell the dealer which route you would ask to reopen to absorb the unused money and support that request with the historical cost per attended drive for both ads. Treat an attended drive in the featured trim as one result per eligible business.",
+ "as_of": "2026-04-15",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_76",
+    "scope_id": "scope_126",
+    "allocation_usd": 50.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 20.0,
+  "budget_usd": 70.0,
+  "rejected": [
+   {
+    "ad_id": "ad_75",
+    "scope_id": "scope_126",
+    "reason": "ad-specific limit ad-limit_07 is $0"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_126": 20.0
+  },
+  "fill_log": [
+   "fund ad_76@scope_126 $50 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:43:00Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_35",
+    "input_tokens": 5386,
+    "cached_tokens": 3864,
+    "output_tokens": 677,
+    "reasoning_tokens": 124,
+    "finish_reason": "stop",
+    "latency_s": 4.44,
+    "cost_usd": 0.000529
+   },
+   "response": {
+    "analysis": "Use the in-force signed limits: ad_75 has no appointment capacity and ad_76 can take $50, leaving $20 unallocated. Both ads pass the 18% no-show ceiling at 10%; their confirmed historical costs per attended eligible drive are $3 and $5. Recommend asking to reopen ad_75’s route for the unused budget, without booking it today.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_07",
+       "detail": "Effective at cutoff; ad_75 has a $0 spend limit because its dealer has no remaining eligible appointments."
+      },
+      {
+       "source_id": "ad-limit_08",
+       "detail": "Effective at cutoff; ad_76's dealer supports $50 of additional spend in this window."
+      },
+      {
+       "source_id": "outcome-report_1042",
+       "detail": "ad_75 recorded 15 confirmed attended eligible test drives on $45 spend, or $3 per outcome."
+      },
+      {
+       "source_id": "secondary-report_582",
+       "detail": "ad_75's confirmed no-show rate is 2/20 (10%), passing the 18% ceiling."
+      },
+      {
+       "source_id": "outcome-report_1044",
+       "detail": "ad_76 recorded 12 confirmed attended eligible test drives on $60 spend, or $5 per outcome."
+      },
+      {
+       "source_id": "secondary-report_583",
+       "detail": "ad_76's confirmed no-show rate is 2/20 (10%), passing the 18% ceiling."
+      }
+     ],
+     "answer": {
+      "Today's allocation to ad_76": 50,
+      "Today's unallocated budget": 20,
+      "ad_75 historical cost per attended eligible drive (USD)": 3,
+      "ad_76 historical cost per attended eligible drive (USD)": 5
+     },
+     "rationale": "Use ad_76 for West Midlands today, capped at $50 by its signed limit; its confirmed historical cost is $5 per attended eligible drive and its 10% no-show rate passes the 18% ceiling. Leave $20 unallocated because ad_75's dealer has no appointments and its current limit is $0. Ask to reopen ad_75's route to absorb that money: it historically delivered attended drives at $3 each, with a 10% no-show rate."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_126"
+    },
+    "allocation_usd": 50
+   }
+  ],
+  "unallocated_budget_usd": 20
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_35"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_35"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-04-15"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_35"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_75",
+     "ad_76"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_35"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_35"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Today's allocation to ad_76": 50,
+  "Today's unallocated budget": 20,
+  "ad_75 historical cost per attended eligible drive (USD)": 3,
+  "ad_76 historical cost per attended eligible drive (USD)": 5
+ },
+ "seconds": 4.45
+}

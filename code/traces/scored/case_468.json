@@ -1,0 +1,243 @@
+{
+ "case_id": "case_468",
+ "question": "Which additional spend can we actually use for net contribution from retained Coastal Collection orders before the next operating cutoff? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+ "as_of": "2026-06-18",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_123",
+    "scope_id": "scope_947",
+    "allocation_usd": 155.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 155.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_947": 0.0,
+   "scope_948": 125.0
+  },
+  "fill_log": [
+   "fund ad_123@scope_947 $155 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:59:31Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_468",
+    "input_tokens": 5833,
+    "cached_tokens": 3864,
+    "output_tokens": 936,
+    "reasoning_tokens": 365,
+    "finish_reason": "stop",
+    "latency_s": 5.9,
+    "cost_usd": 0.000704
+   },
+   "response": {
+    "analysis": "The client asks how much of the $155 decision budget can be booked now to maximize net contribution from paid, fulfilled Coastal Collection orders after returns. Both eligible ads pass the settled 8% return-rate ceiling, but current limits cap Massachusetts at $77 and New York at $155; the allocator’s draft directs the full budget to New York. The June 22 New York limit is future and does not affect today’s booking.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_3707",
+       "detail": "New York ad_123 recorded 253 confirmed qualifying retained orders on $804.10 spend, with $9,821.90 net value."
+      },
+      {
+       "source_id": "secondary-report_1833",
+       "detail": "New York ad_123's settled return rate was 16/336, or 4.76%, below the 8% ceiling."
+      },
+      {
+       "source_id": "ad-limit_365",
+       "detail": "The in-force New York approval permits $155, effective June 17; local availability cannot be transferred."
+      },
+      {
+       "source_id": "outcome-report_3709",
+       "detail": "Massachusetts ad_124 recorded 187 confirmed qualifying retained orders on $804.10 spend, with $7,049.90 net value."
+      },
+      {
+       "source_id": "secondary-report_1834",
+       "detail": "Massachusetts ad_124's settled return rate was 11/253, or 4.35%, below the 8% ceiling."
+      },
+      {
+       "source_id": "ad-limit_367",
+       "detail": "The in-force Massachusetts backup capacity is limited to $77."
+      },
+      {
+       "source_id": "ad-limit_366",
+       "detail": "The next New York stock release takes effect June 22, after this decision cutoff."
+      }
+     ],
+     "answer": {
+      "New York spend to book now": 155,
+      "Unallocated budget": 0
+     },
+     "rationale": "Use ad_123 for New York and book the full $155. It has 253 confirmed retained orders and $9,821.90 net value, with a 4.76% return rate against the 8% ceiling. Massachusetts ad_124 also passes at 4.35%, but its $7,049.90 net value on the same historical spend is lower, and its current local backup limit is $77; the next New York release is not effective until June 22."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_947"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_468"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_468"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-06-18"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_468"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_123",
+     "ad_124"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_468"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_468"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "New York spend to book now": 155,
+  "Unallocated budget": 0
+ },
+ "seconds": 5.9
+}

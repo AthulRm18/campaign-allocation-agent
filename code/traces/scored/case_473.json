@@ -1,0 +1,241 @@
+{
+ "case_id": "case_473",
+ "question": "Which additional spend can we actually use for first completed eligible trade-in estimates before the next operating cutoff? Count the first completed trade-in estimate for a supported device and condition.",
+ "as_of": "2026-11-05",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_38",
+    "scope_id": "scope_952",
+    "allocation_usd": 77.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 78.0,
+  "budget_usd": 155.0,
+  "rejected": [
+   {
+    "ad_id": "ad_37",
+    "scope_id": "scope_951",
+    "reason": "ad-specific limit ad-limit_371 is $0"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_951": 70.0,
+   "scope_952": null
+  },
+  "fill_log": [
+   "fund ad_38@scope_952 $77 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:59:36Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_473",
+    "input_tokens": 5661,
+    "cached_tokens": 3864,
+    "output_tokens": 641,
+    "reasoning_tokens": 176,
+    "finish_reason": "stop",
+    "latency_s": 4.81,
+    "cost_usd": 0.000539
+   },
+   "response": {
+    "analysis": "The question asks how much of the $155 can be booked before the Nov 9 cutoff for the specified first completed eligible estimate. Only the New York Android placement has current positive capacity; California’s current limit is $0, and its next release is effective Nov 10. Count confirmed completed estimates, not estimate starts.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_371",
+       "detail": "California ad_37 has an in-force $0 limit as of Nov 5."
+      },
+      {
+       "source_id": "ad-limit_372",
+       "detail": "California ad_37’s $155 next-release limit is not effective until Nov 10, after the Nov 9 decision deadline."
+      },
+      {
+       "source_id": "ad-limit_373",
+       "detail": "New York ad_38 has $77 of approved local backup capacity in force."
+      },
+      {
+       "source_id": "outcome-report_3720",
+       "detail": "New York ad_38 has 56 confirmed qualifying completed estimates; its 646 estimate starts are funnel events, not qualifying outcomes."
+      },
+      {
+       "source_id": "secondary-report_1839",
+       "detail": "New York ad_38’s confirmed invalid-estimate rate is 5.26%, below the 8% ceiling."
+      }
+     ],
+     "answer": {
+      "additional_spend_usable_before_cutoff_usd": 77,
+      "unallocated_budget_usd": 78
+     },
+     "rationale": "Use $77 for ad_38 in New York; its 56 confirmed completed eligible estimates cost $14.10 each, and its 5.26% invalid-estimate rate passes the 8% limit. The 646 estimate starts are not qualifying outcomes. Hold the remaining $78: California ad_37 is blocked by its current $0 limit, and its next $155 release starts Nov 10, after the Nov 9 cutoff."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_952"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated_budget_usd": 78
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_473"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_473"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-11-05"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_473"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_37",
+     "ad_38"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_473"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_473"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "additional_spend_usable_before_cutoff_usd": 77,
+  "unallocated_budget_usd": 78
+ },
+ "seconds": 4.84
+}

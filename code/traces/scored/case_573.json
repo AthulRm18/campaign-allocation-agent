@@ -1,0 +1,267 @@
+{
+ "case_id": "case_573",
+ "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for verified first published working projects? Use delivery_2321 as the reference extract for this review. Count one first published project per builder after its URL and prescribed workflow are verified.",
+ "as_of": "2026-02-08",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_113",
+    "scope_id": "scope_1340",
+    "allocation_usd": 145.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 145.0,
+  "rejected": [
+   {
+    "ad_id": "ad_113",
+    "scope_id": "scope_1339",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_114",
+    "scope_id": "scope_1341",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1339": 0.0,
+   "scope_1340": 0.0,
+   "scope_1341": 0.0
+  },
+  "fill_log": [
+   "fund ad_113@scope_1340 $145 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:01:46Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_573",
+    "input_tokens": 6106,
+    "cached_tokens": 3864,
+    "output_tokens": 691,
+    "reasoning_tokens": 128,
+    "finish_reason": "stop",
+    "latency_s": 4.96,
+    "cost_usd": 0.000608
+   },
+   "response": {
+    "analysis": "The referenced extract reports outbound clicks, not verified first published working projects, and its Northeast iOS scope is ineligible; it cannot serve as a usable performance benchmark. Fund the eligible Northeast iOS scope using settled campaign results: ad_113 passes the failure-rate ceiling and is more efficient than ad_114. The West Coast scope is ineligible.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_2321",
+       "detail": "The referenced extract is for Northeast / Facebook / mobile / iOS / en-US / 18+, an ineligible scope."
+      },
+      {
+       "source_id": "outcome-report_4875",
+       "detail": "The extract reports 2,112 outbound clicks as a funnel event, not verified first published working projects."
+      },
+      {
+       "source_id": "outcome-report_4869",
+       "detail": "Ad_113 in eligible Northeast recorded 204 confirmed qualifying outcomes."
+      },
+      {
+       "source_id": "secondary-report_2335",
+       "detail": "Ad_113 had 36 failures among 492 starter projects, a settled 7.32% rate, passing the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_4871",
+       "detail": "Ad_114 in eligible Northeast recorded 156 confirmed qualifying outcomes."
+      },
+      {
+       "source_id": "secondary-report_2336",
+       "detail": "Ad_114 had 36 failures among 564 starter projects, a settled 6.38% rate, passing the 10% ceiling."
+      }
+     ],
+     "answer": {
+      "usable_benchmark": "No",
+      "funded_ad": "ad_113",
+      "funded_market": "Northeast",
+      "allocation_usd": 145,
+      "ad_113_cost_per_verified_project_usd": 4.26,
+      "ad_114_cost_per_verified_project_usd": 5.57
+     },
+     "rationale": "Use ad_113 in Northeast for the $145 booking: it delivered 204 verified first published projects at $4.26 each, with a 7.32% verification-failure rate against the 10% ceiling. Ad_114 also passes at 6.38%, but costs $5.57 per project. Delivery_2321 is not a usable benchmark: its scope is ineligible and its 2,112 reported outbound clicks are not qualifying projects."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1340"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_573"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_573"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-02-08"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_573"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_113",
+     "ad_114"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_573"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2321"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_573"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "usable_benchmark": "No",
+  "funded_ad": "ad_113",
+  "funded_market": "Northeast",
+  "allocation_usd": 145,
+  "ad_113_cost_per_verified_project_usd": 4.26,
+  "ad_114_cost_per_verified_project_usd": 5.57
+ },
+ "seconds": 4.98
+}

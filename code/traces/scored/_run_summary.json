@@ -1,0 +1,14 @@
+{
+ "run": "scored",
+ "requests": 500,
+ "output": "C:\\Users\\ATHUL\\hackerrank-orchestrate-december26\\output.csv",
+ "seconds": 2253.1,
+ "status_counts": {
+  "llm": 500
+ },
+ "provider": "openai",
+ "model": "gpt-6-luna",
+ "openai_spent_usd_total": 3.5404,
+ "budget_stop": null,
+ "usage_records_this_run": 163
+}

@@ -1,0 +1,355 @@
+{
+ "case_id": "case_68",
+ "question": "Can we use New Balance to set an engagement target for the next creative test? Which client spend still makes sense for retained eligible Air Monarch IV orders? Use delivery_1977 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.",
+ "as_of": "2026-09-27",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_92",
+    "scope_id": "scope_1092",
+    "allocation_usd": 125.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_93",
+    "scope_id": "scope_1093",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1092": 0.0,
+   "scope_1093": 0.0
+  },
+  "fill_log": [
+   "fund ad_92@scope_1092 $125 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:32:16Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_68",
+    "input_tokens": 6521,
+    "cached_tokens": 3949,
+    "output_tokens": 268,
+    "reasoning_tokens": 144,
+    "finish_reason": "stop",
+    "latency_s": 7.96,
+    "cost_usd": 0.004109
+   },
+   "response": {
+    "analysis": "Use the peer extract for a directional engagement target, not an outcome benchmark. Calculate interactions per impression, retain the eligible California allocation, and propose a single-element visual test inspired by the peer graphic.",
+    "tool_calls": [
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "1269/42723*100"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:32:35Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_68",
+    "input_tokens": 6672,
+    "cached_tokens": 6518,
+    "output_tokens": 1153,
+    "reasoning_tokens": 118,
+    "finish_reason": "stop",
+    "latency_s": 19.14,
+    "cost_usd": 0.006245
+   },
+   "response": {
+    "analysis": "Use New Balance interactions per impression as a directional creative-test target, not a retained-order benchmark. Fund the most efficient eligible client ad and test one peer-inspired visual change without adopting the peer offer.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_92",
+       "element": "image composition",
+       "proposed_change": "Add a row of shopping bags behind the existing Air Monarch IV product shot, keeping the shoe prominent.",
+       "reference": "Three shopping bags of varying sizes and colors arranged in a row against a plain background.",
+       "reason": "The peer graphic generated 1,269 interactions from 42,723 impressions; test the visual idea against ad_92's current product shot, not the peer's sale offer.",
+       "source_id": "ad_95"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "current single-shoe image",
+        "same shoe image with shopping bags behind it"
+       ],
+       "varied": [
+        "image composition"
+       ],
+       "held_fixed": [
+        "California Air Monarch IV size-availability audience",
+        "Facebook mobile iOS feed placement",
+        "copy",
+        "Shop Now CTA",
+        "offer",
+        "equal spend per arm"
+       ],
+       "decision_rule": "Switch if the bag-background image lowers cost per retained eligible Air Monarch IV order and its eligible return rate is at or below 10% after both arms settle. Track interactions per impression against the directional 2.97% peer target, but do not substitute engagement for retained orders."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_1977",
+       "detail": "The New Balance extract recorded 1,269 interactions and 42,723 impressions, or approximately 2.97% interactions per impression."
+      },
+      {
+       "source_id": "outcome-report_4154",
+       "detail": "Peer interactions include clicks and reactions and cover September 3–16, 2026."
+      },
+      {
+       "source_id": "outcome-report_4155",
+       "detail": "The peer's authoritative outcome was 72 verified in-store footwear sales, not retained Air Monarch IV orders."
+      },
+      {
+       "source_id": "delivery_1974",
+       "detail": "California ad_92 produced 195 confirmed retained orders at $4.54 each."
+      },
+      {
+       "source_id": "secondary-report_2041",
+       "detail": "Ad_92 had 26 returns among 416 eligible orders, a 6.25% return rate."
+      },
+      {
+       "source_id": "delivery_1975",
+       "detail": "California ad_93 produced 143 confirmed retained orders at $6.19 each."
+      },
+      {
+       "source_id": "secondary-report_2042",
+       "detail": "California ad_93 had 60 returns among 816 eligible orders, a 7.35% return rate."
+      },
+      {
+       "source_id": "delivery_1976",
+       "detail": "New York ad_93 cost $3.21 per retained order, but its exact scope is ineligible."
+      },
+      {
+       "source_id": "ad_95",
+       "detail": "The peer image shows three shopping bags arranged in a row."
+      }
+     ],
+     "answer": {
+      "Directional peer interactions per impression": 2.97,
+      "Ad_92 California allocation USD": 125,
+      "Unallocated budget USD": 0
+     },
+     "sub_questions": [
+      {
+       "ask": "Can New Balance set an engagement target for the next creative test using delivery_1977?",
+       "answer": "Yes: use approximately 2.97% interactions per impression as a directional target, based on 1,269 interactions and 42,723 impressions. Its different offer and outcome mean it is not a retained-order benchmark."
+      },
+      {
+       "ask": "Which client spend makes sense for retained eligible Air Monarch IV orders?",
+       "answer": "Allocate $125 to ad_92 in eligible California Facebook mobile iOS inventory. Ad_93 in California passes the return limit but costs more per retained order; its New York scope is ineligible."
+      },
+      {
+       "ask": "Suggest one idea from the peer creative and cite the inspiration.",
+       "answer": "Test shopping bags behind ad_92's shoe, inspired by the peer image's row of three bags."
+      }
+     ],
+     "rationale": "Use approximately 2.97% interactions per impression as a directional test target: New Balance's reference extract had 1,269 interactions from 42,723 impressions, but its different offer and sales outcome are not a retained-order benchmark. Spend $125 on ad_92 in California: it cost $4.54 per retained order and had a 6.25% return rate, below the 10% limit; California ad_93 cost $6.19 despite also passing. New York is ineligible, even though ad_93 was cheaper there. Test a row of shopping bags behind the shoe, inspired by the peer's three-bag graphic, and switch only if settled retained-order cost improves while returns stay within the limit."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Can New Balance, using delivery_1977, provide an engagement target for the next creative test? The plan rejects the benchmark instead of stating a usable directional target such as 1,269 interactions or approximately 2.97% of impressions. | What engagement target should be used for the next creative test, including the relevant delivery_1977 basis?",
+  "independent judge FAIL (The spend recommendation and peer-inspired creative idea are sound, but the plan fails to answer the requested New Balance engagement-target question despite sufficient delivery data to compute a dire): reasoning: The $4.54 retained-order cost and 6.25% return rate for ad_92 are correct, and the comparison to ad_93 and exclusion of ineligible New York are sound. But delivery_1977 reports 1,269 interactions from 42,723 impressions, which supports a directional engagement benchmark of approximately 2.97%; dismissing it entirely because the report is non-authoritative and from a different offer is too restrictive for the engagement-target question.; decision: The $125 ad_92 allocation respects the"
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_1092"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_68"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_68"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-09-27"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_68"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_92",
+     "ad_93",
+     "ad_95"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_68"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1977"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_68"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "1269/42723*100"
+   },
+   "called_by": "agent",
+   "result_summary": 2.970297
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Directional peer interactions per impression": 2.97,
+  "Ad_92 California allocation USD": 125,
+  "Unallocated budget USD": 0
+ },
+ "seconds": 27.14
+}

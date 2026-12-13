@@ -1,0 +1,256 @@
+{
+ "case_id": "case_76",
+ "question": "Cadbury wants the London budget to support the participating Secret Santa poster network. Check the source audit before comparing cost per confirmed gift claim. Count only eligible claims confirmed for dispatch. The audited rate must be at least 88%. Divide audited QR sessions initiated at signed Greater London campaign posters by all audited QR sessions attributed to the ad, including sessions that never submitted a claim.",
+ "as_of": "2026-12-11",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_23",
+    "scope_id": "scope_353",
+    "allocation_usd": 135.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 135.0,
+  "rejected": [
+   {
+    "ad_id": "ad_21",
+    "scope_id": "scope_353",
+    "reason": "secondary 83.33% fails >= 88% limit"
+   },
+   {
+    "ad_id": "ad_21",
+    "scope_id": "scope_354",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_353": 0.0,
+   "scope_354": 0.0
+  },
+  "fill_log": [
+   "fund ad_23@scope_353 $135 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:44:33Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_76",
+    "input_tokens": 5958,
+    "cached_tokens": 3864,
+    "output_tokens": 874,
+    "reasoning_tokens": 263,
+    "finish_reason": "stop",
+    "latency_s": 5.78,
+    "cost_usd": 0.000685
+   },
+   "response": {
+    "analysis": "Fund the eligible Greater London poster scope using the settled source-audit rate, calculated over all audited QR sessions, including sessions without a submitted claim. ad_23 passes the >=88% threshold; the cheaper ad_21 fails. Count confirmed eligible gift claims, not claim starts. The later ad_21 outcome report was not visible at the cutoff.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "secondary-report_2512",
+       "detail": "ad_23's source audit counted 97 approved-poster QR sessions out of 110 total audited QR sessions, an 88.18% rate that meets the 88% floor."
+      },
+      {
+       "source_id": "outcome-report_1712",
+       "detail": "ad_23 had 192 confirmed qualifying gift claims; its cost per confirmed claim is $6.43."
+      },
+      {
+       "source_id": "secondary-report_2511",
+       "detail": "ad_21's source audit counted 90 approved-poster QR sessions out of 108 total, an 83.33% rate that fails the 88% floor."
+      },
+      {
+       "source_id": "outcome-report_1710",
+       "detail": "ad_21 had 288 confirmed qualifying gift claims and a $4.29 cost per claim at the cutoff."
+      },
+      {
+       "source_id": "outcome-report_1713",
+       "detail": "A later ad_21 outcome report was dated 2026-12-12 and was not visible at the 2026-12-11 cutoff."
+      },
+      {
+       "source_id": "scope_353",
+       "detail": "Greater London is eligible and has a $135 scope cap."
+      }
+     ],
+     "answer": {
+      "London allocation to ad_23 (USD)": 135,
+      "ad_23 audited approved-poster share": "88.18% (97/110)",
+      "ad_23 cost per confirmed eligible gift claim (USD)": 6.43,
+      "ad_21 audited approved-poster share": "83.33% (90/108)",
+      "ad_21 cost per confirmed eligible gift claim (USD)": 4.29
+     },
+     "rationale": "Use ad_23 for Greater London and allocate the $135 budget. Its audited approved-poster share is 88.18% (97 of 110 QR sessions), above the 88% minimum, and its 192 confirmed eligible claims cost $6.43 each. The cheaper ad_21 costs $4.29 per claim but fails the audit at 83.33%; its later outcome report was not visible at the cutoff."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_353"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_76"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_76"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-11"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_76"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_21",
+     "ad_23"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_76"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_76"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "London allocation to ad_23 (USD)": 135,
+  "ad_23 audited approved-poster share": "88.18% (97/110)",
+  "ad_23 cost per confirmed eligible gift claim (USD)": 6.43,
+  "ad_21 audited approved-poster share": "83.33% (90/108)",
+  "ad_21 cost per confirmed eligible gift claim (USD)": 4.29
+ },
+ "seconds": 5.79
+}

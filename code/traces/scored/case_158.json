@@ -1,0 +1,350 @@
+{
+ "case_id": "case_158",
+ "question": "We can run one more $155 block for Bose. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-06-16 are $22 per qualifying unit for ad_123 and $25 for ad_124. These amounts already reflect returns and offer credits. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+ "as_of": "2026-06-17",
+ "draft_plan": {
+  "allocations": [],
+  "unallocated_budget_usd": 155.0,
+  "budget_usd": 155.0,
+  "rejected": [
+   {
+    "ad_id": "ad_123",
+    "scope_id": "scope_1387",
+    "reason": "primary metric unavailable (no qualifying outcomes)"
+   },
+   {
+    "ad_id": "ad_124",
+    "scope_id": "scope_1387",
+    "reason": "primary metric unavailable (no qualifying outcomes)"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1387": 155.0
+  },
+  "fill_log": []
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:32:58Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_158",
+    "input_tokens": 5574,
+    "cached_tokens": 3949,
+    "output_tokens": 303,
+    "reasoning_tokens": 41,
+    "finish_reason": "stop",
+    "latency_s": 7.13,
+    "cost_usd": 0.003337
+   },
+   "response": {
+    "analysis": "The request supplies signed unit contributions missing from the draft allocator. Both ads pass the return-rate limit; compare projected net contribution using retained eligible orders, not placed orders.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "unit_values": {
+         "ad_123": 22,
+         "ad_124": 25
+        }
+       }
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "155*220*22/996.93-155"
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "155*176*25/996.93-155"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:33:07Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_158",
+    "input_tokens": 6050,
+    "cached_tokens": 5571,
+    "output_tokens": 582,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 9.09,
+    "cost_usd": 0.003668
+   },
+   "response": {
+    "analysis": "The signed per-unit values enable the allocator to rank both eligible ads. Ad_123 has the higher projected net contribution and passes the settled return-rate ceiling.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "unit_values": {
+       "ad_123": 22,
+       "ad_124": 25
+      }
+     },
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_5002",
+       "detail": "Ad_123 recorded 220 confirmed qualifying orders."
+      },
+      {
+       "source_id": "outcome-report_5004",
+       "detail": "Ad_124 recorded 176 confirmed qualifying orders."
+      },
+      {
+       "source_id": "secondary-report_2394",
+       "detail": "Ad_123 had 44 returns in 858 placed orders, a 5.13% return rate."
+      },
+      {
+       "source_id": "secondary-report_2395",
+       "detail": "Ad_124 had 30 returns in 720 placed orders, a 4.17% return rate."
+      },
+      {
+       "source_id": "delivery_2383",
+       "detail": "Ad_123 spent $996.93."
+      },
+      {
+       "source_id": "delivery_2384",
+       "detail": "Ad_124 spent $996.93."
+      }
+     ],
+     "answer": {
+      "ad_123_allocation_usd": 155,
+      "ad_124_allocation_usd": 0,
+      "unallocated_usd": 0,
+      "ad_123_projected_net_contribution_usd": 597.51,
+      "ad_124_projected_net_contribution_usd": 529.1
+     },
+     "sub_questions": [
+      {
+       "ask": "Which product should lead?",
+       "answer": "Fund ad_123, Bose Sport Open Earbuds, with the full $155 in the eligible New York placement."
+      },
+      {
+       "ask": "Calculate value using the signed contribution per qualifying unit for each product.",
+       "answer": "At historical efficiency, the $155 block projects $597.51 net contribution for ad_123 at $22 per qualifying unit, versus $529.10 for ad_124 at $25 per qualifying unit."
+      }
+     ],
+     "rationale": "Use ad_123 for the $155 New York block. At historical efficiency, Sport Open Earbuds project $597.51 in net contribution versus $529.10 for QuietComfort Headphones, after media spend. Both pass the 8% return-rate ceiling: 5.13% for ad_123 and 4.17% for ad_124. The calculation uses confirmed retained eligible orders, not placed orders; the projections are not guaranteed."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "the final plan differs from the deterministic draft (draft funds nothing): confirm every added constraint is required by the request or a record"
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {
+   "ad_123": 22,
+   "ad_124": 25
+  },
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1387"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_158"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_158"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-06-17"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_158"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_123",
+     "ad_124"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_158"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_158"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "unit_values": {
+      "ad_123": 22,
+      "ad_124": 25
+     }
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "155*220*22/996.93-155"
+   },
+   "called_by": "agent",
+   "result_summary": 597.510206
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "155*176*25/996.93-155"
+   },
+   "called_by": "agent",
+   "result_summary": 529.100188
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "unit_values": {
+      "ad_123": 22,
+      "ad_124": 25
+     }
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_123_allocation_usd": 155,
+  "ad_124_allocation_usd": 0,
+  "unallocated_usd": 0,
+  "ad_123_projected_net_contribution_usd": 597.51,
+  "ad_124_projected_net_contribution_usd": 529.1
+ },
+ "seconds": 16.27
+}

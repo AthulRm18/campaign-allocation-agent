@@ -1,0 +1,283 @@
+{
+ "case_id": "case_355",
+ "question": "For the Northeast GitHub exercise, reconstruct the opening-line experiment before we assign the next spend. Does the new line improve verified completion for this cohort, and what part of the design would you change if the evidence is inconclusive? Credit a developer’s first verified result for the assigned workflow after installation.",
+ "as_of": "2026-11-14",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_187",
+    "scope_id": "scope_248",
+    "allocation_usd": 130.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 130.0,
+  "rejected": [
+   {
+    "ad_id": "ad_140",
+    "scope_id": "scope_249",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_248": 0.0,
+   "scope_249": 0.0
+  },
+  "fill_log": [
+   "fund ad_187@scope_248 $130 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:55:59Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_355",
+    "input_tokens": 6850,
+    "cached_tokens": 3864,
+    "output_tokens": 1221,
+    "reasoning_tokens": 301,
+    "finish_reason": "stop",
+    "latency_s": 8.04,
+    "cost_usd": 0.000948
+   },
+   "response": {
+    "analysis": "The request asks whether adding a specific opening sentence improved confirmed first verified workflows for the Northeast cohort, while meeting the ≤12% workflow-verification failure limit. The test held the market, media, offer, CTA, and body copy fixed, and reconciled mutually exclusive assignments. Installs and clicks are funnel metrics, not the success event. The counterfactual design improvement if results were inconclusive is more assigned subjects, preserving the same assignment and audit controls.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_187",
+       "element": "opening line",
+       "proposed_change": "Keep the added first sentence: “Verify the assigned workflow result before finishing the exercise.” before the original copy.",
+       "reference": "“Verify the assigned workflow result before finishing the exercise.”",
+       "reason": "The treatment produced 120 confirmed first verified workflows at $3.55 each, versus 65 at $6.55 for the incumbent; both arms passed the 12% failure-rate limit.",
+       "source_id": "ad_187"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_355",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "The treatment adds “Verify the assigned workflow result before finishing the exercise.” before the incumbent’s original first sentence."
+       ],
+       "held_fixed": [
+        "Offer and CTA",
+        "Same media and original body copy",
+        "Northeast market and YouTube channel",
+        "Delivery dates",
+        "Mutually exclusive assignment roster and matched audit window"
+       ],
+       "finding": "The treatment (arm_02) cost $3.55 per confirmed first verified workflow (120 outcomes) versus $6.55 for the incumbent (arm_01; 65 outcomes). Treatment failure rate was 55/525 = 10.48%; incumbent was 30/276 = 10.87%. Both passed the ≤12% limit, and both outcome and secondary reports were confirmed by the cutoff. The test isolates the added opening sentence. If the result were inconclusive, increase the number of assigned subjects while retaining the disjoint roster, matched audit window, and verification checks."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_355",
+       "detail": "The test changed the opening sentence and held offer, CTA, media, original body copy, market, channel, delivery dates, assignment controls, and audit window fixed."
+      },
+      {
+       "source_id": "outcome-report_1470",
+       "detail": "The incumbent arm recorded 65 confirmed qualifying first verified workflows."
+      },
+      {
+       "source_id": "outcome-report_1472",
+       "detail": "The first treatment batch recorded confirmed qualifying outcomes; together with outcome-report_1474, the treatment total was 120."
+      },
+      {
+       "source_id": "secondary-report_805",
+       "detail": "The incumbent failure rate was 30/276 = 10.87%, below the 12% limit."
+      },
+      {
+       "source_id": "secondary-report_806",
+       "detail": "The treatment failure rate evidence, together with secondary-report_807, totals 55/525 = 10.48%, below the 12% limit."
+      },
+      {
+       "source_id": "ad_187",
+       "detail": "Treatment copy begins with “Verify the assigned workflow result before finishing the exercise.”"
+      }
+     ],
+     "answer": {
+      "incumbent_cost_per_verified_workflow_usd": 6.55,
+      "treatment_cost_per_verified_workflow_usd": 3.55,
+      "incumbent_confirmed_verified_workflows": 65,
+      "treatment_confirmed_verified_workflows": 120,
+      "incumbent_workflow_verification_failure_rate_pct": 10.87,
+      "treatment_workflow_verification_failure_rate_pct": 10.48
+     },
+     "rationale": "Use the new opening line for Northeast. It delivered 120 confirmed first verified workflows at $3.55 each, versus 65 at $6.55 for the incumbent, and both failure rates passed the 12% limit. The test isolates the added sentence, with assignment and audit controls reconciled; if a repeat is inconclusive, increase the assigned sample while keeping those controls and the verification window unchanged."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_187",
+    "scope": {
+     "scope_id": "scope_248"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_355"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_355"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-11-14"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_355"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_139",
+     "ad_140",
+     "ad_187"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_355"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_355"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "incumbent_cost_per_verified_workflow_usd": 6.55,
+  "treatment_cost_per_verified_workflow_usd": 3.55,
+  "incumbent_confirmed_verified_workflows": 65,
+  "treatment_confirmed_verified_workflows": 120,
+  "incumbent_workflow_verification_failure_rate_pct": 10.87,
+  "treatment_workflow_verification_failure_rate_pct": 10.48
+ },
+ "seconds": 8.08
+}

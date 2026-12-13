@@ -1,0 +1,372 @@
+{
+ "case_id": "case_126",
+ "question": "The Northeast Lovable account must reserve one workspace creative. The edits came from the same master, so check the portion that actually ran and the current handoff. Explain what the readout supports and give a follow-up test for the eligible edit. Credit the first qualifying project publication after the assigned starter workflow works and the published URL is verified. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+ "as_of": "2026-02-06",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_199",
+    "scope_id": "scope_1120",
+    "allocation_usd": 145.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 145.0,
+  "rejected": [
+   {
+    "ad_id": "ad_116",
+    "scope_id": "scope_1121",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1120": 0.0,
+   "scope_1121": 0.0
+  },
+  "fill_log": [
+   "fund ad_199@scope_1120 $145 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:47:08Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_126",
+    "input_tokens": 8326,
+    "cached_tokens": 3864,
+    "output_tokens": 230,
+    "reasoning_tokens": 48,
+    "finish_reason": "stop",
+    "latency_s": 6.45,
+    "cost_usd": 0.005805
+   },
+   "response": {
+    "analysis": "Reserve the eligible Northeast edit, enforce the current played-footage requirement, and compare both settled arms without attributing the result to one isolated shot. Propose a one-element follow-up that preserves the approved opening and other fixed elements; no test price is stated.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_198@scope_1120"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:47:23Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_126",
+    "input_tokens": 8696,
+    "cached_tokens": 8323,
+    "output_tokens": 1095,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 15.4,
+    "cost_usd": 0.006264
+   },
+   "response": {
+    "analysis": "The signed handoff requires the group-chat problem in the footage actually played. Ad_199 qualifies; ad_198 does not. Both experimental arms settled, but their playback windows differed, so the result compares edits rather than isolating a single shot. The follow-up preserves the approved cue and changes only the prompt text.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_198@scope_1120"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_199",
+       "element": "workflow prompt text",
+       "proposed_change": "Test replacing the typed prompt with “Create a shared team shift schedule with attendance and leave” while retaining the group-chat opening.",
+       "reference": "00:01-00:05",
+       "reason": "The eligible edit produced 53 verified projects at $15.13 each and a 6.45% verification failure rate. A prompt-only test can assess a wording change without removing the required opening.",
+       "source_id": "video-segment_547"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_126",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Playback window and the scenes and messages shown: ad_198 served the later dashboard; ad_199 served the group-chat problem and workflow prompt."
+       ],
+       "held_fixed": [
+        "Eligible randomized audience",
+        "Placement",
+        "Delivery dates",
+        "Qualifying cohort",
+        "Offer",
+        "Destination",
+        "Spend",
+        "Caption"
+       ],
+       "finding": "Arm 01, ad_198, produced 39 verified projects at $20.56 each and 45 failures in 612 starters (7.35%). Arm 02, ad_199, produced 53 at $15.13 each and 36 failures in 558 starters (6.45%). Both meet the 10% failure ceiling and both reports are settled. The windows contain multiple different scenes and messages, so the result applies to the edits as served, not to one isolated element."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Current workflow prompt",
+        "Reworded workflow prompt"
+       ],
+       "varied": [
+        "Workflow prompt text"
+       ],
+       "held_fixed": [
+        "Northeast first-time Lovable user audience, Facebook mobile iOS feed, ages 35–44, en-US",
+        "Group-chat opening and all other footage",
+        "Caption",
+        "CTA",
+        "Offer",
+        "Destination",
+        "Equal spend per arm"
+       ],
+       "decision_rule": "After both arms settle, switch to the reworded prompt if it lowers cost per verified first published working project and its post-publish verification failure rate is at or below 10%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_807",
+       "detail": "The current signed handoff requires the group-chat problem before the build workflow."
+      },
+      {
+       "source_id": "delivery_2015",
+       "detail": "Ad_199 played 00:00–00:05.2, including the group-chat problem before the workflow prompt."
+      },
+      {
+       "source_id": "ad-limit_808",
+       "detail": "The same signed requirement applies to ad_198; its 00:06.3–00:11.5 playback excludes the group-chat problem."
+      },
+      {
+       "source_id": "ab-test_126",
+       "detail": "The completed randomized comparison held audience, placement, delivery dates, cohort, offer and destination fixed; both arms spent $801.90."
+      },
+      {
+       "source_id": "outcome-report_5230",
+       "detail": "Ad_199 recorded 53 qualifying verified publications."
+      },
+      {
+       "source_id": "outcome-report_5231",
+       "detail": "Ad_198 recorded 39 qualifying verified publications."
+      },
+      {
+       "source_id": "secondary-report_2077",
+       "detail": "Ad_199 had 36 failures in 558 starters, or 6.45%."
+      },
+      {
+       "source_id": "secondary-report_2078",
+       "detail": "Ad_198 had 45 failures in 612 starters, or 7.35%."
+      },
+      {
+       "source_id": "ad-limit_804",
+       "detail": "The proposed workflow-results requirement is reported on February 7 and does not apply at the cutoff."
+      },
+      {
+       "source_id": "delivery_2017",
+       "detail": "The West Coast result belongs to an ineligible scope."
+      }
+     ],
+     "answer": {
+      "ad_199 Northeast allocation_usd": 145,
+      "unallocated_budget_usd": 0
+     },
+     "rationale": "Reserve $145 for ad_199 in the Northeast: its 00:00–00:05.2 playback shows the group-chat problem before the workflow, and it delivered 53 verified projects at $15.13 each with a 6.45% failure rate. Ad_198 cost $20.56 for each of 39 verified projects and passed the failure limit, but its 00:06.3–00:11.5 playback omits the required problem cue; starter projects are not qualifying publications. The West Coast scope is ineligible, and the proposed workflow-results requirement arrives February 7, after today’s cutoff. Test the prompt wording only after arranging separate test funding; switch only if the settled result improves cost while meeting the failure ceiling."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_198@scope_1120"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_199",
+    "scope": {
+     "scope_id": "scope_1120"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_126"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_126"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-02-06"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_126"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_116",
+     "ad_198",
+     "ad_199"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_126"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_126"
+   },
+   "called_by": "suggest",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_198@scope_1120"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_198@scope_1120"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "2 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_199 Northeast allocation_usd": 145,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 21.9
+}

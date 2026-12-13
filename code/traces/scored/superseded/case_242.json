@@ -1,0 +1,312 @@
+{
+ "case_id": "case_242",
+ "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Does moving the first-order cue earlier reduce low-intent installs? Placement approval requires the shipped creative to use early-access drop wording and visual. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+ "as_of": "2026-10-16",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_97",
+    "scope_id": "scope_1188",
+    "allocation_usd": 130.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 130.0,
+  "rejected": [
+   {
+    "ad_id": "ad_99",
+    "scope_id": "scope_1189",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1188": 0.0,
+   "scope_1189": 0.0
+  },
+  "fill_log": [
+   "fund ad_97@scope_1188 $130 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:53:17Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_242",
+    "input_tokens": 5557,
+    "cached_tokens": 3864,
+    "output_tokens": 537,
+    "reasoning_tokens": 287,
+    "finish_reason": "stop",
+    "latency_s": 4.02,
+    "cost_usd": 0.000476
+   },
+   "response": {
+    "analysis": "The client asks which existing ad is both eligible and compliant with the placement’s early-access wording-and-visual requirement, and what creative to retain. Colorado is the only eligible scope; ad_97’s copy mentions early-access drops, but its image shows apparel and “LOVE-LOVE,” not an early-access drop visual. ad_98 lacks the required wording and visual; ad_99 is in an ineligible Texas scope. Exclude the noncompliant Colorado ads from today’s booking and propose a specific creative edit.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_97@scope_1188",
+         "ad_98@scope_1188"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:53:22Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_242",
+    "input_tokens": 5979,
+    "cached_tokens": 5554,
+    "output_tokens": 702,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 4.61,
+    "cost_usd": 0.000449
+   },
+   "response": {
+    "analysis": "No existing ad can be funded: both Colorado creatives fail the required early-access wording-and-visual review, while Texas is ineligible. Ad_97’s copy mentions early-access drops, but its image shows Puma apparel and “LOVE-LOVE,” not an early-access drop visual. The $130 therefore remains unallocated; the install and uninstall results cannot override the placement requirement.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_97@scope_1188",
+       "ad_98@scope_1188"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_97",
+       "element": "placement image",
+       "proposed_change": "Keep the early-access-drop wording, and replace the current apparel-room image with a clear visual of the featured drop labeled “Early-access drop.”",
+       "reference": "The image shows two models in Puma apparel and the on-image text “LOVE-LOVE.”",
+       "reason": "Ad_97 is the strongest existing eligible option at $4.27 per fulfilled first app order, with a 7.41% seven-day uninstall rate against the 10% ceiling, but its served image does not show the required early-access visual. The replacement is needed before funding.",
+       "source_id": "ad_97"
+      }
+     ],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "ad_97",
+       "detail": "Colorado performance: 133 confirmed fulfilled first app orders at $4.27 each; 28 of 378 installs uninstalled within seven days (7.41%), meeting the 10% limit. Copy says “Looking for early-access drops?”"
+      },
+      {
+       "source_id": "ad_98",
+       "detail": "Colorado performance: 133 confirmed fulfilled first app orders at $4.27 each; 24 of 342 installs uninstalled within seven days (7.02%), meeting the 10% limit. Its copy does not mention early-access drops."
+      },
+      {
+       "source_id": "ad_99",
+       "detail": "The Texas scope is ineligible, so this ad cannot be booked despite its reported performance."
+      },
+      {
+       "source_id": "MEDIA_1",
+       "detail": "Ad_97’s image features two models in Puma apparel and on-image text “LOVE-LOVE,” not an early-access drop visual."
+      },
+      {
+       "source_id": "scope_1188",
+       "detail": "Colorado is eligible for Instagram feed on iOS, ages 18–24, with a $130 scope cap."
+      },
+      {
+       "source_id": "scope_1189",
+       "detail": "Texas is marked ineligible."
+      }
+     ],
+     "answer": {
+      "fundable_existing_ads": 0,
+      "today's_allocation_usd": 0,
+      "unallocated_budget_usd": 130
+     },
+     "rationale": "Hold the $130; no existing ad passes the placement review. Ad_97 has the required early-access wording and the best qualifying Colorado performance, at $4.27 per fulfilled first app order and 7.41% uninstalls, but its image lacks the required early-access visual; ad_98 also fails the creative requirement. Replace ad_97’s image with a clear early-access-drop visual and wording, then resubmit for review; Texas is ineligible."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_97@scope_1188",
+   "ad_98@scope_1188"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [],
+  "unallocated_budget_usd": 130
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_242"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_242"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-10-16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_242"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_97",
+     "ad_98",
+     "ad_99"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_242"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_242"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_97@scope_1188",
+      "ad_98@scope_1188"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_97@scope_1188",
+      "ad_98@scope_1188"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "fundable_existing_ads": 0,
+  "today's_allocation_usd": 0,
+  "unallocated_budget_usd": 130
+ },
+ "seconds": 8.65
+}

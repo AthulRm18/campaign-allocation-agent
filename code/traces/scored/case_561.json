@@ -1,0 +1,310 @@
+{
+ "case_id": "case_561",
+ "question": "Review the A/B report for fulfilled featured multipack orders. Can the team apply the proposed creative edit in Greater London before the next flight? Count each paid order for the featured multipack once it is fulfilled.",
+ "as_of": "2026-12-19",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_67",
+    "scope_id": "scope_187",
+    "allocation_usd": 145.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 145.0,
+  "rejected": [
+   {
+    "ad_id": "ad_166",
+    "scope_id": "scope_187",
+    "reason": "secondary metric pending (settles 2026-12-23)"
+   },
+   {
+    "ad_id": "ad_68",
+    "scope_id": "scope_188",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_187": 0.0,
+   "scope_188": 0.0
+  },
+  "fill_log": [
+   "fund ad_67@scope_187 $145 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:37:17Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_561",
+    "input_tokens": 6783,
+    "cached_tokens": 3949,
+    "output_tokens": 990,
+    "reasoning_tokens": 49,
+    "finish_reason": "stop",
+    "latency_s": 14.23,
+    "cost_usd": 0.007981
+   },
+   "response": {
+    "analysis": "Review the isolated copy-line test using fulfilled orders, not order starts. The treatment is cheaper but its cancellation rate is pending until after the decision deadline, so the current booking remains with the control. Include a prospective confirmation test without changing today’s allocation.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_67",
+       "element": "opening line of copy",
+       "proposed_change": "Test adding “Check participating retailers for the featured multipack before the holidays.” before the existing caption; do not apply it to the current booking.",
+       "reference": "Check participating retailers for the featured multipack before the holidays.",
+       "reason": "The tested edit produced 161 fulfilled orders at $3.98 each versus 98 at $6.54 for the control, but its cancellation rate is pending until December 23.",
+       "source_id": "ab-test_561"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_561",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Added opening line of copy"
+       ],
+       "held_fixed": [
+        "Greater London festive grocery shopper audience",
+        "Instagram feed placement",
+        "delivery date",
+        "video asset",
+        "offer",
+        "original body copy",
+        "Learn more CTA",
+        "$641.41 spend per arm"
+       ],
+       "finding": "The treatment had 161 fulfilled orders at $3.98 each; its stock-related cancellation rate is pending, with a zero denominator, and does not pass today. The control had 98 fulfilled orders at $6.54 each and passed with 49 cancellations in 672, or 7.29%, against the 8% ceiling. The treatment report settles December 23. The opening line was isolated, so the primary difference can be attributed to that edit within this test."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Current opening",
+        "Added retailer-check opening line"
+       ],
+       "varied": [
+        "Opening line of copy"
+       ],
+       "held_fixed": [
+        "Greater London festive grocery shopper audience",
+        "Instagram feed placement",
+        "video asset",
+        "original body copy",
+        "Learn more CTA",
+        "offer",
+        "equal spend per arm"
+       ],
+       "decision_rule": "Switch after both arms settle if the added-line arm has a lower cost per fulfilled featured multipack order and its stock-related cancellation rate is at or below 8%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_561",
+       "detail": "The randomized test isolated an added opening line while holding the audience, placement, creative asset, offer, CTA and arm spend fixed."
+      },
+      {
+       "source_id": "outcome-report_1284",
+       "detail": "The control recorded 98 confirmed fulfilled featured multipack orders."
+      },
+      {
+       "source_id": "outcome-report_1286",
+       "detail": "The treatment recorded 161 confirmed fulfilled featured multipack orders."
+      },
+      {
+       "source_id": "secondary-report_706",
+       "detail": "The control recorded 49 stock-related cancellations in 672, a 7.29% rate."
+      },
+      {
+       "source_id": "secondary-report_707",
+       "detail": "The treatment cancellation rate is pending and settles December 23."
+      },
+      {
+       "source_id": "delivery_616",
+       "detail": "The West Midlands result is in an ineligible scope."
+      }
+     ],
+     "answer": {},
+     "sub_questions": [
+      {
+       "ask": "Review the A/B report for fulfilled featured multipack orders.",
+       "answer": "The added-line treatment cost $3.98 per fulfilled order versus $6.54 for the control, but its cancellation rate is pending; the control passed at 7.29%."
+      },
+      {
+       "ask": "Can the team apply the proposed creative edit in Greater London before the next flight?",
+       "answer": "No. Fund ad_67 with $145 for the current booking; reconsider the edit when its cancellation report settles December 23, after the December 22 decision deadline."
+      }
+     ],
+     "rationale": "Use ad_67 for the $145 Greater London booking. The added-line treatment was cheaper at $3.98 per fulfilled order versus $6.54, but its cancellation rate is pending until December 23, after the December 22 deadline; the control passed at 7.29% against the 8% ceiling. Count the fulfilled orders, not retailer order starts. Reconsider the edit after the report lands if its cancellation rate is at or below 8%."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_187"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_561"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_561"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-19"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_561"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_166",
+     "ad_67",
+     "ad_68"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_561"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_561"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 14.26
+}

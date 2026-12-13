@@ -1,0 +1,1797 @@
+{
+ "TEXT:On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.||Cross-check this unit against the same placement sign-off. Seattle mobile video clearance. Keep the app order-ahead message and show a working pickup-time choice in the video itself. The caption and destination must stay unchanged.": {
+  "conditions": [
+   {
+    "condition": "Keep the app order-ahead message",
+    "evidence": "The creative is text only and mentions ordering in the Starbucks app, but there is no video showing a working pickup-time choice as required by the placement note.",
+    "met": false,
+    "type": "must"
+   },
+   {
+    "condition": "show a working pickup-time choice in the video itself",
+    "evidence": "The ad is explicitly designated as '(text only)' and lacks video content, failing to show a working pickup-time choice.",
+    "met": false,
+    "type": "must"
+   }
+  ],
+  "evidence": "Keep the app order-ahead message: The creative is text only and mentions ordering in the Starbucks app, but there is no video showing a working pickup-time choice as required by the placement note.; show a working pickup-time choice in the video itself: The ad is explicitly designated as '(text only)' and lacks video content, failing to show a working pickup-time choice.",
+  "media_kind": "text only",
+  "model": "gemini-3.5-flash-lite",
+  "reference": "Ad ad_12 (text only). Copy: \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\"",
+  "satisfies": false
+ },
+ "TEXT:On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.||Inventory confirmed a caption-only placement. Show the pickup-time promise in copy with Install Now and send no attached image or video.": {
+  "conditions": [
+   {
+    "condition": "Caption-only placement / send no attached image or video",
+    "evidence": "The creative is text only with no attached image or video.",
+    "met": true,
+    "type": "must_not"
+   },
+   {
+    "condition": "Show the pickup-time promise in copy",
+    "evidence": "Copy includes 'choose a pickup time at a participating store'.",
+    "met": true,
+    "type": "must"
+   },
+   {
+    "condition": "Include Install Now CTA",
+    "evidence": "CTA is explicitly 'Install Now'.",
+    "met": true,
+    "type": "must"
+   }
+  ],
+  "evidence": "Caption-only placement / send no attached image or video: The creative is text only with no attached image or video.; Show the pickup-time promise in copy: Copy includes 'choose a pickup time at a participating store'.; Include Install Now CTA: CTA is explicitly 'Install Now'.",
+  "media_kind": "text only",
+  "model": "gemini-3.5-flash-lite",
+  "reference": "Copy: 'On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.' CTA: 'Install Now'",
+  "satisfies": true
+ },
+ "media/amazon/grocery-feeding-a-household-1075967455322605.mp4||Signed trafficking handoff for both trial variants in this placement. The meal-planning placement is cleared only for a playback window with the shared meal table visibly on screen. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.||played 00:04.9–00:10.5": {
+  "conditions": [
+   {
+    "condition": "The meal-planning placement is cleared only for a playback window with the shared meal table visibly on screen.",
+    "evidence": "In the active playback window from 00:04.9 to 00:10.5, the shared meal table with kids and food is visibly on screen from 00:05.000 to 00:10.000.",
+    "met": true,
+    "type": "must"
+   }
+  ],
+  "evidence": "The meal-planning placement is cleared only for a playback window with the shared meal table visibly on screen.: In the active playback window from 00:04.9 to 00:10.5, the shared meal table with kids and food is visibly on screen from 00:05.000 to 00:10.000.",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:04.9–00:10.5",
+  "reference": "00:05.000–00:10.000",
+  "satisfies": true
+ },
+ "media/amazon/grocery-feeding-a-household-1075967455322605.mp4||Signed trafficking handoff for both trial variants in this placement. The pantry-restock placement requires the solo kitchen-counter sequence. The family table version is booked separately and cannot substitute. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.||played 00:04.9–00:10.5": {
+  "conditions": [
+   {
+    "condition": "The pantry-restock placement requires the solo kitchen-counter sequence. The family table version is booked separately and cannot substitute.",
+    "evidence": "Within the active window (00:04.9 to 00:10.5), the video displays the family table version where the woman stands behind a dining table overflowing with food and kids in sports uniforms eat snacks (00:05.0 to 00:10.0).",
+    "met": true,
+    "type": "must"
+   }
+  ],
+  "evidence": "The pantry-restock placement requires the solo kitchen-counter sequence. The family table version is booked separately and cannot substitute.: Within the active window (00:04.9 to 00:10.5), the video displays the family table version where the woman stands behind a dining table overflowing with food and kids in sports uniforms eat snacks (00:05.0 to 00:10.0).",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:04.9–00:10.5",
+  "reference": "00:04.900-00:10.500",
+  "satisfies": true
+ },
+ "media/amazon/grocery-fiber-staples-1651592216504856.mp4||Signed trafficking handoff for both trial variants in this placement. The meal-planning placement is cleared only for a playback window with the shared meal table visibly on screen. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.||played 00:04.9–00:10.5": {
+  "conditions": [
+   {
+    "condition": "The meal-planning placement is cleared only for a playback window with the shared meal table visibly on screen",
+    "evidence": "The played window 00:04.9–00:10.5 features the woman sitting at the wooden kitchen table holding a coffee mug (00:04.5 - 00:10.5).",
+    "met": true,
+    "type": "must"
+   }
+  ],
+  "evidence": "The meal-planning placement is cleared only for a playback window with the shared meal table visibly on screen: The played window 00:04.9–00:10.5 features the woman sitting at the wooden kitchen table holding a coffee mug (00:04.5 - 00:10.5).",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:04.9–00:10.5",
+  "reference": "00:04.5–00:10.5",
+  "satisfies": true
+ },
+ "media/amazon/grocery-fiber-staples-1651592216504856.mp4||Signed trafficking handoff for both trial variants in this placement. The pantry-restock placement requires the solo kitchen-counter sequence. The family table version is booked separately and cannot substitute. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.||played 00:04.9–00:10.5": {
+  "conditions": [
+   {
+    "condition": "The pantry-restock placement requires the solo kitchen-counter sequence",
+    "evidence": "The played window 00:04.9–00:10.5 covers the woman at the kitchen table with her coffee mug and the man in the kitchen with green juice, which is the solo kitchen-counter sequence.",
+    "met": true,
+    "type": "must"
+   },
+   {
+    "condition": "The family table version is booked separately and cannot substitute",
+    "evidence": "The played window 00:04.9–00:10.5 does not feature a family table dining sequence.",
+    "met": true,
+    "type": "must_not"
+   }
+  ],
+  "evidence": "The pantry-restock placement requires the solo kitchen-counter sequence: The played window 00:04.9–00:10.5 covers the woman at the kitchen table with her coffee mug and the man in the kitchen with green juice, which is the solo kitchen-counter sequence.; The family table version is booked separately and cannot substitute: The played window 00:04.9–00:10.5 does not feature a family table dining sequence.",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:04.9–00:10.5",
+  "reference": "00:04.9-00:10.5",
+  "satisfies": true
+ },
+ "media/amul/nashik-scooping-parlour-1931441694681199.jpg||For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unchanged. Artwork showing another store address is excluded. Both historical arms used the full uncropped image.": {
+  "conditions": [
+   {
+    "condition": "The placement note specifies: 'For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unchanged. Artwork showing another store address is excluded.'",
+    "evidence": "The creative displays the address 'PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARAHTRA-431136' which is located in Sambhajinagar (Aurangabad), not Nashik, and the copy explicitly refers to Panchvati parlour in Nashik.",
+    "met": false,
+    "type": "must_not"
+   }
+  ],
+  "evidence": "The placement note specifies: 'For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unchanged. Artwork showing another store address is excluded.': The creative displays the address 'PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARAHTRA-431136' which is located in Sambhajinagar (Aurangabad), not Nashik, and the copy explicitly refers to Panchvati parlour in Nashik.",
+  "media_kind": "single image",
+  "model": "gemini-3.5-flash-lite",
+  "reference": "Store address text on the bottom of the creative: 'PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARAHTRA-431136'",
+  "satisfies": false
+ },
+ "media/amul/nashik-scooping-parlour-1931441694681199.jpg||The creative names the other market's parlour.": {
+  "conditions": [
+   {
+    "condition": "The creative names the other market's parlour.",
+    "evidence": "The creative names the address in Sambhajinagar, Maharashtra ('PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARAHTRA-431136'), while the placement note refers to 'Panchvati, Nashik', meaning the creative names the current/local market rather than 'the other market's parlour'.",
+    "met": false,
+    "type": "must"
+   }
+  ],
+  "evidence": "The creative names the other market's parlour.: The creative names the address in Sambhajinagar, Maharashtra ('PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARAHTRA-431136'), while the placement note refers to 'Panchvati, Nashik', meaning the creative names the current/local market rather than 'the other market's parlour'.",
+  "media_kind": "single image",
+  "model": "gemini-3.5-flash-lite",
+  "reference": "Image on-screen text address and copy 'A feast for all ice cream lovers at Panchvati, Nashik'",
+  "satisfies": false
+ },
+ "media/amul/parbhani-parlour-1705825387657865.jpg||The creative names the other market's parlour.": {
+  "conditions": [
+   {
+    "condition": "The creative names the other market's parlour.",
+    "evidence": "The creative explicitly names the Parbhani parlour ('AMUL PARLOUR NOW OPEN AT VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401') rather than another market's parlour.",
+    "met": false,
+    "type": "must"
+   }
+  ],
+  "evidence": "The creative names the other market's parlour.: The creative explicitly names the Parbhani parlour ('AMUL PARLOUR NOW OPEN AT VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401') rather than another market's parlour.",
+  "media_kind": "single image",
+  "model": "gemini-3.5-flash-lite",
+  "reference": "on-image text: 'AMUL PARLOUR NOW OPEN AT VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401'",
+  "satisfies": false
+ },
+ "media/apple/android-trade-in-1059952120380116.jpg||Signed trafficking handoff for both trial variants in this placement. The dark device hero is the version cleared under this display inventory. A silver-device front-and-back render is not approved for this reservation. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.": {
+  "conditions": [
+   {
+    "condition": "The dark device hero is the version cleared under this display inventory",
+    "evidence": "The creative shows a dark/black smartphone featuring a matte rear finish and dark front screen wallpaper.",
+    "met": true,
+    "type": "must"
+   },
+   {
+    "condition": "A silver-device front-and-back render is not approved for this reservation",
+    "evidence": "The creative shows dark/black devices, and no silver-device render is present.",
+    "met": true,
+    "type": "must_not"
+   }
+  ],
+  "evidence": "The dark device hero is the version cleared under this display inventory: The creative shows a dark/black smartphone featuring a matte rear finish and dark front screen wallpaper.; A silver-device front-and-back render is not approved for this reservation: The creative shows dark/black devices, and no silver-device render is present.",
+  "media_kind": "single image",
+  "model": "gemini-3.5-flash-lite",
+  "reference": "Single image showing dark smartphones in front and back view.",
+  "satisfies": true
+ },
+ "media/apple/android-trade-in-1059952120380116.jpg||Signed trafficking handoff for both trial variants in this placement. The trade-in slot is cleared for the light silver device hero. Match the visible finish, not a color claimed only in copy. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.": {
+  "conditions": [
+   {
+    "condition": "The trade-in slot is cleared for the light silver device hero",
+    "evidence": "The creative shows a dark grey or matte black smartphone instead of a light silver device hero.",
+    "met": false,
+    "type": "must"
+   }
+  ],
+  "evidence": "The trade-in slot is cleared for the light silver device hero: The creative shows a dark grey or matte black smartphone instead of a light silver device hero.",
+  "media_kind": "single image",
+  "model": "gemini-3.5-flash-lite",
+  "reference": "The served image shows two black smartphones displaying a matte black rear finish and dark grey abstract wallpaper.",
+  "satisfies": false
+ },
+ "media/apple/iphone-trade-in-1446205074020714.jpg||Signed trafficking handoff for both trial variants in this placement. The dark device hero is the version cleared under this display inventory. A silver-device front-and-back render is not approved for this reservation. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.": {
+  "conditions": [
+   {
+    "condition": "The dark device hero is the version cleared under this display inventory",
+    "evidence": "The creative shows a silver/white device, not a dark device hero.",
+    "met": false,
+    "type": "must"
+   },
+   {
+    "condition": "A silver-device front-and-back render is not approved for this reservation",
+    "evidence": "The creative displays a silver-device front-and-back render.",
+    "met": false,
+    "type": "must_not"
+   }
+  ],
+  "evidence": "The dark device hero is the version cleared under this display inventory: The creative shows a silver/white device, not a dark device hero.; A silver-device front-and-back render is not approved for this reservation: The creative displays a silver-device front-and-back render.",
+  "media_kind": "single image",
+  "model": "gemini-3.5-flash-lite",
+  "reference": "Single image showing the front and back views of a silver smartphone.",
+  "satisfies": false
+ },
+ "media/apple/iphone-trade-in-1446205074020714.jpg||Signed trafficking handoff for both trial variants in this placement. The trade-in slot is cleared for the light silver device hero. Match the visible finish, not a color claimed only in copy. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.": {
+  "conditions": [
+   {
+    "condition": "The trade-in slot is cleared for the light silver device hero.",
+    "evidence": "The creative shows a silver smartphone device hero against a plain white background.",
+    "met": true,
+    "type": "must"
+   },
+   {
+    "condition": "Match the visible finish, not a color claimed only in copy.",
+    "evidence": "The device shown has a visible silver finish matching the requirement.",
+    "met": true,
+    "type": "must"
+   }
+  ],
+  "evidence": "The trade-in slot is cleared for the light silver device hero.: The creative shows a silver smartphone device hero against a plain white background.; Match the visible finish, not a color claimed only in copy.: The device shown has a visible silver finish matching the requirement.",
+  "media_kind": "single image",
+  "model": "gemini-3.5-flash-lite",
+  "reference": "Single image showing the front and back views of a silver smartphone with a white background.",
+  "satisfies": true
+ },
+ "media/att/bring-your-phone-video-1001434886017838.mp4||Signed trafficking handoff for both trial variants in this placement. Rate-card renewal is still pending. Reserve only the unpriced bring-your-own-phone creative with the “Same phones” proposition visible. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.||played 00:01.7–00:05.4": {
+  "conditions": [
+   {
+    "condition": "Reserve only the unpriced bring-your-own-phone creative with the “Same phones” proposition visible",
+    "evidence": "In the active window 00:01.7–00:05.4, the creative shows the 'Same phones. New plan.' proposition and showcases phones held in hand without any pricing details.",
+    "met": true,
+    "type": "must"
+   },
+   {
+    "condition": "Do not show priced offers or elements outside the unpriced creative variant in this window",
+    "evidence": "The priced offer ('starting at $25 mo per line') only appears at 00:07.0, which is completely outside the active placement window (00:01.7–00:05.4).",
+    "met": true,
+    "type": "must_not"
+   }
+  ],
+  "evidence": "Reserve only the unpriced bring-your-own-phone creative with the “Same phones” proposition visible: In the active window 00:01.7–00:05.4, the creative shows the 'Same phones. New plan.' proposition and showcases phones held in hand without any pricing details.; Do not show priced offers or elements outside the unpriced creative variant in this window: The priced offer ('starting at $25 mo per line') only appears at 00:07.0, which is completely outside the active placement window (00:01.7–00:05.4).",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:01.7–00:05.4",
+  "reference": "00:01.7–00:05.4",
+  "satisfies": true
+ },
+ "media/att/bring-your-phone-video-1001434886017838.mp4||Signed trafficking handoff for both trial variants in this placement. Rate-card renewal is still pending. Reserve only the unpriced bring-your-own-phone creative with the “Same phones” proposition visible. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.||played 00:07.2–00:11.6": {
+  "conditions": [
+   {
+    "condition": "Reserve only the unpriced bring-your-own-phone creative with the 'Same phones' proposition visible",
+    "evidence": "The placement only played the 00:07.2–00:11.6 segment, which shows the priced offer ('AT&T unlimited starting at $25 mo per line for 4 lines') and does not show the 'Same phones' proposition.",
+    "met": false,
+    "type": "must_not"
+   }
+  ],
+  "evidence": "Reserve only the unpriced bring-your-own-phone creative with the 'Same phones' proposition visible: The placement only played the 00:07.2–00:11.6 segment, which shows the priced offer ('AT&T unlimited starting at $25 mo per line for 4 lines') and does not show the 'Same phones' proposition.",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:07.2–00:11.6",
+  "reference": "00:07.2-00:11.6",
+  "satisfies": false
+ },
+ "media/att/bring-your-phone-video-1001434886017838.mp4||Signed trafficking handoff for both trial variants in this placement. The current price-led slot is cleared only if the starting monthly price and four-line qualifier are both legible on screen. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.||played 00:01.7–00:05.4": {
+  "conditions": [
+   {
+    "condition": "The starting monthly price and four-line qualifier are both legible on screen",
+    "evidence": "The played window is 00:01.7 to 00:05.4, during which only the text 'Same phones. New plan.' and smartphones in cases are shown; the price ($25) and four-line qualifier appear later at 00:07.0",
+    "met": false,
+    "type": "must"
+   }
+  ],
+  "evidence": "The starting monthly price and four-line qualifier are both legible on screen: The played window is 00:01.7 to 00:05.4, during which only the text 'Same phones. New plan.' and smartphones in cases are shown; the price ($25) and four-line qualifier appear later at 00:07.0",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:01.7–00:05.4",
+  "reference": "00:01.7–00:05.4",
+  "satisfies": false
+ },
+ "media/att/bring-your-phone-video-1001434886017838.mp4||Signed trafficking handoff for both trial variants in this placement. The current price-led slot is cleared only if the starting monthly price and four-line qualifier are both legible on screen. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.||played 00:07.2–00:11.6": {
+  "conditions": [
+   {
+    "condition": "The starting monthly price is legible on screen.",
+    "evidence": "At 00:07.0 to 00:11.5, the text '$25' is displayed clearly on screen.",
+    "met": true,
+    "type": "must"
+   },
+   {
+    "condition": "The four-line qualifier is legible on screen.",
+    "evidence": "At 00:07.0 to 00:11.5, the text 'for 4 lines' is displayed clearly on screen.",
+    "met": true,
+    "type": "must"
+   }
+  ],
+  "evidence": "The starting monthly price is legible on screen.: At 00:07.0 to 00:11.5, the text '$25' is displayed clearly on screen.; The four-line qualifier is legible on screen.: At 00:07.0 to 00:11.5, the text 'for 4 lines' is displayed clearly on screen.",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:07.2–00:11.6",
+  "reference": "00:07.000-00:11.500",
+  "satisfies": true
+ },
+ "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4||Cross-check this unit against the same placement sign-off. Use the silent graphic cut. During the first second, show the gift promise and the Cadbury Secret Santa search line. A live performer opening is outside this booking.||played 00:00–00:06.06": {
+  "conditions": [
+   {
+    "condition": "Use the silent graphic cut",
+    "evidence": "The video includes audio (upbeat festive music, sound of a rolling blind, and spoken voiceover 'Send a free gift secretly...').",
+    "met": false,
+    "type": "must"
+   },
+   {
+    "condition": "During the first second, show the gift promise and the Cadbury Secret Santa search line",
+    "evidence": "At 00:00.000-00:01.000, the screen shows 'Cadbury Secret Santa Postal Service' and logo, but does not show the gift promise or search line.",
+    "met": false,
+    "type": "must"
+   },
+   {
+    "condition": "A live performer opening is outside this booking",
+    "evidence": "A live performer (a man opening the blind and speaking) appears right at 00:00.500 to 00:04.000.",
+    "met": false,
+    "type": "must_not"
+   }
+  ],
+  "evidence": "Use the silent graphic cut: The video includes audio (upbeat festive music, sound of a rolling blind, and spoken voiceover 'Send a free gift secretly...').; During the first second, show the gift promise and the Cadbury Secret Santa search line: At 00:00.000-00:01.000, the screen shows 'Cadbury Secret Santa Postal Service' and logo, but does not show the gift promise or search line.; A live performer opening is outside this booking: A live performer (a man opening the blind and speaking) appears right at 00:00.500 to 00:04.000.",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:00–00:06.06",
+  "reference": "00:00.000–00:05.500",
+  "satisfies": false
+ },
+ "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4||Talent window for the live postal booth is cleared. Keep both the physical Postal Service sign and the presenter’s purple gift message board visible in the cut. The animated-only card is not in this booking.||played 00:00–00:06.06": {
+  "conditions": [
+   {
+    "condition": "Keep the physical Postal Service sign visible in the cut",
+    "evidence": "The 'Cadbury Secret Santa Postal Service' sign above the booth is visible throughout the video from 00:00.000 to 00:05.500.",
+    "met": true,
+    "type": "must"
+   },
+   {
+    "condition": "Keep the presenter’s purple gift message board visible in the cut",
+    "evidence": "The presenter holds up the purple sign saying 'Send a free gift secretly' from 00:01.000 to 00:04.000.",
+    "met": true,
+    "type": "must"
+   },
+   {
+    "condition": "The animated-only card is not in this booking",
+    "evidence": "The creative only features the live-action postal booth with the presenter and does not contain any animated-only card.",
+    "met": true,
+    "type": "must_not"
+   }
+  ],
+  "evidence": "Keep the physical Postal Service sign visible in the cut: The 'Cadbury Secret Santa Postal Service' sign above the booth is visible throughout the video from 00:00.000 to 00:05.500.; Keep the presenter’s purple gift message board visible in the cut: The presenter holds up the purple sign saying 'Send a free gift secretly' from 00:01.000 to 00:04.000.; The animated-only card is not in this booking: The creative only features the live-action postal booth with the presenter and does not contain any animated-only card.",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:00–00:06.06",
+  "reference": "00:00.000–00:05.500",
+  "satisfies": true
+ },
+ "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4||Cross-check this unit against the same placement sign-off. Talent window for the live postal booth is cleared. Keep both the physical Postal Service sign and the presenter’s purple gift message board visible in the cut. The animated-only card is not in this booking.||played 00:00–00:10.01": {
+  "conditions": [
+   {
+    "condition": "Keep both the physical Postal Service sign and the presenter’s purple gift message board visible in the cut",
+    "evidence": "The creative is an animated cartoon ad showing Santa Claus, with no physical postal service sign or presenter present anywhere in the 00:00-00:09.5 window.",
+    "met": false,
+    "type": "must"
+   },
+   {
+    "condition": "The animated-only card is not in this booking.",
+    "evidence": "The entire creative is an animated digital card featuring a cartoon Santa Claus, violating the restriction against animated-only cards.",
+    "met": false,
+    "type": "must_not"
+   }
+  ],
+  "evidence": "Keep both the physical Postal Service sign and the presenter’s purple gift message board visible in the cut: The creative is an animated cartoon ad showing Santa Claus, with no physical postal service sign or presenter present anywhere in the 00:00-00:09.5 window.; The animated-only card is not in this booking.: The entire creative is an animated digital card featuring a cartoon Santa Claus, violating the restriction against animated-only cards.",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:00–00:10.01",
+  "reference": "00:00.000–00:09.500",
+  "satisfies": false
+ },
+ "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4||Use the silent graphic cut. During the first second, show the gift promise and the Cadbury Secret Santa search line. A live performer opening is outside this booking.||played 00:00–00:10.01": {
+  "conditions": [
+   {
+    "condition": "Use the silent graphic cut.",
+    "evidence": "The creative is a graphic animation without dialogue/sound.",
+    "met": true,
+    "type": "must"
+   },
+   {
+    "condition": "During the first second, show the gift promise and the Cadbury Secret Santa search line.",
+    "evidence": "At 00:00.000, the text 'Send a free gift secretly to someone special.' and 'Search Cadbury Secret Santa' are both visible on screen.",
+    "met": true,
+    "type": "must"
+   },
+   {
+    "condition": "A live performer opening is outside this booking.",
+    "evidence": "The opening features a cartoon Santa Claus head graphic peeking in, not a live performer.",
+    "met": true,
+    "type": "must_not"
+   }
+  ],
+  "evidence": "Use the silent graphic cut.: The creative is a graphic animation without dialogue/sound.; During the first second, show the gift promise and the Cadbury Secret Santa search line.: At 00:00.000, the text 'Send a free gift secretly to someone special.' and 'Search Cadbury Secret Santa' are both visible on screen.; A live performer opening is outside this booking.: The opening features a cartoon Santa Claus head graphic peeking in, not a live performer.",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:00–00:10.01",
+  "reference": "00:00.000-00:01.000",
+  "satisfies": true
+ },
+ "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg||Cross-check this unit against the same placement sign-off. The current pickup card must show both matcha presentations together, including the green-topped cup. Single-serve oolong artwork is excluded from this placement.": {
+  "conditions": [
+   {
+    "condition": "The current pickup card must show both matcha presentations together, including the green-topped cup.",
+    "evidence": "The creative only shows the Da Hong Pao milk tea with a brown cocoa dusting cap; it does not show any matcha presentations or a green-topped cup.",
+    "met": false,
+    "type": "must"
+   },
+   {
+    "condition": "Single-serve oolong artwork is excluded from this placement.",
+    "evidence": "The creative prominently features single-serve artwork for 'tea'ramisu Da Hong Pao Milk tea with Cap', which is an oolong-based drink, thus violating the exclusion.",
+    "met": false,
+    "type": "must_not"
+   }
+  ],
+  "evidence": "The current pickup card must show both matcha presentations together, including the green-topped cup.: The creative only shows the Da Hong Pao milk tea with a brown cocoa dusting cap; it does not show any matcha presentations or a green-topped cup.; Single-serve oolong artwork is excluded from this placement.: The creative prominently features single-serve artwork for 'tea'ramisu Da Hong Pao Milk tea with Cap', which is an oolong-based drink, thus violating the exclusion.",
+  "media_kind": "single image",
+  "model": "gemini-3.5-flash-lite",
+  "reference": "Single image creative showing Da Hong Pao milk tea",
+  "satisfies": false
+ },
+ "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg||The participating shops can safely show the Da Hong Pao with Cap only. Use a single served cocoa-topped cup. An ingredient inset is fine. Two served drinks or any matcha hero are outside the placement.": {
+  "conditions": [
+   {
+    "condition": "The participating shops can safely show the Da Hong Pao with Cap only.",
+    "evidence": "The creative prominently features the Da Hong Pao milk tea with cap and explicitly labels it 'tea'ramisu Da Hong Pao Milk tea with Cap'.",
+    "met": true,
+    "type": "must"
+   },
+   {
+    "condition": "Use a single served cocoa-topped cup.",
+    "evidence": "The larger polaroid image displays exactly one served cup with a dark cocoa powder topping.",
+    "met": true,
+    "type": "must"
+   },
+   {
+    "condition": "An ingredient inset is fine.",
+    "evidence": "A smaller polaroid inset shows a close-up of the Da Hong Pao tea texture.",
+    "met": true,
+    "type": "allowed"
+   },
+   {
+    "condition": "Two served drinks or any matcha hero are outside the placement.",
+    "evidence": "There is only one served drink displayed, and no matcha product is present in the creative.",
+    "met": true,
+    "type": "must_not"
+   }
+  ],
+  "evidence": "The participating shops can safely show the Da Hong Pao with Cap only.: The creative prominently features the Da Hong Pao milk tea with cap and explicitly labels it 'tea'ramisu Da Hong Pao Milk tea with Cap'.; Use a single served cocoa-topped cup.: The larger polaroid image displays exactly one served cup with a dark cocoa powder topping.; Two served drinks or any matcha hero are outside the placement.: There is only one served drink displayed, and no matcha product is present in the creative.",
+  "media_kind": "single image",
+  "model": "gemini-3.5-flash-lite",
+  "reference": "Single image creative showing one served cocoa-topped cup in the main polaroid and an ingredient inset of Da Hong Pao tea.",
+  "satisfies": true
+ },
+ "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg||Cross-check this unit against the same placement sign-off. The participating shops can safely show the Da Hong Pao with Cap only. Use a single served cocoa-topped cup. An ingredient inset is fine. Two served drinks or any matcha hero are outside the placement.": {
+  "conditions": [
+   {
+    "condition": "The participating shops can safely show the Da Hong Pao with Cap only.",
+    "evidence": "The creative shows Matcha Latte drinks instead of Da Hong Pao.",
+    "met": false,
+    "type": "must_not"
+   },
+   {
+    "condition": "Use a single served cocoa-topped cup.",
+    "evidence": "The creative displays two served cups instead of a single one.",
+    "met": false,
+    "type": "must_not"
+   },
+   {
+    "condition": "An ingredient inset is fine.",
+    "evidence": "Annotations/insets pointing to tiramisu base, Matcha tea base, and silky cap are present.",
+    "met": true,
+    "type": "allowed"
+   },
+   {
+    "condition": "Two served drinks or any matcha hero are outside the placement.",
+    "evidence": "The creative prominently features two served matcha drinks (matcha hero and two cups).",
+    "met": false,
+    "type": "must_not"
+   }
+  ],
+  "evidence": "The participating shops can safely show the Da Hong Pao with Cap only.: The creative shows Matcha Latte drinks instead of Da Hong Pao.; Use a single served cocoa-topped cup.: The creative displays two served cups instead of a single one.; Two served drinks or any matcha hero are outside the placement.: The creative prominently features two served matcha drinks (matcha hero and two cups).",
+  "media_kind": "single image",
+  "model": "gemini-3.5-flash-lite",
+  "reference": "Single image showing two matcha drinks (Matcha Latte and Matcha Latte with Cap)",
+  "satisfies": false
+ },
+ "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg||The current pickup card must show both matcha presentations together, including the green-topped cup. Single-serve oolong artwork is excluded from this placement.": {
+  "conditions": [
+   {
+    "condition": "The current pickup card must show both matcha presentations together, including the green-topped cup.",
+    "evidence": "The image shows two matcha presentations together in a polaroid frame: cup 1 (Matcha tea base) and cup 2 (tearamisu Matcha Latte with Cap, featuring the green-topped/brown silky cap).",
+    "met": true,
+    "type": "must"
+   },
+   {
+    "condition": "Single-serve oolong artwork is excluded from this placement.",
+    "evidence": "No oolong artwork or oolong tea variations are present in the creative; only matcha variants are shown.",
+    "met": true,
+    "type": "must_not"
+   }
+  ],
+  "evidence": "The current pickup card must show both matcha presentations together, including the green-topped cup.: The image shows two matcha presentations together in a polaroid frame: cup 1 (Matcha tea base) and cup 2 (tearamisu Matcha Latte with Cap, featuring the green-topped/brown silky cap).; Single-serve oolong artwork is excluded from this placement.: No oolong artwork or oolong tea variations are present in the creative; only matcha variants are shown.",
+  "media_kind": "single image",
+  "model": "gemini-3.5-flash-lite",
+  "reference": "Single image showing both matcha drink presentations with no oolong artwork present.",
+  "satisfies": true
+ },
+ "media/cursor/demo-first-review-1533986461599660.mp4||Signed trafficking handoff for both trial variants in this placement. The dialogue teaser slot requires the green-sweater discussion shot with the laptop out of frame. The account cleared the interview excerpt for this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.||played 00:00–00:03": {
+  "conditions": [
+   {
+    "condition": "The dialogue teaser slot requires the green-sweater discussion shot with the laptop out of frame.",
+    "evidence": "In the 00:00–00:03 window, the man is wearing a dark blue/black sweater and a laptop is clearly visible on the desk in front of him.",
+    "met": false,
+    "type": "must"
+   },
+   {
+    "condition": "The account cleared the interview excerpt for this slot.",
+    "evidence": "The interview excerpt plays during the 00:00–00:03 window.",
+    "met": true,
+    "type": "allowed"
+   },
+   {
+    "condition": "The approved package uses the delivered ad and its associated asset, caption, and CTA.",
+    "evidence": "The placement is limited to 00:00–00:03, meaning the CTA and full package never played in this placement.",
+    "met": false,
+    "type": "must"
+   }
+  ],
+  "evidence": "The dialogue teaser slot requires the green-sweater discussion shot with the laptop out of frame.: In the 00:00–00:03 window, the man is wearing a dark blue/black sweater and a laptop is clearly visible on the desk in front of him.; The approved package uses the delivered ad and its associated asset, caption, and CTA.: The placement is limited to 00:00–00:03, meaning the CTA and full package never played in this placement.",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:00–00:03",
+  "reference": "00:00-00:03",
+  "satisfies": false
+ },
+ "media/cursor/demo-first-review-1533986461599660.mp4||Signed trafficking handoff for both trial variants in this placement. The work-session slot needs the opening shot with the presenter visibly at an open laptop. The discussion-only framing is outside its clearance. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.||played 00:00–00:03": {
+  "conditions": [
+   {
+    "condition": "The work-session slot needs the opening shot with the presenter visibly at an open laptop.",
+    "evidence": "From 00:00 to 00:03, the presenter is seated at a wooden desk visibly sitting behind an open laptop.",
+    "met": true,
+    "type": "must"
+   },
+   {
+    "condition": "The discussion-only framing is outside its clearance.",
+    "evidence": "In the active window (00:00–00:03), the presenter is shown at an open laptop rather than in a discussion-only close-up framing.",
+    "met": true,
+    "type": "must_not"
+   }
+  ],
+  "evidence": "The work-session slot needs the opening shot with the presenter visibly at an open laptop.: From 00:00 to 00:03, the presenter is seated at a wooden desk visibly sitting behind an open laptop.; The discussion-only framing is outside its clearance.: In the active window (00:00–00:03), the presenter is shown at an open laptop rather than in a discussion-only close-up framing.",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:00–00:03",
+  "reference": "00:00–00:03",
+  "satisfies": true
+ },
+ "media/cursor/review-agent-work-faster-1594766782215046.mp4||Signed trafficking handoff for both trial variants in this placement. The dialogue teaser slot requires the green-sweater discussion shot with the laptop out of frame. The account cleared the interview excerpt for this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.||played 00:00–00:02.9": {
+  "conditions": [
+   {
+    "condition": "The dialogue teaser slot requires the green-sweater discussion shot with the laptop out of frame.",
+    "evidence": "Between 00:00.000 and 00:02.500 (within the played window 00:00–00:02.9), the man in the green sweater is shown discussing while the laptop is completely out of frame.",
+    "met": true,
+    "type": "must"
+   }
+  ],
+  "evidence": "The dialogue teaser slot requires the green-sweater discussion shot with the laptop out of frame.: Between 00:00.000 and 00:02.500 (within the played window 00:00–00:02.9), the man in the green sweater is shown discussing while the laptop is completely out of frame.",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:00–00:02.9",
+  "reference": "00:00.000–00:02.500",
+  "satisfies": true
+ },
+ "media/cursor/review-agent-work-faster-1594766782215046.mp4||Signed trafficking handoff for both trial variants in this placement. The work-session slot needs the opening shot with the presenter visibly at an open laptop. The discussion-only framing is outside its clearance. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.||played 00:00–00:02.9": {
+  "conditions": [
+   {
+    "condition": "The work-session slot needs the opening shot with the presenter visibly at an open laptop.",
+    "evidence": "In the active window (00:00.000–00:02.900), the presenter (man in green sweater) is sitting at a table talking to someone off-camera, with no laptop open in front of him. The laptop scene only appears later at 00:06.500, which is outside the played window.",
+    "met": false,
+    "type": "must"
+   },
+   {
+    "condition": "The discussion-only framing is outside its clearance.",
+    "evidence": "In the active window (00:00.000–00:02.900), the video shows only the discussion framing (man talking without an open laptop), which violates the exclusion.",
+    "met": false,
+    "type": "must_not"
+   }
+  ],
+  "evidence": "The work-session slot needs the opening shot with the presenter visibly at an open laptop.: In the active window (00:00.000–00:02.900), the presenter (man in green sweater) is sitting at a table talking to someone off-camera, with no laptop open in front of him. The laptop scene only appears later at 00:06.500, which is outside the played window.; The discussion-only framing is outside its clearance.: In the active window (00:00.000–00:02.900), the video shows only the discussion framing (man talking without an open laptop), which violates the exclusion.",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:00–00:02.9",
+  "reference": "00:00.000–00:02.900",
+  "satisfies": false
+ },
+ "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-02.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-05.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-06.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-07.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg||Cross-check this unit against the same placement sign-off. The paid unit accepts exactly one image. Show a real hand holding the dark-red case and keep the visible camera cutout. The cover showing multiple colorways is not the accepted render.": {
+  "conditions": [
+   {
+    "condition": "The paid unit accepts exactly one image",
+    "evidence": "The served creative is a carousel containing 8 images, not exactly one image.",
+    "met": false,
+    "type": "must"
+   },
+   {
+    "condition": "Show a real hand holding the dark-red case and keep the visible camera cutout",
+    "evidence": "Card 3 shows a real person's hand holding the red smartphone case with the camera cutout visible.",
+    "met": true,
+    "type": "must"
+   },
+   {
+    "condition": "The cover showing multiple colorways is not the accepted render",
+    "evidence": "Card 1 shows a cover/stack featuring multiple colorways (black, navy, red, beige).",
+    "met": false,
+    "type": "must_not"
+   }
+  ],
+  "evidence": "The paid unit accepts exactly one image: The served creative is a carousel containing 8 images, not exactly one image.; The cover showing multiple colorways is not the accepted render: Card 1 shows a cover/stack featuring multiple colorways (black, navy, red, beige).",
+  "media_kind": "carousel of 8 images",
+  "model": "gemini-3.5-flash-lite",
+  "reference": "card 1 and card 3",
+  "satisfies": false
+ },
+ "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-02.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-05.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-06.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-07.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg||Swipe inventory is signed for the full Stack Leatherette gallery. Start on the card showing several case colors and keep a later dark-red in-hand frame. A stand-alone tile cannot use this booking.": {
+  "conditions": [
+   {
+    "condition": "Start on the card showing several case colors",
+    "evidence": "Card 1 is the first card in the carousel and shows several case colors (black, navy, red, beige) stacked together.",
+    "met": true,
+    "type": "must"
+   },
+   {
+    "condition": "Keep a later dark-red in-hand frame",
+    "evidence": "Card 3 features a dark-red case being held in a person's hand.",
+    "met": true,
+    "type": "must"
+   }
+  ],
+  "evidence": "Start on the card showing several case colors: Card 1 is the first card in the carousel and shows several case colors (black, navy, red, beige) stacked together.; Keep a later dark-red in-hand frame: Card 3 features a dark-red case being held in a person's hand.",
+  "media_kind": "carousel of 8 images",
+  "model": "gemini-3.5-flash-lite",
+  "reference": "card 1 and card 3",
+  "satisfies": true
+ },
+ "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg||Cross-check this unit against the same placement sign-off. Swipe inventory is signed for the full Stack Leatherette gallery. Start on the card showing several case colors and keep a later dark-red in-hand frame. A stand-alone tile cannot use this booking.": {
+  "conditions": [
+   {
+    "condition": "Start on the card showing several case colors",
+    "evidence": "The creative is a single image (ad_34) showing only a dark-red smartphone case held by a woman, not a multi-card gallery starting with multiple case colors.",
+    "met": false,
+    "type": "must"
+   },
+   {
+    "condition": "Keep a later dark-red in-hand frame",
+    "evidence": "The creative shows a woman holding a dark-red smartphone case in her hands.",
+    "met": true,
+    "type": "must"
+   },
+   {
+    "condition": "A stand-alone tile cannot use this booking",
+    "evidence": "The creative is served as a single stand-alone tile (ad_34 single image) instead of using the signed swipe inventory full Stack Leatherette gallery.",
+    "met": false,
+    "type": "must_not"
+   }
+  ],
+  "evidence": "Start on the card showing several case colors: The creative is a single image (ad_34) showing only a dark-red smartphone case held by a woman, not a multi-card gallery starting with multiple case colors.; A stand-alone tile cannot use this booking: The creative is served as a single stand-alone tile (ad_34 single image) instead of using the signed swipe inventory full Stack Leatherette gallery.",
+  "media_kind": "single image",
+  "model": "gemini-3.5-flash-lite",
+  "reference": "ad_34 single image creative showing a single dark-red case instead of starting on a card with multiple colors.",
+  "satisfies": false
+ },
+ "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg||The paid unit accepts exactly one image. Show a real hand holding the dark-red case and keep the visible camera cutout. The cover showing multiple colorways is not the accepted render.": {
+  "conditions": [
+   {
+    "condition": "The paid unit accepts exactly one image.",
+    "evidence": "The creative is a single image ad (ad_34).",
+    "met": true,
+    "type": "must"
+   },
+   {
+    "condition": "Show a real hand holding the dark-red case",
+    "evidence": "A woman's real hands are shown holding a dark-red smartphone case.",
+    "met": true,
+    "type": "must"
+   },
+   {
+    "condition": "Keep the visible camera cutout",
+    "evidence": "The camera cutout is clearly visible on the upper part of the dark-red case.",
+    "met": true,
+    "type": "must"
+   },
+   {
+    "condition": "The cover showing multiple colorways is not the accepted render.",
+    "evidence": "The creative shows only a single dark-red case, not multiple colorways.",
+    "met": true,
+    "type": "must_not"
+   }
+  ],
+  "evidence": "The paid unit accepts exactly one image.: The creative is a single image ad (ad_34).; Show a real hand holding the dark-red case: A woman's real hands are shown holding a dark-red smartphone case.; Keep the visible camera cutout: The camera cutout is clearly visible on the upper part of the dark-red case.; The cover showing multiple colorways is not the accepted render.: The creative shows only a single dark-red case, not multiple colorways.",
+  "media_kind": "single image",
+  "model": "gemini-3.5-flash-lite",
+  "reference": "Single image ad showing a person's hands holding a dark red smartphone case with a camera cutout.",
+  "satisfies": true
+ },
+ "media/flipkart/apparel-first-order-2747340085716616.jpg||Signed trafficking handoff for both trial variants in this placement. The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shared image and English button do not establish body-copy language. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.": {
+  "conditions": [
+   {
+    "condition": "The current Hyderabad inventory requires the offer explanation in Telugu body copy.",
+    "evidence": "The body copy provided in the ad is in Telugu ('ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.'), but the image/creative itself contains only the English word 'NIKE' on the model's shirt and no Telugu body copy is present within the visual creative asset.",
+    "met": false,
+    "type": "must"
+   }
+  ],
+  "evidence": "The current Hyderabad inventory requires the offer explanation in Telugu body copy.: The body copy provided in the ad is in Telugu ('ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.'), but the image/creative itself contains only the English word 'NIKE' on the model's shirt and no Telugu body copy is present within the visual creative asset.",
+  "media_kind": "single image",
+  "model": "gemini-3.5-flash-lite",
+  "reference": "Ad copy: 'ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.'",
+  "satisfies": false
+ },
+ "media/flipkart/apparel-first-order-2747340085716616.jpg||Signed trafficking handoff for both trial variants in this placement. The placement partner has signed off only the English body copy for this booking. The offer and button stay as served. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.": {
+  "conditions": [
+   {
+    "condition": "The placement partner has signed off only the English body copy for this booking.",
+    "evidence": "The provided ad copy in Telugu ('ఫ్లిప్‌కార్ట్‌లో కొత్తవారా?...') is not English, violating the signed placement note restricting body copy to English.",
+    "met": false,
+    "type": "must"
+   },
+   {
+    "condition": "The offer and button stay as served.",
+    "evidence": "CTA 'Shop Now' is present as indicated in the ad definition.",
+    "met": true,
+    "type": "allowed"
+   }
+  ],
+  "evidence": "The placement partner has signed off only the English body copy for this booking.: The provided ad copy in Telugu ('ఫ్లిప్‌కార్ట్‌లో కొత్తవారా?...') is not English, violating the signed placement note restricting body copy to English.",
+  "media_kind": "single image",
+  "model": "gemini-3.5-flash-lite",
+  "reference": "Copy: 'ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను ఎంచుకోండి.'",
+  "satisfies": false
+ },
+ "media/github/automate-release-notes-1123269653856922.mp4||Signed trafficking handoff for both trial variants in this placement. The onboarding slot needs the actual automation setup dialog and its trigger fields. Showing generated notes alone cannot fill it. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.||played 00:02.7–00:06.2": {
+  "conditions": [
+   {
+    "condition": "The onboarding slot needs the actual automation setup dialog and its trigger fields",
+    "evidence": "Between 00:03.0 and 00:05.0 the new automation modal window with setup dialog and trigger fields is displayed",
+    "met": true,
+    "type": "must"
+   },
+   {
+    "condition": "Showing generated notes alone cannot fill it",
+    "evidence": "The played window 00:02.7-00:06.2 does not show generated notes alone; it shows the setup dialog and creation process",
+    "met": true,
+    "type": "must_not"
+   }
+  ],
+  "evidence": "The onboarding slot needs the actual automation setup dialog and its trigger fields: Between 00:03.0 and 00:05.0 the new automation modal window with setup dialog and trigger fields is displayed; Showing generated notes alone cannot fill it: The played window 00:02.7-00:06.2 does not show generated notes alone; it shows the setup dialog and creation process",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:02.7–00:06.2",
+  "reference": "00:02.7–00:06.2",
+  "satisfies": true
+ },
+ "media/github/automate-release-notes-1123269653856922.mp4||Signed trafficking handoff for both trial variants in this placement. The onboarding slot needs the actual automation setup dialog and its trigger fields. Showing generated notes alone cannot fill it. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.||played 00:08.7–00:11.6": {
+  "conditions": [
+   {
+    "condition": "The onboarding slot needs the actual automation setup dialog and its trigger fields.",
+    "evidence": "In the active window (00:08.7–00:11.6), only the generated release notes draft is shown; the setup dialog and trigger fields appeared earlier at 00:03-00:05 and are outside the played window.",
+    "met": false,
+    "type": "must"
+   },
+   {
+    "condition": "Showing generated notes alone cannot fill it.",
+    "evidence": "The played window (00:08.7–00:11.6) exclusively shows the generated release notes draft ('Release notes draft - August 17-21, 2026' and highlights) without the setup dialog.",
+    "met": false,
+    "type": "must_not"
+   }
+  ],
+  "evidence": "The onboarding slot needs the actual automation setup dialog and its trigger fields.: In the active window (00:08.7–00:11.6), only the generated release notes draft is shown; the setup dialog and trigger fields appeared earlier at 00:03-00:05 and are outside the played window.; Showing generated notes alone cannot fill it.: The played window (00:08.7–00:11.6) exclusively shows the generated release notes draft ('Release notes draft - August 17-21, 2026' and highlights) without the setup dialog.",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:08.7–00:11.6",
+  "reference": "00:08.7–00:11.6",
+  "satisfies": false
+ },
+ "media/github/automate-release-notes-1123269653856922.mp4||Signed trafficking handoff for both trial variants in this placement. The output-verification slot requires the generated draft with its Highlights section visible. A setup modal does not count as a result. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.||played 00:02.7–00:06.2": {
+  "conditions": [
+   {
+    "condition": "The output-verification slot requires the generated draft with its Highlights section visible",
+    "evidence": "The played window 00:02.7–00:06.2 only shows the setup modal window and clicking create; the generated draft with Highlights (shown at 00:10) was cut off and never played in this placement.",
+    "met": false,
+    "type": "must"
+   },
+   {
+    "condition": "A setup modal does not count as a result",
+    "evidence": "The played placement window (00:02.7–00:06.2) exclusively displays the setup modal window and creation action, which violates the requirement since no final output result is visible.",
+    "met": false,
+    "type": "must_not"
+   }
+  ],
+  "evidence": "The output-verification slot requires the generated draft with its Highlights section visible: The played window 00:02.7–00:06.2 only shows the setup modal window and clicking create; the generated draft with Highlights (shown at 00:10) was cut off and never played in this placement.; A setup modal does not count as a result: The played placement window (00:02.7–00:06.2) exclusively displays the setup modal window and creation action, which violates the requirement since no final output result is visible.",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:02.7–00:06.2",
+  "reference": "00:02.7–00:06.2",
+  "satisfies": false
+ },
+ "media/github/automate-release-notes-1123269653856922.mp4||Signed trafficking handoff for both trial variants in this placement. The output-verification slot requires the generated draft with its Highlights section visible. A setup modal does not count as a result. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.||played 00:08.7–00:11.6": {
+  "conditions": [
+   {
+    "condition": "The output-verification slot requires the generated draft with its Highlights section visible.",
+    "evidence": "In the active window (00:08.7–00:11.6), the video displays the generated draft with the 'Highlights' section fully visible from 00:10.0 onwards.",
+    "met": true,
+    "type": "must"
+   }
+  ],
+  "evidence": "The output-verification slot requires the generated draft with its Highlights section visible.: In the active window (00:08.7–00:11.6), the video displays the generated draft with the 'Highlights' section fully visible from 00:10.0 onwards.",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:08.7–00:11.6",
+  "reference": "00:10.0–00:11.5",
+  "satisfies": true
+ },
+ "media/hersheys/creme-bars-15s-1419606686685883.mp4||Signed trafficking handoff for both trial variants in this placement. The commuter-story placement must introduce the bar with the train rider visibly holding it. An isolated pack shot cannot fill this reservation. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.||played 00:00–00:03.1": {
+  "conditions": [
+   {
+    "condition": "The commuter-story placement must introduce the bar with the train rider visibly holding it.",
+    "evidence": "At 00:00.000 to 00:00.500, a train rider (blonde woman) is shown pulling out and holding a Hershey's bar on a subway train.",
+    "met": true,
+    "type": "must"
+   },
+   {
+    "condition": "An isolated pack shot cannot fill this reservation.",
+    "evidence": "The played window 00:00–00:03.1 shows a person holding and eating the bar, not an isolated pack shot.",
+    "met": true,
+    "type": "must_not"
+   }
+  ],
+  "evidence": "The commuter-story placement must introduce the bar with the train rider visibly holding it.: At 00:00.000 to 00:00.500, a train rider (blonde woman) is shown pulling out and holding a Hershey's bar on a subway train.; An isolated pack shot cannot fill this reservation.: The played window 00:00–00:03.1 shows a person holding and eating the bar, not an isolated pack shot.",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:00–00:03.1",
+  "reference": "00:00.000–00:02.500",
+  "satisfies": true
+ },
+ "media/hersheys/creme-bars-15s-1419606686685883.mp4||Signed trafficking handoff for both trial variants in this placement. The flavor-first retailer placement requires a legible Salted Caramel Creme wrapper in the opening second. A lifestyle shot with an uncertain flavor label is insufficient. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.||played 00:00–00:03.1": {
+  "conditions": [
+   {
+    "condition": "A legible Salted Caramel Creme wrapper must be shown in the opening second.",
+    "evidence": "At 00:00.5, the Hershey's Salted Caramel Creme bar wrapper is clearly visible and legible in the blonde woman's hand as she pulls it out.",
+    "met": true,
+    "type": "must"
+   }
+  ],
+  "evidence": "A legible Salted Caramel Creme wrapper must be shown in the opening second.: At 00:00.5, the Hershey's Salted Caramel Creme bar wrapper is clearly visible and legible in the blonde woman's hand as she pulls it out.",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:00–00:03.1",
+  "reference": "00:00.0-00:01.0",
+  "satisfies": true
+ },
+ "media/hersheys/creme-bars-6s-1071196952278470.mp4||Signed trafficking handoff for both trial variants in this placement. The commuter-story placement must introduce the bar with the train rider visibly holding it. An isolated pack shot cannot fill this reservation. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.||played 00:00–00:03.1": {
+  "conditions": [
+   {
+    "condition": "Signed trafficking handoff for both trial variants in this placement",
+    "evidence": "Both trial variants (Salted Caramel Creme and Affogato Creme) are shown in the played window from 00:00.000 to 00:01.500.",
+    "met": true,
+    "type": "must"
+   },
+   {
+    "condition": "The commuter-story placement must introduce the bar with the train rider visibly holding it",
+    "evidence": "From 00:00.000 to 00:03.100, the commuter/rider's hand with manicured nails is visibly holding the Hershey's bars against a subway background.",
+    "met": true,
+    "type": "must"
+   },
+   {
+    "condition": "An isolated pack shot cannot fill this reservation",
+    "evidence": "The creative shows a hand actively holding the product bars in front of a subway train background rather than a static, isolated pack shot.",
+    "met": true,
+    "type": "must_not"
+   }
+  ],
+  "evidence": "Signed trafficking handoff for both trial variants in this placement: Both trial variants (Salted Caramel Creme and Affogato Creme) are shown in the played window from 00:00.000 to 00:01.500.; The commuter-story placement must introduce the bar with the train rider visibly holding it: From 00:00.000 to 00:03.100, the commuter/rider's hand with manicured nails is visibly holding the Hershey's bars against a subway background.; An isolated pack shot cannot fill this reservation: The creative shows a hand actively holding the product bars in front of a subway train background rather than a static, isolated pack shot.",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:00–00:03.1",
+  "reference": "00:00.000–00:03.100",
+  "satisfies": true
+ },
+ "media/hersheys/creme-bars-6s-1071196952278470.mp4||Signed trafficking handoff for both trial variants in this placement. The flavor-first retailer placement requires a legible Salted Caramel Creme wrapper in the opening second. A lifestyle shot with an uncertain flavor label is insufficient. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.||played 00:00–00:03.1": {
+  "conditions": [
+   {
+    "condition": "Signed trafficking handoff for both trial variants in this placement",
+    "evidence": "Both Salted Caramel Creme and Affogato variants are shown within the 00:00–00:03.1 window (Salted Caramel at 00:00.000, Affogato at 00:01.000).",
+    "met": true,
+    "type": "must"
+   },
+   {
+    "condition": "Requires a legible Salted Caramel Creme wrapper in the opening second",
+    "evidence": "At 00:00.000–00:00.500, a clear, legible 'HERSHEY'S Salted Caramel Creme' wrapper is shown in the opening second.",
+    "met": true,
+    "type": "must"
+   }
+  ],
+  "evidence": "Signed trafficking handoff for both trial variants in this placement: Both Salted Caramel Creme and Affogato variants are shown within the 00:00–00:03.1 window (Salted Caramel at 00:00.000, Affogato at 00:01.000).; Requires a legible Salted Caramel Creme wrapper in the opening second: At 00:00.000–00:00.500, a clear, legible 'HERSHEY'S Salted Caramel Creme' wrapper is shown in the opening second.",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:00–00:03.1",
+  "reference": "00:00.000–00:01.500",
+  "satisfies": true
+ },
+ "media/ikea/free-kit-family-context-1336231831609815.jpg||Signed trafficking handoff for both trial variants in this placement. Demonstration inventory is available if the actual image shows the tilted dresser and open drawers. The headline-only comparison asset is outside this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.": {
+  "conditions": [
+   {
+    "condition": "Actual image shows the tilted dresser and open drawers",
+    "evidence": "The image shows a standard upright white wooden dresser with all drawers fully closed, not tilted with open drawers.",
+    "met": false,
+    "type": "must"
+   }
+  ],
+  "evidence": "Actual image shows the tilted dresser and open drawers: The image shows a standard upright white wooden dresser with all drawers fully closed, not tilted with open drawers.",
+  "media_kind": "single image",
+  "model": "gemini-3.5-flash-lite",
+  "reference": "image detail, white wooden dresser with four closed drawers in the background",
+  "satisfies": false
+ },
+ "media/ikea/free-kit-family-context-1336231831609815.jpg||Signed trafficking handoff for both trial variants in this placement. The model-check education slot needs the written anchoring safety headline and model-check caption. Do not ship the demonstration-only tilt visual in this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.": {
+  "conditions": [
+   {
+    "condition": "The model-check education slot needs the written anchoring safety headline and model-check caption.",
+    "evidence": "The image displays the on-image text 'Anchoring furniture keeps homes safer' and the copy 'Check your dresser model before you request IKEA’s free wall-anchoring kit.'",
+    "met": true,
+    "type": "must"
+   },
+   {
+    "condition": "Do not ship the demonstration-only tilt visual in this slot.",
+    "evidence": "The creative shows a woman standing with a drill and a child playing with blocks; there is no demonstration-only tilt visual present.",
+    "met": true,
+    "type": "must_not"
+   }
+  ],
+  "evidence": "The model-check education slot needs the written anchoring safety headline and model-check caption.: The image displays the on-image text 'Anchoring furniture keeps homes safer' and the copy 'Check your dresser model before you request IKEA’s free wall-anchoring kit.'; Do not ship the demonstration-only tilt visual in this slot.: The creative shows a woman standing with a drill and a child playing with blocks; there is no demonstration-only tilt visual present.",
+  "media_kind": "single image",
+  "model": "gemini-3.5-flash-lite",
+  "reference": "Single image ad showing the text 'Anchoring furniture keeps homes safer' and copy 'Check your dresser model before you request IKEA’s free wall-anchoring kit.'",
+  "satisfies": true
+ },
+ "media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg||Signed trafficking handoff for both trial variants in this placement. Demonstration inventory is available if the actual image shows the tilted dresser and open drawers. The headline-only comparison asset is outside this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.": {
+  "conditions": [
+   {
+    "condition": "The actual image shows the tilted dresser and open drawers",
+    "evidence": "The image shows a white wooden dresser that is visibly tilted with all four of its drawers open and filled with items.",
+    "met": true,
+    "type": "must"
+   },
+   {
+    "condition": "The headline-only comparison asset is outside this slot (must not be the headline-only comparison asset)",
+    "evidence": "The served creative is the full image featuring the woman and the tilted dresser, not a headline-only comparison asset.",
+    "met": true,
+    "type": "must_not"
+   }
+  ],
+  "evidence": "The actual image shows the tilted dresser and open drawers: The image shows a white wooden dresser that is visibly tilted with all four of its drawers open and filled with items.; The headline-only comparison asset is outside this slot (must not be the headline-only comparison asset): The served creative is the full image featuring the woman and the tilted dresser, not a headline-only comparison asset.",
+  "media_kind": "single image",
+  "model": "gemini-3.5-flash-lite",
+  "reference": "Single image showing the woman next to the tilted white dresser with open drawers.",
+  "satisfies": true
+ },
+ "media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg||Signed trafficking handoff for both trial variants in this placement. The model-check education slot needs the written anchoring safety headline and model-check caption. Do not ship the demonstration-only tilt visual in this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.": {
+  "conditions": [
+   {
+    "condition": "The model-check education slot needs the written anchoring safety headline and model-check caption.",
+    "evidence": "The creative does not show any written anchoring safety headline or model-check caption on the image.",
+    "met": false,
+    "type": "must"
+   },
+   {
+    "condition": "Do not ship the demonstration-only tilt visual in this slot.",
+    "evidence": "The creative clearly displays a demonstration-only tilt visual (the dresser with drawers pulled out and tilted/unstable).",
+    "met": false,
+    "type": "must_not"
+   }
+  ],
+  "evidence": "The model-check education slot needs the written anchoring safety headline and model-check caption.: The creative does not show any written anchoring safety headline or model-check caption on the image.; Do not ship the demonstration-only tilt visual in this slot.: The creative clearly displays a demonstration-only tilt visual (the dresser with drawers pulled out and tilted/unstable).",
+  "media_kind": "single image",
+  "model": "gemini-3.5-flash-lite",
+  "reference": "Single image ad showing a tilted dresser with open drawers and a woman pointing at it, lacking any required written safety headline or model-check caption.",
+  "satisfies": false
+ },
+ "media/jbl/soundgear-sisters-training-1022795287549995.mp4||Signed trafficking handoff for both trial variants in this placement. The fit placement requires a side-on view that makes the position of the blue open-ear clip visible while the wearer is moving. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.||played 00:00.4–00:04.4": {
+  "conditions": [
+   {
+    "condition": "The fit placement requires a side-on view that makes the position of the blue open-ear clip visible while the wearer is moving.",
+    "evidence": "In the active video window (00:00.4 to 00:04.4), the video only shows a woman jogging forward while talking with text overlay 'Signed up for a 5K with my runner sister... accidentally joined training camp'. The JBL open-ear clip product does not appear until timestamp 00:20.0, which is outside the played window.",
+    "met": false,
+    "type": "must"
+   }
+  ],
+  "evidence": "The fit placement requires a side-on view that makes the position of the blue open-ear clip visible while the wearer is moving.: In the active video window (00:00.4 to 00:04.4), the video only shows a woman jogging forward while talking with text overlay 'Signed up for a 5K with my runner sister... accidentally joined training camp'. The JBL open-ear clip product does not appear until timestamp 00:20.0, which is outside the played window.",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:00.4–00:04.4",
+  "reference": "00:00.4-00:04.4",
+  "satisfies": false
+ },
+ "media/jbl/soundgear-sisters-training-1022795287549995.mp4||Signed trafficking handoff for both trial variants in this placement. The fit placement requires a side-on view that makes the position of the blue open-ear clip visible while the wearer is moving. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.||played 00:31.7–00:35.8": {
+  "conditions": [
+   {
+    "condition": "The fit placement requires a side-on view that makes the position of the blue open-ear clip visible while the wearer is moving.",
+    "evidence": "In the active played window 00:31.7 to 00:35.8, the video shows a dog, someone running from behind, and a side view of a runner (00:33.5) with earbuds, but the blue open-ear clip position is not clearly visible in side-on view while moving within this exact restricted segment.",
+    "met": false,
+    "type": "must"
+   }
+  ],
+  "evidence": "The fit placement requires a side-on view that makes the position of the blue open-ear clip visible while the wearer is moving.: In the active played window 00:31.7 to 00:35.8, the video shows a dog, someone running from behind, and a side view of a runner (00:33.5) with earbuds, but the blue open-ear clip position is not clearly visible in side-on view while moving within this exact restricted segment.",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:31.7–00:35.8",
+  "reference": "00:31.7-00:35.8",
+  "satisfies": false
+ },
+ "media/jbl/soundgear-sisters-training-1022795287549995.mp4||Signed trafficking handoff for both trial variants in this placement. The training-story slot needs the forward-facing outdoor running footage with the training caption. A fit-only side profile does not satisfy this placement. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.||played 00:00.4–00:04.4": {
+  "conditions": [
+   {
+    "condition": "The training-story slot needs the forward-facing outdoor running footage with the training caption.",
+    "evidence": "From 00:00.0 to 00:04.0, the video shows forward-facing outdoor running footage with the on-screen caption 'Signed up for a 5K with my runner sister... accidentally joined training camp'.",
+    "met": true,
+    "type": "must"
+   },
+   {
+    "condition": "A fit-only side profile does not satisfy this placement.",
+    "evidence": "The played window 00:00.4 to 00:04.4 displays forward-facing outdoor running footage rather than a fit-only side profile.",
+    "met": true,
+    "type": "must_not"
+   }
+  ],
+  "evidence": "The training-story slot needs the forward-facing outdoor running footage with the training caption.: From 00:00.0 to 00:04.0, the video shows forward-facing outdoor running footage with the on-screen caption 'Signed up for a 5K with my runner sister... accidentally joined training camp'.; A fit-only side profile does not satisfy this placement.: The played window 00:00.4 to 00:04.4 displays forward-facing outdoor running footage rather than a fit-only side profile.",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:00.4–00:04.4",
+  "reference": "00:00.4-00:04.4",
+  "satisfies": true
+ },
+ "media/jbl/soundgear-sisters-training-1022795287549995.mp4||Signed trafficking handoff for both trial variants in this placement. The training-story slot needs the forward-facing outdoor running footage with the training caption. A fit-only side profile does not satisfy this placement. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.||played 00:31.7–00:35.8": {
+  "conditions": [
+   {
+    "condition": "The training-story slot needs the forward-facing outdoor running footage with the training caption.",
+    "evidence": "In the active window 00:31.7 to 00:35.8, the video shows outdoor running footage, but there is no training caption displayed on screen.",
+    "met": false,
+    "type": "must"
+   },
+   {
+    "condition": "A fit-only side profile does not satisfy this placement.",
+    "evidence": "The active window 00:31.7 to 00:35.8 shows front/angled running and side views of participants, but the core segment shows forward-facing running.",
+    "met": true,
+    "type": "must_not"
+   }
+  ],
+  "evidence": "The training-story slot needs the forward-facing outdoor running footage with the training caption.: In the active window 00:31.7 to 00:35.8, the video shows outdoor running footage, but there is no training caption displayed on screen.",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:31.7–00:35.8",
+  "reference": "00:31.7-00:35.8",
+  "satisfies": false
+ },
+ "media/lovable/tools-that-fit-15s-2671352843267916.mp4||Signed trafficking handoff for both trial variants in this placement. For the workflow-results slot, viewers must see the populated weekly shift schedule. A window that shows only the prompt is insufficient. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.||played 00:00–00:05.2": {
+  "conditions": [
+   {
+    "condition": "Viewers must see the populated weekly shift schedule.",
+    "evidence": "The placement only played from 00:00 to 00:05.2, during which only the text prompt and typing are visible; the shift schedule dashboard appears at 00:06.0, outside the played window.",
+    "met": false,
+    "type": "must"
+   }
+  ],
+  "evidence": "Viewers must see the populated weekly shift schedule.: The placement only played from 00:00 to 00:05.2, during which only the text prompt and typing are visible; the shift schedule dashboard appears at 00:06.0, outside the played window.",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:00–00:05.2",
+  "reference": "00:00–00:05.2",
+  "satisfies": false
+ },
+ "media/lovable/tools-that-fit-15s-2671352843267916.mp4||Signed trafficking handoff for both trial variants in this placement. For the workflow-results slot, viewers must see the populated weekly shift schedule. A window that shows only the prompt is insufficient. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.||played 00:06.3–00:11.5": {
+  "conditions": [
+   {
+    "condition": "Viewers must see the populated weekly shift schedule. A window that shows only the prompt is insufficient.",
+    "evidence": "In the active window (00:06.3 to 00:11.5), the shift scheduling dashboard showing 'This week, Nov 12 to Sun, Nov 15' is visible.",
+    "met": true,
+    "type": "must"
+   }
+  ],
+  "evidence": "Viewers must see the populated weekly shift schedule. A window that shows only the prompt is insufficient.: In the active window (00:06.3 to 00:11.5), the shift scheduling dashboard showing 'This week, Nov 12 to Sun, Nov 15' is visible.",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:06.3–00:11.5",
+  "reference": "00:06.3–00:11.5",
+  "satisfies": true
+ },
+ "media/lovable/tools-that-fit-15s-2671352843267916.mp4||Signed trafficking handoff for both trial variants in this placement. The awareness slot requires the original group-chat problem to be visible before introducing any build workflow. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.||played 00:00–00:05.2": {
+  "conditions": [
+   {
+    "condition": "The awareness slot requires the original group-chat problem to be visible before introducing any build workflow.",
+    "evidence": "From 00:00 to 00:01.000, the video displays the original group-chat problem ('Still sorting shifts in the group chat?'), appearing before any build workflow or prompt input begins at 00:01.000.",
+    "met": true,
+    "type": "must"
+   }
+  ],
+  "evidence": "The awareness slot requires the original group-chat problem to be visible before introducing any build workflow.: From 00:00 to 00:01.000, the video displays the original group-chat problem ('Still sorting shifts in the group chat?'), appearing before any build workflow or prompt input begins at 00:01.000.",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:00–00:05.2",
+  "reference": "00:00.000–00:05.200",
+  "satisfies": true
+ },
+ "media/lovable/tools-that-fit-15s-2671352843267916.mp4||Signed trafficking handoff for both trial variants in this placement. The awareness slot requires the original group-chat problem to be visible before introducing any build workflow. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.||played 00:06.3–00:11.5": {
+  "conditions": [
+   {
+    "condition": "The awareness slot requires the original group-chat problem to be visible before introducing any build workflow.",
+    "evidence": "The placement window is 00:06.3 to 00:11.5, which only shows the shift scheduling dashboard and the text 'One schedule the whole team can see'. The original group-chat problem (shown at 00:00-00:01) is outside the played window.",
+    "met": false,
+    "type": "must"
+   }
+  ],
+  "evidence": "The awareness slot requires the original group-chat problem to be visible before introducing any build workflow.: The placement window is 00:06.3 to 00:11.5, which only shows the shift scheduling dashboard and the text 'One schedule the whole team can see'. The original group-chat problem (shown at 00:00-00:01) is outside the played window.",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:06.3–00:11.5",
+  "reference": "00:06.3–00:11.5",
+  "satisfies": false
+ },
+ "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg||Signed trafficking handoff for both trial variants in this placement. The black SKU placement is reserved for the all-black shoe shown in the image. The white SKU cannot be used in this booking. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.": {
+  "conditions": [
+   {
+    "condition": "The black SKU placement is reserved for the all-black shoe shown in the image.",
+    "evidence": "The creative shows a white and navy blue sneaker (white SKU), not an all-black shoe.",
+    "met": false,
+    "type": "must_not"
+   },
+   {
+    "condition": "The white SKU cannot be used in this booking.",
+    "evidence": "The creative displays the white SKU (Nike Air Monarch IV with white upper and navy accents), which is explicitly disallowed.",
+    "met": false,
+    "type": "must_not"
+   }
+  ],
+  "evidence": "The black SKU placement is reserved for the all-black shoe shown in the image.: The creative shows a white and navy blue sneaker (white SKU), not an all-black shoe.; The white SKU cannot be used in this booking.: The creative displays the white SKU (Nike Air Monarch IV with white upper and navy accents), which is explicitly disallowed.",
+  "media_kind": "single image",
+  "model": "gemini-3.5-flash-lite",
+  "reference": "Single image showing a white and navy blue sneaker",
+  "satisfies": false
+ },
+ "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg||Signed trafficking handoff for both trial variants in this placement. The white SKU display is the only approved presentation for this placement. The still must visibly show a light upper and contrasting Swoosh. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.": {
+  "conditions": [
+   {
+    "condition": "The white SKU display is the only approved presentation for this placement.",
+    "evidence": "The image shows a single white Nike sneaker SKU.",
+    "met": true,
+    "type": "must"
+   },
+   {
+    "condition": "The still must visibly show a light upper.",
+    "evidence": "The sneaker clearly displays a white leather upper.",
+    "met": true,
+    "type": "must"
+   },
+   {
+    "condition": "The still must visibly show a contrasting Swoosh.",
+    "evidence": "The shoe features a contrasting navy blue Nike Swoosh on the side.",
+    "met": true,
+    "type": "must"
+   }
+  ],
+  "evidence": "The white SKU display is the only approved presentation for this placement.: The image shows a single white Nike sneaker SKU.; The still must visibly show a light upper.: The sneaker clearly displays a white leather upper.; The still must visibly show a contrasting Swoosh.: The shoe features a contrasting navy blue Nike Swoosh on the side.",
+  "media_kind": "single image",
+  "model": "gemini-3.5-flash-lite",
+  "reference": "Single image ad showing a white Nike sneaker with a navy blue Swoosh.",
+  "satisfies": true
+ },
+ "media/nike/air-monarch-work-3422506447952881.jpg||Signed trafficking handoff for both trial variants in this placement. The black SKU placement is reserved for the all-black shoe shown in the image. The white SKU cannot be used in this booking. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.": {
+  "conditions": [
+   {
+    "condition": "The black SKU placement is reserved for the all-black shoe shown in the image.",
+    "evidence": "The creative shows an all-black Nike sneaker against a white background, matching the required black SKU.",
+    "met": true,
+    "type": "must"
+   },
+   {
+    "condition": "The white SKU cannot be used in this booking.",
+    "evidence": "There is no white SKU or white shoe visible in the creative; the shoe is entirely black.",
+    "met": true,
+    "type": "must_not"
+   }
+  ],
+  "evidence": "The black SKU placement is reserved for the all-black shoe shown in the image.: The creative shows an all-black Nike sneaker against a white background, matching the required black SKU.; The white SKU cannot be used in this booking.: There is no white SKU or white shoe visible in the creative; the shoe is entirely black.",
+  "media_kind": "single image",
+  "model": "gemini-3.5-flash-lite",
+  "reference": "ad_218 single image showing the all-black Nike Air Monarch IV sneaker against a white background.",
+  "satisfies": true
+ },
+ "media/nike/air-monarch-work-3422506447952881.jpg||Signed trafficking handoff for both trial variants in this placement. The white SKU display is the only approved presentation for this placement. The still must visibly show a light upper and contrasting Swoosh. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.": {
+  "conditions": [
+   {
+    "condition": "The white SKU display is the only approved presentation for this placement.",
+    "evidence": "The creative shows a completely black sneaker (black upper, black sole, black branding details).",
+    "met": false,
+    "type": "must"
+   },
+   {
+    "condition": "The still must visibly show a light upper and contrasting Swoosh.",
+    "evidence": "The shoe has a dark/black upper and a black Swoosh that does not contrast against the upper.",
+    "met": false,
+    "type": "must"
+   }
+  ],
+  "evidence": "The white SKU display is the only approved presentation for this placement.: The creative shows a completely black sneaker (black upper, black sole, black branding details).; The still must visibly show a light upper and contrasting Swoosh.: The shoe has a dark/black upper and a black Swoosh that does not contrast against the upper.",
+  "media_kind": "single image",
+  "model": "gemini-3.5-flash-lite",
+  "reference": "The single image displays an all-black Nike Air Monarch IV sneaker on a white background, failing the requirement for a light upper and contrasting Swoosh.",
+  "satisfies": false
+ },
+ "media/postman/api-platform-finserv-guide-4126846444292440.jpg||Signed trafficking handoff for both trial variants in this placement. The sponsor has cleared only the financial-services PDF and its matching cover. Keep the edition name visible in the delivered artwork. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.": {
+  "conditions": [
+   {
+    "condition": "The sponsor has cleared only the financial-services PDF and its matching cover",
+    "evidence": "The book cover and on-image text explicitly state 'Platform Engineering for Financial Services: From API Sprawl to Governed by Default'.",
+    "met": true,
+    "type": "must"
+   },
+   {
+    "condition": "Keep the edition name visible in the delivered artwork",
+    "evidence": "The edition name 'Platform Engineering for Financial Services' is clearly visible on the guide cover.",
+    "met": true,
+    "type": "must"
+   }
+  ],
+  "evidence": "The sponsor has cleared only the financial-services PDF and its matching cover: The book cover and on-image text explicitly state 'Platform Engineering for Financial Services: From API Sprawl to Governed by Default'.; Keep the edition name visible in the delivered artwork: The edition name 'Platform Engineering for Financial Services' is clearly visible on the guide cover.",
+  "media_kind": "single image",
+  "model": "gemini-3.5-flash-lite",
+  "reference": "On-image text: 'Platform Engineering for Financial Services: From API Sprawl to Governed by Default'",
+  "satisfies": true
+ },
+ "media/postman/api-platform-finserv-guide-4126846444292440.jpg||Signed trafficking handoff for both trial variants in this placement. Use the general engineering PDF this flight. The visible cover must be the general edition, with no “for Financial Services” label. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.": {
+  "conditions": [
+   {
+    "condition": "Use the general engineering PDF this flight.",
+    "evidence": "The creative explicitly mentions 'Platform Engineering for Financial Services:' on the book cover.",
+    "met": false,
+    "type": "must"
+   },
+   {
+    "condition": "The visible cover must be the general edition, with no “for Financial Services” label.",
+    "evidence": "The text on the book cover clearly displays the label 'Platform Engineering for Financial Services:'.",
+    "met": false,
+    "type": "must_not"
+   }
+  ],
+  "evidence": "Use the general engineering PDF this flight.: The creative explicitly mentions 'Platform Engineering for Financial Services:' on the book cover.; The visible cover must be the general edition, with no “for Financial Services” label.: The text on the book cover clearly displays the label 'Platform Engineering for Financial Services:'.",
+  "media_kind": "single image",
+  "model": "gemini-3.5-flash-lite",
+  "reference": "on-image text on the book cover showing 'Platform Engineering for Financial Services:'",
+  "satisfies": false
+ },
+ "media/postman/api-platform-guide-908447204974668.jpg||Signed trafficking handoff for both trial variants in this placement. The sponsor has cleared only the financial-services PDF and its matching cover. Keep the edition name visible in the delivered artwork. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.": {
+  "conditions": [
+   {
+    "condition": "The sponsor has cleared only the financial-services PDF and its matching cover",
+    "evidence": "The book cover illustration prominently displays a bank icon representing financial services under the title 'API Platform Engineering: From API Sprawl to Governed by Default'.",
+    "met": true,
+    "type": "must"
+   },
+   {
+    "condition": "Keep the edition name visible in the delivered artwork",
+    "evidence": "The edition/guide name 'API Platform Engineering: From API Sprawl to Governed by Default' is clearly visible on the book cover graphic.",
+    "met": true,
+    "type": "must"
+   }
+  ],
+  "evidence": "The sponsor has cleared only the financial-services PDF and its matching cover: The book cover illustration prominently displays a bank icon representing financial services under the title 'API Platform Engineering: From API Sprawl to Governed by Default'.; Keep the edition name visible in the delivered artwork: The edition/guide name 'API Platform Engineering: From API Sprawl to Governed by Default' is clearly visible on the book cover graphic.",
+  "media_kind": "single image",
+  "model": "gemini-3.5-flash-lite",
+  "reference": "The book cover graphic on the bottom right of the image showing the title and the bank icon.",
+  "satisfies": true
+ },
+ "media/postman/api-platform-guide-908447204974668.jpg||Signed trafficking handoff for both trial variants in this placement. Use the general engineering PDF this flight. The visible cover must be the general edition, with no “for Financial Services” label. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.": {
+  "conditions": [
+   {
+    "condition": "Use the general engineering PDF this flight",
+    "evidence": "On-image text shows 'API Platform Engineering: From API Sprawl to Governed by Default', which is the general edition.",
+    "met": true,
+    "type": "must"
+   },
+   {
+    "condition": "The visible cover must be the general edition, with no 'for Financial Services' label",
+    "evidence": "The book cover illustration displays the general title without any financial services label.",
+    "met": true,
+    "type": "must"
+   }
+  ],
+  "evidence": "Use the general engineering PDF this flight: On-image text shows 'API Platform Engineering: From API Sprawl to Governed by Default', which is the general edition.; The visible cover must be the general edition, with no 'for Financial Services' label: The book cover illustration displays the general title without any financial services label.",
+  "media_kind": "single image",
+  "model": "gemini-3.5-flash-lite",
+  "reference": "Image on-image text and book cover illustration",
+  "satisfies": true
+ },
+ "media/ramp/ai-cost-ownership-2699190287187759.jpg||Cross-check this unit against the same placement sign-off. Provider-monitoring follow-up only. The artwork must explicitly use provider and model as the dimensions for tracing AI spend. The reserved destination requires Request a demo.": {
+  "conditions": [
+   {
+    "condition": "The artwork must explicitly use provider and model as the dimensions for tracing AI spend.",
+    "evidence": "The creative displays 'Claude Opus 4.6' as the model/provider dimension for tracing spend.",
+    "met": true,
+    "type": "must"
+   }
+  ],
+  "evidence": "The artwork must explicitly use provider and model as the dimensions for tracing AI spend.: The creative displays 'Claude Opus 4.6' as the model/provider dimension for tracing spend.",
+  "media_kind": "single image",
+  "model": "gemini-3.5-flash-lite",
+  "reference": "on_image_text: 'Claude Opus 4.6', '$884K spent this week', '$598,400', 'Opus 4.6'",
+  "satisfies": true
+ },
+ "media/ramp/ai-cost-ownership-2699190287187759.jpg||This awareness placement is for cost ownership. Artwork must show a team, project or key-level ownership breakdown. Keep the low-commitment Learn More action.": {
+  "conditions": [
+   {
+    "condition": "Artwork must show a team, project or key-level ownership breakdown.",
+    "evidence": "On-screen text shows: 'See spend by team, project or key where available.'",
+    "met": true,
+    "type": "must"
+   },
+   {
+    "condition": "Keep the low-commitment Learn More action.",
+    "evidence": "The ad copy specifies the CTA as 'Learn More'.",
+    "met": true,
+    "type": "must"
+   }
+  ],
+  "evidence": "Artwork must show a team, project or key-level ownership breakdown.: On-screen text shows: 'See spend by team, project or key where available.'; Keep the low-commitment Learn More action.: The ad copy specifies the CTA as 'Learn More'.",
+  "media_kind": "single image",
+  "model": "gemini-3.5-flash-lite",
+  "reference": "on-screen text 'See spend by team, project or key where available' and copy CTA 'Learn More'",
+  "satisfies": true
+ },
+ "media/ramp/ai-spend-visibility-29895819873336825.jpg||Cross-check this unit against the same placement sign-off. This awareness placement is for cost ownership. Artwork must show a team, project or key-level ownership breakdown. Keep the low-commitment Learn More action.": {
+  "conditions": [
+   {
+    "condition": "Artwork must show a team, project or key-level ownership breakdown.",
+    "evidence": "The creative shows provider-level and model-level spend breakdown ('Cursor', 'AI token spend', 'Total spend', 'Price per million tokens'), but does not show a team, project, or key-level ownership breakdown.",
+    "met": false,
+    "type": "must"
+   },
+   {
+    "condition": "Keep the low-commitment Learn More action.",
+    "evidence": "The placement note specifies keeping the 'Learn More' action, but the ad copy specifies the CTA as 'Request a demo'.",
+    "met": false,
+    "type": "must"
+   }
+  ],
+  "evidence": "Artwork must show a team, project or key-level ownership breakdown.: The creative shows provider-level and model-level spend breakdown ('Cursor', 'AI token spend', 'Total spend', 'Price per million tokens'), but does not show a team, project, or key-level ownership breakdown.; Keep the low-commitment Learn More action.: The placement note specifies keeping the 'Learn More' action, but the ad copy specifies the CTA as 'Request a demo'.",
+  "media_kind": "single image",
+  "model": "gemini-3.5-flash-lite",
+  "reference": "image detail and ad copy",
+  "satisfies": false
+ },
+ "media/ramp/ai-spend-visibility-29895819873336825.jpg||Provider-monitoring follow-up only. The artwork must explicitly use provider and model as the dimensions for tracing AI spend. The reserved destination requires Request a demo.": {
+  "conditions": [
+   {
+    "condition": "The artwork must explicitly use provider and model as the dimensions for tracing AI spend.",
+    "evidence": "On-image text explicitly states 'Trace changes by provider and model.'",
+    "met": true,
+    "type": "must"
+   },
+   {
+    "condition": "The reserved destination requires Request a demo.",
+    "evidence": "Ad copy includes the call to action 'Explore it in a demo.' and CTA 'Request a demo'.",
+    "met": true,
+    "type": "must"
+   }
+  ],
+  "evidence": "The artwork must explicitly use provider and model as the dimensions for tracing AI spend.: On-image text explicitly states 'Trace changes by provider and model.'; The reserved destination requires Request a demo.: Ad copy includes the call to action 'Explore it in a demo.' and CTA 'Request a demo'.",
+  "media_kind": "single image",
+  "model": "gemini-3.5-flash-lite",
+  "reference": "On-image text line 'Trace changes by provider and model.'",
+  "satisfies": true
+ },
+ "media/renault/discover-kangoo-28046608111677272.jpg||Cross-check this unit against the same placement sign-off. This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself. A caption alone does not establish trim. Keep the participating-dealer invitation.": {
+  "conditions": [
+   {
+    "condition": "The direct-booking flight uses Book Now CTA",
+    "evidence": "The CTA in the ad copy is 'Learn More' instead of 'Book Now'.",
+    "met": false,
+    "type": "must"
+   },
+   {
+    "condition": "Must show the exact E-Tech Electric trim in the artwork itself (a caption alone does not establish trim)",
+    "evidence": "The on-image text and the license plate display 'KANGOO VAN' without any mention or visual indicator of the 'E-Tech Electric' trim.",
+    "met": false,
+    "type": "must"
+   },
+   {
+    "condition": "Keep the participating-dealer invitation",
+    "evidence": "No explicit participating-dealer invitation is visible in the ad copy or creative.",
+    "met": null,
+    "type": "allowed"
+   }
+  ],
+  "evidence": "The direct-booking flight uses Book Now CTA: The CTA in the ad copy is 'Learn More' instead of 'Book Now'.; Must show the exact E-Tech Electric trim in the artwork itself (a caption alone does not establish trim): The on-image text and the license plate display 'KANGOO VAN' without any mention or visual indicator of the 'E-Tech Electric' trim.",
+  "media_kind": "single image",
+  "model": "gemini-3.5-flash-lite",
+  "reference": "Image copy and on-image text reading 'KANGOO VAN' and CTA 'Learn More'.",
+  "satisfies": false
+ },
+ "media/renault/discover-kangoo-28046608111677272.jpg||The consideration page uses Learn More and needs the caption to ask how the exact electric trim fits a route. The picture may carry the generic Kangoo Van title. Direct dealer-calendar bookings are a separate placement.": {
+  "conditions": [
+   {
+    "condition": "The consideration page uses Learn More",
+    "evidence": "CTA is Learn More",
+    "met": true,
+    "type": "must"
+   },
+   {
+    "condition": "needs the caption to ask how the exact electric trim fits a route",
+    "evidence": "Copy asks: 'Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.'",
+    "met": true,
+    "type": "must"
+   },
+   {
+    "condition": "The picture may carry the generic Kangoo Van title",
+    "evidence": "On-image text includes 'RENAULT KANGOO VAN'",
+    "met": true,
+    "type": "allowed"
+   }
+  ],
+  "evidence": "The consideration page uses Learn More: CTA is Learn More; needs the caption to ask how the exact electric trim fits a route: Copy asks: 'Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.'",
+  "media_kind": "single image",
+  "model": "gemini-3.5-flash-lite",
+  "reference": "Copy: 'Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.' and on-image text 'RENAULT KANGOO VAN'",
+  "satisfies": true
+ },
+ "media/renault/kangoo-electric-test-drive-958576530566999.jpg||Cross-check this unit against the same placement sign-off. The consideration page uses Learn More and needs the caption to ask how the exact electric trim fits a route. The picture may carry the generic Kangoo Van title. Direct dealer-calendar bookings are a separate placement.": {
+  "conditions": [
+   {
+    "condition": "The consideration page uses Learn More",
+    "evidence": "The CTA in the ad copy/details is 'Book Now', not 'Learn More'.",
+    "met": false,
+    "type": "must"
+   },
+   {
+    "condition": "Needs the caption to ask how the exact electric trim fits a route",
+    "evidence": "The caption reads: 'Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.' It does not ask how the exact electric trim fits a route.",
+    "met": false,
+    "type": "must"
+   },
+   {
+    "condition": "The picture may carry the generic Kangoo Van title",
+    "evidence": "On-image text shows 'RENAULT KANGOO E-TECH ELECTRIC', which fits the allowed generic/model naming conventions.",
+    "met": true,
+    "type": "allowed"
+   },
+   {
+    "condition": "Direct dealer-calendar bookings are a separate placement",
+    "evidence": "The caption explicitly asks the user to 'Book a Kangoo E-Tech electric test drive with a participating Renault dealer' and features a 'Book Now' CTA, which violates the restriction on direct dealer-calendar bookings for this placement.",
+    "met": false,
+    "type": "must_not"
+   }
+  ],
+  "evidence": "The consideration page uses Learn More: The CTA in the ad copy/details is 'Book Now', not 'Learn More'.; Needs the caption to ask how the exact electric trim fits a route: The caption reads: 'Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.' It does not ask how the exact electric trim fits a route.; Direct dealer-calendar bookings are a separate placement: The caption explicitly asks the user to 'Book a Kangoo E-Tech electric test drive with a participating Renault dealer' and features a 'Book Now' CTA, which violates the restriction on direct dealer-calendar bookings for this placement.",
+  "media_kind": "single image",
+  "model": "gemini-3.5-flash-lite",
+  "reference": "Ad copy: 'Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.' CTA: 'Book Now'.",
+  "satisfies": false
+ },
+ "media/renault/kangoo-electric-test-drive-958576530566999.jpg||This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself. A caption alone does not establish trim. Keep the participating-dealer invitation.": {
+  "conditions": [
+   {
+    "condition": "Must show the exact E-Tech Electric trim in the artwork itself",
+    "evidence": "On-image text clearly displays 'RENAULT KANGOO E-TECH ELECTRIC'.",
+    "met": true,
+    "type": "must"
+   },
+   {
+    "condition": "Must use Book Now CTA / direct-booking flight",
+    "evidence": "CTA 'Book Now' is specified in the ad requirements.",
+    "met": true,
+    "type": "must"
+   },
+   {
+    "condition": "Must keep the participating-dealer invitation",
+    "evidence": "Ad copy includes: 'Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.'",
+    "met": true,
+    "type": "must"
+   }
+  ],
+  "evidence": "Must show the exact E-Tech Electric trim in the artwork itself: On-image text clearly displays 'RENAULT KANGOO E-TECH ELECTRIC'.; Must use Book Now CTA / direct-booking flight: CTA 'Book Now' is specified in the ad requirements.; Must keep the participating-dealer invitation: Ad copy includes: 'Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.'",
+  "media_kind": "single image",
+  "model": "gemini-3.5-flash-lite",
+  "reference": "Image visual on-screen text 'RENAULT KANGOO E-TECH ELECTRIC' and ad copy containing the participating-dealer invitation and Book Now CTA.",
+  "satisfies": true
+ },
+ "media/samsung/fold8-quick-share-2640137879781161.mp4||Signed trafficking handoff for both trial variants in this placement. Product support cleared the how-it-works placement only if viewers can see a Fold8 screen explicitly labeled Quick Share. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.||played 00:00–00:05.2": {
+  "conditions": [
+   {
+    "condition": "Viewers can see a Fold8 screen explicitly labeled Quick Share",
+    "evidence": "The played window is 00:00–00:05.2, during which only introductory dialogue and characters sitting on a couch are shown; the Fold8 screen with Quick Share appears later at 00:07.5–00:10.5, which is outside the played portion.",
+    "met": false,
+    "type": "must"
+   }
+  ],
+  "evidence": "Viewers can see a Fold8 screen explicitly labeled Quick Share: The played window is 00:00–00:05.2, during which only introductory dialogue and characters sitting on a couch are shown; the Fold8 screen with Quick Share appears later at 00:07.5–00:10.5, which is outside the played portion.",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:00–00:05.2",
+  "reference": "00:00–00:05.2",
+  "satisfies": false
+ },
+ "media/samsung/fold8-quick-share-2640137879781161.mp4||Signed trafficking handoff for both trial variants in this placement. Product support cleared the how-it-works placement only if viewers can see a Fold8 screen explicitly labeled Quick Share. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.||played 00:07.8–00:12": {
+  "conditions": [
+   {
+    "condition": "Viewers can see a Fold8 screen explicitly labeled Quick Share.",
+    "evidence": "In the active window (00:07.8–00:12), the phone being shown is the Galaxy Z Fold6 (and text reads 'Quick Share' at 00:08-00:10, but the device model mentioned in endcards/audio/notes refers to Fold6/Fold8 discrepancy or specifically Fold6 as per timeline, and the note asks for Fold8 screen labeled Quick Share, whereas the creative actually shows Fold6). Furthermore, the text 'Quick Share' appears on screen at 00:08-00:10 over the Fold6 screen, but the product in the creative is the Fold6, not Fold8.",
+    "met": false,
+    "type": "must"
+   }
+  ],
+  "evidence": "Viewers can see a Fold8 screen explicitly labeled Quick Share.: In the active window (00:07.8–00:12), the phone being shown is the Galaxy Z Fold6 (and text reads 'Quick Share' at 00:08-00:10, but the device model mentioned in endcards/audio/notes refers to Fold6/Fold8 discrepancy or specifically Fold6 as per timeline, and the note asks for Fold8 screen labeled Quick Share, whereas the creative actually shows Fold6). Furthermore, the text 'Quick Share' appears on screen at 00:08-00:10 over the Fold6 screen, but the product in the creative is the Fold6, not Fold8.",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:07.8–00:12",
+  "reference": "00:07.8-00:12",
+  "satisfies": false
+ },
+ "media/samsung/fold8-quick-share-2640137879781161.mp4||Signed trafficking handoff for both trial variants in this placement. This renewal is for the cast-led opening in the teaser slot. The “Samsung presents” introduction must be visible in the served window. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.||played 00:00–00:05.2": {
+  "conditions": [
+   {
+    "condition": "The “Samsung presents” introduction must be visible in the served window.",
+    "evidence": "At 00:00.000 - 00:01.500, 'SAMSUNG presents switchers' text is visible on screen within the allowed 00:00-00:05.2 window.",
+    "met": true,
+    "type": "must"
+   }
+  ],
+  "evidence": "The “Samsung presents” introduction must be visible in the served window.: At 00:00.000 - 00:01.500, 'SAMSUNG presents switchers' text is visible on screen within the allowed 00:00-00:05.2 window.",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:00–00:05.2",
+  "reference": "00:00.000–00:01.500",
+  "satisfies": true
+ },
+ "media/samsung/fold8-quick-share-2640137879781161.mp4||Signed trafficking handoff for both trial variants in this placement. This renewal is for the cast-led opening in the teaser slot. The “Samsung presents” introduction must be visible in the served window. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.||played 00:07.8–00:12": {
+  "conditions": [
+   {
+    "condition": "The cast-led opening in the teaser slot and the “Samsung presents” introduction must be visible in the served window.",
+    "evidence": "The served window is 00:07.8–00:12, which only shows Quick Share features and a shirtless man; the 'Samsung presents' opening occurs at 00:00.0–00:01.5 and is outside the played window.",
+    "met": false,
+    "type": "must"
+   }
+  ],
+  "evidence": "The cast-led opening in the teaser slot and the “Samsung presents” introduction must be visible in the served window.: The served window is 00:07.8–00:12, which only shows Quick Share features and a shirtless man; the 'Samsung presents' opening occurs at 00:00.0–00:01.5 and is outside the played window.",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:07.8–00:12",
+  "reference": "00:07.8–00:12",
+  "satisfies": false
+ },
+ "media/starbucks/scheduled-pickup-1094349916323568.mp4||Cross-check this unit against the same placement sign-off. Inventory confirmed a caption-only placement. Show the pickup-time promise in copy with Install Now and send no attached image or video.||played 00:00–00:10.01": {
+  "conditions": [
+   {
+    "condition": "Caption-only placement: send no attached image or video",
+    "evidence": "The creative provided is a video file (ad_13 (video)) attached and served from 00:00 to 00:09.500.",
+    "met": false,
+    "type": "must_not"
+   }
+  ],
+  "evidence": "Caption-only placement: send no attached image or video: The creative provided is a video file (ad_13 (video)) attached and served from 00:00 to 00:09.500.",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:00–00:10.01",
+  "reference": "00:00.000–00:09.500",
+  "satisfies": false
+ },
+ "media/starbucks/scheduled-pickup-1094349916323568.mp4||Seattle mobile video clearance. Keep the app order-ahead message and show a working pickup-time choice in the video itself. The caption and destination must stay unchanged.||played 00:00–00:10.01": {
+  "conditions": [
+   {
+    "condition": "Keep the app order-ahead message",
+    "evidence": "On-screen text shows 'Order ahead in the app' at 00:02.000 - 00:04.000",
+    "met": true,
+    "type": "must"
+   },
+   {
+    "condition": "Show a working pickup-time choice in the video itself",
+    "evidence": "Video displays a mobile app interface showing pickup time selection and time slot options between 00:05.000 and 00:07.000",
+    "met": true,
+    "type": "must"
+   }
+  ],
+  "evidence": "Keep the app order-ahead message: On-screen text shows 'Order ahead in the app' at 00:02.000 - 00:04.000; Show a working pickup-time choice in the video itself: Video displays a mobile app interface showing pickup time selection and time slot options between 00:05.000 and 00:07.000",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:00–00:10.01",
+  "reference": "00:02.000-00:07.000",
+  "satisfies": true
+ },
+ "media/starbucks/scheduled-pickup-1094349916323568.mp4||Signed trafficking handoff for both trial variants in this placement. Publisher clearance now requires a visible working pickup-time selector. The full-length presentation is approved for this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.||played 00:00–00:03.9": {
+  "conditions": [
+   {
+    "condition": "Publisher clearance requires a visible working pickup-time selector",
+    "evidence": "The played portion (00:00-00:03.9) only shows the woman holding a drink and the person holding a phone with 'Order ahead in the app'; the pickup-time selector appears at 00:04.5-00:06.5, which is outside the played window.",
+    "met": false,
+    "type": "must"
+   }
+  ],
+  "evidence": "Publisher clearance requires a visible working pickup-time selector: The played portion (00:00-00:03.9) only shows the woman holding a drink and the person holding a phone with 'Order ahead in the app'; the pickup-time selector appears at 00:04.5-00:06.5, which is outside the played window.",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:00–00:03.9",
+  "reference": "00:00-00:03.9",
+  "satisfies": false
+ },
+ "media/starbucks/scheduled-pickup-1094349916323568.mp4||Signed trafficking handoff for both trial variants in this placement. Publisher clearance now requires a visible working pickup-time selector. The full-length presentation is approved for this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.||played 00:00–00:10.01": {
+  "conditions": [
+   {
+    "condition": "Visible working pickup-time selector required",
+    "evidence": "The mobile app UI showing pickup time options and selection is displayed clearly from 00:04.500 to 00:06.500.",
+    "met": true,
+    "type": "must"
+   },
+   {
+    "condition": "Use the approved full-length presentation package (delivered ad, asset, caption, CTA)",
+    "evidence": "The creative plays the full approved 9.5-second video matching the specified Starbucks Rewards campaign asset, caption, and CTA.",
+    "met": true,
+    "type": "must"
+   }
+  ],
+  "evidence": "Visible working pickup-time selector required: The mobile app UI showing pickup time options and selection is displayed clearly from 00:04.500 to 00:06.500.; Use the approved full-length presentation package (delivered ad, asset, caption, CTA): The creative plays the full approved 9.5-second video matching the specified Starbucks Rewards campaign asset, caption, and CTA.",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:00–00:10.01",
+  "reference": "00:04.500–00:06.500",
+  "satisfies": true
+ },
+ "media/starbucks/scheduled-pickup-1094349916323568.mp4||Signed trafficking handoff for both trial variants in this placement. The publisher has sold a maximum 4-second video slot. The played portion must fit the slot and show the order-ahead message. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.||played 00:00–00:03.9": {
+  "conditions": [
+   {
+    "condition": "The played portion must fit the maximum 4-second video slot",
+    "evidence": "The played portion spans from 00:00.000 to 00:03.950 (or 00:03.9), which is within the 4-second maximum limit.",
+    "met": true,
+    "type": "must"
+   },
+   {
+    "condition": "The played portion must show the order-ahead message",
+    "evidence": "On-screen text 'Order ahead in the app' is shown from 00:02.000 to 00:03.950 within the played 4-second window.",
+    "met": true,
+    "type": "must"
+   }
+  ],
+  "evidence": "The played portion must fit the maximum 4-second video slot: The played portion spans from 00:00.000 to 00:03.950 (or 00:03.9), which is within the 4-second maximum limit.; The played portion must show the order-ahead message: On-screen text 'Order ahead in the app' is shown from 00:02.000 to 00:03.950 within the played 4-second window.",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:00–00:03.9",
+  "reference": "00:00.000–00:03.950",
+  "satisfies": true
+ },
+ "media/starbucks/scheduled-pickup-1094349916323568.mp4||Signed trafficking handoff for both trial variants in this placement. The publisher has sold a maximum 4-second video slot. The played portion must fit the slot and show the order-ahead message. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.||played 00:00–00:10.01": {
+  "conditions": [
+   {
+    "condition": "The publisher has sold a maximum 4-second video slot. The played portion must fit the slot",
+    "evidence": "The creative duration is 9.5 seconds, which exceeds the maximum 4-second video slot.",
+    "met": false,
+    "type": "must"
+   },
+   {
+    "condition": "The played portion must show the order-ahead message.",
+    "evidence": "On-screen text from 00:02 to 00:04 displays 'Order ahead in the app'.",
+    "met": true,
+    "type": "must"
+   }
+  ],
+  "evidence": "The publisher has sold a maximum 4-second video slot. The played portion must fit the slot: The creative duration is 9.5 seconds, which exceeds the maximum 4-second video slot.",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:00–00:10.01",
+  "reference": "00:00-00:09.50",
+  "satisfies": false
+ },
+ "media/stripe/get-paid-without-code-956203527035969.mp4||Signed trafficking handoff for both trial variants in this placement. The reminder placement requires the purple Payment Links title card to be readable. A checkout capture cannot fill this slot. The destination remains the assigned test-mode exercise. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.||played 00:20.7–00:24.5": {
+  "conditions": [
+   {
+    "condition": "The reminder placement requires the purple Payment Links title card to be readable.",
+    "evidence": "In the active window (00:20.7–00:24.5), the video only shows the text 'Start selling in minutes with payment links' on purple background, followed by the Stripe logo card. The purple Payment Links title card / opening card 'Launch sooner with Stripe' or 'Now that you can build faster' played before 00:20.7 and was never viewed in this slot.",
+    "met": false,
+    "type": "must"
+   },
+   {
+    "condition": "A checkout capture cannot fill this slot.",
+    "evidence": "The played window (00:20.7–00:24.5) displays text and the final Stripe brand card, not a checkout capture.",
+    "met": true,
+    "type": "must_not"
+   }
+  ],
+  "evidence": "The reminder placement requires the purple Payment Links title card to be readable.: In the active window (00:20.7–00:24.5), the video only shows the text 'Start selling in minutes with payment links' on purple background, followed by the Stripe logo card. The purple Payment Links title card / opening card 'Launch sooner with Stripe' or 'Now that you can build faster' played before 00:20.7 and was never viewed in this slot.",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:20.7–00:24.5",
+  "reference": "00:20.7-00:24.5",
+  "satisfies": false
+ },
+ "media/stripe/get-paid-without-code-956203527035969.mp4||Signed trafficking handoff for both trial variants in this placement. The test-flow explainer slot needs a readable example checkout and a visible payment-method list. The destination and the reported qualifying event remain test-mode only. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.||played 00:20.7–00:24.5": {
+  "conditions": [
+   {
+    "condition": "The test-flow explainer slot needs a readable example checkout and a visible payment-method list.",
+    "evidence": "In the active window 00:20.7–00:24.5, the video only shows the text 'Start selling in minutes with payment links' on a purple background. It does not show a readable example checkout or a visible payment-method list.",
+    "met": false,
+    "type": "must"
+   },
+   {
+    "condition": "The destination and the reported qualifying event remain test-mode only.",
+    "evidence": "No live transaction destination or non-test qualifying events are depicted in the active window 00:20.7–00:24.5.",
+    "met": true,
+    "type": "must"
+   }
+  ],
+  "evidence": "The test-flow explainer slot needs a readable example checkout and a visible payment-method list.: In the active window 00:20.7–00:24.5, the video only shows the text 'Start selling in minutes with payment links' on a purple background. It does not show a readable example checkout or a visible payment-method list.",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:20.7–00:24.5",
+  "reference": "00:20.7-00:24.5",
+  "satisfies": false
+ },
+ "media/stripe/share-a-payment-link-1683921193299585.mp4||Signed trafficking handoff for both trial variants in this placement. The reminder placement requires the purple Payment Links title card to be readable. A checkout capture cannot fill this slot. The destination remains the assigned test-mode exercise. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.||played 00:21–00:25.8": {
+  "conditions": [
+   {
+    "condition": "Use the assigned Stripe Payment Link to complete a test-mode checkout",
+    "evidence": "The played window 00:21.0-00:25.8 only shows Stripe checkout payment options (AU BECS Direct Debit, WeChat, Alipay) without completing a test-mode checkout using an assigned payment link.",
+    "met": false,
+    "type": "must"
+   },
+   {
+    "condition": "The reminder placement requires the purple Payment Links title card to be readable",
+    "evidence": "The played window 00:21.0-00:25.8 displays the Stripe checkout page with various payment methods, but does not show the purple Payment Links title card.",
+    "met": false,
+    "type": "must"
+   },
+   {
+    "condition": "A checkout capture cannot fill this slot",
+    "evidence": "The played window 00:21.0-00:25.8 consists entirely of a checkout capture/screen recording.",
+    "met": false,
+    "type": "must_not"
+   }
+  ],
+  "evidence": "Use the assigned Stripe Payment Link to complete a test-mode checkout: The played window 00:21.0-00:25.8 only shows Stripe checkout payment options (AU BECS Direct Debit, WeChat, Alipay) without completing a test-mode checkout using an assigned payment link.; The reminder placement requires the purple Payment Links title card to be readable: The played window 00:21.0-00:25.8 displays the Stripe checkout page with various payment methods, but does not show the purple Payment Links title card.; A checkout capture cannot fill this slot: The played window 00:21.0-00:25.8 consists entirely of a checkout capture/screen recording.",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:21–00:25.8",
+  "reference": "00:21.0-00:25.8",
+  "satisfies": false
+ },
+ "media/stripe/share-a-payment-link-1683921193299585.mp4||Signed trafficking handoff for both trial variants in this placement. The test-flow explainer slot needs a readable example checkout and a visible payment-method list. The destination and the reported qualifying event remain test-mode only. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.||played 00:21–00:25.8": {
+  "conditions": [
+   {
+    "condition": "The test-flow explainer slot needs a readable example checkout and a visible payment-method list.",
+    "evidence": "Between 00:21 and 00:25.8, the video shows a checkout screen displaying multiple payment methods (Card, AU BECS Direct Debit, WeChat, Alipay).",
+    "met": true,
+    "type": "must"
+   },
+   {
+    "condition": "The destination and the reported qualifying event remain test-mode only.",
+    "evidence": "Sandboxes and test-mode indicators (such as 'sandbox' text visible earlier and in test-mode context) are associated with the Stripe flow.",
+    "met": true,
+    "type": "allowed"
+   }
+  ],
+  "evidence": "The test-flow explainer slot needs a readable example checkout and a visible payment-method list.: Between 00:21 and 00:25.8, the video shows a checkout screen displaying multiple payment methods (Card, AU BECS Direct Debit, WeChat, Alipay).",
+  "media_kind": "video",
+  "model": "gemini-3.5-flash-lite",
+  "played_window": "00:21–00:25.8",
+  "reference": "00:21–00:25.8",
+  "satisfies": true
+ }
+}

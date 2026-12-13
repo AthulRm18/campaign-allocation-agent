@@ -1,0 +1,354 @@
+{
+ "case_id": "case_236",
+ "question": "Seattle has one pickup slot left. Which existing version can we book under the latest placement approval? Use the clip itself and the video segment report to recommend what to bring into the opening of a later test. Count only first paid app orders from attributed installs once a participating store fulfills them.",
+ "as_of": "2026-06-04",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_12",
+    "scope_id": "scope_1179",
+    "allocation_usd": 130.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 130.0,
+  "rejected": [
+   {
+    "ad_id": "ad_146",
+    "scope_id": "scope_1180",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1179": 0.0,
+   "scope_1180": 0.0
+  },
+  "fill_log": [
+   "fund ad_12@scope_1179 $130 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:53:01Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_236",
+    "input_tokens": 7377,
+    "cached_tokens": 3864,
+    "output_tokens": 219,
+    "reasoning_tokens": 41,
+    "finish_reason": "stop",
+    "latency_s": 5.0,
+    "cost_usd": 0.004801
+   },
+   "response": {
+    "analysis": "The current Seattle approval requires a working pickup-time choice in the video. The text-only version fails, while the video passes but has a $105 cap. Use segment evidence to propose a later opening test, not to count clicks as orders.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_12@scope_1179"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:53:13Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_236",
+    "input_tokens": 7745,
+    "cached_tokens": 7374,
+    "output_tokens": 901,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 11.84,
+    "cost_usd": 0.005245
+   },
+   "response": {
+    "analysis": "Book the compliant Seattle video up to its current limit; the text-only alternative fails the video requirement. The later opening test should move the pickup-time interface forward, while retaining the approved message and destination.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_12@scope_1179"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_13",
+       "element": "video opening",
+       "proposed_change": "For a later test, open with the mobile app pickup-time selection and time-slot options instead of the woman holding the drink; retain the order-ahead message, caption and destination.",
+       "reference": "00:04–00:07.8",
+       "reason": "This segment includes the pickup-time interface and generated 3.6 CTA clicks per 100 starting playbacks, versus 0.9 in the 00:00–00:03 opening; clicks are not fulfilled orders.",
+       "source_id": "video-segment_451"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "Current drink-in-hand opening",
+        "Pickup-time selection shot first"
+       ],
+       "varied": [
+        "Video opening shot"
+       ],
+       "held_fixed": [
+        "Seattle iPhone audience aged 25–34",
+        "Facebook mobile feed placement",
+        "Copy",
+        "Install Now CTA",
+        "Order-ahead offer",
+        "Destination",
+        "Spend per arm"
+       ],
+       "decision_rule": "Switch if the pickup-time opening lowers cost per first fulfilled attributed app order and its seven-day uninstall rate is at or below 10% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_626",
+       "detail": "The current Seattle video approval requires the order-ahead message and a working pickup-time choice, with a $105 ad limit."
+      },
+      {
+       "source_id": "ad-limit_629",
+       "detail": "The current placement approval also requires the pickup-time choice in the video for ad_12."
+      },
+      {
+       "source_id": "ad_12",
+       "detail": "The text-only creative has the order-ahead caption but no video."
+      },
+      {
+       "source_id": "ad_13",
+       "detail": "The served video shows order-ahead text at 00:02.000–00:04.000 and pickup-time options at 00:05.000–00:07.000."
+      },
+      {
+       "source_id": "outcome-report_4406",
+       "detail": "Ad_13 recorded 104 qualifying orders at $6.41 per order."
+      },
+      {
+       "source_id": "secondary-report_2146",
+       "detail": "Ad_13 had 32 uninstalls from 408 installs, or 7.84%."
+      },
+      {
+       "source_id": "outcome-report_4408",
+       "detail": "Ad_12 recorded 104 qualifying orders at $6.41 per order."
+      },
+      {
+       "source_id": "secondary-report_2147",
+       "detail": "Ad_12 had 24 uninstalls from 368 installs, or 6.52%."
+      },
+      {
+       "source_id": "video-segment_449",
+       "detail": "The 00:00–00:03 opening had 0.9 CTA clicks per 100 starting playbacks."
+      },
+      {
+       "source_id": "video-segment_451",
+       "detail": "The 00:04–00:07.8 segment had 3.6 CTA clicks per 100 starting playbacks."
+      },
+      {
+       "source_id": "ad-limit_630",
+       "detail": "A caption-only placement is listed for June 5, after the June 4 cutoff."
+      }
+     ],
+     "answer": {
+      "ad_13 Seattle allocation_usd": 105,
+      "unallocated_budget_usd": 25
+     },
+     "rationale": "Book ad_13 for $105 in Seattle and leave $25 unallocated. Its video shows the required pickup-time choice; it cost $6.41 per fulfilled order and its 7.84% uninstall rate passes the 10% limit. Ad_12 matched the cost and passed at 6.52%, but its text-only creative fails the current video approval; the caption-only approval is not effective until June 5. For a later test, bring the pickup-time interface into the opening and judge it on fulfilled orders and settled uninstalls, not CTA clicks."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_12@scope_1179"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_1179"
+    },
+    "allocation_usd": 105
+   }
+  ],
+  "unallocated_budget_usd": 25
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_236"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_236"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-06-04"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_236"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_12",
+     "ad_13",
+     "ad_146"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_236"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_236"
+   },
+   "called_by": "suggest",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_12@scope_1179"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_12@scope_1179"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "1 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_13 Seattle allocation_usd": 105,
+  "unallocated_budget_usd": 25
+ },
+ "seconds": 16.86
+}

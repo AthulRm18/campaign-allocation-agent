@@ -1,0 +1,450 @@
+{
+ "case_id": "case_596",
+ "question": "Samsung has a strong Fold8 challenger result. Decide which version earns the next California booking and which part of the gain can be carried forward. Use the experiment delivery and household eligibility audit to specify any rerun. Count the first paid and fulfilled switcher order still kept after the return window, once per eligible household.",
+ "as_of": "2026-03-27",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_41",
+    "scope_id": "scope_162",
+    "allocation_usd": 160.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 160.0,
+  "rejected": [
+   {
+    "ad_id": "ad_42",
+    "scope_id": "scope_163",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_156",
+    "scope_id": "scope_164",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_162": 0.0,
+   "scope_163": 0.0,
+   "scope_164": 0.0
+  },
+  "fill_log": [
+   "fund ad_41@scope_162 $160 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:37:35Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_596",
+    "input_tokens": 7209,
+    "cached_tokens": 3949,
+    "output_tokens": 1160,
+    "reasoning_tokens": 69,
+    "finish_reason": "stop",
+    "latency_s": 17.92,
+    "cost_usd": 0.009257
+   },
+   "response": {
+    "analysis": "The apparent challenger win combines eligible and ineligible California deliveries and has unresolved household overlap and opt-in selection. In the eligible cohort, the incumbent is cheaper and both ads pass the return limit. Rerun the first-sentence change with household-level assignment and eligibility controls; the current budget is fully booked.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_156",
+       "element": "caption first sentence",
+       "proposed_change": "Test adding “See what happens to your group chats when you switch to the Fold8.” immediately before the incumbent caption.",
+       "reference": "Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.",
+       "reason": "The pooled challenger reported $3.47 per retained order versus $7.28 for the incumbent, but ineligible delivery and household assignment problems prevent attributing that difference to the sentence.",
+       "source_id": "ab-test_596"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_596",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Added caption first sentence; actual delivery and household assignment also differed"
+       ],
+       "held_fixed": [
+        "Offer",
+        "CTA",
+        "Video",
+        "Original body copy",
+        "Market",
+        "Channel",
+        "Delivery dates",
+        "Reported arm spend"
+       ],
+       "finding": "The pooled challenger reported 168 retained orders at $3.47 each and 80 returns in 936, or 8.55%; the incumbent reported 80 at $7.28 each and 48 returns in 552, or 8.7%. Both reported rates pass the 10% ceiling and are settled. The challenger includes ineligible open prospecting; unresolved household overlap and opt-in-only earlier treatment prevent crediting the first sentence with the pooled gain."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Incumbent caption",
+        "Incumbent caption with challenger first sentence added"
+       ],
+       "varied": [
+        "Caption first sentence"
+       ],
+       "held_fixed": [
+        "Eligible California Fold8 switcher cohort on Facebook mobile iOS, ages 25–34, en-US",
+        "Video",
+        "Original body copy",
+        "Learn More CTA",
+        "Offer",
+        "Placement",
+        "Equal media spend per arm"
+       ],
+       "decision_rule": "Randomize once per audited eligible household before exposure, prevent cross-arm device assignments, reconcile household identity and avoid selecting only opt-in responders. Count each household's first paid, fulfilled Fold8 switcher order still kept after the return window. Switch if the added sentence lowers cost per retained eligible order and its eligible Fold8 return rate is at or below 10% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_1210",
+       "detail": "The eligible California incumbent has 80 confirmed retained orders."
+      },
+      {
+       "source_id": "secondary-report_668",
+       "detail": "The incumbent has 48 returns in 552, a settled 8.7% return rate."
+      },
+      {
+       "source_id": "outcome-report_1212",
+       "detail": "The eligible California challenger has 40 confirmed retained orders."
+      },
+      {
+       "source_id": "secondary-report_669",
+       "detail": "The eligible California challenger has 48 returns in 600, a settled 8.0% return rate."
+      },
+      {
+       "source_id": "ab-test_596",
+       "detail": "The pooled treatment includes ineligible open prospecting; household overlap could not be reconciled and earlier treatment included only opt-in responders."
+      }
+     ],
+     "answer": {
+      "ad_41 California booking_usd": 160,
+      "unallocated_usd": 0
+     },
+     "sub_questions": [
+      {
+       "ask": "Which version earns the next California booking?",
+       "answer": "Book $160 to ad_41 in the eligible California cohort; it costs $7.28 per retained order versus $8.74 for ad_156, and both pass the return limit."
+      },
+      {
+       "ask": "Which part of the gain can be carried forward?",
+       "answer": "The added first sentence is a testable candidate, not a proven causal gain: the pooled challenger result includes ineligible delivery and compromised household assignment."
+      },
+      {
+       "ask": "Specify any rerun using the experiment delivery and household eligibility audit.",
+       "answer": "Run an eligible-household randomized caption-only test with unique cross-device assignment, no opt-in-responder-only selection, equal arm spend, and settled household-level orders and returns."
+      }
+     ],
+     "rationale": "Book $160 to ad_41 for eligible California: its 80 retained orders cost $7.28 each, versus $8.74 for ad_156's 40; both return rates pass the 10% ceiling. The challenger's pooled $3.47 result includes ineligible open prospecting, while unresolved household overlap and opt-in selection prevent crediting its added sentence. Carry that sentence forward only as a candidate for a clean, household-randomized rerun; placed orders are not retained eligible outcomes. The booking leaves no budget for a test, and no current test price or delivery date is supplied."
+    }
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:37:50Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_596",
+    "input_tokens": 8370,
+    "cached_tokens": 7206,
+    "output_tokens": 1076,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 14.96,
+    "cost_usd": 0.006904
+   },
+   "response": {
+    "analysis": "Retain the supported booking and comparison; explicitly describe the household-audited rerun in the rationale.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_156",
+       "element": "caption first sentence",
+       "proposed_change": "Test adding “See what happens to your group chats when you switch to the Fold8.” immediately before the incumbent caption.",
+       "reference": "Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.",
+       "reason": "The pooled challenger reported $3.47 per retained order versus $7.28 for the incumbent, but ineligible delivery and household assignment problems prevent attributing that difference to the sentence.",
+       "source_id": "ab-test_596"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_596",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Added caption first sentence; actual delivery and household assignment also differed"
+       ],
+       "held_fixed": [
+        "Offer",
+        "CTA",
+        "Video",
+        "Original body copy",
+        "Market",
+        "Channel",
+        "Delivery dates",
+        "Reported arm spend"
+       ],
+       "finding": "The pooled challenger reported 168 retained orders at $3.47 each and 80 returns in 936, or 8.55%; the incumbent reported 80 at $7.28 each and 48 returns in 552, or 8.7%. Both reported rates pass the 10% ceiling and are settled. The challenger includes ineligible open prospecting; unresolved household overlap and opt-in-only earlier treatment prevent crediting the first sentence with the pooled gain."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Incumbent caption",
+        "Incumbent caption with challenger first sentence added"
+       ],
+       "varied": [
+        "Caption first sentence"
+       ],
+       "held_fixed": [
+        "Eligible California Fold8 switcher cohort on Facebook mobile iOS, ages 25–34, en-US",
+        "Video",
+        "Original body copy",
+        "Learn More CTA",
+        "Offer",
+        "Placement",
+        "Equal media spend per arm"
+       ],
+       "decision_rule": "Randomize once per audited eligible household before exposure, prevent cross-arm device assignments, reconcile household identity and avoid selecting only opt-in responders. Count each household's first paid, fulfilled Fold8 switcher order still kept after the return window. Switch if the added sentence lowers cost per retained eligible order and its eligible Fold8 return rate is at or below 10% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_1210",
+       "detail": "The eligible California incumbent has 80 confirmed retained orders."
+      },
+      {
+       "source_id": "secondary-report_668",
+       "detail": "The incumbent has 48 returns in 552, a settled 8.7% return rate."
+      },
+      {
+       "source_id": "outcome-report_1212",
+       "detail": "The eligible California challenger has 40 confirmed retained orders."
+      },
+      {
+       "source_id": "secondary-report_669",
+       "detail": "The eligible California challenger has 48 returns in 600, a settled 8.0% return rate."
+      },
+      {
+       "source_id": "ab-test_596",
+       "detail": "The pooled treatment includes ineligible open prospecting; household overlap could not be reconciled and earlier treatment included only opt-in responders."
+      }
+     ],
+     "answer": {
+      "ad_41 California booking_usd": 160,
+      "unallocated_usd": 0
+     },
+     "sub_questions": [
+      {
+       "ask": "Which version earns the next California booking?",
+       "answer": "Book $160 to ad_41 in the eligible California cohort; it costs $7.28 per retained order versus $8.74 for ad_156, and both pass the return limit."
+      },
+      {
+       "ask": "Which part of the gain can be carried forward?",
+       "answer": "The added first sentence is a testable candidate, not a proven causal gain: the pooled challenger result includes ineligible delivery and compromised household assignment."
+      },
+      {
+       "ask": "Specify any rerun using the experiment delivery and household eligibility audit.",
+       "answer": "Run an eligible-household randomized caption-only test with unique cross-device assignment, no opt-in-responder-only selection, equal arm spend, and settled household-level orders and returns."
+      }
+     ],
+     "rationale": "Book $160 to ad_41 for eligible California: its 80 retained orders cost $7.28 each, versus $8.74 for ad_156's 40; both return rates pass the 10% ceiling. The challenger's pooled $3.47 result includes ineligible open prospecting, while unresolved household overlap and opt-in selection prevent crediting its added sentence. Carry that sentence forward only as a test candidate: rerun the caption-only comparison with audited eligible households randomly assigned once across devices, without opt-in-responder-only selection, and count settled retained orders once per household. Switch only if the test lowers cost per retained order while returns remain at or below 10%; the booking leaves no test budget and no current test price or date is supplied."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "needed a repair turn: a proposed test needs a matching creative_recommendation for the same ad and element (the treatment arm as a concrete edit: exact new line or shot, reference timestamp / copy line, evidence)"
+ ],
+ "model_route": "strong_first",
+ "repair_request": [
+  "the rationale does not answer the sub-question 'Specify any rerun using the experiment delivery and household eligibility audit.' (your answer: 'Run an eligible-household randomized caption-only test with unique cross-device assignment, no opt-in-responder-only sel'): add it to the rationale"
+ ],
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_162"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_596"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_596"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-03-27"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_596"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_156",
+     "ad_41",
+     "ad_42"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_596"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_596"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_41 California booking_usd": 160,
+  "unallocated_usd": 0
+ },
+ "seconds": 32.94
+}

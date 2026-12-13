@@ -1,0 +1,276 @@
+{
+ "case_id": "case_424",
+ "question": "The account team credits a single creative edit for the improvement in unique confirmed AI factory guide downloads. What can we claim and where could we repeat it? Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+ "as_of": "2026-08-22",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_157",
+    "scope_id": "scope_165",
+    "allocation_usd": 120.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 120.0,
+  "rejected": [
+   {
+    "ad_id": "ad_47",
+    "scope_id": "scope_166",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_165": 0.0,
+   "scope_166": 0.0
+  },
+  "fill_log": [
+   "fund ad_157@scope_165 $120 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:58:07Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_424",
+    "input_tokens": 6069,
+    "cached_tokens": 3864,
+    "output_tokens": 922,
+    "reasoning_tokens": 123,
+    "finish_reason": "stop",
+    "latency_s": 5.6,
+    "cost_usd": 0.00072
+   },
+   "response": {
+    "analysis": "The randomized Northeast test changed only the opening copy line, so the improvement can be attributed to that edit under the tested conditions. Both arms’ confirmed guide deliveries qualify and both meet the failed-delivery limit. Repeat only in the eligible Northeast scope; West Coast is ineligible despite its benchmark performance. Form submissions are not the success event.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_157",
+       "element": "opening line",
+       "proposed_change": "Keep the opening line: “Start here if you are planning AI factory infrastructure.”",
+       "reference": "Start here if you are planning AI factory infrastructure.",
+       "reason": "In the Northeast test, this opening delivered 108 confirmed downloads at $5.04 each versus 52 at $10.47 for the control; its 7.07% failed-delivery rate passed the 8% limit.",
+       "source_id": "ab-test_424"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_424",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Opening line of the existing ad copy"
+       ],
+       "held_fixed": [
+        "Audience eligibility",
+        "Facebook feed placement and platform",
+        "Delivery date",
+        "Media asset",
+        "Offer",
+        "Original body copy",
+        "CTA label",
+        "Total spend per arm"
+       ],
+       "finding": "Arm B (ad_157), with “Start here if you are planning AI factory infrastructure.”, produced 108 confirmed guide downloads from $544.24 at $5.04 per download; its failed-delivery rate was 28/396 (7.07%), passing the <=8% limit. Arm A (ad_46) produced 52 confirmed downloads from $544.24 at $10.47 per download; its rate was 24/336 (7.14%), also passing. The test isolates the opening line, so the improvement can be credited to that edit in this tested audience and placement. No result is pending."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_424",
+       "detail": "The randomized Northeast arms shared audience eligibility, placement, dates, media asset, offer, original body copy, CTA and spend; the opening line was the change."
+      },
+      {
+       "source_id": "outcome-report_1220",
+       "detail": "Ad_157 recorded 108 confirmed unique AI factory guide downloads."
+      },
+      {
+       "source_id": "secondary-report_673",
+       "detail": "Ad_157's confirmed failed-guide-delivery rate was 28/396 (7.07%), below the 8% ceiling."
+      },
+      {
+       "source_id": "outcome-report_1218",
+       "detail": "Ad_46 recorded 52 confirmed unique AI factory guide downloads."
+      },
+      {
+       "source_id": "secondary-report_672",
+       "detail": "Ad_46's confirmed failed-guide-delivery rate was 24/336 (7.14%), below the 8% ceiling."
+      },
+      {
+       "source_id": "scope_165",
+       "detail": "The Northeast Facebook feed iOS audience is eligible and has $120 of scope room."
+      },
+      {
+       "source_id": "scope_166",
+       "detail": "The West Coast Facebook feed Android scope is ineligible."
+      }
+     ],
+     "answer": {},
+     "rationale": "Repeat ad_157 in the eligible Northeast audience: the opening-line test produced 108 confirmed downloads at $5.04 each versus 52 at $10.47 for the control, with both failed-delivery rates under the 8% limit. The test held the other listed elements fixed, supporting credit to the opening line in this setting. Do not repeat in the West Coast scope; it is ineligible."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_157",
+    "scope": {
+     "scope_id": "scope_165"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_424"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_424"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-08-22"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_424"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_157",
+     "ad_46",
+     "ad_47"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_424"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_424"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 5.61
+}

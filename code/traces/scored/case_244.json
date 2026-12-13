@@ -1,0 +1,308 @@
+{
+ "case_id": "case_244",
+ "question": "The account team credits a single creative edit for the improvement in unique intended PDF downloads. What can we claim and where could we repeat it? Credit one download per eligible person when delivery of the guide advertised to them is confirmed.",
+ "as_of": "2026-02-21",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_150",
+    "scope_id": "scope_146",
+    "allocation_usd": 140.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 140.0,
+  "rejected": [
+   {
+    "ad_id": "ad_25",
+    "scope_id": "scope_147",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_146": 0.0,
+   "scope_147": 0.0
+  },
+  "fill_log": [
+   "fund ad_150@scope_146 $140 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:53:24Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_244",
+    "input_tokens": 6318,
+    "cached_tokens": 3864,
+    "output_tokens": 1536,
+    "reasoning_tokens": 477,
+    "finish_reason": "stop",
+    "latency_s": 8.62,
+    "cost_usd": 0.001052
+   },
+   "response": {
+    "analysis": "The US A/B improved confirmed intended downloads, but changed both the opening line and CTA, so the gain cannot be attributed to one edit. The eligible US scope has $140 of room and the draft funds the better-performing treatment; Canada is ineligible despite its reported results. Funnel form submissions are not the qualifying outcome. Propose an isolated follow-up test only as a future learning plan; no test price or timing is stated.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_150",
+       "element": "opening line",
+       "proposed_change": "Test the opening line “Find out who owns each API before your next platform review.” against the control opening, while keeping the CTA at “Learn More” in both arms.",
+       "reference": "Find out who owns each API before your next platform review.",
+       "reason": "The treatment recorded 156 confirmed downloads at $3.10 each versus 72 at $6.73 for control, and both met the 8% failed-delivery ceiling. Because the test also changed CTA, these results do not isolate the opening line.",
+       "source_id": "ab-test_244"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_244",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "opening copy line",
+        "CTA: Download versus Learn More"
+       ],
+       "held_fixed": [
+        "audience eligibility",
+        "LinkedIn feed placement",
+        "delivery date",
+        "media asset",
+        "offer",
+        "original body copy",
+        "total arm spend"
+       ],
+       "finding": "Arm 01 spent $484.32 for 72 confirmed downloads ($6.73 each) and had a confirmed 7.45% failed-delivery rate (28/376), passing the <=8% limit. Arm 02 spent the same $484.32 for 156 confirmed downloads ($3.10 each) and had a confirmed 6.84% rate (40/585), also passing. No result is pending. Since the opening line and CTA both changed, the result supports the whole treatment ad, not a single-element claim."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "control opening with Learn More CTA",
+        "treatment opening with Learn More CTA"
+       ],
+       "varied": [
+        "opening copy line"
+       ],
+       "held_fixed": [
+        "United States platform engineering leads reviewing API ownership",
+        "LinkedIn feed placement",
+        "Learn More CTA",
+        "offer",
+        "media asset",
+        "original body copy",
+        "spend per arm"
+       ],
+       "decision_rule": "After both arms settle, switch to the treatment opening if it lowers cost per confirmed intended guide download and its failed-guide-delivery rate remains at or below 8%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_244",
+       "detail": "Both randomized US arms ran on the same date with equal spend, audience eligibility, placement, media asset, offer and original body copy; the opening line and CTA changed together."
+      },
+      {
+       "source_id": "outcome-report_1160",
+       "detail": "Control recorded 72 confirmed qualifying downloads on $484.32 spend, at $6.73 per download."
+      },
+      {
+       "source_id": "secondary-report_642",
+       "detail": "Control's confirmed failed-guide-delivery rate was 28/376, or 7.45%, below the 8% ceiling."
+      },
+      {
+       "source_id": "outcome-report_1162",
+       "detail": "Treatment recorded 156 confirmed qualifying downloads on $484.32 spend, at $3.10 per download."
+      },
+      {
+       "source_id": "secondary-report_643",
+       "detail": "Treatment's confirmed failed-guide-delivery rate was 40/585, or 6.84%, below the 8% ceiling."
+      },
+      {
+       "source_id": "scope_146",
+       "detail": "United States LinkedIn mobile iOS, English, ages 25-34 scope is eligible and has a $140 cap."
+      },
+      {
+       "source_id": "scope_147",
+       "detail": "Canada scope is marked ineligible, so it cannot be funded for this booking."
+      },
+      {
+       "source_id": "ad_150",
+       "detail": "Treatment opening copy is “Find out who owns each API before your next platform review.” and its CTA is Learn More."
+      }
+     ],
+     "answer": {
+      "US allocation to ad_150": 140,
+      "US eligible scope room remaining after allocation": 0,
+      "Canada allocation": 0
+     },
+     "rationale": "Use ad_150 in the United States, allocating $140; its tested treatment cost $3.10 per confirmed download and passed the 8% delivery-failure limit at 6.84%. The control cost $6.73 and also passed, but the test changed both the opening line and CTA, so credit the whole treatment—not a single edit. Canada is ineligible; repeat the treatment in the eligible US scope, and isolate the opening line in a future test."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_150",
+    "scope": {
+     "scope_id": "scope_146"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_244"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_244"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-02-21"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_244"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_150",
+     "ad_24",
+     "ad_25"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_244"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_244"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "US allocation to ad_150": 140,
+  "US eligible scope room remaining after allocation": 0,
+  "Canada allocation": 0
+ },
+ "seconds": 8.64
+}

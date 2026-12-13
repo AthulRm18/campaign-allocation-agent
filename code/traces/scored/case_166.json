@@ -1,0 +1,288 @@
+{
+ "case_id": "case_166",
+ "question": "The account team credits a single creative edit for the improvement in verified first published working projects. What can we claim and where could we repeat it? Count one first published project per builder after its URL and prescribed workflow are verified.",
+ "as_of": "2026-02-07",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_179",
+    "scope_id": "scope_223",
+    "allocation_usd": 145.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 145.0,
+  "rejected": [
+   {
+    "ad_id": "ad_114",
+    "scope_id": "scope_224",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_223": 0.0,
+   "scope_224": 0.0
+  },
+  "fill_log": [
+   "fund ad_179@scope_223 $145 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:49:43Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_166",
+    "input_tokens": 6188,
+    "cached_tokens": 3864,
+    "output_tokens": 1037,
+    "reasoning_tokens": 197,
+    "finish_reason": "stop",
+    "latency_s": 8.15,
+    "cost_usd": 0.00079
+   },
+   "response": {
+    "analysis": "The randomized Northeast test changed only the opening copy line while holding audience, placement, asset, offer, CTA, dates, and spend fixed, so the improvement can be attributed to that edit as tested. Both arms’ verified-project outcomes and settled failure rates qualify. Repeat only in the eligible Northeast scope; the West Coast scope is ineligible. Do not count starter-project creations as outcomes.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_179",
+       "element": "opening line of the copy",
+       "proposed_change": "Keep the opening line: “Run the required workflow before publishing your first project.”",
+       "reference": "Run the required workflow before publishing your first project.",
+       "reason": "In the randomized Northeast test, this opening was associated with 225 verified projects at $4.67 each versus 99 at $10.61 for control, with the failure rate passing the 10% limit in both arms.",
+       "source_id": "ab-test_166"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_166",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Opening line of the existing ad copy"
+       ],
+       "held_fixed": [
+        "Audience eligibility",
+        "YouTube in-feed placement",
+        "Delivery date",
+        "Media asset",
+        "Offer",
+        "Original body copy",
+        "CTA label",
+        "Total arm spend"
+       ],
+       "finding": "The treatment (arm_02) delivered 225 verified first published working projects at $4.67 each; its post-publish verification failure rate was 63/738 (8.54%), passing the <=10% limit. Control (arm_01) delivered 99 at $10.61 each; its rate was 99/1125 (8.8%), also passing. The test isolates the added opening line, so the improvement can be credited to that edit as tested. Starter-project creations are funnel activity, not qualifying outcomes; no pending results are reported."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_166",
+       "detail": "Randomized arms shared audience, placement, delivery dates, media asset, offer, original body copy, CTA label, and total spend; the opening line was the stated change."
+      },
+      {
+       "source_id": "outcome-report_1396",
+       "detail": "Treatment arm recorded 225 confirmed qualifying outcomes."
+      },
+      {
+       "source_id": "secondary-report_765",
+       "detail": "Treatment arm's confirmed post-publish verification failure rate was 8.54%, within the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_1394",
+       "detail": "Control arm recorded 99 confirmed qualifying outcomes."
+      },
+      {
+       "source_id": "secondary-report_764",
+       "detail": "Control arm's confirmed post-publish verification failure rate was 8.8%, within the 10% ceiling."
+      },
+      {
+       "source_id": "scope_223",
+       "detail": "Northeast scope is eligible and has a $145 scope cap."
+      },
+      {
+       "source_id": "scope_224",
+       "detail": "West Coast scope is marked ineligible."
+      }
+     ],
+     "answer": {
+      "treatment_cost_per_verified_project_usd": 4.67,
+      "control_cost_per_verified_project_usd": 10.61,
+      "treatment_verified_projects": 225,
+      "control_verified_projects": 99,
+      "repeat_scope": "Northeast only"
+     },
+     "rationale": "Use ad_179’s opening line in Northeast: it produced 225 verified projects at $4.67 each versus 99 at $10.61 for control, and both arms passed the 10% failure-rate limit. Because the randomized test changed only the opening line, the result supports crediting that edit, not a broader creative change. Repeat in Northeast; West Coast is ineligible."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_179",
+    "scope": {
+     "scope_id": "scope_223"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_166"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_166"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-02-07"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_166"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_113",
+     "ad_114",
+     "ad_179"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_166"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_166"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "treatment_cost_per_verified_project_usd": 4.67,
+  "control_cost_per_verified_project_usd": 10.61,
+  "treatment_verified_projects": 225,
+  "control_verified_projects": 99,
+  "repeat_scope": "Northeast only"
+ },
+ "seconds": 8.16
+}

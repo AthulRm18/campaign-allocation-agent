@@ -1,0 +1,292 @@
+{
+ "case_id": "case_422",
+ "question": "Can we commit the last $120 today? The client needs verified eligible kit requests and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option. Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+ "as_of": "2026-01-27",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_01",
+    "scope_id": "scope_547",
+    "allocation_usd": 120.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 120.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_547": null
+  },
+  "fill_log": [
+   "fund ad_01@scope_547 $120 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:35:35Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_422",
+    "input_tokens": 5507,
+    "cached_tokens": 3949,
+    "output_tokens": 195,
+    "reasoning_tokens": 34,
+    "finish_reason": "stop",
+    "latency_s": 5.83,
+    "cost_usd": 0.00273
+   },
+   "response": {
+    "analysis": "Both ads meet the nine-outcome minimum and rejection ceiling; ad_01 is more efficient. Apply the explicit minimum and confirm booking timing and unique fulfillment-confirmed counting.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "min_outcomes": 9
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:35:43Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_422",
+    "input_tokens": 5779,
+    "cached_tokens": 5504,
+    "output_tokens": 480,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 8.49,
+    "cost_usd": 0.00295
+   },
+   "response": {
+    "analysis": "Both ads meet the nine-confirmed-outcome minimum and the rejection ceiling. Ad_01 is more efficient and can absorb the full budget in the eligible New York City scope.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "min_outcomes": 9
+     },
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2393",
+       "detail": "Ad_01 recorded 20 confirmed eligible kit requests at $4.18 per request."
+      },
+      {
+       "source_id": "secondary-report_1215",
+       "detail": "Ad_01 had 10 rejections in 105 starts, a 9.52% rejection rate."
+      },
+      {
+       "source_id": "outcome-report_2391",
+       "detail": "Ad_05 recorded 11 confirmed eligible kit requests at $7.59 per request."
+      },
+      {
+       "source_id": "secondary-report_1216",
+       "detail": "Ad_05 had 8 rejections in 81 starts, a 9.88% rejection rate."
+      }
+     ],
+     "answer": {
+      "Commit to ad_01 in New York City (USD)": 120,
+      "Unallocated budget (USD)": 0
+     },
+     "sub_questions": [
+      {
+       "ask": "Can we commit the last $120 today before the booking deadline?",
+       "answer": "Yes. Commit all $120 today to ad_01 in the eligible New York City audience, before January 30."
+      },
+      {
+       "ask": "How will eligible kit requests be counted?",
+       "answer": "Count each eligible kit request once, after fulfillment confirms it; starts are not confirmed outcomes."
+      }
+     ],
+     "rationale": "Commit the full $120 today to ad_01 for the eligible New York City audience, before the January 30 booking deadline. It delivered 20 confirmed requests at $4.18 each and a 9.52% rejection rate, passing the nine-outcome minimum and 12% ceiling; ad_05 also passed but cost $7.59 per request. Count each eligible kit request once, only after fulfillment confirms it; request starts are not qualifying outcomes."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Explicitly confirm that the $120 will be committed today and before the 2026-01-30 booking deadline. | Explicitly confirm that each eligible kit request will be counted once after fulfillment confirmation.",
+  "independent judge FAIL (The allocation is evidence-based and compliant, but the plan fails to explicitly answer the required timing and one-request-per-fulfillment-counting instructions.): "
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": 9,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_547"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_422"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_422"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-01-27"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_422"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_01",
+     "ad_05"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_422"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_422"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "min_outcomes": 9
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "min_outcomes": 9
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Commit to ad_01 in New York City (USD)": 120,
+  "Unallocated budget (USD)": 0
+ },
+ "seconds": 14.37
+}

@@ -1,0 +1,271 @@
+{
+ "case_id": "case_603",
+ "question": "Where would the next spend be backed by the most efficient qualified delivery for fulfilled featured multipack orders? Explain which breakdown matters. Count each paid order for the featured multipack once it is fulfilled.",
+ "as_of": "2026-12-19",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_67",
+    "scope_id": "scope_1050",
+    "allocation_usd": 145.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 145.0,
+  "rejected": [
+   {
+    "ad_id": "ad_67",
+    "scope_id": "scope_1051",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_68",
+    "scope_id": "scope_1051",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_67",
+    "scope_id": "scope_1052",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_68",
+    "scope_id": "scope_1052",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1050": 0.0,
+   "scope_1051": 0.0,
+   "scope_1052": 0.0
+  },
+  "fill_log": [
+   "fund ad_67@scope_1050 $145 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:02:37Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_603",
+    "input_tokens": 6509,
+    "cached_tokens": 3864,
+    "output_tokens": 793,
+    "reasoning_tokens": 170,
+    "finish_reason": "stop",
+    "latency_s": 7.65,
+    "cost_usd": 0.0007
+   },
+   "response": {
+    "analysis": "Fund the eligible, efficient ad-and-scope pair using fulfilled featured multipack orders as the outcome. The key breakdown is the exact audience/platform/device/OS/age/language eligibility, not market name alone: the apparently cheaper desktop London and Android West Midlands results are in ineligible scopes. Do not substitute retailer order starts for fulfilled orders.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "scope_1050",
+       "detail": "Greater London Facebook feed, mobile iOS, English, ages 25–44 is eligible and has $145 of scope room."
+      },
+      {
+       "source_id": "outcome-report_4018",
+       "detail": "Ad 67 in the eligible Greater London scope recorded 85 fulfilled featured multipack orders from $430.25 spend, or $5.06 per order."
+      },
+      {
+       "source_id": "secondary-report_1980",
+       "detail": "Ad 67's settled stock-related cancellation rate is 5.35% (50/935), meeting the <=8% limit."
+      },
+      {
+       "source_id": "outcome-report_4020",
+       "detail": "Ad 68 in the eligible Greater London scope recorded 45 fulfilled orders from $430.25 spend, or $9.56 per order."
+      },
+      {
+       "source_id": "scope_1051",
+       "detail": "Greater London desktop/web scope is ineligible despite ad 68's $4.10 cost per fulfilled order."
+      },
+      {
+       "source_id": "scope_1052",
+       "detail": "West Midlands Android scope is ineligible despite ad 68's $5.60 cost per fulfilled order."
+      }
+     ],
+     "answer": {
+      "recommended_ad": "ad_67",
+      "market": "Greater London",
+      "placement_and_audience_breakdown": "Facebook feed, mobile iOS, English, ages 25–44; holiday hosts checking Red Bull multipack availability",
+      "allocation_usd": 145,
+      "cost_per_fulfilled_order_usd": 5.06,
+      "confirmed_fulfilled_orders_in_evidence": 85,
+      "stock_related_cancellation_rate_pct": 5.35
+     },
+     "rationale": "Use ad_67 in Greater London’s eligible mobile iOS Facebook feed scope, with the holiday-host audience aged 25–44 and English setting. It delivered fulfilled featured multipack orders at $5.06 each, and its 5.35% stock-related cancellation rate passes the 8% limit. Ad_68 costs $9.56 per fulfilled order in that same eligible breakdown; lower costs shown for desktop London and Android West Midlands do not qualify because those exact scopes are ineligible."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1050"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_603"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_603"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-19"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_603"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_67",
+     "ad_68"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_603"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_603"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "recommended_ad": "ad_67",
+  "market": "Greater London",
+  "placement_and_audience_breakdown": "Facebook feed, mobile iOS, English, ages 25–44; holiday hosts checking Red Bull multipack availability",
+  "allocation_usd": 145,
+  "cost_per_fulfilled_order_usd": 5.06,
+  "confirmed_fulfilled_orders_in_evidence": 85,
+  "stock_related_cancellation_rate_pct": 5.35
+ },
+ "seconds": 7.66
+}

@@ -1,0 +1,360 @@
+{
+ "case_id": "case_435",
+ "question": "The Atlanta grocery account needs one approved first-basket creative. The archive includes masters with shared footage. Inspect the served playback windows and the latest handoff. Explain what ran, what the trial measured, and a clean next test for the placement. Count the first paid and fulfilled grocery order once per eligible customer. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+ "as_of": "2026-07-03",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_220",
+    "scope_id": "scope_1289",
+    "allocation_usd": 160.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 160.0,
+  "rejected": [
+   {
+    "ad_id": "ad_83",
+    "scope_id": "scope_1290",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1289": 0.0,
+   "scope_1290": 0.0
+  },
+  "fill_log": [
+   "fund ad_220@scope_1289 $160 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:58:23Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_435",
+    "input_tokens": 8431,
+    "cached_tokens": 3864,
+    "output_tokens": 456,
+    "reasoning_tokens": 196,
+    "finish_reason": "stop",
+    "latency_s": 9.48,
+    "cost_usd": 0.00704
+   },
+   "response": {
+    "analysis": "The signed handoff requires the solo kitchen-counter sequence, not the family table. The compliance flag for ad_221 conflicts with its own playback evidence, which shows the barred family-table version. Compare both settled randomized arms, fund the eligible compliant winner, and propose a one-element follow-up without changing today’s booking.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_221@scope_1289"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:58:37Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_435",
+    "input_tokens": 8812,
+    "cached_tokens": 8428,
+    "output_tokens": 1059,
+    "reasoning_tokens": 53,
+    "finish_reason": "stop",
+    "latency_s": 14.25,
+    "cost_usd": 0.0061
+   },
+   "response": {
+    "analysis": "Fund the signed-handoff-compliant Atlanta creative. The other arm’s compliance flag conflicts with its playback evidence: it shows the separately booked family-table version. Both trial arms settled; the follow-up changes only the caption and does not affect today’s booking.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_221@scope_1289"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_220",
+       "element": "caption",
+       "proposed_change": "Test replacing the caption with: “See if Amazon Grocery delivers to your ZIP code before starting your first basket.” Keep the served video and Shop Now CTA unchanged.",
+       "reference": "Check delivery for your ZIP code before building your first Amazon Grocery basket.",
+       "reason": "The current package produced 110 fulfilled first orders at $6.04 each and a 7.41% substitution rate. A caption-only test can assess the rewrite without changing the approved solo-kitchen cue.",
+       "source_id": "ad_220"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_435",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Served video presentation and accompanying audio: family-table scene versus solo kitchen-counter sequence"
+       ],
+       "held_fixed": [
+        "Eligible randomized Atlanta audience",
+        "Instagram feed placement",
+        "Delivery dates and qualifying cohort",
+        "Offer",
+        "Destination",
+        "Caption",
+        "Shop Now CTA",
+        "$664.08 spend per arm"
+       ],
+       "finding": "Arm 01, ad_221, produced 82 fulfilled first orders at $8.10 each and 24 substitutions in 376, or 6.38%; arm 02, ad_220, produced 110 at $6.04 each and 32 in 432, or 7.41%. Both pass the 10% substitution ceiling and both outcomes and secondary results are settled. The comparison applies to the whole video presentation, including its different scenes and audio, not to an isolated visual element."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Current ZIP-code caption",
+        "Rewritten ZIP-code caption"
+       ],
+       "varied": [
+        "Caption wording"
+       ],
+       "held_fixed": [
+        "Atlanta eligible first-order audience",
+        "Instagram feed placement",
+        "ad_220 served solo kitchen-counter video",
+        "Offer",
+        "Destination",
+        "Shop Now CTA",
+        "Equal spend per arm"
+       ],
+       "decision_rule": "After both arms settle, switch to the rewritten caption if it lowers cost per fulfilled eligible first grocery order and its substitution rate remains at or below 10%, subject to placement approval."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_946",
+       "detail": "The signed current handoff requires the solo kitchen-counter sequence and the delivered ad’s associated asset, caption and CTA."
+      },
+      {
+       "source_id": "ad-limit_945",
+       "detail": "The family-table version is booked separately and cannot substitute in this placement."
+      },
+      {
+       "source_id": "delivery_2250",
+       "detail": "ad_220 served 00:04.9–00:10.5, showing the woman with a coffee mug and the man with green juice."
+      },
+      {
+       "source_id": "delivery_2249",
+       "detail": "ad_221 served 00:04.9–00:10.5, including the food-laden family table and children in sports uniforms."
+      },
+      {
+       "source_id": "ab-test_435",
+       "detail": "The pilot randomized eligible subjects into mutually exclusive arms and counted each eligible event once."
+      },
+      {
+       "source_id": "ad-limit_944",
+       "detail": "A different placement proposal is scheduled for July 4 and was not visible at the July 3 cutoff."
+      },
+      {
+       "source_id": "scope_1290",
+       "detail": "The Chicago placement is not eligible for this booking."
+      }
+     ],
+     "answer": {
+      "ad_220 Atlanta allocation_usd": 160,
+      "unallocated_usd": 0
+     },
+     "rationale": "Use ad_220 for the $160 Atlanta booking: its served 00:04.9–00:10.5 window shows the required solo kitchen sequence, and it delivered 110 fulfilled first orders at $6.04 each with 7.41% substitutions, below the 10% ceiling. ad_221 delivered 82 at $8.10 with 6.38% substitutions, but its served window shows the separately booked family table; its compliance flag conflicts with that image evidence. Cart starts are not fulfilled first orders, Chicago is ineligible, and the different July 4 proposal cannot change today’s booking. Test the caption rewrite later, subject to approval and settled results; no test price is stated and the rollout uses the full current budget."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_221@scope_1289"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_220",
+    "scope": {
+     "scope_id": "scope_1289"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_435"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_435"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-07-03"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_435"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_220",
+     "ad_221",
+     "ad_83"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_435"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_435"
+   },
+   "called_by": "suggest",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_221@scope_1289"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_221@scope_1289"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "2 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_220 Atlanta allocation_usd": 160,
+  "unallocated_usd": 0
+ },
+ "seconds": 23.75
+}

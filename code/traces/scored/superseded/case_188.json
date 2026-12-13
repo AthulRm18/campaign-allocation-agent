@@ -1,0 +1,325 @@
+{
+ "case_id": "case_188",
+ "question": "The Mumbai DailyObjects team needs a recommendation for the mobile placement before trafficking. The product and caption are shared. Check the signed render and say what should stay if design creates a new still. Count only eligible Stack Leatherette orders paid, fulfilled, and kept after returns close.",
+ "as_of": "2026-05-15",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_33",
+    "scope_id": "scope_1156",
+    "allocation_usd": 150.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 150.0,
+  "rejected": [
+   {
+    "ad_id": "ad_153",
+    "scope_id": "scope_1157",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1156": 0.0,
+   "scope_1157": 0.0
+  },
+  "fill_log": [
+   "fund ad_33@scope_1156 $150 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:50:23Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_188",
+    "input_tokens": 7237,
+    "cached_tokens": 3864,
+    "output_tokens": 210,
+    "reasoning_tokens": 50,
+    "finish_reason": "stop",
+    "latency_s": 5.14,
+    "cost_usd": 0.004616
+   },
+   "response": {
+    "analysis": "The signed single-image requirement excludes the draft’s carousel. Confirm the constrained allocation and specify what a replacement still must retain.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_33@scope_1156"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:50:32Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_188",
+    "input_tokens": 7581,
+    "cached_tokens": 7234,
+    "output_tokens": 590,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 8.8,
+    "cost_usd": 0.003659
+   },
+   "response": {
+    "analysis": "The signed render requires a single in-hand image. The carousel fails, while ad_34 passes but is capped below the budget.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_33@scope_1156"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_34",
+       "element": "replacement still",
+       "proposed_change": "Use one close-up image of a real hand holding the dark-red case, with its camera cutout clearly visible; retain the shared caption.",
+       "reference": "Single image ad showing a person's hands holding a dark red smartphone case with a camera cutout.",
+       "reason": "This preserves the signed placement requirements. The current still produced 128 retained eligible orders at $4.21 each, with 32 returns in 424 placed orders.",
+       "source_id": "ad_34"
+      }
+     ],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_662",
+       "detail": "The current Mumbai limit is $118 and requires one image showing a real hand holding the dark-red case with its camera cutout visible."
+      },
+      {
+       "source_id": "ad-limit_665",
+       "detail": "The same signed image requirement applies to ad_33; its multiple-colorway cover is not accepted."
+      },
+      {
+       "source_id": "outcome-report_4342",
+       "detail": "Ad_34 produced 128 confirmed retained eligible orders at $4.21 each."
+      },
+      {
+       "source_id": "secondary-report_2120",
+       "detail": "Ad_34 had 32 returns in 424 placed orders, a 7.55% return rate."
+      },
+      {
+       "source_id": "outcome-report_4340",
+       "detail": "Ad_33 produced 128 confirmed retained eligible orders at $4.21 each."
+      },
+      {
+       "source_id": "secondary-report_2119",
+       "detail": "Ad_33 had 32 returns in 400 placed orders, an 8% return rate."
+      },
+      {
+       "source_id": "ad-limit_663",
+       "detail": "The swipe-gallery placement is for the next window and was not published at the cutoff."
+      }
+     ],
+     "answer": {
+      "ad_34 Mumbai allocation_usd": 118,
+      "unallocated_usd": 32
+     },
+     "rationale": "Fund ad_34 for Mumbai at $118 and leave $32 unallocated. Its single in-hand image meets the signed render, and its 128 retained orders cost $4.21 each with a 7.55% return rate, below the 10% limit. Ad_33 matched the cost but its eight-image carousel fails the current placement sign-off; the gallery requirement lands May 16 for the next placement, not this booking."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_33@scope_1156"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_1156"
+    },
+    "allocation_usd": 118
+   }
+  ],
+  "unallocated_budget_usd": 32
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_188"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_188"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-05-15"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_188"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_153",
+     "ad_33",
+     "ad_34"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_188"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_188"
+   },
+   "called_by": "suggest",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_33@scope_1156"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_33@scope_1156"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "drop_non_edit_creative",
+   "args": {
+    "proposed_change": "Use one close-up image of a real hand holding the dark-red case, with its camera cutout clearly visible; retain the shared caption."
+   },
+   "called_by": "writer",
+   "result_summary": "dropped"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_34 Mumbai allocation_usd": 118,
+  "unallocated_usd": 32
+ },
+ "seconds": 13.98
+}

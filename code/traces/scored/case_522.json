@@ -1,0 +1,240 @@
+{
+ "case_id": "case_522",
+ "question": "Can we commit the last $125 today? The client needs retained eligible Air Monarch IV orders and wants a plan before the booking deadline. Require at least 8 confirmed outcomes before funding an unproven option. An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.",
+ "as_of": "2026-09-23",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_93",
+    "scope_id": "scope_600",
+    "allocation_usd": 62.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 63.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_92",
+    "scope_id": "scope_600",
+    "reason": "primary outcome pending"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_600": null
+  },
+  "fill_log": [
+   "fund ad_93@scope_600 $62 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:00:37Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_522",
+    "input_tokens": 5250,
+    "cached_tokens": 3864,
+    "output_tokens": 563,
+    "reasoning_tokens": 103,
+    "finish_reason": "stop",
+    "latency_s": 4.02,
+    "cost_usd": 0.000459
+   },
+   "response": {
+    "analysis": "The client asks whether the remaining $125 can be committed today. Only ad_93 has at least 8 confirmed qualifying outcomes and passes the settled return-rate ceiling; its current ad limit caps funding at $62. Ad_92’s outcomes are pending, so its order placements cannot count, and its report arrives after the booking deadline.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2569",
+       "detail": "ad_93 has 10 confirmed retained eligible Air Monarch IV orders, meeting the 8-outcome minimum."
+      },
+      {
+       "source_id": "secondary-report_1297",
+       "detail": "ad_93's confirmed eligible Air Monarch IV return rate is 4/52, or 7.69%, below the 10% ceiling."
+      },
+      {
+       "source_id": "ad-limit_116",
+       "detail": "ad_93 has a current approved $62 spend ceiling in the California scope."
+      },
+      {
+       "source_id": "outcome-report_2570",
+       "detail": "ad_92's qualifying outcomes are pending at the cutoff."
+      },
+      {
+       "source_id": "outcome-report_2571",
+       "detail": "ad_92's next outcome report is dated 2026-09-30, after the 2026-09-26 booking deadline."
+      }
+     ],
+     "answer": {
+      "fund_today_usd": 62,
+      "unallocated_usd": 63
+     },
+     "rationale": "Fund $62 on ad_93 in California: it has 10 confirmed retained orders at $8.20 each and a 7.69% return rate, below the 10% limit. Its current approved ceiling is $62, so leave the remaining $63 unallocated. Ad_92 cannot be funded because its qualifying outcomes are pending; the next report arrives September 30, after the September 26 deadline."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_600"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_budget_usd": 63
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_522"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_522"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-09-23"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_522"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_92",
+     "ad_93"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_522"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_522"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "fund_today_usd": 62,
+  "unallocated_usd": 63
+ },
+ "seconds": 4.04
+}

@@ -1,0 +1,241 @@
+{
+ "case_id": "case_557",
+ "question": "Which additional spend can we actually use for net contribution from retained eligible playsets before the next operating cutoff? Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+ "as_of": "2026-12-17",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_51",
+    "scope_id": "scope_1018",
+    "allocation_usd": 62.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 63.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_50",
+    "scope_id": "scope_1017",
+    "reason": "ad-specific limit ad-limit_429 is $0"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1017": 125.0,
+   "scope_1018": 63.0
+  },
+  "fill_log": [
+   "fund ad_51@scope_1018 $62 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:01:29Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_557",
+    "input_tokens": 6785,
+    "cached_tokens": 3864,
+    "output_tokens": 666,
+    "reasoning_tokens": 221,
+    "finish_reason": "stop",
+    "latency_s": 4.55,
+    "cost_usd": 0.000664
+   },
+   "response": {
+    "analysis": "The question asks how much of the $125 can be booked now toward net contribution from confirmed retained eligible playset orders. The settled late-delivery rates pass the 8% ceiling, but current ad limits control: ad_50 is blocked at $0 in the Northeast, while ad_51 has $62 of approved Midwest capacity. The later Northeast release is not effective by the December 20 cutoff.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_429",
+       "detail": "ad_50 has a current $0 limit in the Northeast, effective December 16."
+      },
+      {
+       "source_id": "ad-limit_430",
+       "detail": "The next $125 Northeast release is effective December 21, after the December 20 decision deadline."
+      },
+      {
+       "source_id": "ad-limit_431",
+       "detail": "ad_51 has $62 of approved local backup capacity in the Midwest."
+      },
+      {
+       "source_id": "secondary-report_1934",
+       "detail": "ad_51's confirmed late-gift-delivery rate is 5.56%, within the 8% ceiling."
+      },
+      {
+       "source_id": "outcome-report_3921",
+       "detail": "ad_51 has 208 confirmed qualifying retained eligible playset orders."
+      }
+     ],
+     "answer": {
+      "usable_additional_spend_usd": 62,
+      "unallocated_budget_usd": 63
+     },
+     "rationale": "Use up to $62 for ad_51 in the Midwest; its 208 confirmed retained orders and 5.56% late-delivery rate pass the 8% limit. Leave $63 unallocated: ad_50’s Northeast limit is $0, despite its 5.19% rate, and its next release does not take effect until December 21."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_1018"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_budget_usd": 63
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_557"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_557"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-17"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_557"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_50",
+     "ad_51"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_557"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_557"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "usable_additional_spend_usd": 62,
+  "unallocated_budget_usd": 63
+ },
+ "seconds": 4.56
+}

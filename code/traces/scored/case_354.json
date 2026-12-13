@@ -1,0 +1,263 @@
+{
+ "case_id": "case_354",
+ "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for attended qualified demos? Use delivery_2199 as the reference extract for this review. Count one attended Token Spend Management demo per qualifying company.",
+ "as_of": "2026-01-17",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_54",
+    "scope_id": "scope_1252",
+    "allocation_usd": 130.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 130.0,
+  "rejected": [
+   {
+    "ad_id": "ad_54",
+    "scope_id": "scope_1251",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_55",
+    "scope_id": "scope_1253",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1251": 0.0,
+   "scope_1252": 0.0,
+   "scope_1253": 0.0
+  },
+  "fill_log": [
+   "fund ad_54@scope_1252 $130 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:55:56Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_354",
+    "input_tokens": 6135,
+    "cached_tokens": 3864,
+    "output_tokens": 660,
+    "reasoning_tokens": 98,
+    "finish_reason": "stop",
+    "latency_s": 5.57,
+    "cost_usd": 0.000596
+   },
+   "response": {
+    "analysis": "The client asks whether delivery_2199 is a comparable, usable benchmark and how to allocate $130 for attended qualified demos. Its 536 outbound clicks are funnel activity, not attended demos; qualifying outcomes and the no-show rate are unavailable, and its exact Northeast scope is ineligible. The eligible Northeast scope has settled outcomes and secondary rates for both ads; ad_54 is more efficient and passes the limit.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_2199",
+       "detail": "The extract records 536 outbound clicks, an explicitly non-authoritative funnel event; it has no qualifying attended-demo outcomes or secondary report."
+      },
+      {
+       "source_id": "scope_1251",
+       "detail": "The Northeast Facebook desktop/web English 18+ scope represented by delivery_2199 is ineligible."
+      },
+      {
+       "source_id": "outcome-report_4614",
+       "detail": "Ad_54 in the eligible Northeast scope has 80 confirmed qualifying attended demos."
+      },
+      {
+       "source_id": "secondary-report_2230",
+       "detail": "Ad_54's settled qualified-demo no-show rate is 28/152 (18.42%), meeting the <=20% limit."
+      },
+      {
+       "source_id": "outcome-report_4616",
+       "detail": "Ad_55 in the eligible Northeast scope has 64 confirmed qualifying attended demos."
+      },
+      {
+       "source_id": "secondary-report_2231",
+       "detail": "Ad_55's settled qualified-demo no-show rate is 32/204 (15.69%), meeting the <=20% limit."
+      }
+     ],
+     "answer": {
+      "usable benchmark from delivery_2199": "No",
+      "allocation: ad_54, Northeast eligible scope": 130,
+      "unallocated budget": 0,
+      "ad_54 cost per attended qualified demo": 4.93
+     },
+     "rationale": "Use ad_54 in the eligible Northeast placement and spend the full $130. It costs $4.93 per attended qualified demo and its 18.42% no-show rate passes the 20% ceiling; ad_55 also passes at 15.69% but costs more, at $6.16 per demo. Delivery_2199 is not a usable benchmark: its 536 clicks are not attended demos, its qualifying outcomes and no-show rate are unavailable, and its exact scope is ineligible."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1252"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_354"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_354"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-01-17"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_354"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_54",
+     "ad_55"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_354"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2199"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_354"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "usable benchmark from delivery_2199": "No",
+  "allocation: ad_54, Northeast eligible scope": 130,
+  "unallocated budget": 0,
+  "ad_54 cost per attended qualified demo": 4.93
+ },
+ "seconds": 5.61
+}

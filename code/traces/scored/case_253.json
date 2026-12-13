@@ -1,0 +1,234 @@
+{
+ "case_id": "case_253",
+ "question": "Can we commit the last $145 today? The client needs fulfilled featured multipack orders and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count each paid order for the featured multipack once it is fulfilled.",
+ "as_of": "2026-12-16",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_67",
+    "scope_id": "scope_453",
+    "allocation_usd": 145.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 145.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_453": 0.0
+  },
+  "fill_log": [
+   "fund ad_67@scope_453 $145 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:53:40Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_253",
+    "input_tokens": 5678,
+    "cached_tokens": 3864,
+    "output_tokens": 602,
+    "reasoning_tokens": 129,
+    "finish_reason": "stop",
+    "latency_s": 4.31,
+    "cost_usd": 0.000521
+   },
+   "response": {
+    "analysis": "The client asks whether the remaining $145 can be booked by the deadline. Fund only eligible Greater London inventory, count confirmed fulfilled featured-multipack orders (not order starts), and enforce the 8% cancellation ceiling. The draft directs the full budget to ad_67, which has 22 confirmed outcomes and passes the secondary limit; ad_68 is less efficient and has a $72 current ceiling.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2066",
+       "detail": "ad_67 recorded 22 confirmed fulfilled featured-multipack orders."
+      },
+      {
+       "source_id": "secondary-report_1072",
+       "detail": "ad_67 had 6 stock-related cancellations among 96 starts (6.25%), below the 8% ceiling."
+      },
+      {
+       "source_id": "outcome-report_2064",
+       "detail": "ad_68 recorded 13 confirmed fulfilled featured-multipack orders."
+      },
+      {
+       "source_id": "secondary-report_1073",
+       "detail": "ad_68 had 4 stock-related cancellations among 74 starts (5.41%), below the 8% ceiling."
+      },
+      {
+       "source_id": "ad-limit_96",
+       "detail": "ad_68's current approved spend ceiling in Greater London is $72, effective December 15, 2026."
+      }
+     ],
+     "answer": {
+      "allocation_to_ad_67_Greater_London_USD": 145,
+      "unallocated_budget_USD": 0
+     },
+     "rationale": "Commit the full $145 to ad_67 in Greater London: it has 22 confirmed fulfilled orders at $4.75 each, and its 6.25% stock-cancellation rate passes the 8% limit. ad_68 also passes at 5.41%, but costs $8.03 per fulfilled order and its current approved ceiling is $72. Order starts are funnel activity, not qualifying orders."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_453"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_253"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_253"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_253"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_67",
+     "ad_68"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_253"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_253"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "allocation_to_ad_67_Greater_London_USD": 145,
+  "unallocated_budget_USD": 0
+ },
+ "seconds": 4.32
+}

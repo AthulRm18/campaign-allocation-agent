@@ -1,0 +1,305 @@
+{
+ "case_id": "case_196",
+ "question": "Review the A/B report for fulfilled first grocery orders. Can the team apply the proposed creative edit in Atlanta before the next flight? Count one paid and fulfilled first grocery order per eligible customer.",
+ "as_of": "2026-07-04",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_170",
+    "scope_id": "scope_198",
+    "allocation_usd": 160.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 160.0,
+  "rejected": [
+   {
+    "ad_id": "ad_82",
+    "scope_id": "scope_199",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_198": 0.0,
+   "scope_199": 0.0
+  },
+  "fill_log": [
+   "fund ad_170@scope_198 $160 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:33:46Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_196",
+    "input_tokens": 6681,
+    "cached_tokens": 3949,
+    "output_tokens": 1050,
+    "reasoning_tokens": 52,
+    "finish_reason": "stop",
+    "latency_s": 17.35,
+    "cost_usd": 0.008179
+   },
+   "response": {
+    "analysis": "The Atlanta randomized comparison isolates the added opening line. Both arms have settled qualifying orders and substitution rates below the 10% ceiling; the treatment is cheaper. Chicago is ineligible. The draft allocation needs no additional constraints, and a follow-up validation test must not delay or change today's booking.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_170",
+       "element": "opening line of copy",
+       "proposed_change": "Apply and validate the opening line: “Check grocery delivery for your ZIP code before building a basket.” Keep the original body copy and Shop Now CTA.",
+       "reference": "“Check grocery delivery for your ZIP code before building a basket.”",
+       "reason": "The tested edit produced 132 fulfilled first orders at $5.10 each, versus 78 at $8.63 for the control; both substitution rates passed the 10% ceiling.",
+       "source_id": "ab-test_196"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_196",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Added opening line of copy"
+       ],
+       "held_fixed": [
+        "Atlanta new-customer audience eligibility",
+        "Instagram feed placement",
+        "delivery dates",
+        "video asset",
+        "offer",
+        "original body copy",
+        "Shop Now CTA",
+        "$673.50 spend per arm"
+       ],
+       "finding": "The added-line treatment delivered 132 fulfilled first orders at $5.10 each and 48 substitutions in 528, or 9.09%. The control delivered 78 at $8.63 each and 60 substitutions in 678, or 8.85%. Both pass the 10% ceiling and both results are settled. The randomized test isolated the opening line, so the result supports that edit."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Original opening without the ZIP-code line",
+        "Opening with the ZIP-code line first"
+       ],
+       "varied": [
+        "Opening line of copy"
+       ],
+       "held_fixed": [
+        "Atlanta new Amazon Grocery customers checking ZIP-code delivery",
+        "Instagram feed on iOS for the eligible 55+ en-US audience",
+        "video asset",
+        "original body copy",
+        "Shop Now CTA",
+        "offer",
+        "equal spend per arm"
+       ],
+       "decision_rule": "After both arms settle, retain the added-line edit if it lowers cost per fulfilled eligible first grocery order and its substitution rate is at or below 10%; switch back to the original if the original is cheaper and its substitution rate is at or below 10%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_196",
+       "detail": "The randomized Atlanta arms isolated the added opening line while holding the media asset, offer, body copy, CTA, placement and arm spend fixed."
+      },
+      {
+       "source_id": "outcome-report_1318",
+       "detail": "The control recorded 78 confirmed fulfilled first orders at $8.63 per order."
+      },
+      {
+       "source_id": "outcome-report_1320",
+       "detail": "The treatment recorded 132 confirmed fulfilled first orders at $5.10 per order."
+      },
+      {
+       "source_id": "secondary-report_724",
+       "detail": "The control substitution rate was 60 of 678, or 8.85%."
+      },
+      {
+       "source_id": "secondary-report_725",
+       "detail": "The treatment substitution rate was 48 of 528, or 9.09%."
+      },
+      {
+       "source_id": "delivery_633",
+       "detail": "The Chicago result is in an ineligible scope and cannot receive this booking."
+      }
+     ],
+     "answer": {},
+     "sub_questions": [
+      {
+       "ask": "Review the A/B report for fulfilled first grocery orders.",
+       "answer": "The added-line treatment beat the control on cost per fulfilled first order, and both arms met the substitution ceiling. Cart starts are not qualifying orders."
+      },
+      {
+       "ask": "Can the team apply the proposed creative edit in Atlanta before the next flight?",
+       "answer": "Yes. Apply the tested opening line and allocate the $160 booking to ad_170 in the eligible Atlanta scope. A follow-up validation test is optional and does not change today's booking; its cost and timing are not provided."
+      }
+     ],
+     "rationale": "Use ad_170 for the $160 Atlanta booking and apply the tested ZIP-code opening line before the next flight. It delivered 132 fulfilled first orders at $5.10 each, versus 78 at $8.63 for the control; both substitution rates passed the 10% ceiling. Cart starts are not fulfilled orders, and Chicago is ineligible. An optional validation test can compare the same opening lines after both arms settle; its cost and timing are not stated."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_170",
+    "scope": {
+     "scope_id": "scope_198"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_196"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_196"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-07-04"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_196"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_170",
+     "ad_81",
+     "ad_82"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_196"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_196"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 17.39
+}

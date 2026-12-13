@@ -1,0 +1,265 @@
+{
+ "case_id": "case_611",
+ "question": "Where would the next spend be backed by the most efficient qualified delivery for first submitted reviews of passing agent changes? Explain which breakdown matters. Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+ "as_of": "2026-10-09",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_135",
+    "scope_id": "scope_1058",
+    "allocation_usd": 125.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_135",
+    "scope_id": "scope_1059",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_136",
+    "scope_id": "scope_1059",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_135",
+    "scope_id": "scope_1060",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_136",
+    "scope_id": "scope_1060",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1058": 0.0,
+   "scope_1059": 0.0,
+   "scope_1060": 0.0
+  },
+  "fill_log": [
+   "fund ad_135@scope_1058 $125 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:02:51Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_611",
+    "input_tokens": 6592,
+    "cached_tokens": 3864,
+    "output_tokens": 858,
+    "reasoning_tokens": 273,
+    "finish_reason": "stop",
+    "latency_s": 5.8,
+    "cost_usd": 0.00074
+   },
+   "response": {
+    "analysis": "The request asks where the $125 can go based on confirmed first submitted reviews of passing changes, subject to the settled failure-rate ceiling. Exact eligible audience/platform/device/OS scope and available cap matter: the cheapest observed eligible pair has no room, and West Coast is ineligible. Do not rank by starter-review opens or clicks; those are funnel counts, not qualifying reviews.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_4049",
+       "detail": "Ad 135 recorded 80 confirmed qualifying reviews in the eligible Northeast Facebook-feed mobile iOS scope; spend was $297.16, or $3.71 per review."
+      },
+      {
+       "source_id": "secondary-report_1995",
+       "detail": "Ad 135's settled first-exercise test failure rate was 10.34% (12/116), passing the 12% ceiling."
+      },
+      {
+       "source_id": "outcome-report_4055",
+       "detail": "Ad 136 had the lowest observed cost per qualifying review, $3.10 (96 reviews on $297.16), in Northeast desktop/web, but that scope has a $0 cap."
+      },
+      {
+       "source_id": "secondary-report_1998",
+       "detail": "Ad 136's failure rate in Northeast desktop/web was 9.41% (32/340), within the ceiling, but the scope has no spend room."
+      },
+      {
+       "source_id": "scope_1058",
+       "detail": "The Northeast mobile/iOS scope is eligible and has a $125 cap."
+      },
+      {
+       "source_id": "scope_1059",
+       "detail": "The Northeast desktop/web scope is eligible but has a $0 cap."
+      },
+      {
+       "source_id": "scope_1060",
+       "detail": "The West Coast desktop/web scope is ineligible, regardless of its observed performance."
+      }
+     ],
+     "answer": {
+      "allocation_usd_ad_135_Northeast_mobile_iOS": 125,
+      "unallocated_budget_usd": 0
+     },
+     "rationale": "Put the $125 in Northeast mobile/iOS with ad_135: it delivered confirmed qualifying reviews at $3.71 each, and its 10.34% failure rate passes the 12% limit. Ad_136 was cheaper at $3.10 per review on Northeast desktop/web, but that breakdown has a $0 cap; West Coast is ineligible. Compare by the exact audience, platform, device and OS scope, and count submitted reviews after tests pass—not review opens or clicks."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1058"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_611"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_611"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-10-09"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_611"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_135",
+     "ad_136"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_611"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_611"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "allocation_usd_ad_135_Northeast_mobile_iOS": 125,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 5.82
+}

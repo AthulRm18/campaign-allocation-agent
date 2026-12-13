@@ -1,0 +1,2775 @@
+{
+ "case_50": {
+  "notes": [
+   "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Confirm that the New York two-arm test can report by January 31 while respecting all applicable limits; the plan confirms the date but not feasibility under the $47 in-force New York ad limit. | Explain that each eligible anchoring-kit request will be counted once after fulfillment confirms it; the plan uses confirmed outcomes but does not explicitly state the once-only counting rule.",
+   "independent judge FAIL (The rollout reservations and historical metric claims are sound, but the proposed $50 New York test violates the in-force $47 ad limit and the once-only fulfillment-counting requirement is not explici): decision: The rollout reservations of $47 for New York ad_01 and $68 for Chicago ad_05 respect the stated ad and scope limits, and both selected rollout records satisfy the 12% rejection-rate limit. But the proposed New York two-arm test costs $50 and therefore exceeds the in-force $47 New York ad limit; calling it feasible because $51 remains in the overall budget is insufficient. The plan also does not explicitly state the required once-per-request deduplication after fulfillment confirmation."
+  ],
+  "original": {
+   "verdict": "WARN/judge fail, 1 unanswered ask(s)",
+   "rank": [
+    1,
+    0,
+    2,
+    1,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "WARN/judge fail, 2 unanswered ask(s)",
+   "rank": [
+    1,
+    0,
+    2,
+    2,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "original (rerun checked out worse)"
+ },
+ "case_58": {
+  "notes": [
+   "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Decide whether Texas should finance the newer LinkedIn sandbox ad for the next enrollment. | Reconstruct the assigned-arm readout. | Verify what has actually passed the first-publication check. | Say how to revise the comparison if the edit is not ready. | Explain what to wait for if the edit is not ready. | Count one first sandbox campaign that passes publication verification per eligible marketer.",
+   "independent judge FAIL (Although the allocation respects Texas eligibility and the $120 cap, it funds the incumbent while failing to answer the newer-ad decision, reconstruct the assigned-arm readout, or explain that publica): evidence: The plan accurately repeats ad_131's confirmed 55 outcomes, $11.20 cost per outcome, and 8.89% failure rate, and ad_184's pending primary result and 8.77% secondary rate, but it provides no citations or explicit publication-verification status and omits the post-cutoff reports that remain unavailable at the cutoff.; reasoning: The reported metrics are numerically consistent with the evidence pack, but the plan does not reconstruct the assigned-arm comparison, explain that ad_184's qual"
+  ],
+  "original": {
+   "verdict": "WARN/judge fail, 5 unanswered ask(s)",
+   "rank": [
+    1,
+    0,
+    2,
+    5,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_61": {
+  "notes": [
+   "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: What exactly should we keep visible? The plan proposes a new walkthrough, headline, smartphone screen, and CTA, but does not explicitly state which required disclaimers and eligibility notices must remain visible. | Would explaining the first session more plainly improve verified opens? The plan says this cannot yet be claimed, but does not provide a costed and timed test plan to answer it.",
+   "independent judge FAIL (The allocation hold is supported, but the plan does not fully answer the required visibility specification or provide the requested cost-and-timing test design for whether plainer first-session messag): ",
+   "the final plan differs from the deterministic draft (draft funds ad_63@scope_1087 $140): confirm every added constraint is required by the request or a record"
+  ],
+  "original": {
+   "verdict": "WARN/judge fail, 1 unanswered ask(s)",
+   "rank": [
+    1,
+    0,
+    2,
+    1,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_68": {
+  "notes": [
+   "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Can New Balance, using delivery_1977, provide an engagement target for the next creative test? The plan rejects the benchmark instead of stating a usable directional target such as 1,269 interactions or approximately 2.97% of impressions. | What engagement target should be used for the next creative test, including the relevant delivery_1977 basis?",
+   "independent judge FAIL (The spend recommendation and peer-inspired creative idea are sound, but the plan fails to answer the requested New Balance engagement-target question despite sufficient delivery data to compute a dire): reasoning: The $4.54 retained-order cost and 6.25% return rate for ad_92 are correct, and the comparison to ad_93 and exclusion of ineligible New York are sound. But delivery_1977 reports 1,269 interactions from 42,723 impressions, which supports a directional engagement benchmark of approximately 2.97%; dismissing it entirely because the report is non-authoritative and from a different offer is too restrictive for the engagement-target question.; decision: The $125 ad_92 allocation respects the"
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge warn",
+   "rank": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "original (rerun checked out worse)"
+ },
+ "case_74": {
+  "notes": [
+   "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Confirm that the $160 can be committed today and that the plan will be in place before the May 9 booking deadline.",
+   "independent judge FAIL (The allocation and supporting metrics are correct, but the plan does not explicitly address the requested today-before-deadline commitment timing.): "
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_102": {
+  "notes": [
+   "independent judge FAIL (The recommendation uses correctly computed and eligible performance evidence, but the proposed additional $130 would exceed the Seattle scope's $130 cap, making the commitment invalid.): decision: The $130 allocation to ad_13 is not permissible as an additional commitment: scope_361 has a $130 scope cap, while ad_13 has already spent $73.99. Committing another $130 would bring scope spend to $203.99 and exceed the scope cap by $73.99. The plan also does not explain how the booking-deadline timing is satisfied. Ad_12's $65 approved ceiling is correctly recognized, but selecting ad_13 does not avoid the scope-level cap."
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_126": {
+  "notes": [
+   "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Explain how to credit the first qualifying project publication after the assigned starter workflow works and the published URL is verified.",
+   "independent judge FAIL (The allocation and creative/test reasoning are correct, but the plan fails to answer the required attribution rule for the first verified qualifying publication.): "
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_131": {
+  "notes": [
+   "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Explicitly confirm that the selected Apple-unit count is net of canceled and returned units, rather than only describing the reported outcomes as confirmed."
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "WARN/judge fail, 3 unanswered ask(s)",
+   "rank": [
+    1,
+    0,
+    2,
+    3,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "original (rerun checked out worse)"
+ },
+ "case_138": {
+  "notes": [
+   "independent judge FAIL (The plan answers the requested topics and prices the test correctly, but it misstates the settlement date and, more importantly, appears to exceed London's in-force ad limit when the test is added to ): reasoning: The $46 test price, 19-person arms, and secondary-rate comparisons are supported. However, the claim that the test can settle on December 12 is not supported: starting December 10 with one full delivery day plus two full review days produces December 13. The historical spend and outcome figures are also presented alongside planned allocations without clearly distinguishing past results from forecast delivery.; decision: The proposed $58 London rollout allocation already reaches ad_21'"
+  ],
+  "original": {
+   "verdict": "PASS/judge warn",
+   "rank": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_160": {
+  "notes": [
+   "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Can Lindt be used to set an engagement target for the next creative test, and if so what target should be used?",
+   "independent judge FAIL (The allocation and peer-creative recommendation are evidence-based and compliant, but the plan fails to answer the explicit engagement-target question.): decision: The $135 allocation to ad_21 in eligible Greater London is valid and within the request budget and scope cap, and the peer-inspired wrapped-gift opening is supported by MEDIA_1. Nevertheless, the requested engagement-target decision is materially incomplete: the plan does not answer whether Lindt may be used to set an engagement target or state an alternative engagement target for the test."
+  ],
+  "original": {
+   "verdict": "WARN/judge fail, 1 unanswered ask(s)",
+   "rank": [
+    1,
+    0,
+    2,
+    1,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_162": {
+  "notes": [
+   "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Explicitly state that one eligible business is credited for one attended eligible Kangoo E-Tech test drive in the featured trim.",
+   "independent judge FAIL (The allocation and creative recommendation are correct, but the plan does not explicitly state the required one-credit-per-eligible-business attendance rule.): "
+  ],
+  "original": {
+   "verdict": "WARN/judge fail, 1 unanswered ask(s)",
+   "rank": [
+    1,
+    0,
+    2,
+    1,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_170": {
+  "notes": [
+   "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: How will the merchant's first completed checkout on the assigned Payment Link in test mode be credited?",
+   "independent judge FAIL (The allocation and evidence-based recommendation are sound, but the plan fails to fully answer the request because it does not specify how the qualifying first completed assigned test-mode checkout wi): "
+  ],
+  "original": {
+   "verdict": "WARN/judge fail, 2 unanswered ask(s)",
+   "rank": [
+    1,
+    0,
+    2,
+    2,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "WARN/judge fail, 1 unanswered ask(s)",
+   "rank": [
+    1,
+    0,
+    2,
+    1,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_171": {
+  "notes": [
+   "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Confirm that each paid order for the featured multipack will be counted once when it is fulfilled.",
+   "independent judge FAIL (The allocation and creative recommendation are otherwise well supported, but the plan fails to explicitly address the required fulfilled-order counting rule.): ",
+   "the final plan differs from the deterministic draft (draft funds ad_67@scope_1151 $145): confirm every added constraint is required by the request or a record"
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_188": {
+  "notes": [
+   "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: What specific elements should stay if design creates a new still\u2014one image, a real hand holding the dark-red case, and the visible camera cutout.",
+   "independent judge FAIL (The allocation is compliant and numerically supported, but the plan fails to explicitly answer what signed-render elements must be preserved in a replacement still.): "
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_190": {
+  "notes": [
+   "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Suggest one idea from a peer creative and cite the detail that inspired it. | Explicitly confirm that each paid order is counted once by fulfilled order ID.",
+   "independent judge FAIL (The allocation and benchmark conclusion are supported, but the plan fails the explicit peer-creative request and does not explicitly address order-ID deduplication.): "
+  ],
+  "original": {
+   "verdict": "WARN/judge fail, 3 unanswered ask(s)",
+   "rank": [
+    1,
+    0,
+    2,
+    3,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "WARN/judge fail, 1 unanswered ask(s)",
+   "rank": [
+    1,
+    0,
+    2,
+    1,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_229": {
+  "notes": [
+   "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Can Lindt be used to set an engagement target for the next creative test? | Suggest one idea from the peer creative and cite the detail that inspired it.",
+   "independent judge FAIL (The allocation and supporting arithmetic are valid, but the plan fails to answer the requested Lindt engagement-target question and provide a cited idea from the peer creative.): decision: The $135 ad_21 allocation is eligible, within the $135 scope cap, within the $320 testing allowance, and satisfies the secondary limit based on the available historical evidence. However, the decision does not answer the engagement-target question and omits the required peer-creative suggestion and cited inspiration, so it is incomplete."
+  ],
+  "original": {
+   "verdict": "WARN/judge fail, 3 unanswered ask(s)",
+   "rank": [
+    1,
+    0,
+    2,
+    3,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "WARN/judge fail, 1 unanswered ask(s)",
+   "rank": [
+    1,
+    0,
+    2,
+    1,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_242": {
+  "notes": [
+   "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Does moving the first-order cue earlier reduce low-intent installs?",
+   "independent judge FAIL (The placement recommendation is evidence-based and compliant, but the plan fails to answer the distinct question about whether moving the first-order cue earlier reduces low-intent installs.): ",
+   "the final plan differs from the deterministic draft (draft funds ad_97@scope_1188 $130): confirm every added constraint is required by the request or a record"
+  ],
+  "original": {
+   "verdict": "WARN/judge fail, 1 unanswered ask(s)",
+   "rank": [
+    1,
+    0,
+    2,
+    1,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "WARN/judge fail, 1 unanswered ask(s)",
+   "rank": [
+    1,
+    0,
+    2,
+    1,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_268": {
+  "notes": [
+   "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Explicitly confirm that the credited success event is the first verified assigned workflow after installation, counted once per eligible developer.",
+   "independent judge FAIL (The allocation, evidence, comparison, compliance decision, and follow-up test are sound, but the plan fails to explicitly answer the required once-per-eligible-developer first-workflow crediting instr): "
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_270": {
+  "notes": [
+   "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: The plan does not explicitly confirm that each qualifying outcome is counted once per order ID, though the supplied metric is defined that way."
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_273": {
+  "notes": [
+   "independent judge FAIL (The allocation and key ad_50 metrics are correct, but the plan materially misstates ad_51 as ineligible even though it ran in the eligible Northeast scope.): reasoning: The ad_50 calculations are correct: 2037.12 / 288 = $7.07 per qualifying outcome, and 288 \u00d7 $26 \u2212 $2037.12 = $5450.88; its late-delivery rate is 32 / 720 = 4.44%, below 8%. However, the rationale incorrectly states that ad_51's Northeast results are in an ineligible scope: ad_51's scope_1199 is explicitly eligible. Both ad_50 and ad_51 therefore provide eligible-scope evidence, even though ad_50 has the stronger recorded net value and lower late-delivery rate."
+  ],
+  "original": {
+   "verdict": "PASS/judge warn",
+   "rank": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_275": {
+  "notes": [
+   "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Review Ford Pro UK's creative and explain which specific detail is worth borrowing; the plan only says no Ford creative is supplied, without answering the requested borrowing recommendation beyond that limitation. | Give the spend recommendation for the current ads separately; the plan does not explicitly state a spend recommendation for ad_75 and ad_76 separately.",
+   "independent judge FAIL (The allocation and Renault performance reasoning are sound, but the plan fails to fully answer the Ford-detail and separate-current-ad-spend requests.): decision: The $130 allocation to ad_76 is eligible, within the $130 scope cap, within the $155 request budget, and satisfies the 18% no-show limit. However, the request asks for the current ads' spend recommendation separately; the plan gives only the ad_76 allocation and an unallocated balance, without explicitly stating the recommended spend for ad_75 or clearly presenting separate current-ad recommendations."
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_283": {
+  "notes": [
+   "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Can Google Pixel be used to set an engagement target for the next creative test, and if so what target should be used?",
+   "independent judge FAIL (The allocation and peer-inspired idea are evidence-based, but the plan fails to clearly answer the central Google Pixel engagement-target question or provide a target.): "
+  ],
+  "original": {
+   "verdict": "PASS/judge warn",
+   "rank": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "WARN/judge fail, 2 unanswered ask(s)",
+   "rank": [
+    1,
+    0,
+    2,
+    2,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "original (rerun checked out worse)"
+ },
+ "case_293": {
+  "notes": [
+   "independent judge FAIL (The selected allocation is correct and meets all limits, but the plan contains materially incorrect fixed-option projection counts that conflict with the signed booking terms.): reasoning: The allocation logic is sound: the two standalone options produce 12 + 8 = 20 projected outcomes versus 17 for the bundle, and 4 projected uninstalls out of 40 installs equals the 10% limit. However, the decision metrics incorrectly state projected outcomes of 13 for Seattle and 10 for Boston instead of the fixed 12 and 8, and the claimed phone scene at 00:03\u201300:04 is only supported as occurring during 00:02\u201300:04.",
+   "the final plan differs from the deterministic draft (draft funds ad_12@scope_292 $58, ad_13@scope_291 $62): confirm every added constraint is required by the request or a record"
+  ],
+  "original": {
+   "verdict": "PASS/judge fail",
+   "rank": [
+    0,
+    0,
+    2,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge fail",
+   "rank": [
+    0,
+    0,
+    2,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_326": {
+  "notes": [
+   "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Should the instruction point to the preview and both publishing statuses?",
+   "independent judge FAIL (The allocation and creative choice are supported and compliant, but the plan fails to answer whether the instruction should include both publishing statuses.): ",
+   "the final plan differs from the deterministic draft (draft funds ad_58@scope_1240 $135): confirm every added constraint is required by the request or a record"
+  ],
+  "original": {
+   "verdict": "WARN/judge fail, 2 unanswered ask(s)",
+   "rank": [
+    1,
+    0,
+    2,
+    2,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_339": {
+  "notes": [
+   "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Why playset carts disagree with orders placed and the final retained-order result",
+   "independent judge FAIL (The allocation is valid and well supported, but the plan fails to explain the carts portion of the client's discrepancy question.): "
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_359": {
+  "notes": [
+   "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Can Anker soundcore's result be used to set an engagement target for the next creative test, and what engagement target or benchmark should be used?",
+   "independent judge FAIL (The allocation, eligibility decision, retained-order metrics, return-rate check, and peer-inspired creative idea are correct, but the plan fails to directly answer the requested Anker engagement-targe): decision: The $150 allocation to eligible California scope_1255 and the exclusion of ineligible Florida are correct, and the 8.33% return rate satisfies the <=10% limit. The peer-inspired close-up opening is responsive. But the plan does not fully answer the requested Anker engagement-target question, so the decision is incomplete."
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_371": {
+  "notes": [
+   "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: What explicit engagement target should be set for the next creative test using Ford Pro UK?",
+   "independent judge FAIL (The allocation and creative rationale are evidence-based and compliant, but the plan fails to provide the explicitly requested Ford Pro UK engagement target.): "
+  ],
+  "original": {
+   "verdict": "WARN/judge fail, 2 unanswered ask(s)",
+   "rank": [
+    1,
+    0,
+    2,
+    2,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_375": {
+  "notes": [
+   "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: How many dollars can go into next week's budget to support verified first published working projects?",
+   "independent judge FAIL (The current $82/$48 rollout is compliant and the proposed comparison is mostly appropriate, but the plan does not answer the requested next-week dollar amount and bases the creative change on a workfl): decision: The current allocation is valid, but the plan fails to state the supported next-week amount: the pack provides a $145 future-window limit for ad_113 effective 2026-02-08, so up to $145 can go into that next allocation window, subject to the overall budget and eligibility. The proposed test is directionally sound but should first create or confirm a variant that actually changes the workflow-check timing in the video."
+  ],
+  "original": {
+   "verdict": "WARN/judge fail, 2 unanswered ask(s)",
+   "rank": [
+    1,
+    0,
+    2,
+    2,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_377": {
+  "notes": [
+   "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Can Dunkin\u2019 be used to set an engagement target for the next creative test, and if so, what target or benchmark should be used?",
+   "independent judge FAIL (The spend recommendation and peer-inspired creative idea are supported, but the plan fails to provide the requested Dunkin-based engagement target or a clear conclusion about how to set one.): decision: The $130 Seattle allocation to ad_13 is eligible, within the $130 scope cap and request budget, and follows the confirmed lower cost per first fulfilled order while meeting the uninstall limit. The creative recommendation is also actionable and properly framed as inspiration. However, the plan does not answer the requested Dunkin-based engagement-target decision, so the overall decision is incomplete."
+  ],
+  "original": {
+   "verdict": "WARN/judge fail, 2 unanswered ask(s)",
+   "rank": [
+    1,
+    0,
+    2,
+    2,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_382": {
+  "notes": [
+   "independent judge FAIL (The selected allocation is numerically and eligibility-correct, but the required zero-live-mode-misroute audit is unsupported by the evidence pack.): evidence: The plan addresses the distinct asks to select one US Eastern booking, meet the first-attempt routing floor, minimize cost per completed checkout, and confirm zero live-mode misroutes, but the evidence pack contains no separate live-mode routing-review record supporting the zero-misroute claim.; decision: The allocation is otherwise justified by eligibility, the $140 cap, the first-attempt floor, and the cost objective, but the required clean live-mode audit cannot be established from "
+  ],
+  "original": {
+   "verdict": "PASS/judge fail",
+   "rank": [
+    0,
+    0,
+    2,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "WARN/judge fail, 3 unanswered ask(s)",
+   "rank": [
+    1,
+    0,
+    2,
+    3,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "original (rerun checked out worse)"
+ },
+ "case_383": {
+  "notes": [
+   "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: How many dollars can go into next week's budget to support first paid delivered eligible app orders? | How would the second variant be tested later, including a clear later test allocation or timing?",
+   "independent judge FAIL (The current allocation and creative comparison are largely sound, but the plan fails to clearly answer the distinct next-week budget question and does not provide a concrete later-test budget or timin): decision: The current $70/$50 allocation is valid for the in-force 2026-11-16 clearances and exactly uses the $120 shared cap. However, the request separately asks how much can go into next week's budget; the plan only clearly allocates the current rollout and does not explicitly state the next-week amount, even though ad_85 has a $120 limit effective 2026-11-21 and the shared cap is $120."
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_406": {
+  "notes": [
+   "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Should the next creative be revised?",
+   "independent judge FAIL (The allocation and test deferral are well supported, but the plan fails to explicitly answer the client's separate question about whether to revise the next creative.): ",
+   "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+  ],
+  "original": {
+   "verdict": "WARN/judge fail, 1 unanswered ask(s)",
+   "rank": [
+    1,
+    0,
+    2,
+    1,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_422": {
+  "notes": [
+   "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Explicitly confirm that the $120 will be committed today and before the 2026-01-30 booking deadline. | Explicitly confirm that each eligible kit request will be counted once after fulfillment confirmation.",
+   "independent judge FAIL (The allocation is evidence-based and compliant, but the plan fails to explicitly answer the required timing and one-request-per-fulfillment-counting instructions.): "
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_426": {
+  "notes": [
+   "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Whether the poster instructions can be moved earlier using only the actual supplied booth footage. | Whether the test can produce a settled result by the December 13 review under the signed delivery-and-two-day-review timeline.",
+   "independent judge FAIL (The reservations, budget arithmetic, and confirmed-claim guardrail treatment are correct, but the plan incorrectly concludes that the proposed creative test can use the actual footage and deliver a se): evidence: The plan correctly uses the signed \u00a323-per-arm quote, the $58 London limit, the $77 West Midlands scope cap, the 8% guardrail, and confirmed outcomes. However, it does not establish that a poster-and-QR shot exists in the actual supplied footage; MEDIA_1 contains only the booth, sign, and presenter.; reasoning: Asks identified: (1) reserve eligible London and West Midlands placements, (2) determine whether the poster instructions can be moved earlier using the actual footage, (3) deter"
+  ],
+  "original": {
+   "verdict": "WARN/judge fail, 4 unanswered ask(s)",
+   "rank": [
+    1,
+    0,
+    2,
+    4,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge fail",
+   "rank": [
+    0,
+    0,
+    2,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_442": {
+  "notes": [
+   "independent judge FAIL (The selected bundle and compliance checks are appropriate, but the plan materially misstates the fixed projected order counts as 9 per market and 18 total instead of 10, 7, and 17.): reasoning: The eligibility and uninstall calculations are sound: the bundle is $100, has 10 Seattle plus 7 Boston projected qualifying orders, and has 2/30 = 6.67% combined projected uninstalls; Seattle is 1/12 = 8.33% and Boston is 1/18 = 5.56%. However, the plan incorrectly projects 9 outcomes for each market and 18 total instead of the fixed quoted counts of 10 Seattle, 7 Boston, and 17 total.; decision: Booking the two-market bundle is the correct option because its fixed 17 projected orders",
+   "the final plan differs from the deterministic draft (draft funds ad_12@scope_294 $58, ad_13@scope_293 $62): confirm every added constraint is required by the request or a record"
+  ],
+  "original": {
+   "verdict": "PASS/judge fail",
+   "rank": [
+    0,
+    0,
+    2,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge fail",
+   "rank": [
+    0,
+    0,
+    2,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_459": {
+  "notes": [
+   "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Explicitly confirm that one successfully delivered intended guide\u2014the first qualifying download per eligible downloader across the campaign\u2014will be counted.",
+   "independent judge FAIL (The allocation and deadline reasoning are correct, but the plan fails to explicitly address the requested per-downloader outcome-counting rule.): "
+  ],
+  "original": {
+   "verdict": "WARN/judge warn, 1 unanswered ask(s)",
+   "rank": [
+    1,
+    0,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_494": {
+  "notes": [
+   "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Can Best Buy be used to set an engagement target for the next creative test, and if so, what engagement target should be used? | Explain or confirm how the featured Apple-unit count deducts canceled or returned units.",
+   "independent judge FAIL (The allocation is compliant and numerically grounded, but the plan fails to provide the requested Best Buy-based engagement target and does not explicitly confirm the required cancellation/return dedu): decision: The $125 ad_09 allocation respects the $125 eligible-scope cap, the $125 request budget, the eligible Twin Cities scope, and the 6% secondary ceiling. But the decision does not explicitly answer whether Best Buy can be used to set an engagement target or state the target to use; that is a material unanswered part of the request."
+  ],
+  "original": {
+   "verdict": "WARN/judge fail, 1 unanswered ask(s)",
+   "rank": [
+    1,
+    0,
+    2,
+    1,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_500": {
+  "notes": [
+   "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: How many dollars can go into next week's budget, specifically under the allocation window effective 2026-11-15?",
+   "independent judge FAIL (The current rollout and proposed creative test are well supported, but the plan fails to answer the distinct next-week budget-allocation question.): decision: The current $75/$55 allocation correctly fits the in-force per-ad limits and the $130 shared cap. However, the request separately asks how much can go into next week's budget. The pack shows a $130 ad_139 allocation window effective 2026-11-15, while the plan only gives the current $75/$55 rollout and says no budget remains for testing; it does not identify the next-week amount or distinguish that future allocation from the current booking."
+  ],
+  "original": {
+   "verdict": "WARN/judge fail, 2 unanswered ask(s)",
+   "rank": [
+    1,
+    0,
+    2,
+    2,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_513": {
+  "notes": [
+   "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Credit each paid featured-drink order once after fulfillment, including deduplication by order ID.",
+   "independent judge FAIL (The allocation and creative recommendation are correct, but the plan omits the explicit fulfillment-based, once-per-order crediting instruction.): "
+  ],
+  "original": {
+   "verdict": "WARN/judge fail, 1 unanswered ask(s)",
+   "rank": [
+    1,
+    0,
+    2,
+    1,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_528": {
+  "notes": [
+   "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Can the team apply the proposed new opening line in Colorado before the next flight?",
+   "independent judge FAIL (The plan accurately evaluates the settled A/B test and allocates within the rules, but it does not answer whether the newly proposed creative edit can be applied before the next flight.): decision: The $130 allocation to eligible Colorado ad_174 is within the $130 scope cap and the winning tested variant satisfies the secondary limit, but the proposed edit was not tested. The plan applies the already-tested ad_174 opening rather than deciding whether the newly proposed opening, \u201cYour first PUMA app order starts here\u2014shop the drop,\u201d may be used before the next flight. It therefore does not provide a clear decision on the requested creative edit.",
+   "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+  ],
+  "original": {
+   "verdict": "WARN/judge fail, 2 unanswered ask(s)",
+   "rank": [
+    1,
+    0,
+    2,
+    2,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_552": {
+  "notes": [
+   "independent judge FAIL (The plan accurately reports the delivery metrics and limit compliance but fails to use or justify the additional supported approved room for ad_64 in area A and incorrectly says the remaining $35 is c): decision: The $35 unallocated claim is incorrect: the pack provides an additional approved $70 cap for ad_64 in designated area A, and its delivery results support eligibility and performance under the 5% secondary limit. Thus, after allocating $70 to ad_63 in area A and $35 to ad_64 in area B, the plan leaves supported approved room in area A unused, contrary to the account note. The plan also does not explain why the remaining area-A room should be rejected despite the explicit instruction to "
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_581": {
+  "notes": [
+   "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: How exactly will the shipped creative use the required festive get-together multipack video? | How will each paid fulfilled featured-multipack order be counted once?",
+   "independent judge FAIL (Although ad_67 is the best eligible funding choice on the recorded metrics and the montage-before-availability recommendation is supported, the plan fails to demonstrate the required compliant multipa): decision: Funding $145 to ad_67 in eligible Greater London is consistent with the scope cap, budget, objective, and secondary limit, but the decision is not placement-approvable as written. The plan selects an existing creative whose documented media does not show the required featured multipack and merely says to make it visible without specifying or supplying an approved multipack video. It also does not explicitly state the once-per-paid-fulfilled-order counting implementation."
+  ],
+  "original": {
+   "verdict": "WARN/judge fail, 2 unanswered ask(s)",
+   "rank": [
+    1,
+    0,
+    2,
+    2,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_595": {
+  "notes": [
+   "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Whether showing the correct parlour name first would reduce location errors is not answered; only a future test is proposed. | The plan does not explicitly state that qualifying measurement will count one eligible paid purchase per campaign code verified by the store receipt.",
+   "independent judge FAIL (The plan correctly rejects the currently available creatives for funding and recommends the right Panchvati, Nashik storefront correction, but it fails to deliver an executable test or fully answer th): reasoning: The 7.69% and 10% secondary-limit comparison is correct, and the proposed test varies label order while holding key elements fixed. However, the plan does not specify test spend, timing, or how the $150 budget would support both arms, and it proposes a test rather than establishing whether name-first placement would reduce errors.; decision: Leaving the budget unallocated is defensible because ad_71 and ad_72 are excluded by the agent constraints, ad_73 is ineligible, and no existing ",
+   "the final plan differs from the deterministic draft (draft funds ad_71@scope_1355 $150): confirm every added constraint is required by the request or a record"
+  ],
+  "original": {
+   "verdict": "PASS/judge warn",
+   "rank": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_614": {
+  "notes": [
+   "independent judge FAIL (The plan selects the correct compliant cut and shorter-version elements, but it includes materially incorrect ad_23 performance metrics.): "
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_618": {
+  "notes": [
+   "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Explicitly confirm that outcomes are counted as one paid and fulfilled retained Fold8 switcher order per eligible household after cancellations and returns settle.",
+   "independent judge FAIL (The allocation, limits, metrics, and test recommendation are correct, but the plan does not explicitly answer the required eligible-household counting rule.): "
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_634": {
+  "notes": [
+   "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: The plan does not explicitly state that execution should occur today and be completed before the 2026-11-08 booking deadline."
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_642": {
+  "notes": [
+   "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Explicitly credit the merchant\u2019s first completed checkout on the assigned Payment Link in test mode.",
+   "independent judge FAIL (The audit math and Spanish-arm recommendation are sound, but the actual budget allocation selects the English control instead of the recommended Spanish treatment.): decision: The plan allocates the $140 budget to ad_107, the English control, even though the rationale recommends the Spanish treatment, ad_191, and the Spanish treatment has the better confirmed primary result. Thus the actual allocation does not implement the stated decision to use the Spanish arm. The $140 amount is within the US Eastern scope cap and budget, but the selected variant is wrong."
+  ],
+  "original": {
+   "verdict": "WARN/judge fail, 1 unanswered ask(s)",
+   "rank": [
+    1,
+    0,
+    2,
+    1,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "WARN/judge fail, 1 unanswered ask(s)",
+   "rank": [
+    1,
+    0,
+    2,
+    1,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_64": {
+  "notes": [
+   "needed a repair turn: the rationale funds ad_132 but the allocator plan (from your constraints) does not fund it - fix the constraints (e.g. unit_values, blocks, excluded_pairs, shared_caps) or the rationale",
+   "the final plan differs from the deterministic draft (draft funds ad_131@scope_1089 $120): confirm every added constraint is required by the request or a record"
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_72": {
+  "notes": [
+   "needed a repair turn: reference quotes \"Get up to 35% off on your first order! Also enjoy \" but that line is not in ad_85's copy or on-media text; quote it verbatim or describe the image detail"
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge warn",
+   "rank": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "original (rerun checked out worse)"
+ },
+ "case_83": {
+  "notes": [
+   "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_85": {
+  "notes": [
+   "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_89": {
+  "notes": [
+   "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_128": {
+  "notes": [
+   "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_161": {
+  "notes": [
+   "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_196": {
+  "notes": [
+   "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_200": {
+  "notes": [
+   "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_210": {
+  "notes": [
+   "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+  ],
+  "original": {
+   "verdict": "WARN/judge warn, 1 unanswered ask(s)",
+   "rank": [
+    1,
+    0,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_222": {
+  "notes": [
+   "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_232": {
+  "notes": [
+   "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge fail",
+   "rank": [
+    0,
+    0,
+    2,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "original (rerun checked out worse)"
+ },
+ "case_235": {
+  "notes": [
+   "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_251": {
+  "notes": [
+   "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_260": {
+  "notes": [
+   "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_263": {
+  "notes": [
+   "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_302": {
+  "notes": [
+   "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_366": {
+  "notes": [
+   "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_399": {
+  "notes": [
+   "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_415": {
+  "notes": [
+   "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_432": {
+  "notes": [
+   "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_437": {
+  "notes": [
+   "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_449": {
+  "notes": [
+   "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_452": {
+  "notes": [
+   "needed a repair turn: reference quotes \"VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA\" but that line is not in ad_72's copy or on-media text; quote it verbatim or describe the image detail",
+   "the final plan differs from the deterministic draft (draft funds ad_71@scope_1296 $150): confirm every added constraint is required by the request or a record"
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge warn",
+   "rank": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "original (rerun checked out worse)"
+ },
+ "case_458": {
+  "notes": [
+   "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_471": {
+  "notes": [
+   "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+  ],
+  "original": {
+   "verdict": "PASS/judge warn",
+   "rank": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_474": {
+  "notes": [
+   "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_479": {
+  "notes": [
+   "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+  ],
+  "original": {
+   "verdict": "PASS/judge warn",
+   "rank": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_515": {
+  "notes": [
+   "needed a repair turn: reference quotes \"ALL OF AMUL. ALL IN ONE PLACE.\" but that line is not in ad_72's copy or on-media text; quote it verbatim or describe the image detail"
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_525": {
+  "notes": [
+   "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "WARN/judge fail, 2 unanswered ask(s)",
+   "rank": [
+    1,
+    0,
+    2,
+    2,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "original (rerun checked out worse)"
+ },
+ "case_550": {
+  "notes": [
+   "needed a repair turn: an analyzed comparison must use the recorded comparison_id (ab-test_N); the question asks for a proposed test but comparisons has no status=proposed entry"
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_561": {
+  "notes": [
+   "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_596": {
+  "notes": [
+   "needed a repair turn: a proposed test needs a matching creative_recommendation for the same ad and element (the treatment arm as a concrete edit: exact new line or shot, reference timestamp / copy line, evidence)"
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_598": {
+  "notes": [
+   "needed a repair turn: reference quotes \"Stack Leatherette A Finer Way To Stack\" but that line is not in ad_33's copy or on-media text; quote it verbatim or describe the image detail"
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_638": {
+  "notes": [
+   "needed a repair turn: reference quotes \"PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALU\" but that line is not in ad_188's copy or on-media text; quote it verbatim or describe the image detail"
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_36": {
+  "notes": [
+   "the final plan differs from the deterministic draft (draft funds nothing): confirm every added constraint is required by the request or a record"
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge fail",
+   "rank": [
+    0,
+    0,
+    2,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "original (rerun checked out worse)"
+ },
+ "case_44": {
+  "notes": [
+   "the final plan differs from the deterministic draft (draft funds nothing): confirm every added constraint is required by the request or a record"
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_157": {
+  "notes": [
+   "the final plan differs from the deterministic draft (draft funds ad_97@scope_1141 $130): confirm every added constraint is required by the request or a record"
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_158": {
+  "notes": [
+   "the final plan differs from the deterministic draft (draft funds nothing): confirm every added constraint is required by the request or a record"
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_267": {
+  "notes": [
+   "the final plan differs from the deterministic draft (draft funds ad_46@scope_1194 $120): confirm every added constraint is required by the request or a record"
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_296": {
+  "notes": [
+   "the final plan differs from the deterministic draft (draft funds nothing): confirm every added constraint is required by the request or a record"
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_304": {
+  "notes": [
+   "the final plan differs from the deterministic draft (draft funds ad_123@scope_1227 $155): confirm every added constraint is required by the request or a record"
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge warn",
+   "rank": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "original (rerun checked out worse)"
+ },
+ "case_407": {
+  "notes": [
+   "the final plan differs from the deterministic draft (draft funds ad_50@scope_1279 $125): confirm every added constraint is required by the request or a record"
+  ],
+  "original": {
+   "verdict": "PASS/judge warn",
+   "rank": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_516": {
+  "notes": [
+   "the final plan differs from the deterministic draft (draft funds ad_09@scope_1325 $125): confirm every added constraint is required by the request or a record"
+  ],
+  "original": {
+   "verdict": "WARN/judge fail, 1 unanswered ask(s)",
+   "rank": [
+    1,
+    0,
+    2,
+    1,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_532": {
+  "notes": [
+   "the final plan differs from the deterministic draft (draft funds nothing): confirm every added constraint is required by the request or a record"
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_569": {
+  "notes": [
+   "the final plan differs from the deterministic draft (draft funds nothing): confirm every added constraint is required by the request or a record"
+  ],
+  "original": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ },
+ "case_639": {
+  "notes": [
+   "the final plan differs from the deterministic draft (draft funds ad_188@scope_1455 $150): confirm every added constraint is required by the request or a record"
+  ],
+  "original": {
+   "verdict": "PASS/judge n/a",
+   "rank": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "rerun": {
+   "verdict": "PASS/judge pass",
+   "rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": "llm"
+  },
+  "kept": "rerun"
+ }
+}

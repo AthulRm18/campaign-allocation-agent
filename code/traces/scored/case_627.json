@@ -1,0 +1,358 @@
+{
+ "case_id": "case_627",
+ "question": "The Northeast GitHub Copilot exercise has an available creative slot. Reconcile the served cut with the live brief, summarize the completed comparison, and propose a clean next edit that keeps the required screen. Credit the first verified assigned workflow result after installation, once per eligible developer. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+ "as_of": "2026-11-13",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_203",
+    "scope_id": "scope_1377",
+    "allocation_usd": 130.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 130.0,
+  "rejected": [
+   {
+    "ad_id": "ad_141",
+    "scope_id": "scope_1378",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1377": 0.0,
+   "scope_1378": 0.0
+  },
+  "fill_log": [
+   "fund ad_203@scope_1377 $130 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:03:13Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_627",
+    "input_tokens": 9100,
+    "cached_tokens": 3864,
+    "output_tokens": 307,
+    "reasoning_tokens": 80,
+    "finish_reason": "stop",
+    "latency_s": 6.91,
+    "cost_usd": 0.006964
+   },
+   "response": {
+    "analysis": "The live signed handoff requires a generated draft with Highlights, not the superseded setup-modal requirement. The two arms served different windows of the same video; only ad_203 satisfies the placement. Compare verified workflows, not installs, and test one edit without removing the approved result screen.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_202@scope_1377"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:03:26Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_627",
+    "input_tokens": 9475,
+    "cached_tokens": 9097,
+    "output_tokens": 1007,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 13.31,
+    "cost_usd": 0.005868
+   },
+   "response": {
+    "analysis": "Fund the compliant Northeast result-screen cut. The completed test compared different served portions of one video, not an isolated screen change. A follow-up can test one opening edit while retaining the required Highlights screen; no test price or schedule is stated.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_202@scope_1377"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_203",
+       "element": "video opening",
+       "proposed_change": "Test opening directly on the generated release-notes draft, then retain the full Highlights screen later in the cut; change only the opening.",
+       "reference": "00:09–00:10 and 00:10–00:11.500",
+       "reason": "The rollout-ready cut produced 64 verified workflows at $6.55 each and an 8.16% failure rate. Its generated draft and Highlights must remain visible.",
+       "source_id": "delivery_2370"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_627",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Served playback window: setup modal and creation action versus processing and generated draft"
+       ],
+       "held_fixed": [
+        "Same video asset, caption and Download CTA",
+        "Eligible randomized Northeast audience and qualifying cohort",
+        "Placement, delivery dates, offer and destination",
+        "$419.46 spend per arm"
+       ],
+       "finding": "ad_202 produced 47 verified workflows at $8.92 each; 25 of 305 verifications failed (8.2%), passing the 12% ceiling. ad_203 produced 64 at $6.55 each; 24 of 294 failed (8.16%), also passing. Both outcomes and failure rates are settled. The arms served different portions of the same video, changing multiple scenes, so the result compares whole served cuts and cannot credit a single screen. Installs are not qualifying workflows."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Current processing opening",
+        "Generated-draft shot first"
+       ],
+       "varied": [
+        "Video opening"
+       ],
+       "held_fixed": [
+        "Northeast new Copilot app users checking their first workflow result",
+        "YouTube in-feed mobile iOS placement, en-US, age 18+",
+        "Generated draft with Highlights visible",
+        "Caption, Download CTA, offer and destination",
+        "Equal spend per arm"
+       ],
+       "decision_rule": "Switch to the generated-draft opening if it lowers cost per first verified assigned workflow and its workflow verification failure rate is at or below 12% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_838",
+       "detail": "The signed in-force handoff requires the generated draft with Highlights visible; a setup modal does not count."
+      },
+      {
+       "source_id": "delivery_2369",
+       "detail": "The served 00:02.7–00:06.2 window shows the setup modal and creation action, not the generated draft."
+      },
+      {
+       "source_id": "delivery_2370",
+       "detail": "The served 00:08.7–00:11.6 window includes the generated draft with Highlights visible from 00:10.0."
+      },
+      {
+       "source_id": "ab-test_627",
+       "detail": "The completed randomized comparison reports 47 versus 64 confirmed workflows at equal $419.46 arm spend."
+      },
+      {
+       "source_id": "secondary-report_2380",
+       "detail": "ad_202 had 25 failures in 305 verifications, or 8.2%."
+      },
+      {
+       "source_id": "secondary-report_2381",
+       "detail": "ad_203 had 24 failures in 294 verifications, or 8.16%."
+      },
+      {
+       "source_id": "ad-limit_836",
+       "detail": "The proposed onboarding-slot requirement is reported and effective November 14, after the cutoff."
+      },
+      {
+       "source_id": "scope_1378",
+       "detail": "The West Coast Android scope is ineligible."
+      }
+     ],
+     "answer": {
+      "ad_203 Northeast allocation_usd": 130,
+      "unallocated_budget_usd": 0
+     },
+     "rationale": "Use ad_203 for the $130 Northeast booking: its served cut shows the required Highlights draft and delivered 64 verified workflows at $6.55 each, with 8.16% failures against the 12% ceiling. Exclude ad_202: its served 00:02.7–00:06.2 cut shows only setup and creation, despite passing the failure ceiling. The setup-dialog requirement is superseded today; a different proposal lands November 14, while West Coast is ineligible. Test the opening separately after booking; no test price or schedule is stated."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_202@scope_1377"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_203",
+    "scope": {
+     "scope_id": "scope_1377"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_627"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_627"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-11-13"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_627"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_141",
+     "ad_202",
+     "ad_203"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_627"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_627"
+   },
+   "called_by": "suggest",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_202@scope_1377"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_202@scope_1377"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "2 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_203 Northeast allocation_usd": 130,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 20.24
+}

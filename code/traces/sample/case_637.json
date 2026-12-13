@@ -1,0 +1,347 @@
+{
+ "case_id": "case_637",
+ "question": "Finance wants the Northeast Copilot rollout fully booked up to the signed cap before it considers a copy experiment. Compare the mature workflow results and protect the verification limit. Then sketch the two-arm verification-message test, find what each arm could afford with the current balance, and calculate the shortfall against the $25-per-arm minimum. For the booked ad, count one first workflow with verified output after an attributed new installation.",
+ "as_of": "2026-11-22",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_139",
+    "scope_id": "scope_328",
+    "allocation_usd": 120.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 30.0,
+  "budget_usd": 150.0,
+  "rejected": [
+   {
+    "ad_id": "ad_142",
+    "scope_id": "scope_328",
+    "reason": "secondary 8.33% fails <= 6% limit"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_328": 30.0
+  },
+  "fill_log": [
+   "fund ad_139@scope_328 $120 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:43:06Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_637",
+    "input_tokens": 5619,
+    "cached_tokens": 3864,
+    "output_tokens": 413,
+    "reasoning_tokens": 211,
+    "finish_reason": "stop",
+    "latency_s": 8.59,
+    "cost_usd": 0.004013
+   },
+   "response": {
+    "analysis": "Book the passing workflow ad to its signed cap, then compare the remaining equal-arm budget with the stated minimum. The existing ads are not an isolated copy test.",
+    "tool_calls": [
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "30/2"
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "25-30/2"
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "25*2-30"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:43:16Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_637",
+    "input_tokens": 5880,
+    "cached_tokens": 5616,
+    "output_tokens": 729,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 10.34,
+    "cost_usd": 0.00419
+   },
+   "response": {
+    "analysis": "The signed cap leaves $30 after booking the only passing ad. Equal test arms would each be $10 below the stated minimum; the existing ad comparison does not isolate the verification message.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_139",
+       "element": "verification message in copy",
+       "proposed_change": "Test replacing the second sentence with: \"Run the assigned steps and verify that the output matches the expected result in your practice organization.\"",
+       "reference": "Run the assigned steps and check the result in your practice organization.",
+       "reason": "The current ad produced 19 verified workflows at $4.21 each and had one verification failure in 20 attempts, within the 6% limit.",
+       "source_id": "ad_139"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "Current verification message",
+        "Explicit expected-output verification message"
+       ],
+       "varied": [
+        "verification message in the second sentence"
+       ],
+       "held_fixed": [
+        "Northeast eligible new Copilot app users, Facebook mobile feed, iOS, en-US, age 18+",
+        "first sentence of copy",
+        "video",
+        "Download CTA",
+        "offer",
+        "equal media spend per arm"
+       ],
+       "decision_rule": "Switch if the explicit verification message lowers cost per first verified assigned workflow after install and the verification failure rate stays at or below 6% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_1624",
+       "detail": "ad_139 recorded 19 qualifying workflows at $4.21 each."
+      },
+      {
+       "source_id": "secondary-report_881",
+       "detail": "ad_139 had one verification failure in 20 attempts, or 5%."
+      },
+      {
+       "source_id": "outcome-report_1626",
+       "detail": "ad_142 recorded 22 qualifying workflows at $3.64 each."
+      },
+      {
+       "source_id": "secondary-report_882",
+       "detail": "ad_142 had two verification failures in 24 attempts, or 8.33%."
+      },
+      {
+       "source_id": "ad-limit_70",
+       "detail": "The signed current Northeast clearance caps ad_139 at $120."
+      },
+      {
+       "source_id": "ad_139",
+       "detail": "The current copy asks users to run assigned steps and check the result in their practice organization."
+      }
+     ],
+     "answer": {
+      "ad_139 Northeast booking_usd": 120,
+      "unallocated_balance_usd": 30,
+      "affordable_per_test_arm_usd": 15,
+      "shortfall_per_arm_usd": 10,
+      "total_test_shortfall_usd": 20
+     },
+     "rationale": "Book $120 on ad_139 in the eligible Northeast placement; its 19 verified workflows cost $4.21 each and its 5% failure rate passes the 6% limit. ad_142 was cheaper at $3.64 for 22 workflows, but its 8.33% failure rate fails; the two ads compare whole copy treatments, not an isolated verification message. Leave $30 unallocated: equal test arms could afford $15 each, $10 short of the $25 minimum per arm. Count only the first assigned workflow with verified output after an attributed new install, not installs alone."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_328"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 30
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_637"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_637"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-11-22"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_637"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_139",
+     "ad_142"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_637"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_637"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "30/2"
+   },
+   "called_by": "agent",
+   "result_summary": 15.0
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "25-30/2"
+   },
+   "called_by": "agent",
+   "result_summary": 10.0
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "25*2-30"
+   },
+   "called_by": "agent",
+   "result_summary": 20
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_139 Northeast booking_usd": 120,
+  "unallocated_balance_usd": 30,
+  "affordable_per_test_arm_usd": 15,
+  "shortfall_per_arm_usd": 10,
+  "total_test_shortfall_usd": 20
+ },
+ "seconds": 18.95
+}

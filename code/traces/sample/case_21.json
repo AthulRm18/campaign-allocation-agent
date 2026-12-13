@@ -1,0 +1,368 @@
+{
+ "case_id": "case_21",
+ "question": "Nike wants to know how close the Air Monarch IV recommendations are to the return ceiling before it repeats either buy. Identify the two ads to fund in California and New York and calculate the percentage-point cushion for each. Use retained orders when judging the spend. An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.",
+ "as_of": "2026-09-30",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_92",
+    "scope_id": "scope_68",
+    "allocation_usd": 99.0,
+    "bound_by": "scope_cap"
+   },
+   {
+    "ad_id": "ad_94",
+    "scope_id": "scope_08",
+    "allocation_usd": 55.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 154.0,
+  "rejected": [
+   {
+    "ad_id": "ad_93",
+    "scope_id": "scope_08",
+    "reason": "secondary 17.39% fails <= 10% limit"
+   },
+   {
+    "ad_id": "ad_96",
+    "scope_id": "scope_08",
+    "reason": "secondary metric pending (settles 2026-10-01)"
+   },
+   {
+    "ad_id": "ad_96",
+    "scope_id": "scope_68",
+    "reason": "secondary 18.18% fails <= 10% limit"
+   },
+   {
+    "ad_id": "ad_93",
+    "scope_id": "scope_68",
+    "reason": "secondary metric pending (settles 2026-10-01)"
+   },
+   {
+    "ad_id": "ad_93",
+    "scope_id": "scope_89",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_94",
+    "scope_id": "scope_89",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_92",
+    "scope_id": "scope_89",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_96",
+    "scope_id": "scope_89",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_96",
+    "scope_id": "scope_97",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_94",
+    "scope_id": "scope_97",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_93",
+    "scope_id": "scope_97",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_92",
+    "scope_id": "scope_97",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_08": 16.0,
+   "scope_68": 0.0,
+   "scope_89": 0.0,
+   "scope_97": 0.0
+  },
+  "fill_log": [
+   "fund ad_92@scope_68 $99 (bound by scope_cap)",
+   "fund ad_94@scope_08 $55 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:42:32Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_21",
+    "input_tokens": 8190,
+    "cached_tokens": 3864,
+    "output_tokens": 291,
+    "reasoning_tokens": 124,
+    "finish_reason": "stop",
+    "latency_s": 3.43,
+    "cost_usd": 0.000617
+   },
+   "response": {
+    "analysis": "Identify the funded ads in the two eligible markets and calculate each return-rate cushion as the 10.0% ceiling minus its confirmed settled return rate. Use retained Air Monarch IV orders for the primary metric; ignore placed-order funnel counts. The draft allocation already funds the most efficient passing pairs within market caps and budget.",
+    "tool_calls": [
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "10.0-5.88"
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "10.0-5.56"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:42:35Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_21",
+    "input_tokens": 8436,
+    "cached_tokens": 8187,
+    "output_tokens": 483,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 3.68,
+    "cost_usd": 0.000348
+   },
+   "response": {
+    "analysis": "The draft plan funds the best settled, ceiling-compliant ads in the eligible California and New York scopes. The requested cushions are the 10.0% return ceiling minus each funded ad's confirmed rate; placed-order counts are funnel events, not qualifying retained orders.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "secondary-report_377",
+       "detail": "ad_92 in California has a confirmed 5.88% return rate (1/17), 4.12 percentage points below the 10.0% ceiling."
+      },
+      {
+       "source_id": "outcome-report_676",
+       "detail": "ad_92 in California has 16 confirmed retained Air Monarch IV orders on $63 spend, or $3.94 per qualifying outcome."
+      },
+      {
+       "source_id": "secondary-report_386",
+       "detail": "ad_94 in New York has a confirmed 5.56% return rate (1/18), 4.44 percentage points below the 10.0% ceiling."
+      },
+      {
+       "source_id": "outcome-report_692",
+       "detail": "ad_94 in New York has 17 confirmed retained Air Monarch IV orders on $80 spend, or $4.71 per qualifying outcome."
+      }
+     ],
+     "answer": {
+      "California funded ad": "ad_92",
+      "California return-ceiling cushion (percentage points)": 4.12,
+      "New York funded ad": "ad_94",
+      "New York return-ceiling cushion (percentage points)": 4.44
+     },
+     "rationale": "Use ad_92 in California; its confirmed return rate is 5.88%, giving 4.12 percentage points of cushion, and it costs $3.94 per retained order. Use ad_94 in New York; its 5.56% rate gives 4.44 points of cushion, at $4.71 per retained order. These use confirmed retained orders, not the larger placed-order funnel counts."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_68"
+    },
+    "allocation_usd": 99
+   },
+   {
+    "ad_variant_id": "ad_94",
+    "scope": {
+     "scope_id": "scope_08"
+    },
+    "allocation_usd": 55
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_21"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_21"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-09-30"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "16 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_21"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_92",
+     "ad_93",
+     "ad_94",
+     "ad_96"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_21"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_21"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "10.0-5.88"
+   },
+   "called_by": "agent",
+   "result_summary": 4.12
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "10.0-5.56"
+   },
+   "called_by": "agent",
+   "result_summary": 4.44
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "California funded ad": "ad_92",
+  "California return-ceiling cushion (percentage points)": 4.12,
+  "New York funded ad": "ad_94",
+  "New York return-ceiling cushion (percentage points)": 4.44
+ },
+ "seconds": 7.14
+}

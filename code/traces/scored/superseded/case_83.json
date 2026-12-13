@@ -1,0 +1,329 @@
+{
+ "case_id": "case_83",
+ "question": "The client asks whether to revise the next creative after a disappointing launch for attended eligible Kangoo E-Tech test drives. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_75 only if the current cohort has a settled count of zero. Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+ "as_of": "2026-04-22",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_76",
+    "scope_id": "scope_356",
+    "allocation_usd": 77.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 78.0,
+  "budget_usd": 155.0,
+  "rejected": [
+   {
+    "ad_id": "ad_75",
+    "scope_id": "scope_356",
+    "reason": "primary outcome pending"
+   },
+   {
+    "ad_id": "ad_75",
+    "scope_id": "scope_357",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_356": 78.0,
+   "scope_357": 0.0
+  },
+  "fill_log": [
+   "fund ad_76@scope_356 $77 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:44:54Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_83",
+    "input_tokens": 5628,
+    "cached_tokens": 3864,
+    "output_tokens": 590,
+    "reasoning_tokens": 55,
+    "finish_reason": "stop",
+    "latency_s": 12.2,
+    "cost_usd": 0.004907
+   },
+   "response": {
+    "analysis": "Commit the confirmed London option up to its current ceiling. The ad_75 London outcome count is pending, not a settled zero, so the condition for a follow-up test is not met. Bookings are not attended eligible test drives, and the West Midlands scope is ineligible.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_1723",
+       "detail": "ad_76 recorded 66 attended eligible test drives at $11.59 each in Greater London."
+      },
+      {
+       "source_id": "secondary-report_925",
+       "detail": "ad_76 had 72 no-shows in 452 bookings, or 15.93%, below the 18% ceiling."
+      },
+      {
+       "source_id": "ad-limit_76",
+       "detail": "The current approved ceiling for ad_76 in Greater London is $77."
+      },
+      {
+       "source_id": "outcome-report_1724",
+       "detail": "The ad_75 Greater London qualifying outcome count is pending; its 122 bookings are not qualifying attended outcomes."
+      },
+      {
+       "source_id": "outcome-report_1725",
+       "detail": "The subsequent ad_75 outcome report is dated April 30, after the April 26 decision deadline."
+      },
+      {
+       "source_id": "ad_75",
+       "detail": "The creative shows a white Kangoo Van against a grey studio background."
+      },
+      {
+       "source_id": "ad_76",
+       "detail": "The creative shows a white Kangoo E-Tech Electric van on a street beside a blue brick building."
+      }
+     ],
+     "answer": {
+      "Commit to ad_76 in Greater London, USD": 77,
+      "Unallocated budget, USD": 78
+     },
+     "rationale": "Commit $77 to ad_76 in Greater London and leave $78 unallocated. It delivered 66 eligible attended drives at $11.59 each, with a 15.93% no-show rate below the 18% ceiling; its current approved limit is $77. Defer the ad_75 follow-up test: its London attended count is pending, not a settled zero, and the report lands April 30, after the deadline. Revisit the test only if that settled count is zero; the different ad images do not establish which creative element drove performance."
+    }
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:45:05Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_83",
+    "input_tokens": 6194,
+    "cached_tokens": 5625,
+    "output_tokens": 565,
+    "reasoning_tokens": 46,
+    "finish_reason": "stop",
+    "latency_s": 11.02,
+    "cost_usd": 0.003675
+   },
+   "response": {
+    "analysis": "The request permits a follow-up test only if the current ad_75 cohort has a settled count of zero. Its count is pending, so proposing a test now would violate that condition.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_1723",
+       "detail": "ad_76 recorded 66 attended eligible test drives at $11.59 each in Greater London."
+      },
+      {
+       "source_id": "secondary-report_925",
+       "detail": "ad_76 had 72 no-shows in 452 bookings, or 15.93%, below the 18% ceiling."
+      },
+      {
+       "source_id": "ad-limit_76",
+       "detail": "The current approved ceiling for ad_76 in Greater London is $77."
+      },
+      {
+       "source_id": "outcome-report_1724",
+       "detail": "The ad_75 Greater London qualifying outcome count is pending; its 122 bookings are not qualifying attended outcomes."
+      },
+      {
+       "source_id": "outcome-report_1725",
+       "detail": "The subsequent ad_75 outcome report is dated April 30, after the April 26 decision deadline."
+      },
+      {
+       "source_id": "ad_75",
+       "detail": "The creative shows a white Kangoo Van against a grey studio background."
+      },
+      {
+       "source_id": "ad_76",
+       "detail": "The creative shows a white Kangoo E-Tech Electric van on a street beside a blue brick building."
+      }
+     ],
+     "answer": {
+      "Commit to ad_76 in Greater London, USD": 77,
+      "Unallocated budget, USD": 78
+     },
+     "rationale": "Commit $77 to ad_76 in Greater London and leave $78 unallocated. It delivered 66 eligible attended drives at $11.59 each, with a 15.93% no-show rate below the 18% ceiling; its current approved limit is $77. Do not propose the ad_75 follow-up test yet: its London attended count is pending, not a settled zero, and the report lands April 30, after the deadline. Revisit a creative test only if the settled count is zero; the different ad images do not establish which creative element drove performance."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "repair_request": [
+  "the question asks for a proposed test but comparisons has no status=proposed entry"
+ ],
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_356"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated_budget_usd": 78
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_83"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_83"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-04-22"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_83"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_75",
+     "ad_76"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_83"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_83"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Commit to ad_76 in Greater London, USD": 77,
+  "Unallocated budget, USD": 78
+ },
+ "seconds": 23.24
+}

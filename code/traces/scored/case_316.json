@@ -1,0 +1,260 @@
+{
+ "case_id": "case_316",
+ "question": "Where would the next spend be backed by the most efficient qualified delivery for unique intended PDF downloads? Explain which breakdown matters. Credit one download per eligible person when delivery of the guide advertised to them is confirmed.",
+ "as_of": "2026-02-21",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_25",
+    "scope_id": "scope_843",
+    "allocation_usd": 140.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 140.0,
+  "rejected": [
+   {
+    "ad_id": "ad_24",
+    "scope_id": "scope_840",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_25",
+    "scope_id": "scope_842",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_840": 0.0,
+   "scope_841": 140.0,
+   "scope_842": 0.0,
+   "scope_843": 0.0
+  },
+  "fill_log": [
+   "fund ad_25@scope_843 $140 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:55:09Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_316",
+    "input_tokens": 5957,
+    "cached_tokens": 3864,
+    "output_tokens": 751,
+    "reasoning_tokens": 183,
+    "finish_reason": "stop",
+    "latency_s": 4.71,
+    "cost_usd": 0.000623
+   },
+   "response": {
+    "analysis": "The question asks where to place the next $140 based on cost per unique confirmed intended-guide download. Compare eligible, spendable ad/scope breakdowns—not market totals or form submissions. The US mobile option is more efficient historically but its exact scope has a $0 cap; Canada Android is ineligible. Canada desktop has room and the best efficiency among the remaining options.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_3379",
+       "detail": "Ad 25 in Canada desktop recorded 105 unique confirmed intended-guide downloads on $269.55 spend, or $2.57 per download."
+      },
+      {
+       "source_id": "secondary-report_1676",
+       "detail": "Ad 25 in Canada desktop had 25 failed deliveries among 500, a confirmed 5.0% rate, passing the 8% ceiling."
+      },
+      {
+       "source_id": "scope_840",
+       "detail": "The US mobile scope is eligible but has a $0 spend cap."
+      },
+      {
+       "source_id": "scope_842",
+       "detail": "The Canada Android scope is not eligible."
+      },
+      {
+       "source_id": "outcome-report_3375",
+       "detail": "Ad 24 in US desktop recorded 75 confirmed downloads on $269.55 spend, or $3.59 per download."
+      },
+      {
+       "source_id": "outcome-report_3373",
+       "detail": "Ad 24 in US mobile recorded 115 confirmed downloads on $269.55 spend, or $2.34 per download."
+      }
+     ],
+     "answer": {
+      "recommended_ad": "ad_25",
+      "recommended_market_and_breakdown": "Canada, Facebook Feed desktop/web, en-CA, 18+",
+      "historical_cost_per_unique_confirmed_intended_download_usd": 2.57,
+      "confirmed_downloads": 105,
+      "failed_guide_delivery_rate_pct": 5.0,
+      "allocation_usd": 140
+     },
+     "rationale": "Put the next $140 behind ad_25 in Canada desktop/web. It delivered 105 unique confirmed intended-guide downloads at $2.57 each, and its 5.0% failed-delivery rate passes the 8% limit. The exact breakdown matters: US mobile was cheaper at $2.34 but has no spend room, while Canada Android is ineligible; form submissions are not qualifying downloads."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_843"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_316"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_316"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-02-21"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_316"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_24",
+     "ad_25"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_316"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_316"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "recommended_ad": "ad_25",
+  "recommended_market_and_breakdown": "Canada, Facebook Feed desktop/web, en-CA, 18+",
+  "historical_cost_per_unique_confirmed_intended_download_usd": 2.57,
+  "confirmed_downloads": 105,
+  "failed_guide_delivery_rate_pct": 5.0,
+  "allocation_usd": 140
+ },
+ "seconds": 4.73
+}

@@ -1,0 +1,311 @@
+{
+ "case_id": "case_15",
+ "question": "Kickoff is tomorrow, and the buyer has funding for the active DraftKings slot in designated area B. A historic area B delivery looks stronger, and area A still shows eligible audiences. Check which area B audience is actually bookable. Explain the separate exclusion for the archive and for the area A inventory. Count one eligible first app open following a new install attributed to the ad.",
+ "as_of": "2026-09-20",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_63",
+    "scope_id": "scope_99",
+    "allocation_usd": 70.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 101.0,
+  "budget_usd": 171.0,
+  "rejected": [
+   {
+    "ad_id": "ad_65",
+    "scope_id": "scope_39",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_66",
+    "scope_id": "scope_39",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_64",
+    "scope_id": "scope_39",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_63",
+    "scope_id": "scope_39",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_64",
+    "scope_id": "scope_58",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_63",
+    "scope_id": "scope_58",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_66",
+    "scope_id": "scope_58",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_65",
+    "scope_id": "scope_58",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_65",
+    "scope_id": "scope_73",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_64",
+    "scope_id": "scope_73",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_66",
+    "scope_id": "scope_73",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_63",
+    "scope_id": "scope_73",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_66",
+    "scope_id": "scope_99",
+    "reason": "secondary 18.52% fails <= 5% limit"
+   },
+   {
+    "ad_id": "ad_65",
+    "scope_id": "scope_99",
+    "reason": "secondary metric pending (settles 2026-09-21)"
+   },
+   {
+    "ad_id": "ad_64",
+    "scope_id": "scope_99",
+    "reason": "secondary 7.69% fails <= 5% limit"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_39": 0.0,
+   "scope_58": 0.0,
+   "scope_73": 0.0,
+   "scope_99": 0.0
+  },
+  "fill_log": [
+   "fund ad_63@scope_99 $70 (bound by scope_cap)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:42:24Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_15",
+    "input_tokens": 8676,
+    "cached_tokens": 3864,
+    "output_tokens": 714,
+    "reasoning_tokens": 213,
+    "finish_reason": "stop",
+    "latency_s": 6.51,
+    "cost_usd": 0.000877
+   },
+   "response": {
+    "analysis": "The buyer can book only the exact eligible area B scope with room: Android, Facebook Feed, en-US, capped at $70. The historic area B result is for the ineligible es-US scope; area A’s eligible en-US inventory has a zero cap. The allocator funds the sole passing ad in bookable area B and leaves the balance unallocated.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "scope_99",
+       "detail": "Designated area B, eligible adult first-time app users on Facebook Feed, Android, en-US; eligible with a $70 scope cap."
+      },
+      {
+       "source_id": "scope_58",
+       "detail": "Historic area B Android/es-US scope is not eligible. Its stronger-looking ad_64 result had 30 qualifying opens at $2.03 each, but a confirmed 18.92% rejection rate also exceeds the 5% limit."
+      },
+      {
+       "source_id": "scope_73",
+       "detail": "Area A has an eligible en-US iOS audience, but its scope cap is $0, so it has no spend room."
+      },
+      {
+       "source_id": "delivery_246",
+       "detail": "In bookable area B, ad_63 recorded 18 qualifying first app opens on $62 spend ($3.44 per open) and a confirmed 4.0% rejection rate; the $70 allocation is bounded by the scope cap."
+      }
+     ],
+     "answer": {
+      "area B allocation (USD)": 70,
+      "unallocated budget (USD)": 101
+     },
+     "rationale": "Use ad_63 in designated area B’s eligible Android, en-US audience, capped at $70; it delivered 18 qualifying first app opens at $3.44 each with a 4.0% rejection rate against the 5% limit. The stronger historic area B result is from the es-US scope, which is not eligible for this booking. Area A’s eligible en-US audience has no spend room because its cap is $0, so $101 remains unallocated."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_99"
+    },
+    "allocation_usd": 70
+   }
+  ],
+  "unallocated_budget_usd": 101
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_15"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_15"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-09-20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "16 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_15"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_63",
+     "ad_64",
+     "ad_65",
+     "ad_66"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_15"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_15"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "area B allocation (USD)": 70,
+  "unallocated budget (USD)": 101
+ },
+ "seconds": 6.54
+}

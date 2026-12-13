@@ -1,0 +1,248 @@
+{
+ "case_id": "case_116",
+ "question": "Which creative earns the next $150 when the client is optimizing for receipt-verified eligible in-store purchases and caps the invalid campaign-code rate at 10%? Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+ "as_of": "2026-05-23",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_72",
+    "scope_id": "scope_373",
+    "allocation_usd": 150.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 150.0,
+  "rejected": [
+   {
+    "ad_id": "ad_72",
+    "scope_id": "scope_375",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_373": null,
+   "scope_374": 150.0,
+   "scope_375": 0.0
+  },
+  "fill_log": [
+   "fund ad_72@scope_373 $150 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:46:50Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_116",
+    "input_tokens": 5685,
+    "cached_tokens": 3864,
+    "output_tokens": 791,
+    "reasoning_tokens": 197,
+    "finish_reason": "stop",
+    "latency_s": 6.71,
+    "cost_usd": 0.000616
+   },
+   "response": {
+    "analysis": "Choose the eligible creative and placement for the next $150 using receipt-verified eligible purchases as the outcome and the settled invalid-code cap. ad_72 in Parbhani and ad_71 in eligible Nashik both pass the 10% limit; ad_72 is more efficient. The lower-cost ad_72 result in a different Nashik scope cannot be funded because that exact scope is ineligible.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_1785",
+       "detail": "ad_72 in eligible Parbhani had 90 confirmed receipt-verified eligible purchases on $586.98 spend, or $6.52 per purchase."
+      },
+      {
+       "source_id": "secondary-report_951",
+       "detail": "ad_72 in Parbhani had 60 invalid codes out of 600, a confirmed 10.0% rate that meets the <=10% limit."
+      },
+      {
+       "source_id": "outcome-report_1787",
+       "detail": "ad_71 in eligible Nashik had 60 confirmed qualifying purchases on $586.98 spend, or $9.78 per purchase."
+      },
+      {
+       "source_id": "secondary-report_952",
+       "detail": "ad_71 in Nashik had a confirmed 8.0% invalid-code rate, below the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_1789",
+       "detail": "ad_72's 126 confirmed purchases at $5.82 each were in an ineligible Nashik scope and cannot support today's booking."
+      },
+      {
+       "source_id": "MEDIA_2",
+       "detail": "The image shows a red-and-white-awning Amul Parlour kiosk and identifies its location as Vidya Nagar, Nandkheda Road, Parbhani."
+      }
+     ],
+     "answer": {
+      "allocation_usd_to_ad_72_in_Parbhani": 150,
+      "cost_per_verified_purchase_usd": 6.52,
+      "invalid_campaign_code_rate_pct": 10.0
+     },
+     "rationale": "Use ad_72 in Parbhani for the next $150; its image shows the Amul Parlour kiosk and Parbhani address. It delivered 90 receipt-verified purchases at $6.52 each, and its 10.0% invalid-code rate meets the 10% cap. Eligible Nashik ad_71 also passes at 8.0%, but costs $9.78 per purchase; ad_72's cheaper Nashik result is in an ineligible scope."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_373"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_116"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_116"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-05-23"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_116"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_71",
+     "ad_72"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_116"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_116"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "allocation_usd_to_ad_72_in_Parbhani": 150,
+  "cost_per_verified_purchase_usd": 6.52,
+  "invalid_campaign_code_rate_pct": 10.0
+ },
+ "seconds": 6.75
+}

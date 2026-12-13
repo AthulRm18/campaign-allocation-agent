@@ -1,0 +1,313 @@
+{
+ "case_id": "case_58",
+ "question": "Decide whether Texas should finance the newer LinkedIn sandbox ad for the next enrollment. Reconstruct the assigned-arm readout and verify what has actually passed the first-publication check. Say how to revise the comparison or what to wait for if the edit is not ready. Count one first sandbox campaign that passes publication verification per eligible marketer.",
+ "as_of": "2026-08-28",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_131",
+    "scope_id": "scope_241",
+    "allocation_usd": 120.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 120.0,
+  "rejected": [
+   {
+    "ad_id": "ad_184",
+    "scope_id": "scope_241",
+    "reason": "primary outcome pending"
+   },
+   {
+    "ad_id": "ad_132",
+    "scope_id": "scope_242",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_241": 0.0,
+   "scope_242": 0.0,
+   "scope_243": 0.0
+  },
+  "fill_log": [
+   "fund ad_131@scope_241 $120 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:32:08Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_58",
+    "input_tokens": 6645,
+    "cached_tokens": 3949,
+    "output_tokens": 1116,
+    "reasoning_tokens": 69,
+    "finish_reason": "stop",
+    "latency_s": 19.4,
+    "cost_usd": 0.008473
+   },
+   "response": {
+    "analysis": "The newer Texas ad passes the failure-rate limit but has no settled verified publication count. Compare assigned arms using verified campaign IDs, not session-based dashboard rows or draft counts; treatment reports arrive after the decision deadline. The draft allocation is supported.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_58",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Added opening sentence in the caption"
+       ],
+       "held_fixed": [
+        "Texas audience and mutually exclusive assignment roster",
+        "Offer and Learn More CTA",
+        "Image and original body copy",
+        "Channel and delivery dates",
+        "Matched audit window",
+        "Spend of $615.90 per arm"
+       ],
+       "finding": "Control ad_131 recorded 55 verified first publications at $11.20 each and 28 failures in 315, or 8.89%; treatment ad_184 has no settled verified publication count or cost per publication and recorded 50 failures in 570, or 8.77%. Both failure rates pass the 10% limit. Treatment publication checks, including migrated draft IDs, remain open; the September 1 reports are after cutoff. The opening sentence is isolated, but its effect on verified publications cannot yet be determined."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_58",
+       "detail": "Assigned arms had equal spend and impressions; the treatment added one caption sentence while the listed design controls were held fixed."
+      },
+      {
+       "source_id": "outcome-report_1450",
+       "detail": "The control has 55 confirmed qualifying publications."
+      },
+      {
+       "source_id": "secondary-report_795",
+       "detail": "The control recorded 28 failures in 315, or 8.89%."
+      },
+      {
+       "source_id": "secondary-report_796",
+       "detail": "The treatment failure-rate evidence is pooled across its two delivery reports."
+      },
+      {
+       "source_id": "secondary-report_797",
+       "detail": "The pooled treatment result is 50 failures in 570, or 8.77%."
+      },
+      {
+       "source_id": "outcome-report_5213",
+       "detail": "Treatment publication outcomes are pending at cutoff."
+      },
+      {
+       "source_id": "outcome-report_5215",
+       "detail": "The other treatment batch's publication outcomes are pending at cutoff."
+      },
+      {
+       "source_id": "outcome-report_5214",
+       "detail": "This treatment outcome report is not visible at cutoff and is dated September 1, 2026."
+      },
+      {
+       "source_id": "outcome-report_5216",
+       "detail": "This treatment outcome report is not visible at cutoff and is dated September 1, 2026."
+      }
+     ],
+     "answer": {
+      "Texas incumbent allocation USD": 120,
+      "Texas newer ad allocation USD": 0,
+      "Unallocated budget USD": 0
+     },
+     "sub_questions": [
+      {
+       "ask": "Should Texas finance the newer ad for the next enrollment?",
+       "answer": "No. Allocate $120 to ad_131; ad_184's verified publication outcome is pending."
+      },
+      {
+       "ask": "Reconstruct the assigned-arm readout.",
+       "answer": "At $615.90 per arm, ad_131 has 55 verified publications at $11.20 each and 8.89% failures; ad_184's publication count and cost are pending, with 8.77% failures. Both failure rates pass."
+      },
+      {
+       "ask": "What has actually passed the first-publication check?",
+       "answer": "The control has 55 confirmed qualifying publications. Neither treatment batch has a settled verified publication count; drafts and session-keyed dashboard rows are not verified publications."
+      },
+      {
+       "ask": "How should the comparison be revised if the edit is not ready?",
+       "answer": "Retain the assigned-arm comparison but reconcile migrated draft IDs to verified sandbox campaign IDs and deduplicate to one verified first publication per eligible marketer within the assigned arm."
+      },
+      {
+       "ask": "What should the client wait for?",
+       "answer": "Wait for both treatment publication reports on September 1, after the August 31 decision deadline, before comparing verified cost per publication and reconsidering funding."
+      }
+     ],
+     "rationale": "Fund ad_131 with $120 in Texas, not the newer ad: the control has 55 verified first publications at $11.20 each and 8.89% failures, while the newer ad's verified publication count remains pending despite an 8.77% failure rate; both rates pass the 10% limit. The assigned arms spent $615.90 each and differed in the added opening sentence, but drafts and session-keyed dashboard rows are not verified publications. Revise the readout by reconciling migrated IDs to verified campaign IDs and counting one first verified publication per eligible marketer in the assigned arm. Wait for both treatment reports on September 1, after the August 31 deadline, before comparing verified costs and reconsidering the newer ad."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Decide whether Texas should finance the newer LinkedIn sandbox ad for the next enrollment. | Reconstruct the assigned-arm readout. | Verify what has actually passed the first-publication check. | Say how to revise the comparison if the edit is not ready. | Explain what to wait for if the edit is not ready. | Count one first sandbox campaign that passes publication verification per eligible marketer.",
+  "independent judge FAIL (Although the allocation respects Texas eligibility and the $120 cap, it funds the incumbent while failing to answer the newer-ad decision, reconstruct the assigned-arm readout, or explain that publica): evidence: The plan accurately repeats ad_131's confirmed 55 outcomes, $11.20 cost per outcome, and 8.89% failure rate, and ad_184's pending primary result and 8.77% secondary rate, but it provides no citations or explicit publication-verification status and omits the post-cutoff reports that remain unavailable at the cutoff.; reasoning: The reported metrics are numerically consistent with the evidence pack, but the plan does not reconstruct the assigned-arm comparison, explain that ad_184's qual"
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_241"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_58"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_58"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-08-28"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_58"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_131",
+     "ad_132",
+     "ad_184"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_58"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_58"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Texas incumbent allocation USD": 120,
+  "Texas newer ad allocation USD": 0,
+  "Unallocated budget USD": 0
+ },
+ "seconds": 19.51
+}

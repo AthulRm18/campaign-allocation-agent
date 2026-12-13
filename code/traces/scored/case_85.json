@@ -1,0 +1,316 @@
+{
+ "case_id": "case_85",
+ "question": "Review the A/B report for fulfilled first app orders. Can the team apply the proposed creative edit in Colorado before the next flight? Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+ "as_of": "2026-10-17",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_97",
+    "scope_id": "scope_213",
+    "allocation_usd": 130.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 130.0,
+  "rejected": [
+   {
+    "ad_id": "ad_174",
+    "scope_id": "scope_213",
+    "reason": "secondary metric pending (settles 2026-10-22)"
+   },
+   {
+    "ad_id": "ad_98",
+    "scope_id": "scope_214",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_213": 0.0,
+   "scope_214": 0.0
+  },
+  "fill_log": [
+   "fund ad_97@scope_213 $130 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:32:41Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_85",
+    "input_tokens": 6404,
+    "cached_tokens": 3949,
+    "output_tokens": 1039,
+    "reasoning_tokens": 54,
+    "finish_reason": "stop",
+    "latency_s": 15.7,
+    "cost_usd": 0.007847
+   },
+   "response": {
+    "analysis": "The added opening line improved confirmed order efficiency in an isolated comparison, but its uninstall rate is pending until after the decision deadline. Fund the settled control in eligible Colorado; Texas is ineligible. A proposed follow-up test cannot change the current booking.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_97",
+       "element": "opening line of the copy",
+       "proposed_change": "Test adding “Check the PUMA app for products you can order during the drop.” before the existing copy; do not apply it to the next flight before the uninstall result settles.",
+       "reference": "Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.",
+       "reason": "The treatment produced 147 fulfilled first orders at $3.24 each versus 84 at $5.68 for the control, but its seven-day uninstall rate is pending.",
+       "source_id": "ab-test_85"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_85",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Added opening line"
+       ],
+       "held_fixed": [
+        "Colorado audience eligibility",
+        "Instagram feed placement",
+        "delivery date",
+        "media asset",
+        "offer",
+        "original body copy",
+        "Install Now CTA",
+        "$476.84 spend per arm"
+       ],
+       "finding": "The added-line treatment delivered 147 fulfilled first orders at $3.24 each, but its uninstall rate is pending until October 22 and does not yet pass the 10% limit. The control delivered 84 at $5.68 each and passed at 9.47% (63 of 665). The opening line was the isolated change, so the primary difference can be attributed to that edit as tested."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Current opening",
+        "Added order-availability opening line"
+       ],
+       "varied": [
+        "Opening line of the copy"
+       ],
+       "held_fixed": [
+        "Colorado mobile shoppers checking early access in the PUMA app",
+        "Instagram feed placement",
+        "media asset",
+        "original body copy",
+        "Install Now CTA",
+        "offer",
+        "equal spend per arm"
+       ],
+       "decision_rule": "After both arms settle, switch to the added line if it lowers cost per fulfilled first app order and its seven-day uninstall rate is at or below 10%. This test does not change today's allocation."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_85",
+       "detail": "The randomized Colorado arms differed by an added opening line while the audience eligibility, placement, asset, offer, original copy, CTA and arm spend were held fixed."
+      },
+      {
+       "source_id": "outcome-report_1364",
+       "detail": "The control recorded 84 confirmed fulfilled first app orders."
+      },
+      {
+       "source_id": "secondary-report_748",
+       "detail": "The control had 63 uninstalls among 665, a 9.47% seven-day rate."
+      },
+      {
+       "source_id": "outcome-report_1366",
+       "detail": "The treatment recorded 147 confirmed fulfilled first app orders."
+      },
+      {
+       "source_id": "secondary-report_749",
+       "detail": "The treatment's seven-day uninstall rate is pending and settles October 22, after the October 21 deadline."
+      },
+      {
+       "source_id": "delivery_656",
+       "detail": "The Texas ad ran in an ineligible scope."
+      }
+     ],
+     "answer": {
+      "Colorado ad_97 allocation_usd": 130,
+      "unallocated_budget_usd": 0
+     },
+     "sub_questions": [
+      {
+       "ask": "Review the A/B report for fulfilled first app orders.",
+       "answer": "The added opening line reduced cost per fulfilled first order from $5.68 to $3.24, but its seven-day uninstall rate remains pending; the control passes at 9.47%."
+      },
+      {
+       "ask": "Can the team apply the proposed creative edit in Colorado before the next flight?",
+       "answer": "No. Fund ad_97 with $130 in eligible Colorado and retain its current copy; reconsider the edit after its uninstall report settles October 22 at or below 10%."
+      }
+     ],
+     "rationale": "Use ad_97 for the $130 Colorado booking and keep its current copy. The added-line treatment cost $3.24 per fulfilled first order versus $5.68 for the control, but its uninstall result is pending until October 22, after the October 21 deadline; the control passes at 9.47%. Reconsider the edit when that result settles if it is at or below 10%; Texas is not eligible."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_213"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_85"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_85"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-10-17"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_85"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_174",
+     "ad_97",
+     "ad_98"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_85"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_85"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Colorado ad_97 allocation_usd": 130,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 15.71
+}

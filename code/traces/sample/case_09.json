@@ -1,0 +1,334 @@
+{
+ "case_id": "case_09",
+ "question": "The Apple team wants to reuse one trade-in message across California and New York. Price the bookings independently, then pull the actual copy and cost per eligible estimate for the variant you would run in each market. The client wants to see what the two selected messages emphasize. Count the first completed trade-in estimate for a supported device and condition.",
+ "as_of": "2026-11-07",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_38",
+    "scope_id": "scope_118",
+    "allocation_usd": 98.0,
+    "bound_by": "scope_cap"
+   },
+   {
+    "ad_id": "ad_40",
+    "scope_id": "scope_90",
+    "allocation_usd": 66.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 36.0,
+  "budget_usd": 200.0,
+  "rejected": [
+   {
+    "ad_id": "ad_38",
+    "scope_id": "scope_11",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_37",
+    "scope_id": "scope_11",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_39",
+    "scope_id": "scope_11",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_40",
+    "scope_id": "scope_11",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_37",
+    "scope_id": "scope_118",
+    "reason": "secondary 20.00% fails <= 12% limit"
+   },
+   {
+    "ad_id": "ad_39",
+    "scope_id": "scope_118",
+    "reason": "secondary metric pending (settles 2026-11-08)"
+   },
+   {
+    "ad_id": "ad_39",
+    "scope_id": "scope_65",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_38",
+    "scope_id": "scope_65",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_37",
+    "scope_id": "scope_65",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_40",
+    "scope_id": "scope_65",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_37",
+    "scope_id": "scope_90",
+    "reason": "secondary 20.00% fails <= 12% limit"
+   },
+   {
+    "ad_id": "ad_39",
+    "scope_id": "scope_90",
+    "reason": "secondary metric pending (settles 2026-11-08)"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_11": 0.0,
+   "scope_65": 0.0,
+   "scope_90": 0.0,
+   "scope_118": 0.0
+  },
+  "fill_log": [
+   "fund ad_38@scope_118 $98 (bound by scope_cap)",
+   "skip ad_40@scope_118: no room ({'budget': 102.0, 'scope_cap': 0.0})",
+   "fund ad_40@scope_90 $66 (bound by scope_cap)",
+   "skip ad_38@scope_90: no room ({'budget': 36.0, 'scope_cap': 0.0})"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:42:15Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_09",
+    "input_tokens": 8355,
+    "cached_tokens": 3864,
+    "output_tokens": 937,
+    "reasoning_tokens": 244,
+    "finish_reason": "stop",
+    "latency_s": 6.5,
+    "cost_usd": 0.000956
+   },
+   "response": {
+    "analysis": "The request asks for separate California and New York bookings, plus the selected ads’ verbatim copy and cost per qualifying completed eligible estimate. Fund only eligible scopes: ad_38 in California and ad_40 in New York pass the 12% disqualification ceiling and are limited by their market caps. Do not count estimate starts or pending secondary reports.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_138",
+       "detail": "California ad_38 spent $59 for 18 qualifying completed estimates ($3.28 each); its disqualification rate was 1/19, or 5.26%."
+      },
+      {
+       "source_id": "ad_38",
+       "detail": "Copy: “Thinking about an upgrade? Check the trade-in estimate for your current iPhone based on its model and condition.” It emphasizes checking an estimate for the current iPhone based on model and condition."
+      },
+      {
+       "source_id": "delivery_146",
+       "detail": "New York ad_40 spent $73 for 17 qualifying completed estimates ($4.29 each); its disqualification rate was 1/18, or 5.56%."
+      },
+      {
+       "source_id": "ad_40",
+       "detail": "Copy: “Save on a new iPhone 18 Pro by trading in your current iPhone.” It emphasizes saving on an iPhone 18 Pro by trading in the current iPhone."
+      },
+      {
+       "source_id": "scope_118",
+       "detail": "California’s eligible trade-in device owner scope has a $98 booking cap."
+      },
+      {
+       "source_id": "scope_90",
+       "detail": "New York’s eligible trade-in device owner scope has a $66 booking cap."
+      },
+      {
+       "source_id": "secondary-report_154",
+       "detail": "California ad_39’s secondary metric is pending at cutoff and is not eligible for this booking; it is due 2026-11-08."
+      },
+      {
+       "source_id": "secondary-report_163",
+       "detail": "New York ad_39’s secondary metric is pending at cutoff and is not eligible for this booking; it is due 2026-11-08."
+      }
+     ],
+     "answer": {
+      "California booking (ad_38)": 98,
+      "California cost per eligible estimate": 3.28,
+      "New York booking (ad_40)": 66,
+      "New York cost per eligible estimate": 4.29,
+      "Unallocated budget": 36
+     },
+     "rationale": "Book ad_38 in California for $98 and ad_40 in New York for $66, each at its eligible market cap. California ad_38 costs $3.28 per completed eligible estimate with a 5.26% disqualification rate; New York ad_40 costs $4.29 with a 5.56% rate, both below the 12% limit. The $36 balance has no remaining eligible scope room; ad_39’s secondary reports arrive November 8, after this cutoff. Estimate starts are funnel activity, not qualifying outcomes."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_118"
+    },
+    "allocation_usd": 98
+   },
+   {
+    "ad_variant_id": "ad_40",
+    "scope": {
+     "scope_id": "scope_90"
+    },
+    "allocation_usd": 66
+   }
+  ],
+  "unallocated_budget_usd": 36
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_09"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_09"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-11-07"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "16 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_09"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_37",
+     "ad_38",
+     "ad_39",
+     "ad_40"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_09"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_09"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "California booking (ad_38)": 98,
+  "California cost per eligible estimate": 3.28,
+  "New York booking (ad_40)": 66,
+  "New York cost per eligible estimate": 4.29,
+  "Unallocated budget": 36
+ },
+ "seconds": 6.51
+}

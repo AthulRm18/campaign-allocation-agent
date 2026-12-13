@@ -1,0 +1,328 @@
+{
+ "case_id": "case_229",
+ "question": "Can we use Lindt to set an engagement target for the next creative test? Which client spend still makes sense for confirmed free-gift claims? Use delivery_2096 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+ "as_of": "2026-12-13",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_21",
+    "scope_id": "scope_1177",
+    "allocation_usd": 135.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 135.0,
+  "rejected": [
+   {
+    "ad_id": "ad_23",
+    "scope_id": "scope_1178",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1177": 0.0,
+   "scope_1178": 0.0
+  },
+  "fill_log": [
+   "fund ad_21@scope_1177 $135 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:52:50Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_229",
+    "input_tokens": 6588,
+    "cached_tokens": 3864,
+    "output_tokens": 399,
+    "reasoning_tokens": 242,
+    "finish_reason": "stop",
+    "latency_s": 3.78,
+    "cost_usd": 0.000511
+   },
+   "response": {
+    "analysis": "The request asks whether Lindt can set an engagement benchmark, which current client spend qualifies for confirmed gift claims, and for a peer-inspired creative idea. Lindt is a useful directional engagement reference but not a success-outcome benchmark: it is a peer paid-order campaign, while Cadbury’s qualifying event is a confirmed free-gift claim. Fund only the eligible Greater London client pairing; West Midlands is explicitly ineligible.",
+    "tool_calls": [
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "1710/59260*100"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:52:55Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_229",
+    "input_tokens": 6784,
+    "cached_tokens": 6585,
+    "output_tokens": 699,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 4.71,
+    "cost_usd": 0.000435
+   },
+   "response": {
+    "analysis": "Lindt’s extract reports 1,710 interactions, but those include clicks and reactions and are not comparable to Cadbury’s confirmed free-gift claims; its fulfilled paid orders are also a different outcome. The client can fund ad_21 in eligible Greater London, where confirmed claims cost $8.03 each and the settled rejected-claim rate is 4.0%, below the 8% ceiling. The West Midlands scope is ineligible.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "element": "new creative visual",
+       "proposed_change": "Use a festive wrapped-gift display around a Christmas tree as the opening still, adapted to show the Cadbury free-gift offer rather than paid gifts.",
+       "reference": "A large Christmas tree surrounded by wrapped chocolate gift boxes, with a gold star topper and red and green gift wrapping.",
+       "reason": "Lindt’s extract drew 1,710 interactions from 59,260 impressions (2.89%), but those interactions include clicks and reactions, so treat this as inspiration rather than a client engagement target or confirmed-claim forecast.",
+       "source_id": "delivery_2096"
+      }
+     ],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_2096",
+       "detail": "Lindt peer delivery had 1,710 engagement interactions from 59,260 impressions; the measurement definition includes clicks and reactions."
+      },
+      {
+       "source_id": "outcome-report_4404",
+       "detail": "Lindt’s 80 reported outcomes are fulfilled paid chocolate gift orders, not Cadbury free-gift claims."
+      },
+      {
+       "source_id": "outcome-report_4397",
+       "detail": "ad_21 in Greater London produced 126 confirmed qualifying claims."
+      },
+      {
+       "source_id": "secondary-report_2143",
+       "detail": "ad_21’s settled rejected eligible-area claim rate was 4.0% (16 of 400), passing the 8.0% maximum."
+      },
+      {
+       "source_id": "scope_1177",
+       "detail": "Greater London Facebook feed, mobile, iOS, en-GB, age 18+ is eligible with a $135 scope cap."
+      },
+      {
+       "source_id": "scope_1178",
+       "detail": "West Midlands scope is explicitly marked ineligible."
+      }
+     ],
+     "answer": {
+      "Lindt interactions per impression (%)": 2.89,
+      "client spend recommended (USD)": 135,
+      "client confirmed claims funded basis": 126,
+      "client cost per confirmed claim (USD)": 8.03,
+      "client rejected eligible-area claim rate (%)": 4.0
+     },
+     "rationale": "Use ad_21 in Greater London for the $135 available; it delivered 126 confirmed free-gift claims at $8.03 each, with a 4.0% rejected-claim rate against the 8% ceiling. Do not use Lindt’s 1,710 interactions as a confirmed-claim target: they include clicks and reactions, and Lindt’s 80 outcomes were fulfilled paid orders. The wrapped-gift tree display is a visual inspiration, not comparable outcome evidence."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_1177"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_229"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_229"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-13"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_229"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_20",
+     "ad_21",
+     "ad_23"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_229"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2096"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_229"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "1710/59260*100"
+   },
+   "called_by": "agent",
+   "result_summary": 2.885589
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_20",
+     "ad_21",
+     "ad_23"
+    ]
+   },
+   "called_by": "validator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "drop_non_edit_creative",
+   "args": {
+    "proposed_change": "Use a festive wrapped-gift display around a Christmas tree as the opening still, adapted to show the Cadbury free-gift offer rather than paid gifts."
+   },
+   "called_by": "writer",
+   "result_summary": "dropped"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Lindt interactions per impression (%)": 2.89,
+  "client spend recommended (USD)": 135,
+  "client confirmed claims funded basis": 126,
+  "client cost per confirmed claim (USD)": 8.03,
+  "client rejected eligible-area claim rate (%)": 4.0
+ },
+ "seconds": 8.49
+}

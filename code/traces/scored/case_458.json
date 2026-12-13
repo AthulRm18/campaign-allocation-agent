@@ -1,0 +1,353 @@
+{
+ "case_id": "case_458",
+ "question": "Review the A/B report for net contribution from retained eligible playsets. Can the team apply the proposed creative edit in Northeast before the next flight? Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+ "as_of": "2026-12-19",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_159",
+    "scope_id": "scope_169",
+    "allocation_usd": 125.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_51",
+    "scope_id": "scope_170",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_169": 0.0,
+   "scope_170": 0.0
+  },
+  "fill_log": [
+   "fund ad_159@scope_169 $125 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:35:57Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_458",
+    "input_tokens": 7399,
+    "cached_tokens": 3949,
+    "output_tokens": 166,
+    "reasoning_tokens": 48,
+    "finish_reason": "stop",
+    "latency_s": 6.38,
+    "cost_usd": 0.004477
+   },
+   "response": {
+    "analysis": "The settled randomized test isolates the added opening line. Both arms pass the delivery limit; retained orders, not placed orders, determine net contribution. The Northeast treatment is eligible, while Midwest is not. A follow-up test does not change the booking.",
+    "tool_calls": [
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "3457.72-1819.72"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:36:11Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_458",
+    "input_tokens": 7566,
+    "cached_tokens": 7396,
+    "output_tokens": 994,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 13.71,
+    "cost_usd": 0.00551
+   },
+   "response": {
+    "analysis": "The added opening line won the settled randomized test and both arms passed the late-delivery ceiling. Fund the eligible Northeast treatment; placed orders are not retained outcomes. A follow-up test is optional and does not alter today's booking.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_159",
+       "element": "opening copy line",
+       "proposed_change": "Use “Check when the Cozy Cottage playset can arrive before ordering.” as the opening line. For a follow-up test, compare it with “Check the Cozy Cottage delivery date before you order.”",
+       "reference": "Check when the Cozy Cottage playset can arrive before ordering.",
+       "reason": "The tested line produced $3,457.72 net contribution from 161 retained orders versus $1,819.72 from 98 for the control; both passed the 8% late-delivery ceiling.",
+       "source_id": "ab-test_458"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_458",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Added opening copy line"
+       ],
+       "held_fixed": [
+        "Northeast gift-shopper audience eligibility",
+        "Instagram feed placement",
+        "Delivery date",
+        "Video asset",
+        "Offer",
+        "Original body copy",
+        "Shop now CTA",
+        "$728.28 media spend per arm"
+       ],
+       "finding": "Control ad_50 generated $1,819.72 net contribution from 98 retained orders, with 43 late deliveries in 602 (7.14%). Treatment ad_159 generated $3,457.72 from 161 retained orders, with 48 late deliveries in 678 (7.08%). Both pass the 8% limit; outcomes and secondary results are confirmed. The added opening line was isolated and can be credited with the observed difference."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Current delivery-check opening",
+        "Reworded delivery-date opening"
+       ],
+       "varied": [
+        "Opening copy line"
+       ],
+       "held_fixed": [
+        "Northeast gift shoppers browsing Calico Critters playsets",
+        "Instagram feed on iOS mobile, ages 35–44, en-US",
+        "Video asset",
+        "Original body copy",
+        "Shop now CTA",
+        "Offer",
+        "Equal spend per arm"
+       ],
+       "decision_rule": "Switch to the reworded opening if it produces higher net contribution and its late gift delivery rate is at or below 8% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_458",
+       "detail": "The randomized Northeast arms isolated an added opening line and held the media asset, offer, original copy, CTA, placement and spend fixed."
+      },
+      {
+       "source_id": "outcome-report_1230",
+       "detail": "The control recorded 98 confirmed retained eligible playset orders."
+      },
+      {
+       "source_id": "outcome-report_1232",
+       "detail": "The treatment recorded 161 confirmed retained eligible playset orders."
+      },
+      {
+       "source_id": "secondary-report_678",
+       "detail": "The control had 43 late deliveries in 602, or 7.14%."
+      },
+      {
+       "source_id": "secondary-report_679",
+       "detail": "The treatment had 48 late deliveries in 678, or 7.08%."
+      },
+      {
+       "source_id": "scope_170",
+       "detail": "The Midwest scope is ineligible."
+      }
+     ],
+     "answer": {
+      "Northeast allocation to ad_159 USD": 125,
+      "Unallocated budget USD": 0,
+      "Treatment net contribution advantage USD": 1638
+     },
+     "sub_questions": [
+      {
+       "ask": "Review the A/B report for net contribution from retained eligible playsets.",
+       "answer": "The treatment earned $3,457.72 versus $1,819.72 for the control, a $1,638 advantage; both met the late-delivery limit."
+      },
+      {
+       "ask": "Can the team apply the proposed creative edit in Northeast before the next flight?",
+       "answer": "Yes. Fund ad_159 in the eligible Northeast scope with $125 and use its tested delivery-check opening."
+      }
+     ],
+     "rationale": "Use ad_159 for Northeast with the $125 budget and its tested delivery-check opening. It generated $3,457.72 net contribution from 161 retained orders versus $1,819.72 from 98 for the control; both passed the 8% late-delivery limit at 7.08% and 7.14%, respectively. Placed orders are not qualifying retained orders, and Midwest is ineligible. A follow-up copy test can be considered separately; it does not change today's booking."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_159",
+    "scope": {
+     "scope_id": "scope_169"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_458"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_458"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-19"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_458"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_159",
+     "ad_50",
+     "ad_51"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_458"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_458"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "3457.72-1819.72"
+   },
+   "called_by": "agent",
+   "result_summary": 1638.0
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Northeast allocation to ad_159 USD": 125,
+  "Unallocated budget USD": 0,
+  "Treatment net contribution advantage USD": 1638
+ },
+ "seconds": 20.13
+}

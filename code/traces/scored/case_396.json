@@ -1,0 +1,272 @@
+{
+ "case_id": "case_396",
+ "question": "The latest performance deck credits one creative for unique confirmed AI factory guide downloads. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+ "as_of": "2026-08-20",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_46",
+    "scope_id": "scope_898",
+    "allocation_usd": 60.0,
+    "bound_by": "scope_cap"
+   },
+   {
+    "ad_id": "ad_47",
+    "scope_id": "scope_899",
+    "allocation_usd": 35.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 25.0,
+  "budget_usd": 120.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_898": 0.0,
+   "scope_899": 0.0
+  },
+  "fill_log": [
+   "fund ad_46@scope_898 $60 (bound by scope_cap)",
+   "skip ad_47@scope_898: no room ({'budget': 60.0, 'scope_cap': 0.0, 'ad_limit': 60.0})",
+   "fund ad_47@scope_899 $35 (bound by scope_cap)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:57:20Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_396",
+    "input_tokens": 5682,
+    "cached_tokens": 3864,
+    "output_tokens": 924,
+    "reasoning_tokens": 197,
+    "finish_reason": "stop",
+    "latency_s": 6.69,
+    "cost_usd": 0.000682
+   },
+   "response": {
+    "analysis": "Fund only the approved Northeast and West Coast scopes, using confirmed first-delivery outcomes rather than guide-form submissions or deck credit. Both ads meet the settled failed-delivery ceiling; efficiency favors ad_46 in the Northeast and ad_47 in the West Coast. The market caps total $95, leaving $25 unsupported. Cite the served image details as requested; this is a funding choice, not a request to edit or test creative.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_3558",
+       "detail": "ad_46 in the Northeast recorded 133 confirmed qualifying guide deliveries from $478.38 spend, at $3.60 per outcome."
+      },
+      {
+       "source_id": "secondary-report_1762",
+       "detail": "ad_46's failed guide delivery rate was confirmed at 6.06%, meeting the <=8% limit."
+      },
+      {
+       "source_id": "outcome-report_3560",
+       "detail": "ad_47 in the Northeast recorded 91 confirmed qualifying guide deliveries from $478.38 spend, at $5.26 per outcome."
+      },
+      {
+       "source_id": "secondary-report_1763",
+       "detail": "ad_47's Northeast failed guide delivery rate was confirmed at 5.84%, meeting the <=8% limit."
+      },
+      {
+       "source_id": "outcome-report_3562",
+       "detail": "ad_47 in the West Coast recorded 70 confirmed qualifying guide deliveries from $508.27 spend, at $7.26 per outcome."
+      },
+      {
+       "source_id": "secondary-report_1764",
+       "detail": "ad_47's West Coast failed guide delivery rate was confirmed at 4.84%, meeting the <=8% limit."
+      },
+      {
+       "source_id": "ad-limit_318",
+       "detail": "ad_46 is approved for the Northeast placement, with a $60 spend limit effective at the cutoff."
+      },
+      {
+       "source_id": "ad-limit_319",
+       "detail": "ad_47 is approved for the Northeast placement, with a $60 spend limit effective at the cutoff."
+      },
+      {
+       "source_id": "scope_898",
+       "detail": "The eligible Northeast scope has a $60 cap."
+      },
+      {
+       "source_id": "scope_899",
+       "detail": "The eligible West Coast scope has a $35 cap."
+      }
+     ],
+     "answer": {
+      "ad_46_Northeast_allocation_usd": 60,
+      "ad_47_West_Coast_allocation_usd": 35,
+      "unallocated_budget_usd": 25
+     },
+     "rationale": "Use ad_46 in the Northeast for $60; its confirmed guide-delivery cost is $3.60 and its failed-delivery rate is 6.06%, below the 8% limit. Use ad_47 in the West Coast for $35; it costs $7.26 per confirmed guide delivery and its 4.84% failure rate also passes. ad_47 is less efficient in the Northeast at $5.26 per delivery, and the approved market caps leave $25 unallocated. The served images show a woman adjusting server hardware in a data center (ad_46) and rows of server racks with gold panels (ad_47)."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_898"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_899"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 25
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_396"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_396"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-08-20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_396"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_46",
+     "ad_47"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_396"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_396"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_46_Northeast_allocation_usd": 60,
+  "ad_47_West_Coast_allocation_usd": 35,
+  "unallocated_budget_usd": 25
+ },
+ "seconds": 6.71
+}

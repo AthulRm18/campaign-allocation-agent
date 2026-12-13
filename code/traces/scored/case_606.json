@@ -1,0 +1,297 @@
+{
+ "case_id": "case_606",
+ "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for net contribution from retained eligible playsets? Use delivery_2352 as the reference extract for this review. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+ "as_of": "2026-12-20",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_50",
+    "scope_id": "scope_1364",
+    "allocation_usd": 125.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_50",
+    "scope_id": "scope_1363",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_51",
+    "scope_id": "scope_1365",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1363": 0.0,
+   "scope_1364": 0.0,
+   "scope_1365": 0.0
+  },
+  "fill_log": [
+   "fund ad_50@scope_1364 $125 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:02:41Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_606",
+    "input_tokens": 7148,
+    "cached_tokens": 3864,
+    "output_tokens": 437,
+    "reasoning_tokens": 284,
+    "finish_reason": "stop",
+    "latency_s": 4.83,
+    "cost_usd": 0.000586
+   },
+   "response": {
+    "analysis": "Assess whether delivery_2352 is a usable benchmark and allocate $125 for net contribution from the qualifying retained-order event. Its reported clicks are funnel activity, its scope is ineligible, and it has no qualifying-outcome or settled secondary data. The eligible Northeast Facebook/iOS scope has confirmed results for both ads; ad_50 has the stronger observed net value and passes the late-delivery ceiling.",
+    "tool_calls": [
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "125*(3359.5/1320.5)"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:02:48Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_606",
+    "input_tokens": 7355,
+    "cached_tokens": 7145,
+    "output_tokens": 991,
+    "reasoning_tokens": 460,
+    "finish_reason": "stop",
+    "latency_s": 7.38,
+    "cost_usd": 0.000588
+   },
+   "response": {
+    "analysis": "Delivery_2352 is not a usable performance benchmark: it is from an ineligible scope and reports outbound clicks, not retained eligible-playset orders; outcome and late-delivery results are unavailable. Spend the $125 in the eligible Northeast Facebook/mobile/iOS scope. Both ads pass the settled late-delivery ceiling there, but ad_50 has higher observed net value and more qualifying outcomes.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_2352",
+       "detail": "The Northeast Facebook/mobile/iOS delivery spent $1,247.20 and reported 2,130 outbound clicks; its outcome and secondary reports are unavailable."
+      },
+      {
+       "source_id": "outcome-report_4933",
+       "detail": "Ad_50 in eligible Northeast Facebook/mobile/iOS had 180 confirmed qualifying orders."
+      },
+      {
+       "source_id": "secondary-report_2362",
+       "detail": "Ad_50 had 12 late deliveries out of 270 orders (4.44%), below the 8% ceiling."
+      },
+      {
+       "source_id": "outcome-report_4935",
+       "detail": "Ad_51 in eligible Northeast Facebook/mobile/iOS had 140 confirmed qualifying orders."
+      },
+      {
+       "source_id": "secondary-report_2363",
+       "detail": "Ad_51 had 27 late deliveries out of 414 orders (6.52%), below the 8% ceiling."
+      }
+     ],
+     "answer": {
+      "benchmark_usable": "No",
+      "allocation_ad_50_eligible_northeast_facebook_mobile_ios_usd": 125,
+      "unallocated_budget_usd": 0
+     },
+     "rationale": "Use ad_50 in eligible Northeast Facebook/mobile/iOS, with the full $125. Delivery_2352 is not a usable benchmark: its scope is ineligible and its 2,130 outbound clicks are not retained orders; qualifying outcomes and late-delivery data are unavailable. In the eligible scope, ad_50 recorded 180 retained orders and $3,359.50 net value, versus ad_51’s 140 orders and $2,319.50; both passed the 8% late-delivery limit at 4.44% and 6.52%."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1364"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_606"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_606"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_606"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_50",
+     "ad_51"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_606"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2352"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_606"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "125*(3359.5/1320.5)"
+   },
+   "called_by": "agent",
+   "result_summary": 318.01401
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "benchmark_usable": "No",
+  "allocation_ad_50_eligible_northeast_facebook_mobile_ios_usd": 125,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 12.23
+}

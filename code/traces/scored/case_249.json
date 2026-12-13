@@ -1,0 +1,370 @@
+{
+ "case_id": "case_249",
+ "question": "Seattle is reopening its pickup placement. Which of the delivered Starbucks cuts should run next, and what did the comparison actually establish? Check what played in the placement and the current creative handoff. Credit one first paid app order after an attributed new install, once a participating store fulfills it. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+ "as_of": "2026-06-05",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_193",
+    "scope_id": "scope_792",
+    "allocation_usd": 130.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 130.0,
+  "rejected": [
+   {
+    "ad_id": "ad_13",
+    "scope_id": "scope_793",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_12",
+    "scope_id": "scope_793",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_13",
+    "scope_id": "scope_794",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_12",
+    "scope_id": "scope_794",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_792": 0.0,
+   "scope_793": 0.0,
+   "scope_794": 0.0
+  },
+  "fill_log": [
+   "fund ad_193@scope_792 $130 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:53:30Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_249",
+    "input_tokens": 9031,
+    "cached_tokens": 3864,
+    "output_tokens": 226,
+    "reasoning_tokens": 41,
+    "finish_reason": "stop",
+    "latency_s": 5.85,
+    "cost_usd": 0.00649
+   },
+   "response": {
+    "analysis": "The cheaper arm exceeds the signed four-second slot; the short arm is compliant. The completed test changed both playback length and CTA, so it cannot isolate either effect. A follow-up should preserve the approved order-ahead cue and test one element only.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_193@scope_792"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:53:44Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_249",
+    "input_tokens": 9459,
+    "cached_tokens": 9028,
+    "output_tokens": 981,
+    "reasoning_tokens": 39,
+    "finish_reason": "stop",
+    "latency_s": 13.93,
+    "cost_usd": 0.005787
+   },
+   "response": {
+    "analysis": "The cheaper arm exceeds the current four-second placement limit. The compliant short arm can run today; the completed comparison changed both playback length and CTA, so neither effect can be isolated.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_193@scope_792"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_192",
+       "element": "video opening",
+       "proposed_change": "Test opening with the person holding the smartphone and car keys instead of the woman holding the drink; retain the later order-ahead message and keep the cut within four seconds.",
+       "reference": "00:00–00:01.25",
+       "reason": "The current opening retained 79.0% of playbacks through the segment; the compliant ad produced 28 fulfilled orders at $21.19 each.",
+       "source_id": "video-segment_507"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_249",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Played presentation length: 00:00–00:03.9 versus 00:00–00:10.01",
+        "CTA: Learn More versus Install Now"
+       ],
+       "held_fixed": [
+        "Eligible randomized Seattle audience",
+        "Facebook feed placement",
+        "Delivery dates and qualifying cohort",
+        "Offer",
+        "Destination",
+        "Spend of $593.44 per arm",
+        "Caption"
+       ],
+       "finding": "Arm 01, ad_192, delivered 28 fulfilled orders at $21.19 each and 16 uninstalls in 312 installs, or 5.13%. Arm 02, ad_193, delivered 38 fulfilled orders at $15.62 each and 35 uninstalls in 535 installs, or 6.54%. Both meet the 10% uninstall limit, and both arms are settled. The result compares whole delivered packages: playback length and CTA both changed, so neither can be credited alone. Arm 02 is not compliant with today's slot."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Current opening: woman holding the drink",
+        "Smartphone-and-keys shot first"
+       ],
+       "varied": [
+        "Video opening shot"
+       ],
+       "held_fixed": [
+        "Seattle iPhone pickup-menu audience, ages 35–44, en-US",
+        "Facebook feed placement",
+        "Order-ahead message and maximum four-second duration",
+        "Caption",
+        "Learn More CTA",
+        "Offer",
+        "Destination",
+        "Equal spend per arm"
+       ],
+       "decision_rule": "After both arms settle, switch to the new opening if it lowers cost per first fulfilled attributed app order and its seven-day uninstall rate is at or below 10%, subject to placement clearance."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_771",
+       "detail": "The signed current handoff requires a maximum four-second played portion showing the order-ahead message."
+      },
+      {
+       "source_id": "video-segment_509",
+       "detail": "The compliant cut played through 00:03.9; the order-ahead message appears within the played window."
+      },
+      {
+       "source_id": "ad-limit_772",
+       "detail": "The longer delivered cut fails the current four-second slot requirement."
+      },
+      {
+       "source_id": "ab-test_249",
+       "detail": "Both arms were settled and used the same eligible randomized audience, placement, offer, destination and $593.44 spend per arm."
+      },
+      {
+       "source_id": "ad-limit_768",
+       "detail": "A different slot proposal is reported on June 6, after the June 5 cutoff."
+      }
+     ],
+     "answer": {
+      "ad_192 Seattle Facebook allocation_usd": 130,
+      "unallocated_budget_usd": 0
+     },
+     "rationale": "Use ad_192 for Seattle Facebook pickup with $130: its 00:00–00:03.9 cut shows “Order ahead in the app” and meets the current slot requirement. It cost $21.19 per fulfilled order with a 5.13% uninstall rate; cheaper ad_193 cost $15.62 with 6.54% uninstalls but its played cut exceeds four seconds. The comparison changed both the played presentation and CTA, so it establishes a whole-package result, not a single-element effect. Test the opening separately after securing funding and clearance; the next slot proposal lands June 6 and does not change today's booking."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_193@scope_792"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_192",
+    "scope": {
+     "scope_id": "scope_792"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_249"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_249"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-06-05"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_249"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_12",
+     "ad_13",
+     "ad_192",
+     "ad_193"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_249"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_249"
+   },
+   "called_by": "suggest",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_193@scope_792"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_193@scope_792"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "writer",
+   "result_summary": "2 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_192 Seattle Facebook allocation_usd": 130,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 19.82
+}

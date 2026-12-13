@@ -1,0 +1,430 @@
+{
+ "case_id": "case_388",
+ "question": "The Hyderabad account has two near-identical first-order assets. Check the actual delivered message and the current placement handoff before releasing the budget. State what the comparison supports and a useful next test inside the approved language. Credit one first app order once it is paid, delivered, and eligible for the campaign. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+ "as_of": "2026-11-19",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_216",
+    "scope_id": "scope_1273",
+    "allocation_usd": 120.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 120.0,
+  "rejected": [
+   {
+    "ad_id": "ad_90",
+    "scope_id": "scope_1274",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1273": 0.0,
+   "scope_1274": 0.0
+  },
+  "fill_log": [
+   "fund ad_216@scope_1273 $120 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:56:55Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_388",
+    "input_tokens": 7799,
+    "cached_tokens": 3864,
+    "output_tokens": 225,
+    "reasoning_tokens": 49,
+    "finish_reason": "stop",
+    "latency_s": 6.57,
+    "cost_usd": 0.005253
+   },
+   "response": {
+    "analysis": "The served-message compliance check conflicts with the ad catalog. Verify delivered payloads before deciding eligibility or attributing the comparison.",
+    "tool_calls": [
+     {
+      "name": "get_delivery",
+      "args": {
+       "delivery_id": "delivery_2226"
+      }
+     },
+     {
+      "name": "get_delivery",
+      "args": {
+       "delivery_id": "delivery_2227"
+      }
+     },
+     {
+      "name": "inspect_media",
+      "args": {
+       "ad_id": "ad_216",
+       "question": "What exact asset and body copy were actually served, and do they differ from the catalog or preview master?"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:57:01Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_388",
+    "input_tokens": 9258,
+    "cached_tokens": 7796,
+    "output_tokens": 252,
+    "reasoning_tokens": 64,
+    "finish_reason": "stop",
+    "latency_s": 6.23,
+    "cost_usd": 0.003112
+   },
+   "response": {
+    "analysis": "Both served-creative checks fail the signed English-only handoff, despite the English catalog copy for ad_216. Exclude both pairs and hold the budget; the requested follow-up is conditional on resolving that conflict and approving a rollout-ready package.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_216@scope_1273",
+         "ad_217@scope_1273"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 2,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:57:16Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_388",
+    "input_tokens": 9625,
+    "cached_tokens": 9255,
+    "output_tokens": 1103,
+    "reasoning_tokens": 82,
+    "finish_reason": "stop",
+    "latency_s": 15.28,
+    "cost_usd": 0.006348
+   },
+   "response": {
+    "analysis": "Both served-creative checks fail the current handoff, despite conflicting English catalog copy for ad_216. The randomized comparison supports the English-caption package, but neither package is cleared to launch today. A follow-up requires clearance first.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_216@scope_1273",
+       "ad_217@scope_1273"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_216",
+       "element": "English opening question",
+       "proposed_change": "After the served package is cleared, test replacing “New to Flipkart?” with “Ready for your first Flipkart order?” Keep the rest of the caption and image unchanged, subject to placement approval.",
+       "reference": "New to Flipkart?",
+       "reason": "The English-caption arm produced 93 qualifying orders at $5.47 each with a 7.46% delivery-failure rate; the proposed edit tests a more direct first-order opening without changing language.",
+       "source_id": "ad_216"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_388",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Body-copy language and wording: Telugu versus English"
+       ],
+       "held_fixed": [
+        "Same randomized eligible Hyderabad audience and en-IN audience language setting",
+        "Facebook mobile iOS placement",
+        "Delivery dates and qualifying cohort",
+        "Offer and destination",
+        "Shared image and Shop Now CTA",
+        "$509.04 spend per arm"
+       ],
+       "finding": "The Telugu-caption arm, ad_217, produced 69 qualifying orders at $7.38 each and 35 failures in 448 starts (7.81%). The English-caption arm, ad_216, produced 93 at $5.47 each and 35 failures in 469 starts (7.46%); both pass the 10% limit and both are settled. The comparison supports the English-caption package, but language and wording changed together, so the effect cannot be credited to language alone."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Current English opening",
+        "First-order English opening"
+       ],
+       "varied": [
+        "English opening question"
+       ],
+       "held_fixed": [
+        "Hyderabad first-order style shoppers, en-IN audience setting",
+        "Facebook feed, mobile iOS, age 35–44",
+        "Black Nike polo image and remaining English copy",
+        "First-order offer and app destination",
+        "Shop Now CTA",
+        "Equal spend per arm"
+       ],
+       "decision_rule": "After the served package and test edit are approved and both arms settle, switch if the first-order opening lowers cost per qualifying first paid, delivered, eligible app order and its first-order delivery-failure rate is at or below 10%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_388",
+       "detail": "The mutually exclusive randomized arms held the eligible audience, placement, offer and destination fixed."
+      },
+      {
+       "source_id": "outcome-report_5266",
+       "detail": "The final deduplicated qualifying count for ad_216 is 93."
+      },
+      {
+       "source_id": "outcome-report_5267",
+       "detail": "The final deduplicated qualifying count for ad_217 is 69."
+      },
+      {
+       "source_id": "secondary-report_2254",
+       "detail": "Ad_216 had 35 delivery failures in 469 starts."
+      },
+      {
+       "source_id": "secondary-report_2255",
+       "detail": "Ad_217 had 35 delivery failures in 448 starts."
+      },
+      {
+       "source_id": "ad-limit_915",
+       "detail": "The current signed handoff approves only English body copy and requires the delivered package."
+      },
+      {
+       "source_id": "ad_216",
+       "detail": "The catalog lists English copy, while the served-creative compliance check identifies Telugu copy and fails the current handoff."
+      },
+      {
+       "source_id": "ad-limit_916",
+       "detail": "The current signed handoff also applies to ad_217; its Telugu served copy fails the English-only check."
+      },
+      {
+       "source_id": "ad-limit_912",
+       "detail": "The proposed Telugu requirement is reported and effective November 20, after the cutoff."
+      }
+     ],
+     "answer": {
+      "Unallocated budget USD": 120
+     },
+     "rationale": "Hold the $120: neither Hyderabad package passes the served-creative check against the current English-only handoff, and Pune is ineligible. Ad_216’s catalog says “New to Flipkart?”, but its served check identifies Telugu copy; resolve that conflict and secure clearance before launch or testing. In the completed comparison, ad_216 cost $5.47 per qualifying order versus $7.38 for ad_217, and both failure rates passed 10%; starts are not completed orders. The next Telugu placement proposal lands November 20 and does not change today’s booking."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_216@scope_1273",
+   "ad_217@scope_1273"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [],
+  "unallocated_budget_usd": 120
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_388"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_388"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-11-19"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_388"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_216",
+     "ad_217",
+     "ad_90"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_388"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_388"
+   },
+   "called_by": "suggest",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2226"
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2227"
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "inspect_media",
+   "args": {
+    "ad_id": "ad_216",
+    "question": "What exact asset and body copy were actually served, and do they differ from the catalog or preview master?"
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_216@scope_1273",
+      "ad_217@scope_1273"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_216@scope_1273",
+      "ad_217@scope_1273"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Unallocated budget USD": 120
+ },
+ "seconds": 28.14
+}

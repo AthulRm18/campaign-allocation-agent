@@ -1,0 +1,261 @@
+{
+ "case_id": "case_117",
+ "question": "Where would the next spend be backed by the most efficient qualified delivery for confirmed free-gift claims? Explain which breakdown matters. A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+ "as_of": "2026-12-12",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_21",
+    "scope_id": "scope_706",
+    "allocation_usd": 135.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 135.0,
+  "rejected": [
+   {
+    "ad_id": "ad_21",
+    "scope_id": "scope_707",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_23",
+    "scope_id": "scope_707",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_21",
+    "scope_id": "scope_708",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_23",
+    "scope_id": "scope_708",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_706": 0.0,
+   "scope_707": 0.0,
+   "scope_708": 0.0
+  },
+  "fill_log": [
+   "fund ad_21@scope_706 $135 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:46:51Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_117",
+    "input_tokens": 6528,
+    "cached_tokens": 3864,
+    "output_tokens": 697,
+    "reasoning_tokens": 137,
+    "finish_reason": "stop",
+    "latency_s": 6.75,
+    "cost_usd": 0.000654
+   },
+   "response": {
+    "analysis": "The client asks where the next $135 should go based on confirmed eligible gift claims, and why the breakdown matters. Compare only eligible scopes with spend room and apply the settled rejection-rate ceiling. Greater London desktop looks cheapest overall, but its exact scope has a $0 cap; West Midlands is ineligible. The qualifying outcome is confirmed claims, not claim starts.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2934",
+       "detail": "ad_21 delivered 153 confirmed eligible gift claims in Greater London mobile iOS, at $4.10 per confirmed claim."
+      },
+      {
+       "source_id": "secondary-report_1462",
+       "detail": "ad_21's rejected eligible-area claim rate in Greater London mobile iOS was 4.92%, below the 8% ceiling."
+      },
+      {
+       "source_id": "outcome-report_2936",
+       "detail": "ad_23 delivered 81 confirmed claims in the same Greater London mobile iOS scope, at $7.75 per claim."
+      },
+      {
+       "source_id": "secondary-report_1463",
+       "detail": "ad_23's rejection rate in Greater London mobile iOS was 3.45%, meeting the 8% ceiling."
+      },
+      {
+       "source_id": "outcome-report_2940",
+       "detail": "ad_23's Greater London desktop scope had 189 confirmed claims at $3.32 each, but that scope has a $0 spend cap."
+      }
+     ],
+     "answer": {
+      "Greater London mobile iOS allocation (USD)": 135,
+      "ad_21 cost per confirmed claim (USD)": 4.1,
+      "ad_21 confirmed claims": 153,
+      "ad_21 rejected eligible-area claim rate (%)": 4.92
+     },
+     "rationale": "Put the next $135 into ad_21 for Greater London mobile iOS. It produced 153 confirmed claims at $4.10 each and its 4.92% rejection rate passes the 8% limit; ad_23 in that same scope costs $7.75 per claim. The cheaper desktop result, ad_23 at $3.32, cannot be funded because that exact scope has a $0 cap, and West Midlands is ineligible. Device and OS matter: the market name alone does not establish eligibility or spend room."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_706"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_117"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_117"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-12"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_117"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_21",
+     "ad_23"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_117"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_117"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Greater London mobile iOS allocation (USD)": 135,
+  "ad_21 cost per confirmed claim (USD)": 4.1,
+  "ad_21 confirmed claims": 153,
+  "ad_21 rejected eligible-area claim rate (%)": 4.92
+ },
+ "seconds": 6.79
+}

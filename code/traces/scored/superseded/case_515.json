@@ -1,0 +1,517 @@
+{
+ "case_id": "case_515",
+ "question": "The client has $150 left. How many dollars can go into next week’s budget to support receipt-verified eligible in-store purchases, and how would you test the second variant later? The shared cap covers ad_72 and ad_71 together. The shared cap published and effective on 2026-05-12 was $158. The shared cap published and effective on 2026-05-18 is $150. The draft creative question is ‘would showing the correct parlour name first reduce location errors?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+ "as_of": "2026-05-19",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_72",
+    "scope_id": "scope_1437",
+    "allocation_usd": 85.0,
+    "bound_by": "ad_limit"
+   },
+   {
+    "ad_id": "ad_71",
+    "scope_id": "scope_1438",
+    "allocation_usd": 65.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 150.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_1437": null,
+   "scope_1438": 85.0
+  },
+  "fill_log": [
+   "fund ad_72@scope_1437 $85 (bound by ad_limit)",
+   "fund ad_71@scope_1438 $65 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:00:28Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_515",
+    "input_tokens": 5975,
+    "cached_tokens": 3864,
+    "output_tokens": 437,
+    "reasoning_tokens": 185,
+    "finish_reason": "stop",
+    "latency_s": 8.33,
+    "cost_usd": 0.004489
+   },
+   "response": {
+    "analysis": "The effective shared cap is $150, not the older $158. Both ads pass the invalid-code limit, but ad_72 has an $85 current clearance. A later test must isolate whether putting the correct parlour name first reduces location errors; the Nashik image address also conflicts with its copy.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "shared_caps": [
+         {
+          "ad_ids": [
+           "ad_72",
+           "ad_71"
+          ],
+          "scope_ids": null,
+          "cap_usd": 150
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:00:41Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_515",
+    "input_tokens": 6378,
+    "cached_tokens": 5972,
+    "output_tokens": 909,
+    "reasoning_tokens": 75,
+    "finish_reason": "stop",
+    "latency_s": 12.27,
+    "cost_usd": 0.00525
+   },
+   "response": {
+    "analysis": "The current $150 shared cap permits the full rollout, subject to each ad’s signed clearance. A later one-element test can address the location-error question, but it awaits approval and has no budget left from this allocation.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "shared_caps": [
+       {
+        "ad_ids": [
+         "ad_72",
+         "ad_71"
+        ],
+        "scope_ids": null,
+        "cap_usd": 150
+       }
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_72",
+       "element": "image headline order",
+       "proposed_change": "Test moving the existing correct parlour name to the first headline position, ahead of “ALL OF AMUL. ALL IN ONE PLACE.” Keep the name and address unchanged.",
+       "reference": "Image headline “ALL OF AMUL. ALL IN ONE PLACE.” and location line “AMUL PARLOUR NOW OPEN AT” above the Parbhani address.",
+       "reason": "The test isolates name placement to investigate location errors; the current ad delivered 104 verified purchases at $5.11 each, with an 8% invalid-code rate.",
+       "source_id": "ad_72"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "Current headline order",
+        "Correct parlour name first"
+       ],
+       "varied": [
+        "Image headline order"
+       ],
+       "held_fixed": [
+        "Parbhani directions-search audience, iOS, en-IN, age 18+",
+        "Google mobile display placement",
+        "Parlour name and address",
+        "Copy, Learn more CTA and offer",
+        "Equal media spend per arm"
+       ],
+       "decision_rule": "After both arms settle, switch if the name-first arm reduces measured location errors and cost per verified eligible purchase, while its invalid campaign code rate remains at or below 10%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "case_515",
+       "detail": "The shared cap effective May 18 is $150; the proposed test awaits approval."
+      },
+      {
+       "source_id": "ad-limit_598",
+       "detail": "The current signed Parbhani clearance for ad_72 is $85."
+      },
+      {
+       "source_id": "ad-limit_599",
+       "detail": "The current signed Nashik clearance for ad_71 is $65."
+      },
+      {
+       "source_id": "outcome-report_5126",
+       "detail": "ad_72 produced 104 confirmed qualifying purchases at $5.11 per purchase."
+      },
+      {
+       "source_id": "secondary-report_2456",
+       "detail": "ad_72 had 24 invalid codes in 300, or 8%."
+      },
+      {
+       "source_id": "outcome-report_5128",
+       "detail": "ad_71 produced 80 confirmed qualifying purchases at $6.65 per purchase."
+      },
+      {
+       "source_id": "secondary-report_2457",
+       "detail": "ad_71 had 12 invalid codes in 132, or 9.09%."
+      },
+      {
+       "source_id": "ad_71",
+       "detail": "The copy names Panchvati, Nashik, while the image displays a Sambhajinagar address."
+      }
+     ],
+     "answer": {
+      "ad_72 Parbhani allocation_usd": 85,
+      "ad_71 Nashik allocation_usd": 65,
+      "total rollout_usd": 150,
+      "unallocated_usd": 0
+     },
+     "rationale": "Allocate $85 to ad_72 in Parbhani and $65 to ad_71 in Nashik, using the full current $150 shared cap. Parbhani is cheaper at $5.11 per verified purchase versus $6.65, and both invalid-code rates pass the 10% limit; its current clearance limits it to $85. The Nashik image shows a Sambhajinagar address despite its Nashik copy. After approval and with separate funding, test the correct parlour name first and measure location errors alongside purchase cost and invalid codes."
+    }
+   }
+  },
+  {
+   "turn": 2,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:00:53Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_515",
+    "input_tokens": 7265,
+    "cached_tokens": 6375,
+    "output_tokens": 880,
+    "reasoning_tokens": 49,
+    "finish_reason": "stop",
+    "latency_s": 12.3,
+    "cost_usd": 0.005609
+   },
+   "response": {
+    "analysis": "The current $150 shared cap permits the full rollout, subject to each ad’s signed clearance. A later one-element test can address the location-error question, but it awaits approval and has no budget left from this allocation.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "shared_caps": [
+       {
+        "ad_ids": [
+         "ad_72",
+         "ad_71"
+        ],
+        "scope_ids": null,
+        "cap_usd": 150
+       }
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_72",
+       "element": "image headline order",
+       "proposed_change": "Test moving the existing correct parlour name to the first headline position, ahead of the existing headline lines. Keep the name and address unchanged.",
+       "reference": "Top headline lines “ALL OF AMUL.” and “ALL IN ONE PLACE.”; location line “AMUL PARLOUR NOW OPEN AT” above the Parbhani address.",
+       "reason": "The test isolates name placement to investigate location errors; the current ad delivered 104 verified purchases at $5.11 each, with an 8% invalid-code rate.",
+       "source_id": "ad_72"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "Current headline order",
+        "Correct parlour name first"
+       ],
+       "varied": [
+        "Image headline order"
+       ],
+       "held_fixed": [
+        "Parbhani directions-search audience, iOS, en-IN, age 18+",
+        "Google mobile display placement",
+        "Parlour name and address",
+        "Copy, Learn more CTA and offer",
+        "Equal media spend per arm"
+       ],
+       "decision_rule": "After both arms settle, switch if the name-first arm reduces measured location errors and cost per verified eligible purchase, while its invalid campaign code rate remains at or below 10%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "case_515",
+       "detail": "The shared cap effective May 18 is $150; the proposed test awaits approval."
+      },
+      {
+       "source_id": "ad-limit_598",
+       "detail": "The current signed Parbhani clearance for ad_72 is $85."
+      },
+      {
+       "source_id": "ad-limit_599",
+       "detail": "The current signed Nashik clearance for ad_71 is $65."
+      },
+      {
+       "source_id": "outcome-report_5126",
+       "detail": "ad_72 produced 104 confirmed qualifying purchases at $5.11 per purchase."
+      },
+      {
+       "source_id": "secondary-report_2456",
+       "detail": "ad_72 had 24 invalid codes in 300, or 8%."
+      },
+      {
+       "source_id": "outcome-report_5128",
+       "detail": "ad_71 produced 80 confirmed qualifying purchases at $6.65 per purchase."
+      },
+      {
+       "source_id": "secondary-report_2457",
+       "detail": "ad_71 had 12 invalid codes in 132, or 9.09%."
+      },
+      {
+       "source_id": "ad_71",
+       "detail": "The copy names Panchvati, Nashik, while the image displays a Sambhajinagar address."
+      }
+     ],
+     "answer": {
+      "ad_72 Parbhani allocation_usd": 85,
+      "ad_71 Nashik allocation_usd": 65,
+      "total rollout_usd": 150,
+      "unallocated_usd": 0
+     },
+     "rationale": "Allocate $85 to ad_72 in Parbhani and $65 to ad_71 in Nashik, using the full current $150 shared cap. Parbhani is cheaper at $5.11 per verified purchase versus $6.65, and both invalid-code rates pass the 10% limit; its current clearance limits it to $85. The Nashik image shows a Sambhajinagar address despite its Nashik copy. After approval and with separate funding, test the correct parlour name first and measure location errors alongside purchase cost and invalid codes."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "repair_request": [
+  "reference quotes \"ALL OF AMUL. ALL IN ONE PLACE.\" but that line is not in ad_72's copy or on-media text; quote it verbatim or describe the image detail"
+ ],
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [
+   {
+    "ad_ids": [
+     "ad_72",
+     "ad_71"
+    ],
+    "scope_ids": null,
+    "cap_usd": 150
+   }
+  ],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_1437"
+    },
+    "allocation_usd": 85
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_1438"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_515"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_515"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-05-19"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_515"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_71",
+     "ad_72"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_515"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_515"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "shared_caps": [
+      {
+       "ad_ids": [
+        "ad_72",
+        "ad_71"
+       ],
+       "scope_ids": null,
+       "cap_usd": 150
+      }
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "shared_caps": [
+      {
+       "ad_ids": [
+        "ad_72",
+        "ad_71"
+       ],
+       "scope_ids": null,
+       "cap_usd": 150
+      }
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "shared_caps": [
+      {
+       "ad_ids": [
+        "ad_72",
+        "ad_71"
+       ],
+       "scope_ids": null,
+       "cap_usd": 150
+      }
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_72 Parbhani allocation_usd": 85,
+  "ad_71 Nashik allocation_usd": 65,
+  "total rollout_usd": 150,
+  "unallocated_usd": 0
+ },
+ "seconds": 32.92
+}

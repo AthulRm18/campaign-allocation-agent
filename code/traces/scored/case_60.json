@@ -1,0 +1,255 @@
+{
+ "case_id": "case_60",
+ "question": "Which creative earns the next $150 when the client is optimizing for receipt-verified eligible in-store purchases and caps the invalid campaign-code rate at 10%? Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+ "as_of": "2026-05-23",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_71",
+    "scope_id": "scope_343",
+    "allocation_usd": 150.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 150.0,
+  "rejected": [
+   {
+    "ad_id": "ad_72",
+    "scope_id": "scope_342",
+    "reason": "secondary 11.00% fails <= 10% limit"
+   },
+   {
+    "ad_id": "ad_72",
+    "scope_id": "scope_344",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_342": null,
+   "scope_343": 0.0,
+   "scope_344": 0.0
+  },
+  "fill_log": [
+   "fund ad_71@scope_343 $150 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:43:55Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_60",
+    "input_tokens": 5714,
+    "cached_tokens": 3864,
+    "output_tokens": 691,
+    "reasoning_tokens": 188,
+    "finish_reason": "stop",
+    "latency_s": 4.47,
+    "cost_usd": 0.000569
+   },
+   "response": {
+    "analysis": "Allocate the next $150 among eligible campaign ads with confirmed receipt-verified purchases and an invalid-code rate at or below 10%. ad_71 in eligible Nashik passes; ad_72 in Parbhani fails the rate limit, while its Nashik scope is ineligible despite passing. Directions taps are not qualifying purchases.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_1675",
+       "detail": "ad_71 in Nashik has 40 confirmed eligible paid purchases from $373.48 spend, or $9.34 per purchase."
+      },
+      {
+       "source_id": "secondary-report_904",
+       "detail": "ad_71's invalid campaign-code rate is 8% (32 of 400), passing the 10% maximum."
+      },
+      {
+       "source_id": "secondary-report_903",
+       "detail": "ad_72 in Parbhani has an 11% invalid campaign-code rate (44 of 400), above the 10% maximum."
+      },
+      {
+       "source_id": "scope_344",
+       "detail": "The Nashik scope for ad_72 is marked ineligible."
+      },
+      {
+       "source_id": "ad_71",
+       "detail": "The served image presents the Amul parlour storefront rendering with address information; its copy names Panchvati, Nashik."
+      }
+     ],
+     "answer": {
+      "funded_ad": "ad_71",
+      "market": "Nashik",
+      "allocation_usd": 150,
+      "cost_per_verified_purchase_usd": 9.34,
+      "confirmed_verified_purchases": 40,
+      "invalid_campaign_code_rate_pct": 8
+     },
+     "rationale": "Use ad_71 for Nashik. It has 40 confirmed receipt-verified purchases at $9.34 each and an 8% invalid-code rate, below the 10% cap; its image shows the parlour storefront and address. ad_72 in Parbhani is cheaper but its 11% invalid-code rate fails the cap, and its Nashik scope is ineligible."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_343"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_60"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_60"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-05-23"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_60"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_71",
+     "ad_72"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_60"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_60"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "funded_ad": "ad_71",
+  "market": "Nashik",
+  "allocation_usd": 150,
+  "cost_per_verified_purchase_usd": 9.34,
+  "confirmed_verified_purchases": 40,
+  "invalid_campaign_code_rate_pct": 8
+ },
+ "seconds": 4.48
+}

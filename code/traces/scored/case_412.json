@@ -1,0 +1,301 @@
+{
+ "case_id": "case_412",
+ "question": "Seattle needs one version of the Starbucks pickup ad for the next booking. Review the two delivery blocks behind the reported caption lift. Can we credit the new opening and promote it, or does the next test need a different assignment? Count the first paid app order from an attributed new install only when a participating store fulfills it.",
+ "as_of": "2026-06-05",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_146",
+    "scope_id": "scope_135",
+    "allocation_usd": 130.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 130.0,
+  "rejected": [
+   {
+    "ad_id": "ad_12",
+    "scope_id": "scope_136",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_135": 0.0,
+   "scope_136": 0.0
+  },
+  "fill_log": [
+   "fund ad_146@scope_135 $130 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:57:46Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_412",
+    "input_tokens": 6130,
+    "cached_tokens": 3864,
+    "output_tokens": 1669,
+    "reasoning_tokens": 585,
+    "finish_reason": "stop",
+    "latency_s": 10.46,
+    "cost_usd": 0.0011
+   },
+   "response": {
+    "analysis": "The client asks whether the two Seattle blocks support crediting the caption change, whether ad_146 should be promoted, and whether a future test needs a different assignment. The roster reconciliation and distinct event keys support the comparison; the arms changed the caption sentence, not the video opening. Compare only fulfilled attributed first app orders, and keep the ineligible Boston scope out.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_146",
+       "element": "video opening",
+       "proposed_change": "For a follow-up test, open with the person holding a smartphone and car keys, then use the current sequence; keep the added caption sentence unchanged.",
+       "reference": "00:02-00:04",
+       "reason": "The tested caption treatment delivered 192 qualifying orders at $4.58 each versus 104 at $8.46 for the incumbent, while both passed the 10% uninstall limit. The video opening was held constant, so this would test a new element rather than re-test the caption.",
+       "source_id": "ab-test_412"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_412",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Caption: arm_02 added “Choose a pickup time in the Starbucks app before you leave.” before the original first sentence."
+       ],
+       "held_fixed": [
+        "Offer and CTA",
+        "Same media and original body copy",
+        "Seattle market and Facebook feed channel",
+        "Delivery dates",
+        "Mutually exclusive assignment roster and matched audit window"
+       ],
+       "finding": "Arm_01 had 104 qualifying first fulfilled attributed app orders from 1,030 attributed new installs, at $8.46 per order; its seven-day uninstall rate was 88/1,008 (8.73%), passing the <=10% limit. Arm_02 had 192 qualifying orders from 1,435 installs, at $4.58 per order; its rate was 64/720 (8.89%), also passing. The reconciliation found one eligible assignment per subject across arms, disjoint treatment subjects, and distinct eligible event keys. Credit the added caption sentence, not a new video opening; the next test does not need a different assignment method, but should vary one different element."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "current video opening",
+        "smartphone-and-car-keys shot first"
+       ],
+       "varied": [
+        "Video opening shot"
+       ],
+       "held_fixed": [
+        "Seattle audience and market",
+        "Winning added caption and all other copy",
+        "CTA and offer",
+        "Facebook feed placement",
+        "Spend per arm"
+       ],
+       "decision_rule": "Switch to the smartphone-and-car-keys opening if it lowers cost per qualifying first fulfilled attributed app order and its settled seven-day uninstall rate remains at or below 10%; assign mutually exclusive subjects with distinct eligible event keys across both arms."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_412",
+       "detail": "The arm records report reconciled one-per-subject assignment across arms, disjoint treatment subjects, distinct eligible event keys, and a caption sentence as the changed element."
+      },
+      {
+       "source_id": "outcome-report_1128",
+       "detail": "The treatment delivery reported confirmed qualifying first fulfilled attributed app orders; arm_02 totals 192."
+      },
+      {
+       "source_id": "secondary-report_626",
+       "detail": "Arm_02's settled seven-day uninstall rate contributes to 64/720 (8.89%), below the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_1126",
+       "detail": "The incumbent delivery reported 104 confirmed qualifying first fulfilled attributed app orders."
+      },
+      {
+       "source_id": "secondary-report_625",
+       "detail": "Arm_01's settled seven-day uninstall rate is 88/1,008 (8.73%), below the 10% ceiling."
+      },
+      {
+       "source_id": "ad_146",
+       "detail": "The promoted Seattle campaign creative uses the added opening caption sentence and the shared video."
+      }
+     ],
+     "answer": {
+      "arm_01_cost_per_qualifying_order_usd": 8.46,
+      "arm_02_cost_per_qualifying_order_usd": 4.58,
+      "arm_01_qualifying_orders": 104,
+      "arm_02_qualifying_orders": 192,
+      "arm_01_seven_day_uninstall_rate_pct": 8.73,
+      "arm_02_seven_day_uninstall_rate_pct": 8.89
+     },
+     "rationale": "Use ad_146 for Seattle pickup. Its added caption produced 192 qualifying first fulfilled orders at $4.58 each, versus 104 at $8.46 for the incumbent; both uninstall rates passed the 10% limit. The reconciled assignment supports crediting the caption addition, not a new opening shot. The next test can keep the same sound assignment controls and test the opening shot as one isolated change."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_146",
+    "scope": {
+     "scope_id": "scope_135"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_412"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_412"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-06-05"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_412"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_12",
+     "ad_13",
+     "ad_146"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_412"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_412"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "arm_01_cost_per_qualifying_order_usd": 8.46,
+  "arm_02_cost_per_qualifying_order_usd": 4.58,
+  "arm_01_qualifying_orders": 104,
+  "arm_02_qualifying_orders": 192,
+  "arm_01_seven_day_uninstall_rate_pct": 8.73,
+  "arm_02_seven_day_uninstall_rate_pct": 8.89
+ },
+ "seconds": 10.46
+}

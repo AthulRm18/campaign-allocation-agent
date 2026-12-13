@@ -1,0 +1,311 @@
+{
+ "case_id": "case_75",
+ "question": "The Northeast Ramp account has room for another demo push. Which paid unit would you put into the reserved placement once you reconcile the signed placement note with the actual art and button? Say what visual cue must survive a refresh. Credit one attended Token Spend Management demo per qualifying company.",
+ "as_of": "2026-01-15",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_54",
+    "scope_id": "scope_1102",
+    "allocation_usd": 130.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 130.0,
+  "rejected": [
+   {
+    "ad_id": "ad_161",
+    "scope_id": "scope_1103",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1102": 0.0,
+   "scope_1103": 0.0
+  },
+  "fill_log": [
+   "fund ad_54@scope_1102 $130 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:44:25Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_75",
+    "input_tokens": 7088,
+    "cached_tokens": 3864,
+    "output_tokens": 247,
+    "reasoning_tokens": 61,
+    "finish_reason": "stop",
+    "latency_s": 5.42,
+    "cost_usd": 0.004652
+   },
+   "response": {
+    "analysis": "The signed current placement requires ownership-level artwork and a Learn More button. Both Northeast ads have equal demo costs and pass the no-show limit, but ad_55 fails the creative requirements; the future demand-capture note does not govern this booking.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_55@scope_1102"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:44:34Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_75",
+    "input_tokens": 7455,
+    "cached_tokens": 7085,
+    "output_tokens": 568,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 8.28,
+    "cost_usd": 0.003564
+   },
+   "response": {
+    "analysis": "The current signed placement requires ownership-level artwork and Learn More. Both Northeast units pass the no-show ceiling at equal cost per attended demo, but ad_55 fails both creative requirements.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_55@scope_1102"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_54",
+       "element": "ownership cue in artwork",
+       "proposed_change": "Preserve the visible team, project or key-level ownership cue in any refresh, and retain the Learn More button.",
+       "reference": "See spend by team, project or key where available.",
+       "reason": "The signed placement requires this ownership cue and Learn More; the served ad produced 40 attended qualified demos at $12.58 each, with a 17.74% no-show rate.",
+       "source_id": "ad_54"
+      }
+     ],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_638",
+       "detail": "The current Northeast placement requires team, project or key-level ownership artwork and Learn More."
+      },
+      {
+       "source_id": "ad-limit_641",
+       "detail": "The same current requirements apply to ad_55."
+      },
+      {
+       "source_id": "delivery_1989",
+       "detail": "ad_54 recorded 40 attended qualified demos at $12.58 each."
+      },
+      {
+       "source_id": "secondary-report_2053",
+       "detail": "ad_54 had 22 no-shows in 124 bookings, or 17.74%."
+      },
+      {
+       "source_id": "delivery_1990",
+       "detail": "ad_55 recorded 40 attended qualified demos at $12.58 each."
+      },
+      {
+       "source_id": "secondary-report_2054",
+       "detail": "ad_55 had 27 no-shows in 159 bookings, or 16.98%."
+      },
+      {
+       "source_id": "ad-limit_639",
+       "detail": "The provider/model and Request a demo requirement is for the next flight and was not published at the cutoff."
+      }
+     ],
+     "answer": {},
+     "rationale": "Put $130 into ad_54 for the Northeast reserved placement. It delivered 40 attended qualified demos at $12.58 each, with 17.74% no-shows against the 20% ceiling. ad_55 matched the cost and passed at 16.98%, but its provider/model artwork lacks the required ownership breakdown and its Request a demo button fails the Learn More requirement. Preserve the visible team, project or key ownership cue and Learn More in a refresh; the demand-capture note applies to the next flight, not this booking."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_55@scope_1102"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1102"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_75"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_75"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-01-15"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_75"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_161",
+     "ad_54",
+     "ad_55"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_75"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_75"
+   },
+   "called_by": "suggest",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_55@scope_1102"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_55@scope_1102"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 13.71
+}

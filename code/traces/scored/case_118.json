@@ -1,0 +1,246 @@
+{
+ "case_id": "case_118",
+ "question": "Can we commit the last $155 today? The client needs first completed eligible trade-in estimates and wants a plan before the booking deadline. Require at least 8 confirmed outcomes before funding an unproven option. Count the first completed trade-in estimate for a supported device and condition.",
+ "as_of": "2026-11-04",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_38",
+    "scope_id": "scope_376",
+    "allocation_usd": 77.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 78.0,
+  "budget_usd": 155.0,
+  "rejected": [
+   {
+    "ad_id": "ad_37",
+    "scope_id": "scope_376",
+    "reason": "primary outcome pending"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_376": null
+  },
+  "fill_log": [
+   "fund ad_38@scope_376 $77 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:46:51Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_118",
+    "input_tokens": 5300,
+    "cached_tokens": 3864,
+    "output_tokens": 618,
+    "reasoning_tokens": 104,
+    "finish_reason": "stop",
+    "latency_s": 6.26,
+    "cost_usd": 0.000491
+   },
+   "response": {
+    "analysis": "The confirmed eligible option meets the 8-outcome minimum and the invalid-estimate ceiling, but its current ad limit is $77. The other ad’s qualifying outcomes are pending at cutoff, so its starts cannot count and it cannot be funded today. Commit only the supported amount; revisit after the Nov 9 report, beyond the Nov 8 deadline.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_1792",
+       "detail": "ad_38 has 10 confirmed first completed eligible trade-in estimates."
+      },
+      {
+       "source_id": "secondary-report_955",
+       "detail": "ad_38 has 5 invalid estimates out of 91, a 5.49% rate against the 8% maximum."
+      },
+      {
+       "source_id": "ad-limit_81",
+       "detail": "ad_38 has a current approved ceiling of $77, effective November 3."
+      },
+      {
+       "source_id": "outcome-report_1793",
+       "detail": "ad_37 qualifying outcomes are pending at the November 4 cutoff; the 97 estimate starts are not qualifying outcomes."
+      },
+      {
+       "source_id": "outcome-report_1794",
+       "detail": "ad_37's next outcome report is dated November 9, after the November 8 booking deadline."
+      }
+     ],
+     "answer": {
+      "ad_38 cost per confirmed qualifying outcome (USD)": 10.39,
+      "ad_38 confirmed qualifying outcomes": 10,
+      "ad_38 invalid estimate rate (%)": 5.49,
+      "commit today (USD)": 77,
+      "unallocated budget (USD)": 78
+     },
+     "rationale": "Commit $77 to ad_38 in California: it has 10 confirmed completed eligible estimates at $10.39 each and a 5.49% invalid-estimate rate, below the 8% limit. Its current approved ceiling is $77, so the remaining $78 cannot be supported today. ad_37's 97 estimate starts are not completed eligible estimates; its outcomes report arrives November 9, after the November 8 deadline."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_376"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated_budget_usd": 78
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_118"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_118"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-11-04"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_118"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_37",
+     "ad_38"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_118"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_118"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_38 cost per confirmed qualifying outcome (USD)": 10.39,
+  "ad_38 confirmed qualifying outcomes": 10,
+  "ad_38 invalid estimate rate (%)": 5.49,
+  "commit today (USD)": 77,
+  "unallocated budget (USD)": 78
+ },
+ "seconds": 6.29
+}

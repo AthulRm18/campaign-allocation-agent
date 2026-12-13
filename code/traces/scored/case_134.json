@@ -1,0 +1,308 @@
+{
+ "case_id": "case_134",
+ "question": "The account team credits a single creative edit for the improvement in confirmed free-gift claims. What can we claim and where could we repeat it? A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+ "as_of": "2026-12-12",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_148",
+    "scope_id": "scope_142",
+    "allocation_usd": 135.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 135.0,
+  "rejected": [
+   {
+    "ad_id": "ad_23",
+    "scope_id": "scope_143",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_142": 0.0,
+   "scope_143": 0.0
+  },
+  "fill_log": [
+   "fund ad_148@scope_142 $135 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:47:42Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_134",
+    "input_tokens": 6576,
+    "cached_tokens": 3864,
+    "output_tokens": 1386,
+    "reasoning_tokens": 264,
+    "finish_reason": "stop",
+    "latency_s": 10.45,
+    "cost_usd": 0.001003
+   },
+   "response": {
+    "analysis": "The randomized London comparison improved confirmed claims per dollar, and both arms meet the rejected-area-claim ceiling. But it changed both the opening copy and CTA, so the improvement cannot be credited to one edit. Repeat the winning ad in eligible London scope; West Midlands is ineligible for the exact Android audience. A one-element follow-up test can isolate the opening line.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_148",
+       "element": "opening line of the copy",
+       "proposed_change": "Use “Find a participating Secret Santa poster to start your gift claim.” as the opening line, keeping the existing body copy and CTA unchanged.",
+       "reference": "Find a participating Secret Santa poster to start your gift claim.",
+       "reason": "The treatment had 150 confirmed claims at $3.37 each versus 66 at $7.67 for control, and its 6.54% rejected-area-claim rate passed the 8% ceiling. The test changed both opening copy and CTA, so this line’s contribution is not established alone.",
+       "source_id": "ad_148"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_134",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "opening line of the copy",
+        "CTA"
+       ],
+       "held_fixed": [
+        "audience eligibility",
+        "Facebook feed placement",
+        "delivery date",
+        "media asset",
+        "offer",
+        "original body copy",
+        "total arm spend"
+       ],
+       "finding": "Arm B (ad_148) had 150 confirmed eligible gift claims from $506.16 spend, or $3.37 per claim, and a confirmed rejected-eligible-area-claim rate of 6.54% (42/642), passing the <=8% limit. Arm A (ad_21) had 66 confirmed claims from $506.16, or $7.67 per claim, and a confirmed rate of 7.27% (48/660), also passing. Opening copy and CTA both changed, so the result applies to the whole treatment ad; neither change can be credited alone. No pending result is reported."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "current opening: “What if you could send a free gift, in secret, to someone special? Look out for a poster near you…”",
+        "order-ahead opening: “Find a participating Secret Santa poster to start your gift claim.”"
+       ],
+       "varied": [
+        "opening line of the copy"
+       ],
+       "held_fixed": [
+        "Greater London audience and market",
+        "Facebook feed placement",
+        "CTA: See Details",
+        "offer",
+        "media asset",
+        "original body copy after the opening line",
+        "spend per arm"
+       ],
+       "decision_rule": "Switch to the order-ahead opening if it lowers cost per confirmed eligible gift claim and its settled rejected-eligible-area-claim rate remains at or below 8% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_134",
+       "detail": "The randomized Greater London test changed both the opening line and CTA; audience eligibility, platform and placement, dates, media asset, offer, original body copy, and arm spend were held fixed."
+      },
+      {
+       "source_id": "outcome-report_1150",
+       "detail": "Ad_148 recorded 150 confirmed eligible gift claims."
+      },
+      {
+       "source_id": "secondary-report_637",
+       "detail": "Ad_148's settled rejected-eligible-area-claim rate was 6.54% (42/642), meeting the <=8% limit."
+      },
+      {
+       "source_id": "outcome-report_1148",
+       "detail": "Ad_21 recorded 66 confirmed eligible gift claims."
+      },
+      {
+       "source_id": "secondary-report_636",
+       "detail": "Ad_21's settled rejected-eligible-area-claim rate was 7.27% (48/660), meeting the <=8% limit."
+      },
+      {
+       "source_id": "scope_142",
+       "detail": "Greater London Facebook feed on mobile iOS for adults near participating posters is eligible, with a $135 scope cap."
+      },
+      {
+       "source_id": "scope_143",
+       "detail": "West Midlands Facebook feed on mobile Android for adults near participating posters is marked ineligible."
+      }
+     ],
+     "answer": {
+      "today_allocation_ad_148_greater_london_usd": 135,
+      "ad_148_cost_per_confirmed_claim_usd": 3.37,
+      "ad_21_cost_per_confirmed_claim_usd": 7.67,
+      "ad_148_rejected_area_claim_rate_pct": 6.54,
+      "ad_21_rejected_area_claim_rate_pct": 7.27
+     },
+     "rationale": "Use ad_148 in Greater London; the $135 booking fits the eligible scope cap. It delivered 150 confirmed gift claims at $3.37 each, versus ad_21’s 66 at $7.67, and both settled rejected-area-claim rates passed the 8% limit. The test changed both the opening line and CTA, so it supports the treatment ad as a whole, not a single-edit claim. Do not repeat in West Midlands: that exact Android scope is ineligible."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_148",
+    "scope": {
+     "scope_id": "scope_142"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_134"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_134"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-12"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_134"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_148",
+     "ad_21",
+     "ad_23"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_134"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_134"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "today_allocation_ad_148_greater_london_usd": 135,
+  "ad_148_cost_per_confirmed_claim_usd": 3.37,
+  "ad_21_cost_per_confirmed_claim_usd": 7.67,
+  "ad_148_rejected_area_claim_rate_pct": 6.54,
+  "ad_21_rejected_area_claim_rate_pct": 7.27
+ },
+ "seconds": 10.47
+}

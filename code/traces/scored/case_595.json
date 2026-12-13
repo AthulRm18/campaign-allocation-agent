@@ -1,0 +1,353 @@
+{
+ "case_id": "case_595",
+ "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would showing the correct parlour name first reduce location errors? Placement approval requires the shipped creative to use Panchvati, Nashik parlour wording and storefront creative. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+ "as_of": "2026-05-21",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_71",
+    "scope_id": "scope_1355",
+    "allocation_usd": 150.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 150.0,
+  "rejected": [
+   {
+    "ad_id": "ad_73",
+    "scope_id": "scope_1357",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1355": 0.0,
+   "scope_1356": 150.0,
+   "scope_1357": 0.0
+  },
+  "fill_log": [
+   "fund ad_71@scope_1355 $150 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:37:20Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_595",
+    "input_tokens": 6170,
+    "cached_tokens": 3949,
+    "output_tokens": 241,
+    "reasoning_tokens": 53,
+    "finish_reason": "stop",
+    "latency_s": 5.82,
+    "cost_usd": 0.003623
+   },
+   "response": {
+    "analysis": "Both eligible creatives show storefronts at the wrong locations despite ad_71’s correct copy. Exclude those placement pairs and rerun the allocator. A name-first effect on location errors is unproven; no test price or schedule is stated.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_71@scope_1355",
+         "ad_72@scope_1356"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:37:38Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_595",
+    "input_tokens": 6546,
+    "cached_tokens": 6167,
+    "output_tokens": 1073,
+    "reasoning_tokens": 66,
+    "finish_reason": "stop",
+    "latency_s": 18.12,
+    "cost_usd": 0.006052
+   },
+   "response": {
+    "analysis": "No existing ad satisfies both placement approval and scope eligibility. The correct-name-first effect is untested, and no test price or timing is available.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_71@scope_1355",
+       "ad_72@scope_1356"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_71",
+       "element": "storefront and address",
+       "proposed_change": "Keep the Panchvati, Nashik parlour wording visible and replace the storefront rendering and Sambhajinagar address with the correct Panchvati, Nashik storefront and verified address before seeking placement approval.",
+       "reference": "In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.",
+       "reason": "The copy names Panchvati, Nashik, but the served storefront image displays a Sambhajinagar address; the placement requires Panchvati, Nashik wording and storefront creative.",
+       "source_id": "ad_71"
+      },
+      {
+       "ad_variant_id": "ad_71",
+       "element": "parlour name placement",
+       "proposed_change": "In a test using the corrected storefront creative, move the correct Panchvati, Nashik parlour name to the first visible position; leave its wording and all other elements unchanged.",
+       "reference": "In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.",
+       "reason": "Whether name-first placement reduces location errors is not established; compare it with the corrected creative’s current ordering.",
+       "source_id": "ad_71"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "Corrected storefront with current name placement",
+        "Corrected storefront with parlour name first"
+       ],
+       "varied": [
+        "Parlour name placement"
+       ],
+       "held_fixed": [
+        "Panchvati, Nashik audience",
+        "Corrected Panchvati storefront and address",
+        "Name wording and remaining copy",
+        "Learn more CTA",
+        "Offer",
+        "Facebook mobile Android placement",
+        "Equal spend per arm"
+       ],
+       "decision_rule": "After both arms settle, switch to name-first if it lowers cost per verified eligible in-store purchase and its invalid campaign code rate is at or below 10%; separately measure location errors to determine whether name-first reduces them."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ad_71",
+       "detail": "The copy names Panchvati, Nashik, while the storefront image displays a Sambhajinagar address."
+      },
+      {
+       "source_id": "ad_72",
+       "detail": "The storefront image displays a Parbhani address, not Panchvati, Nashik."
+      },
+      {
+       "source_id": "outcome-report_4912",
+       "detail": "Ad_71 recorded 48 confirmed qualifying purchases at $5.20 each."
+      },
+      {
+       "source_id": "secondary-report_2353",
+       "detail": "Ad_71 had 12 invalid codes out of 156, or 7.69%, below the 10% limit."
+      },
+      {
+       "source_id": "ad_73",
+       "detail": "The ad’s reported Nashik scope is ineligible for this booking."
+      }
+     ],
+     "answer": {},
+     "sub_questions": [
+      {
+       "ask": "Which existing ad can we fund under the placement review?",
+       "answer": "None. Leave the $150 unallocated: the eligible ads show the wrong storefront locations, and ad_73’s scope is ineligible."
+      },
+      {
+       "ask": "What exactly should we keep visible?",
+       "answer": "Keep the Panchvati, Nashik parlour wording visible and use the correct Panchvati, Nashik storefront and verified address; ad_71’s current image instead shows Sambhajinagar."
+      },
+      {
+       "ask": "Would showing the correct parlour name first reduce location errors?",
+       "answer": "That is unknown: no test establishes the effect. Test name placement only after correcting the storefront, and measure location errors directly; test spend and timing are not quoted, so feasibility within $150 and the deadline is unconfirmed."
+      },
+      {
+       "ask": "How should purchases be counted?",
+       "answer": "Count one eligible paid parlour purchase per campaign code, verified by the store receipt."
+      }
+     ],
+     "rationale": "Fund no existing ad and hold the $150: ad_71’s copy names Panchvati, Nashik, but its storefront image shows a Sambhajinagar address; ad_72 shows Parbhani, and ad_73’s scope is ineligible. Keep the Panchvati, Nashik wording visible and replace the image with the correct storefront and verified address before approval. Showing the correct parlour name first might reduce location errors, but that is unproven; a name-placement test needs a price and schedule before its feasibility can be confirmed. Count one eligible paid parlour purchase per campaign code, verified by the store receipt."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Whether showing the correct parlour name first would reduce location errors is not answered; only a future test is proposed. | The plan does not explicitly state that qualifying measurement will count one eligible paid purchase per campaign code verified by the store receipt.",
+  "independent judge FAIL (The plan correctly rejects the currently available creatives for funding and recommends the right Panchvati, Nashik storefront correction, but it fails to deliver an executable test or fully answer th): reasoning: The 7.69% and 10% secondary-limit comparison is correct, and the proposed test varies label order while holding key elements fixed. However, the plan does not specify test spend, timing, or how the $150 budget would support both arms, and it proposes a test rather than establishing whether name-first placement would reduce errors.; decision: Leaving the budget unallocated is defensible because ad_71 and ad_72 are excluded by the agent constraints, ad_73 is ineligible, and no existing ",
+  "the final plan differs from the deterministic draft (draft funds ad_71@scope_1355 $150): confirm every added constraint is required by the request or a record"
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_71@scope_1355",
+   "ad_72@scope_1356"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [],
+  "unallocated_budget_usd": 150
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_595"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_595"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-05-21"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_595"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_71",
+     "ad_72",
+     "ad_73"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_595"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_595"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_71@scope_1355",
+      "ad_72@scope_1356"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_71@scope_1355",
+      "ad_72@scope_1356"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 23.99
+}

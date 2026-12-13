@@ -1,0 +1,307 @@
+{
+ "case_id": "case_58",
+ "question": "Decide whether Texas should finance the newer LinkedIn sandbox ad for the next enrollment. Reconstruct the assigned-arm readout and verify what has actually passed the first-publication check. Say how to revise the comparison or what to wait for if the edit is not ready. Count one first sandbox campaign that passes publication verification per eligible marketer.",
+ "as_of": "2026-08-28",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_131",
+    "scope_id": "scope_241",
+    "allocation_usd": 120.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 120.0,
+  "rejected": [
+   {
+    "ad_id": "ad_184",
+    "scope_id": "scope_241",
+    "reason": "primary outcome pending"
+   },
+   {
+    "ad_id": "ad_132",
+    "scope_id": "scope_242",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_241": 0.0,
+   "scope_242": 0.0,
+   "scope_243": 0.0
+  },
+  "fill_log": [
+   "fund ad_131@scope_241 $120 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:43:48Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_58",
+    "input_tokens": 6260,
+    "cached_tokens": 3864,
+    "output_tokens": 290,
+    "reasoning_tokens": 117,
+    "finish_reason": "stop",
+    "latency_s": 3.39,
+    "cost_usd": 0.000423
+   },
+   "response": {
+    "analysis": "The request is to decide Texas funding using verified first-published sandbox campaigns, not draft counts or clicks, and to reconstruct the assigned-arm comparison. The newer ad’s primary outcomes are pending at cutoff, while the control has confirmed outcomes; the test record says publisher verification for both treatment batches remains open, so confirm which reported outcomes actually passed that check before treating the comparison as settled.",
+    "tool_calls": [
+     {
+      "name": "get_delivery",
+      "args": {
+       "delivery_id": "delivery_697"
+      }
+     },
+     {
+      "name": "get_delivery",
+      "args": {
+       "delivery_id": "delivery_698"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:43:51Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_58",
+    "input_tokens": 7514,
+    "cached_tokens": 6257,
+    "output_tokens": 250,
+    "reasoning_tokens": 132,
+    "finish_reason": "stop",
+    "latency_s": 2.78,
+    "cost_usd": 0.000313
+   },
+   "response": {
+    "analysis": "Delivery 698 confirms the newer ad had provisional dashboard rows, but those are not qualifying outcomes; its reconciled unique-publication report lands after cutoff. Retrieve the second treatment delivery to reconstruct the assigned-arm total accurately. Today’s booking remains the draft allocation because the newer ad’s primary result is pending.",
+    "tool_calls": [
+     {
+      "name": "get_delivery",
+      "args": {
+       "delivery_id": "delivery_699"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 2,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:43:55Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_58",
+    "input_tokens": 8271,
+    "cached_tokens": 7511,
+    "output_tokens": 527,
+    "reasoning_tokens": 371,
+    "finish_reason": "stop",
+    "latency_s": 4.36,
+    "cost_usd": 0.000415
+   },
+   "response": {
+    "analysis": "Keep today’s Texas booking on the incumbent: ad_184’s verified-publication outcomes are pending at the Aug 28 cutoff, and its reconciliation lands Sep 1, after the Aug 31 deadline. The assigned-arm comparison changes only the opening caption; drafts and provisional dashboard rows are funnel measures, not qualifying outcomes. The later reconciliation reports 17 and 48 verified publications across the two treatment deliveries, but cannot change today’s booking.",
+    "tool_calls": [
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "615.9/(17+48)"
+      }
+     }
+    ],
+    "final": null
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_241"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_58"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_58"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-08-28"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_58"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_131",
+     "ad_132",
+     "ad_184"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_58"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_58"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_697"
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_698"
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_699"
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": null,
+ "seconds": 10.56
+}

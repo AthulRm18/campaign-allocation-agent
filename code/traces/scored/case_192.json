@@ -1,0 +1,346 @@
+{
+ "case_id": "case_192",
+ "question": "JBL has one California open-ear placement. Look at the framing of the actual clips against the latest inventory note. Which version can we buy, what did the completed trial establish, and how would you test a single creative edit next? Count an eligible Soundgear Clips order once it is paid, fulfilled, and kept through the return window. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+ "as_of": "2026-07-16",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_201",
+    "scope_id": "scope_1161",
+    "allocation_usd": 150.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 150.0,
+  "rejected": [
+   {
+    "ad_id": "ad_181",
+    "scope_id": "scope_1162",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1161": 0.0,
+   "scope_1162": 0.0
+  },
+  "fill_log": [
+   "fund ad_201@scope_1161 $150 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:50:41Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_192",
+    "input_tokens": 9363,
+    "cached_tokens": 3864,
+    "output_tokens": 326,
+    "reasoning_tokens": 127,
+    "finish_reason": "stop",
+    "latency_s": 7.16,
+    "cost_usd": 0.007322
+   },
+   "response": {
+    "analysis": "Both served windows fail the signed placement requirement, despite passing the return-rate limit. Exclude both pairs and rerun the allocation; the completed trial compared playback windows, and a follow-up must wait for an approved, rollout-ready creative.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_200@scope_1161",
+         "ad_201@scope_1161"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:50:56Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_192",
+    "input_tokens": 9728,
+    "cached_tokens": 9360,
+    "output_tokens": 1061,
+    "reasoning_tokens": 97,
+    "finish_reason": "stop",
+    "latency_s": 15.38,
+    "cost_usd": 0.006141
+   },
+   "response": {
+    "analysis": "Neither served clip satisfies the signed California placement requirement, so the draft booking must be held. The completed randomized trial compared different playback windows of the same asset. No version is rollout-ready; a follow-up test is conditional on first obtaining an approved compliant baseline.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_200@scope_1161",
+       "ad_201@scope_1161"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_201",
+       "element": "opening pacing",
+       "proposed_change": "After a compliant ad_201-based baseline is approved, test a faster opening cut while retaining the approved side-on moving clip cue and all other creative elements.",
+       "reference": "00:31.7–00:33.01",
+       "reason": "The served window does not clearly show the required blue clip position; 79.0% of playbacks at the start of this opening segment reached its end. An approved compliant baseline is required before this edit can be tested.",
+       "source_id": "video-segment_561"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_192",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Playback window and resulting footage: ad_201 served 00:31.7–00:35.8; ad_200 served 00:00.4–00:04.4"
+       ],
+       "held_fixed": [
+        "Same video asset, caption and CTA",
+        "Eligible randomized audience, placement, delivery dates and qualifying cohort",
+        "Offer, destination and spend"
+       ],
+       "finding": "Ad_201 produced 69 retained orders at $9.94 each and 20 returns in 315, or 6.35%. Ad_200 produced 51 retained orders at $13.45 each and 20 returns in 300, or 6.67%. Both settled return rates pass the 10% ceiling; neither served window passes the current creative requirement. The result compares the different footage windows, not an isolated visual element. Nothing in the completed arms is pending."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Approved compliant ad_201-based opening at current pacing",
+        "Same approved compliant opening with a faster cut"
+       ],
+       "varied": [
+        "Opening pacing"
+       ],
+       "held_fixed": [
+        "Approved side-on moving blue-clip cue",
+        "California open-ear shoppers, Instagram feed, mobile iOS, ages 45–54, en-US",
+        "Caption, CTA, offer, destination and placement",
+        "Equal spend per arm",
+        "All other creative elements"
+       ],
+       "decision_rule": "After a compliant baseline and treatment are approved, switch if the faster cut lowers cost per retained eligible order and its settled return rate is at or below 10%, after both arms settle. The test does not change today's booking."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_825",
+       "detail": "The in-force California handoff requires a side-on view showing the blue open-ear clip's position while the wearer moves."
+      },
+      {
+       "source_id": "delivery_2072",
+       "detail": "In 00:00.4–00:04.4 the wearer jogs forward; the product does not appear in the served window."
+      },
+      {
+       "source_id": "delivery_2073",
+       "detail": "In 00:31.7–00:35.8 a side-view runner appears, but the blue clip position is not clearly visible while moving."
+      },
+      {
+       "source_id": "ab-test_192",
+       "detail": "The completed randomized arms used equal $685.71 spend and counted eligible events once after settlement."
+      },
+      {
+       "source_id": "ad-limit_822",
+       "detail": "A different placement proposal is reported and effective July 17, after the cutoff."
+      },
+      {
+       "source_id": "delivery_2074",
+       "detail": "The Florida delivery belongs to an ineligible scope."
+      }
+     ],
+     "answer": {
+      "California allocation": 0,
+      "Unallocated budget USD": 150
+     },
+     "rationale": "Hold the $150: neither California version shows the required blue clip position clearly in the footage actually served. Ad_201 was cheaper at $9.94 per retained order versus $13.45 for ad_200, and both return rates passed 10%, but that does not override the placement requirement. The July 17 proposal is not in force today; obtain approval for a compliant baseline before running the proposed single-edit test."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_200@scope_1161",
+   "ad_201@scope_1161"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [],
+  "unallocated_budget_usd": 150
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_192"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_192"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-07-16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_192"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_181",
+     "ad_200",
+     "ad_201"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_192"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_192"
+   },
+   "called_by": "suggest",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_200@scope_1161",
+      "ad_201@scope_1161"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_200@scope_1161",
+      "ad_201@scope_1161"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "2 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "California allocation": 0,
+  "Unallocated budget USD": 150
+ },
+ "seconds": 22.57
+}

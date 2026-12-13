@@ -1,0 +1,288 @@
+{
+ "case_id": "case_74",
+ "question": "Can we commit the last $160 today? The client needs retained orders containing a featured Creme Bar and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+ "as_of": "2026-05-05",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_127",
+    "scope_id": "scope_352",
+    "allocation_usd": 160.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 160.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_352": null
+  },
+  "fill_log": [
+   "fund ad_127@scope_352 $160 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:32:19Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_74",
+    "input_tokens": 6045,
+    "cached_tokens": 3949,
+    "output_tokens": 220,
+    "reasoning_tokens": 50,
+    "finish_reason": "stop",
+    "latency_s": 6.35,
+    "cost_usd": 0.003393
+   },
+   "response": {
+    "analysis": "The client asks whether the remaining budget can be committed today before the deadline. Both ads have at least 11 confirmed qualifying outcomes and pass the substitution ceiling; ad_127 has the lower cost. The 11-outcome requirement must be encoded.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "min_outcomes": 11
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:32:27Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_74",
+    "input_tokens": 6332,
+    "cached_tokens": 6042,
+    "output_tokens": 455,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 8.21,
+    "cost_usd": 0.002867
+   },
+   "response": {
+    "analysis": "The minimum-outcome constraint preserves the draft allocation. Both ads pass, but ad_127 is more efficient, and the full amount can be committed on May 5 before the May 9 deadline.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "min_outcomes": 11
+     },
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_1708",
+       "detail": "ad_127 recorded 22 confirmed qualifying retained orders at $3.53 each."
+      },
+      {
+       "source_id": "secondary-report_917",
+       "detail": "ad_127 had four substitutions in 55 orders, a 7.27% rate."
+      },
+      {
+       "source_id": "outcome-report_1706",
+       "detail": "ad_128 recorded 13 confirmed qualifying retained orders at $5.97 each."
+      },
+      {
+       "source_id": "secondary-report_918",
+       "detail": "ad_128 had six substitutions in 74 orders, an 8.11% rate."
+      }
+     ],
+     "answer": {
+      "Commit to ad_127 in the eligible Northeast audience today, USD": 160,
+      "Unallocated budget, USD": 0
+     },
+     "sub_questions": [
+      {
+       "ask": "Can we commit the last $160 today with a plan in place before the May 9 booking deadline?",
+       "answer": "Yes. Commit all $160 to ad_127 in the eligible Northeast audience on May 5, before the May 9 deadline."
+      }
+     ],
+     "rationale": "Commit the full $160 today, May 5, to ad_127 in the eligible Northeast audience, putting the plan in place before the May 9 booking deadline. It delivered 22 confirmed retained orders at $3.53 each and a 7.27% substitution rate, passing the 10% limit. ad_128 also passes with 13 confirmed retained orders and an 8.11% substitution rate, but costs $5.97 per retained order."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Confirm that the $160 can be committed today and that the plan will be in place before the May 9 booking deadline.",
+  "independent judge FAIL (The allocation and supporting metrics are correct, but the plan does not explicitly address the requested today-before-deadline commitment timing.): "
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": 11,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_352"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_74"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_74"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-05-05"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_74"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_127",
+     "ad_128"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_74"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_74"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "min_outcomes": 11
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "min_outcomes": 11
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Commit to ad_127 in the eligible Northeast audience today, USD": 160,
+  "Unallocated budget, USD": 0
+ },
+ "seconds": 14.61
+}

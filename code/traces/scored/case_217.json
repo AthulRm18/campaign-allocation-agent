@@ -1,0 +1,251 @@
+{
+ "case_id": "case_217",
+ "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for verified first sandbox campaigns published? Use delivery_2089 as the reference extract for this review. Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+ "as_of": "2026-08-29",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_131",
+    "scope_id": "scope_1172",
+    "allocation_usd": 120.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 120.0,
+  "rejected": [
+   {
+    "ad_id": "ad_131",
+    "scope_id": "scope_1171",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_132",
+    "scope_id": "scope_1173",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1171": 0.0,
+   "scope_1172": 0.0,
+   "scope_1173": 0.0
+  },
+  "fill_log": [
+   "fund ad_131@scope_1172 $120 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:52:34Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_217",
+    "input_tokens": 6028,
+    "cached_tokens": 3864,
+    "output_tokens": 588,
+    "reasoning_tokens": 127,
+    "finish_reason": "stop",
+    "latency_s": 4.6,
+    "cost_usd": 0.000549
+   },
+   "response": {
+    "analysis": "Assess whether delivery_2089 is a comparable benchmark, then fund only eligible scope/ad pairs using confirmed first-publish outcomes and the settled failure-rate limit. The reference delivery is in an ineligible Texas scope and reports outbound clicks, not verified first sandbox campaigns; the eligible Texas ad_131 result is confirmed and passes the secondary limit.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_2089",
+       "detail": "The reference delivery ran in Texas / Facebook / desktop / web / en-US / 18+, a scope marked ineligible, and recorded $488.16 spend and 1,012 clicks."
+      },
+      {
+       "source_id": "outcome-report_4389",
+       "detail": "The reference extract reports 1,012 outbound clicks as a non-authoritative funnel event, not verified first sandbox campaigns published."
+      },
+      {
+       "source_id": "outcome-report_4383",
+       "detail": "In eligible Texas, ad_131 produced 72 confirmed qualifying outcomes from $516.88 spend, at $7.18 per outcome."
+      },
+      {
+       "source_id": "secondary-report_2137",
+       "detail": "In eligible Texas, ad_131's settled first sandbox publish failure rate was 16/192 = 8.33%, meeting the <=10% limit."
+      }
+     ],
+     "answer": {
+      "ad_131 allocation in eligible Texas": 120,
+      "unallocated budget": 0
+     },
+     "rationale": "Spend the $120 in eligible Texas on ad_131; its confirmed cost is $7.18 per first published campaign and its 8.33% failure rate passes the 10% limit. Delivery_2089 is not a usable benchmark: its Texas scope is ineligible, and its 1,012 outbound clicks are not qualifying published campaigns. The $120 booking uses the available eligible scope room."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1172"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_217"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_217"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-08-29"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_217"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_131",
+     "ad_132"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_217"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2089"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_217"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_131 allocation in eligible Texas": 120,
+  "unallocated budget": 0
+ },
+ "seconds": 4.6
+}

@@ -1,0 +1,259 @@
+{
+ "case_id": "case_297",
+ "question": "Where would the next spend be backed by the most efficient qualified delivery for retained orders containing a featured Creme Bar? Explain which breakdown matters. Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+ "as_of": "2026-05-08",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_127",
+    "scope_id": "scope_831",
+    "allocation_usd": 160.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 160.0,
+  "rejected": [
+   {
+    "ad_id": "ad_127",
+    "scope_id": "scope_832",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_128",
+    "scope_id": "scope_832",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_127",
+    "scope_id": "scope_833",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_128",
+    "scope_id": "scope_833",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_831": 0.0,
+   "scope_832": 0.0,
+   "scope_833": 0.0
+  },
+  "fill_log": [
+   "fund ad_127@scope_831 $160 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:54:42Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_297",
+    "input_tokens": 6684,
+    "cached_tokens": 3864,
+    "output_tokens": 472,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 7.3,
+    "cost_usd": 0.005373
+   },
+   "response": {
+    "analysis": "Allocate to the most efficient eligible ad and explain why device and eligibility breakdowns matter. Placed orders are not retained qualifying outcomes; the cheaper desktop result has no spend room, and Midwest is ineligible.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_3349",
+       "detail": "Northeast mobile ad_127 delivered 238 qualifying retained orders at $6.28 each."
+      },
+      {
+       "source_id": "secondary-report_1661",
+       "detail": "Northeast mobile ad_127 had 154 substitutions in 1,876 placed orders, or 8.21%."
+      },
+      {
+       "source_id": "outcome-report_3351",
+       "detail": "Northeast mobile ad_128 delivered 126 qualifying retained orders at $11.86 each."
+      },
+      {
+       "source_id": "secondary-report_1662",
+       "detail": "Northeast mobile ad_128 had 84 substitutions in 1,176 placed orders, or 7.14%."
+      },
+      {
+       "source_id": "outcome-report_3355",
+       "detail": "Northeast desktop ad_128 delivered 294 qualifying retained orders at $5.08 each."
+      },
+      {
+       "source_id": "scope_832",
+       "detail": "The Northeast desktop scope has a $0 cap."
+      },
+      {
+       "source_id": "scope_833",
+       "detail": "The Midwest mobile Android scope is ineligible."
+      }
+     ],
+     "answer": {},
+     "rationale": "Put the next $160 behind ad_127 in Northeast Facebook mobile iOS delivery. It produced 238 retained orders at $6.28 each, with 8.21% substitutions against the 10% ceiling; ad_128 cost $11.86 on the same scope. Break down by exact market and device eligibility: ad_128 was cheaper on Northeast desktop at $5.08, but that scope has no spend room, and Midwest is ineligible. Count retained orders after returns and substitutions, not the larger placed-order totals."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_831"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_297"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_297"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-05-08"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_297"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_127",
+     "ad_128"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_297"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_297"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 7.31
+}

@@ -1,0 +1,401 @@
+{
+ "case_id": "case_03",
+ "question": "Target has a Chicago holiday pickup slot open. The Chicago creative with the most eligible fulfilled units also logged late orders. Work out the largest number of late orders that its reviewed cohort could tolerate under the limit. Then book the slot and account for the Twin Cities balance. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+ "as_of": "2026-12-11",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_06",
+    "scope_id": "scope_76",
+    "allocation_usd": 73.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 112.0,
+  "budget_usd": 185.0,
+  "rejected": [
+   {
+    "ad_id": "ad_09",
+    "scope_id": "scope_111",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_07",
+    "scope_id": "scope_111",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_11",
+    "scope_id": "scope_111",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_08",
+    "scope_id": "scope_111",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_06",
+    "scope_id": "scope_111",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_08",
+    "scope_id": "scope_115",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_06",
+    "scope_id": "scope_115",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_09",
+    "scope_id": "scope_115",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_07",
+    "scope_id": "scope_115",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_11",
+    "scope_id": "scope_115",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_07",
+    "scope_id": "scope_50",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_11",
+    "scope_id": "scope_50",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_08",
+    "scope_id": "scope_50",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_09",
+    "scope_id": "scope_50",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_06",
+    "scope_id": "scope_50",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_07",
+    "scope_id": "scope_76",
+    "reason": "secondary 16.67% fails <= 6% limit"
+   },
+   {
+    "ad_id": "ad_09",
+    "scope_id": "scope_76",
+    "reason": "secondary 10.00% fails <= 6% limit"
+   },
+   {
+    "ad_id": "ad_08",
+    "scope_id": "scope_76",
+    "reason": "secondary 17.39% fails <= 6% limit"
+   },
+   {
+    "ad_id": "ad_11",
+    "scope_id": "scope_76",
+    "reason": "secondary metric pending (settles 2026-12-12)"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_50": 0.0,
+   "scope_76": 0.0,
+   "scope_111": 0.0,
+   "scope_115": 0.0
+  },
+  "fill_log": [
+   "fund ad_06@scope_76 $73 (bound by scope_cap)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:41:59Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_03",
+    "input_tokens": 9537,
+    "cached_tokens": 3864,
+    "output_tokens": 422,
+    "reasoning_tokens": 262,
+    "finish_reason": "stop",
+    "latency_s": 4.88,
+    "cost_usd": 0.000817
+   },
+   "response": {
+    "analysis": "The request asks for the maximum whole late-order count allowed for Chicago’s highest-fulfilled eligible creative, then the booking and leftover budget. Use confirmed paid-and-fulfilled featured Apple units, not ordered funnel counts. Chicago’s leader is ad_08 with 19 qualifying units, but its 4/23 late rate fails the 6% ceiling; ad_06 passes and is capped by the $73 Chicago scope limit. Twin Cities has no spend room.",
+    "tool_calls": [
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "floor(23*6/100)"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:42:04Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_03",
+    "input_tokens": 9741,
+    "cached_tokens": 9534,
+    "output_tokens": 649,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 4.62,
+    "cost_usd": 0.000441
+   },
+   "response": {
+    "analysis": "The highest eligible-unit Chicago creative is ad_08 with 19 confirmed qualifying units; its reviewed cohort has 23 cases, so at most one late order meets the 6% ceiling. It fails today with four late orders. The allocator books the only passing option in the eligible Chicago scope, capped at $73; Twin Cities is capped at $0, leaving $112 unallocated.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_08",
+       "element": "featured-unit creative",
+       "proposed_change": "Keep the current creative unchanged; its Chicago reviewed cohort would need no more than one late order to meet the limit.",
+       "reference": "The image displays a variety of Apple accessories including phone cases, a tablet with a keyboard, and a tracking device.",
+       "reason": "Ad_08 has the most qualifying Chicago fulfilled units among the eligible Chicago ads, 19, but its four late orders in 23 reviewed cases exceed the 6% limit; at most one late order is tolerable.",
+       "source_id": "delivery_35"
+      }
+     ],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "secondary-report_39",
+       "detail": "Chicago ad_08 had 4 late orders in a 23-case reviewed cohort (17.39%), above the 6% maximum."
+      },
+      {
+       "source_id": "outcome-report_70",
+       "detail": "Chicago ad_08 recorded 19 qualifying net fulfilled featured Apple units."
+      },
+      {
+       "source_id": "outcome-report_72",
+       "detail": "Chicago ad_06 recorded 15 qualifying units; it is the passing funded ad in the eligible Chicago Facebook Android scope."
+      },
+      {
+       "source_id": "secondary-report_40",
+       "detail": "Chicago ad_06 passed the late-fulfillment limit at 1 late order in 24 cases (4.17%)."
+      },
+      {
+       "source_id": "scope_76",
+       "detail": "Chicago Facebook feed, Android, eligible; scope cap is $73."
+      },
+      {
+       "source_id": "scope_115",
+       "detail": "Twin Cities Facebook feed, iOS, eligible but has a $0 scope cap."
+      }
+     ],
+     "answer": {
+      "maximum_late_orders_tolerated_by_ad_08_reviewed_cohort": 1,
+      "Chicago_booking_usd": 73,
+      "Twin_Cities_booking_usd": 0,
+      "unallocated_budget_usd": 112
+     },
+     "rationale": "Book ad_06 for Chicago: it passes the late-order limit at 4.17% and earns 15 confirmed fulfilled units, while ad_08 has the most units at 19 but fails at 17.39%. Ad_08’s 23-case cohort could tolerate at most one late order; its four do not pass. The Chicago scope caps spend at $73, Twin Cities has no room under its $0 cap, and $112 remains unallocated."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_06",
+    "scope": {
+     "scope_id": "scope_76"
+    },
+    "allocation_usd": 73
+   }
+  ],
+  "unallocated_budget_usd": 112
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_03"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_03"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-11"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "20 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_03"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_06",
+     "ad_07",
+     "ad_08",
+     "ad_09",
+     "ad_11"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "5 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 20
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 20
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_03"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_03"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "floor(23*6/100)"
+   },
+   "called_by": "agent",
+   "result_summary": 1
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "drop_non_edit_creative",
+   "args": {
+    "proposed_change": "Keep the current creative unchanged; its Chicago reviewed cohort would need no more than one late order to meet the limit."
+   },
+   "called_by": "writer",
+   "result_summary": "dropped"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 20
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "maximum_late_orders_tolerated_by_ad_08_reviewed_cohort": 1,
+  "Chicago_booking_usd": 73,
+  "Twin_Cities_booking_usd": 0,
+  "unallocated_budget_usd": 112
+ },
+ "seconds": 9.53
+}

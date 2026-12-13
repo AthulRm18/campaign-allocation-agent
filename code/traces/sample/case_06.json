@@ -1,0 +1,392 @@
+{
+ "case_id": "case_06",
+ "question": "Postman's account lead wants one cost-per-download figure for the ad you would renew across the United States and Canada. Build it from the two approved deliveries and explain how that figure differs from the form-submission story. Then split the $160 using each market's own failed-delivery check and cap. Credit one download per eligible person when delivery of the guide advertised to them is confirmed.",
+ "as_of": "2026-02-04",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_27",
+    "scope_id": "scope_02",
+    "allocation_usd": 74.0,
+    "bound_by": "scope_cap"
+   },
+   {
+    "ad_id": "ad_27",
+    "scope_id": "scope_104",
+    "allocation_usd": 86.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 160.0,
+  "rejected": [
+   {
+    "ad_id": "ad_24",
+    "scope_id": "scope_02",
+    "reason": "secondary 20.00% fails <= 7% limit"
+   },
+   {
+    "ad_id": "ad_25",
+    "scope_id": "scope_02",
+    "reason": "secondary metric pending (settles 2026-02-05)"
+   },
+   {
+    "ad_id": "ad_26",
+    "scope_id": "scope_02",
+    "reason": "secondary 7.14% fails <= 7% limit"
+   },
+   {
+    "ad_id": "ad_26",
+    "scope_id": "scope_10",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_24",
+    "scope_id": "scope_10",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_27",
+    "scope_id": "scope_10",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_25",
+    "scope_id": "scope_10",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_24",
+    "scope_id": "scope_104",
+    "reason": "secondary metric pending (settles 2026-02-05)"
+   },
+   {
+    "ad_id": "ad_25",
+    "scope_id": "scope_104",
+    "reason": "secondary 7.69% fails <= 7% limit"
+   },
+   {
+    "ad_id": "ad_26",
+    "scope_id": "scope_104",
+    "reason": "secondary 20.00% fails <= 7% limit"
+   },
+   {
+    "ad_id": "ad_26",
+    "scope_id": "scope_91",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_24",
+    "scope_id": "scope_91",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_25",
+    "scope_id": "scope_91",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_27",
+    "scope_id": "scope_91",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_02": 0.0,
+   "scope_10": 0.0,
+   "scope_91": 0.0,
+   "scope_104": 9.0
+  },
+  "fill_log": [
+   "fund ad_27@scope_02 $74 (bound by scope_cap)",
+   "fund ad_27@scope_104 $86 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:42:07Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_06",
+    "input_tokens": 8483,
+    "cached_tokens": 3864,
+    "output_tokens": 346,
+    "reasoning_tokens": 181,
+    "finish_reason": "stop",
+    "latency_s": 3.8,
+    "cost_usd": 0.000674
+   },
+   "response": {
+    "analysis": "The client wants a pooled cost per confirmed unique download for ad_27 across the two approved US and Canada deliveries, contrasted with the form-submission count, plus a $160 allocation. Qualifying downloads require confirmed delivery; form submissions are not outcomes. The settled delivery-failure rates pass in both eligible markets, and the market caps constrain the split.",
+    "tool_calls": [
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "105/37"
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "105/81"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:42:11Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_06",
+    "input_tokens": 8714,
+    "cached_tokens": 8480,
+    "output_tokens": 551,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 3.99,
+    "cost_usd": 0.000384
+   },
+   "response": {
+    "analysis": "The pooled figure uses ad_27’s two approved deliveries: $105 spend and 37 confirmed unique downloads, versus 81 guide form submissions. Allocate across the two eligible markets using ad_27, which passes the settled delivery-failure limit in each; the US cap is $74 and Canada’s cap is $95.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_86",
+       "detail": "United States ad_27 delivery spent $51 and produced 18 confirmed qualifying guide downloads; its delivery-failure rate was 1/19, or 5.26%, below the 7% ceiling."
+      },
+      {
+       "source_id": "delivery_94",
+       "detail": "Canada ad_27 delivery spent $54 and produced 19 confirmed qualifying guide downloads; its delivery-failure rate was 1/20, or 5.00%, below the 7% ceiling."
+      },
+      {
+       "source_id": "outcome-report_172",
+       "detail": "The United States ad_27 cohort had 18 confirmed unique intended-guide downloads."
+      },
+      {
+       "source_id": "outcome-report_188",
+       "detail": "The Canada ad_27 cohort had 19 confirmed unique intended-guide downloads."
+      },
+      {
+       "source_id": "scope_02",
+       "detail": "The eligible United States scope has a $74 cap."
+      },
+      {
+       "source_id": "scope_104",
+       "detail": "The eligible Canada scope has a $95 cap."
+      }
+     ],
+     "answer": {
+      "pooled_cost_per_confirmed_download_usd": 2.84,
+      "pooled_spend_usd": 105,
+      "pooled_confirmed_unique_downloads": 37,
+      "form_submissions": 81,
+      "US_allocation_usd": 74,
+      "Canada_allocation_usd": 86,
+      "unallocated_budget_usd": 0
+     },
+     "rationale": "Renew ad_27 across the United States and Canada: the two approved deliveries together spent $105 for 37 confirmed unique downloads, or $2.84 per download. The same deliveries logged 81 form submissions, which are funnel activity—not confirmed guide downloads. Split the $160 as $74 in the United States and $86 in Canada; both delivery-failure rates pass the 7% ceiling, and the US cap binds."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_27",
+    "scope": {
+     "scope_id": "scope_02"
+    },
+    "allocation_usd": 74
+   },
+   {
+    "ad_variant_id": "ad_27",
+    "scope": {
+     "scope_id": "scope_104"
+    },
+    "allocation_usd": 86
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_06"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_06"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-02-04"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "16 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_06"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_24",
+     "ad_25",
+     "ad_26",
+     "ad_27"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_06"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_06"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "105/37"
+   },
+   "called_by": "agent",
+   "result_summary": 2.837838
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "105/81"
+   },
+   "called_by": "agent",
+   "result_summary": 1.296296
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "pooled_cost_per_confirmed_download_usd": 2.84,
+  "pooled_spend_usd": 105,
+  "pooled_confirmed_unique_downloads": 37,
+  "form_submissions": 81,
+  "US_allocation_usd": 74,
+  "Canada_allocation_usd": 86,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 7.81
+}

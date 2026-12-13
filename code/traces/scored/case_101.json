@@ -1,0 +1,317 @@
+{
+ "case_id": "case_101",
+ "question": "LA store ops has sent the final pickup availability note for CHAGEE. Which image can we put into the placement today, and what visual element should carry over to a refresh? Use the current cancellation review as well. A paid order counts once after a shop fulfills the featured tiramisu drink.",
+ "as_of": "2026-07-24",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_101",
+    "scope_id": "scope_1113",
+    "allocation_usd": 135.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 135.0,
+  "rejected": [
+   {
+    "ad_id": "ad_106",
+    "scope_id": "scope_1114",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1113": 0.0,
+   "scope_1114": 0.0
+  },
+  "fill_log": [
+   "fund ad_101@scope_1113 $135 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:46:25Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_101",
+    "input_tokens": 7741,
+    "cached_tokens": 3864,
+    "output_tokens": 191,
+    "reasoning_tokens": 5,
+    "finish_reason": "stop",
+    "latency_s": 10.96,
+    "cost_usd": 0.005025
+   },
+   "response": {
+    "analysis": "The current Los Angeles placement permits only one cocoa-topped Da Hong Pao cup. Both local images pass cancellation review and tie on fulfilled-order cost, but the matcha image fails the placement requirement. Exclude that pair and retain the compliant image’s product presentation for a refresh.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_101@scope_1113"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:46:35Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_101",
+    "input_tokens": 8115,
+    "cached_tokens": 7738,
+    "output_tokens": 610,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 10.08,
+    "cost_usd": 0.003814
+   },
+   "response": {
+    "analysis": "Fund the compliant single-cup image in Los Angeles. Both local ads pass cancellation review and have the same cost per fulfilled order, but the matcha image fails the current inventory sign-off.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_101@scope_1113"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_102",
+       "element": "product presentation",
+       "proposed_change": "Carry the single cocoa-dusted Da Hong Pao cup and the ingredient inset into the refresh, keeping the product clearly labeled.",
+       "reference": "Single image creative showing one served cocoa-topped cup in the main polaroid and an ingredient inset of Da Hong Pao tea.",
+       "reason": "The image meets the current placement requirement and delivered 161 fulfilled orders at $4.40 each, with 21 cancellations in 357 paid pickups.",
+       "source_id": "ad_102"
+      }
+     ],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_650",
+       "detail": "The current placement permits one served cocoa-topped Da Hong Pao with Cap; an ingredient inset is allowed."
+      },
+      {
+       "source_id": "ad-limit_653",
+       "detail": "The two-cup matcha image fails the current placement sign-off."
+      },
+      {
+       "source_id": "outcome-report_4213",
+       "detail": "Ad 102 recorded 161 confirmed fulfilled orders at $4.40 per order."
+      },
+      {
+       "source_id": "secondary-report_2068",
+       "detail": "Ad 102 had 21 cancellations in 357 paid pickups, or 5.88%."
+      },
+      {
+       "source_id": "outcome-report_4215",
+       "detail": "Ad 101 recorded 161 confirmed fulfilled orders at $4.40 per order."
+      },
+      {
+       "source_id": "secondary-report_2069",
+       "detail": "Ad 101 had 21 cancellations in 406 paid pickups, or 5.17%."
+      },
+      {
+       "source_id": "ad-limit_654",
+       "detail": "The two-drink revision is dated July 25 and was not published at the July 24 cutoff."
+      }
+     ],
+     "answer": {
+      "ad_102 Los Angeles allocation_usd": 135,
+      "unallocated_budget_usd": 0
+     },
+     "rationale": "Use ad_102 for the $135 Los Angeles placement: its single cocoa-topped Da Hong Pao cup meets the current availability sign-off. It costs $4.40 per fulfilled order and has 21 cancellations in 357 paid pickups, or 5.88%, below the 8% limit. Ad_101 also passes cancellation review at 5.17% but shows two matcha drinks, so it cannot run today; revisit two-drink artwork when the July 25 revision becomes visible."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_101@scope_1113"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_1113"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_101"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_101"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-07-24"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_101"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_101",
+     "ad_102",
+     "ad_106"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_101"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_101"
+   },
+   "called_by": "suggest",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_101@scope_1113"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_101@scope_1113"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_102 Los Angeles allocation_usd": 135,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 64.89
+}

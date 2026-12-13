@@ -1,0 +1,381 @@
+{
+ "case_id": "case_643",
+ "question": "Stripe must commit today’s budget for the US Eastern Payment Link rollout. Both English and Spanish arms used the same video. Find the latest routing audit for the Spanish delivery. It covers a fixed 100-checkout cohort: 98 have been adjudicated and two are unresolved. The reconciler confirmed that each unresolved checkout can add at most one misroute and that the denominator stays 100. The audit handoff records 1 misroutes among the 98 adjudicated checkouts. Require the Spanish variant’s worst-case rate to be at or below the 2% limit before spending today. For today’s authorization, assume no new reports after the request cutoff. Report the best- and worst-case rates, the most additional misroutes the option can tolerate, and what evidence would change your decision. Credit the merchant’s first completed checkout on the assigned Payment Link in test mode.",
+ "as_of": "2026-10-24",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_107",
+    "scope_id": "scope_1464",
+    "allocation_usd": 140.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 140.0,
+  "rejected": [
+   {
+    "ad_id": "ad_191",
+    "scope_id": "scope_1464",
+    "reason": "secondary metric pending (settles 2026-10-26)"
+   },
+   {
+    "ad_id": "ad_108",
+    "scope_id": "scope_1465",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1464": 0.0,
+   "scope_1465": 0.0
+  },
+  "fill_log": [
+   "fund ad_107@scope_1464 $140 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:03:33Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_643",
+    "input_tokens": 7288,
+    "cached_tokens": 3864,
+    "output_tokens": 442,
+    "reasoning_tokens": 293,
+    "finish_reason": "stop",
+    "latency_s": 4.62,
+    "cost_usd": 0.000602
+   },
+   "response": {
+    "analysis": "The Spanish arm has 1 confirmed misroute among 98 adjudicated checkouts in a fixed 100-checkout cohort; unresolved cases make its worst case 3%, above the 2% ceiling. It can tolerate only one additional misroute. The Spanish secondary report is pending, so exclude it today and fund the settled English arm in eligible Eastern scope. Cite the routing audit and explain the evidence needed to reconsider.",
+    "tool_calls": [
+     {
+      "name": "get_delivery",
+      "args": {
+       "delivery_id": "delivery_2486"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:03:39Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_643",
+    "input_tokens": 7912,
+    "cached_tokens": 7285,
+    "output_tokens": 541,
+    "reasoning_tokens": 308,
+    "finish_reason": "stop",
+    "latency_s": 5.12,
+    "cost_usd": 0.000406
+   },
+   "response": {
+    "analysis": "Report the Spanish cohort’s best- and worst-case misrouting rates, remaining tolerance, and decision-changing evidence. The audit’s 1/98 adjudicated count implies 1% best case and up to 3% worst case across the fixed 100; only one more misroute can occur while remaining within the 2% limit. Spanish is not eligible for today’s funding until settled evidence passes; keep the draft allocation on the settled English arm. Compare both language-test arms, noting Spanish’s secondary result is pending.",
+    "tool_calls": [
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "1/100*100"
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "(1+2)/100*100"
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "2-1"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 2,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:03:45Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_643",
+    "input_tokens": 8255,
+    "cached_tokens": 7909,
+    "output_tokens": 793,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 6.68,
+    "cost_usd": 0.00051
+   },
+   "response": {
+    "analysis": "The Spanish audit has one confirmed misroute among 98 adjudicated checkouts and two unresolved in a fixed 100-checkout cohort. Its best-case rate is 1%; both unresolved becoming misroutes yields a 3% worst case, above the 2% ceiling. One additional misroute is tolerable at most. Today’s booking uses the eligible Eastern English arm; Spanish’s secondary result remains pending until October 26.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_643",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Primary ad copy language: English vs Spanish"
+       ],
+       "held_fixed": [
+        "US Eastern audience with preferred language Spanish",
+        "Facebook feed placement, desktop/web",
+        "Delivery date",
+        "Video asset",
+        "Offer and destination",
+        "CTA label",
+        "Total arm spend"
+       ],
+       "finding": "Spanish (arm_02) was cheaper at $4.03 per completed test checkout (28 outcomes) than English (arm_01) at $8.05 (14 outcomes), with equal $112.70 spend per arm. English’s live-mode misrouting rate was 0.99% (1/101), confirmed and within the 2% limit. Spanish’s routing audit best case is 1% and worst case is 3% (1 to 3 misroutes in 100); worst case fails the limit, and its settled secondary report is pending until 2026-10-26. The test isolated copy language; the language setting/audience was the same Spanish-preferred audience in both arms, so the performance difference is attributable to the ad-copy language as tested, not a change in audience language setting."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "secondary-report_2497",
+       "detail": "Spanish delivery’s routing report was reported October 23, has denominator 100, and remains pending until October 26."
+      },
+      {
+       "source_id": "ab-test_643",
+       "detail": "Both test arms ran in the same Eastern Spanish-preferred audience, Facebook feed, with the same video, offer, destination, CTA, dates, and $112.70 spend per arm; the changed element was copy language."
+      },
+      {
+       "source_id": "secondary-report_2496",
+       "detail": "English control’s confirmed live-mode misrouting rate is 0.99% (1/101), within the 2% ceiling."
+      },
+      {
+       "source_id": "outcome-report_5208",
+       "detail": "Spanish arm recorded 28 confirmed first completed assigned test-mode checkouts."
+      },
+      {
+       "source_id": "outcome-report_5206",
+       "detail": "English arm recorded 14 confirmed first completed assigned test-mode checkouts."
+      }
+     ],
+     "answer": {
+      "best_case_rate_pct": 1,
+      "worst_case_rate_pct": 3,
+      "maximum_additional_misroutes_within_limit": 1,
+      "today_allocation_ad_107_US_Eastern_usd": 140
+     },
+     "rationale": "Use ad_107 for US Eastern today: its confirmed live-mode misrouting rate is 0.99% and its cost is $8.05 per completed test checkout. The Spanish ad is cheaper at $4.03 per checkout, but its routing audit can reach 3%, above the 2% limit; only one additional misroute is tolerable. Reconsider Spanish when its report settles October 26 and confirms a rate at or below 2%; today’s authorization assumes no new reports."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_1464"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_643"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_643"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-10-24"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_643"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_107",
+     "ad_108",
+     "ad_191"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_643"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_643"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2486"
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "1/100*100"
+   },
+   "called_by": "agent",
+   "result_summary": 1.0
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "(1+2)/100*100"
+   },
+   "called_by": "agent",
+   "result_summary": 3.0
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "2-1"
+   },
+   "called_by": "agent",
+   "result_summary": 1
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "best_case_rate_pct": 1,
+  "worst_case_rate_pct": 3,
+  "maximum_additional_misroutes_within_limit": 1,
+  "today_allocation_ad_107_US_Eastern_usd": 140
+ },
+ "seconds": 16.44
+}

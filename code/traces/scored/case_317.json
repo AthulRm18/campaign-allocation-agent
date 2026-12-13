@@ -1,0 +1,276 @@
+{
+ "case_id": "case_317",
+ "question": "The account team credits a single creative edit for the improvement in households with four active lines and completed ports. What can we claim and where could we repeat it? Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+ "as_of": "2026-03-14",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_151",
+    "scope_id": "scope_148",
+    "allocation_usd": 145.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 145.0,
+  "rejected": [
+   {
+    "ad_id": "ad_29",
+    "scope_id": "scope_149",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_148": 0.0,
+   "scope_149": 0.0
+  },
+  "fill_log": [
+   "fund ad_151@scope_148 $145 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:55:11Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_317",
+    "input_tokens": 6467,
+    "cached_tokens": 3864,
+    "output_tokens": 991,
+    "reasoning_tokens": 163,
+    "finish_reason": "stop",
+    "latency_s": 5.95,
+    "cost_usd": 0.000794
+   },
+   "response": {
+    "analysis": "The randomized test changed only the opening copy line while holding audience, placement, dates, asset, offer, body copy, CTA, and arm spend fixed, so the improvement can be attributed to that line in this test. Repeat only in eligible Dallas–Fort Worth scope; Houston is ineligible. Count completed four-line households, not starts.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_151",
+       "element": "opening line of the copy",
+       "proposed_change": "Keep the opening line: \"Check all four devices before you start switching your household.\"",
+       "reference": "Check all four devices before you start switching your household.",
+       "reason": "In the randomized Dallas–Fort Worth test, this opening produced 108 qualifying households at $4.40 each versus 52 at $9.15 for the control; both arms met the 10% transfer-failure ceiling.",
+       "source_id": "ab-test_317"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_317",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Opening line of the copy: control opened “Bring four eligible phones and see whether your household qualifies…”; treatment opened “Check all four devices before you start switching your household.”"
+       ],
+       "held_fixed": [
+        "Audience eligibility",
+        "Instagram feed placement and platform",
+        "Delivery date",
+        "Media asset",
+        "Offer",
+        "Original body copy",
+        "CTA label (Shop Now)",
+        "Total arm spend ($475.56 each)"
+       ],
+       "finding": "Treatment arm_02 had 108 confirmed qualifying households from $475.56 spend, or $4.40 per outcome, and a confirmed 8.73% transfer-failure rate (44/504), passing the <=10% limit. Control arm_01 had 52 confirmed outcomes from $475.56, or $9.15 each, and an 8.57% rate (24/280), also passing. Both arms' seven-day outcome windows and secondary reports are confirmed; the isolated opening-line edit can be credited for the improvement in this test."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_317",
+       "detail": "Randomized Dallas–Fort Worth arms shared audience, placement, dates, media asset, offer, original body copy, CTA, and spend; the opening line was the stated change."
+      },
+      {
+       "source_id": "outcome-report_1168",
+       "detail": "Treatment recorded 108 confirmed qualifying households."
+      },
+      {
+       "source_id": "secondary-report_646",
+       "detail": "Treatment transfer-failure rate was 44/504, or 8.73%, confirmed and within the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_1166",
+       "detail": "Control recorded 52 confirmed qualifying households."
+      },
+      {
+       "source_id": "secondary-report_645",
+       "detail": "Control transfer-failure rate was 24/280, or 8.57%, confirmed and within the 10% ceiling."
+      },
+      {
+       "source_id": "scope_148",
+       "detail": "Dallas–Fort Worth is eligible for this audience and placement, with a $145 scope cap."
+      },
+      {
+       "source_id": "scope_149",
+       "detail": "Houston is ineligible for this exact audience and placement."
+      }
+     ],
+     "answer": {},
+     "rationale": "Repeat ad_151 in Dallas–Fort Worth: the tested opening delivered 108 qualifying households at $4.40 each versus 52 at $9.15 for the control, with both transfer-failure rates below the 10% limit. The randomized test isolated the opening line, so that edit—not a broader creative change—can be credited. Houston is ineligible for this placement, so the $145 booking goes to Dallas–Fort Worth."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_151",
+    "scope": {
+     "scope_id": "scope_148"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_317"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_317"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-03-14"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_317"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_151",
+     "ad_28",
+     "ad_29"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_317"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_317"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 5.96
+}

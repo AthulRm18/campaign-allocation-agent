@@ -1,0 +1,249 @@
+{
+ "case_id": "case_339",
+ "question": "The client asks why playset carts and orders placed and the final result disagree. Where should the next $125 go? Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+ "as_of": "2026-12-18",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_50",
+    "scope_id": "scope_498",
+    "allocation_usd": 125.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_50",
+    "scope_id": "scope_499",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_498": 0.0,
+   "scope_499": 0.0
+  },
+  "fill_log": [
+   "fund ad_50@scope_498 $125 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:55:32Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_339",
+    "input_tokens": 6549,
+    "cached_tokens": 3864,
+    "output_tokens": 728,
+    "reasoning_tokens": 178,
+    "finish_reason": "stop",
+    "latency_s": 4.64,
+    "cost_usd": 0.000671
+   },
+   "response": {
+    "analysis": "The client asks for the next $125 allocation and why placed-order counts differ from the requested success measure. Count only confirmed paid, fulfilled eligible playset orders retained through the return window; placed orders are funnel counts, not qualifying outcomes. The Northeast Instagram iOS scope is eligible and has room for $125; Toronto is ineligible.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2223",
+       "detail": "ad_50 in the Northeast had 390 confirmed retained eligible playset orders; its performance row reports 1,703 orders placed, which are not qualifying outcomes."
+      },
+      {
+       "source_id": "secondary-report_1141",
+       "detail": "ad_50's confirmed late gift delivery rate was 5.34%, below the 8% maximum."
+      },
+      {
+       "source_id": "outcome-report_2225",
+       "detail": "ad_51 in the Northeast had 300 confirmed retained eligible playset orders; its performance row reports 1,125 orders placed."
+      },
+      {
+       "source_id": "secondary-report_1142",
+       "detail": "ad_51's confirmed late gift delivery rate was 5.33%, below the 8% maximum."
+      },
+      {
+       "source_id": "scope_498",
+       "detail": "The Northeast Instagram iOS audience is eligible and has a $125 scope cap."
+      },
+      {
+       "source_id": "scope_499",
+       "detail": "The Toronto scope is not eligible."
+      }
+     ],
+     "answer": {
+      "next_budget_to_ad_50_Northeast": 125,
+      "ad_50_confirmed_retained_orders": 390,
+      "ad_50_orders_placed_funnel_count": 1703,
+      "ad_50_late_gift_delivery_rate_pct": 5.34
+     },
+     "rationale": "Put the next $125 into ad_50 for Northeast. Its 390 confirmed retained orders—not the 1,703 orders placed—count toward the goal, and its 5.34% late-delivery rate passes the 8% limit; it also produced higher historical net value than ad_51 ($8,771.85 vs. $6,431.85). Orders placed are an earlier funnel count, while paid, fulfilled orders retained through the return window are the success event; Toronto is ineligible."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_498"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_339"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_339"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-18"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_339"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_50",
+     "ad_51"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_339"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_339"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "next_budget_to_ad_50_Northeast": 125,
+  "ad_50_confirmed_retained_orders": 390,
+  "ad_50_orders_placed_funnel_count": 1703,
+  "ad_50_late_gift_delivery_rate_pct": 5.34
+ },
+ "seconds": 4.67
+}

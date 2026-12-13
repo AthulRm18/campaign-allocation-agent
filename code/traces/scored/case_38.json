@@ -1,0 +1,245 @@
+{
+ "case_id": "case_38",
+ "question": "Which creative earns the next $145 when the client is optimizing for fulfilled featured multipack orders and caps the stock-related cancellation rate at 8%? Count each paid order for the featured multipack once it is fulfilled.",
+ "as_of": "2026-12-20",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_67",
+    "scope_id": "scope_329",
+    "allocation_usd": 145.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 145.0,
+  "rejected": [
+   {
+    "ad_id": "ad_67",
+    "scope_id": "scope_330",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_329": null,
+   "scope_330": 0.0
+  },
+  "fill_log": [
+   "fund ad_67@scope_329 $145 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:43:31Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_38",
+    "input_tokens": 5863,
+    "cached_tokens": 3864,
+    "output_tokens": 492,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 4.77,
+    "cost_usd": 0.000485
+   },
+   "response": {
+    "analysis": "Choose the best eligible campaign creative for the next $145, counting only fulfilled featured multipack orders and enforcing the settled cancellation ceiling. Greater London is eligible; West Midlands is not. Both creatives in London meet the 8% limit, but ad_67 has the lower cost per qualifying order. Funnel starts are not the success event.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_1628",
+       "detail": "ad_67 in Greater London recorded 384 confirmed fulfilled featured multipack orders; cost per outcome is $2.62."
+      },
+      {
+       "source_id": "secondary-report_883",
+       "detail": "ad_67's confirmed stock-related cancellation rate was 82/1,025 = 8.0%, meeting the inclusive <=8% limit."
+      },
+      {
+       "source_id": "outcome-report_1630",
+       "detail": "ad_68 in Greater London recorded 304 confirmed fulfilled featured multipack orders; cost per outcome is $3.31."
+      },
+      {
+       "source_id": "secondary-report_884",
+       "detail": "ad_68's confirmed stock-related cancellation rate was 48/800 = 6.0%, also meeting the <=8% limit."
+      }
+     ],
+     "answer": {
+      "next_spend_usd": 145,
+      "selected_ad": "ad_67",
+      "selected_market": "Greater London",
+      "selected_cost_per_fulfilled_order_usd": 2.62,
+      "selected_confirmed_fulfilled_orders": 384,
+      "selected_stock_related_cancellation_rate_pct": 8.0
+     },
+     "rationale": "Use ad_67 in Greater London for the next $145. It costs $2.62 per fulfilled featured multipack order and its settled stock-related cancellation rate is 8.0% (82 in 1,025), exactly meeting the cap. Ad_68 also passes at 6.0%, but costs more at $3.31 per order; West Midlands is ineligible."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_329"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_38"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_38"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_38"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_67",
+     "ad_68"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_38"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_38"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "next_spend_usd": 145,
+  "selected_ad": "ad_67",
+  "selected_market": "Greater London",
+  "selected_cost_per_fulfilled_order_usd": 2.62,
+  "selected_confirmed_fulfilled_orders": 384,
+  "selected_stock_related_cancellation_rate_pct": 8.0
+ },
+ "seconds": 4.81
+}

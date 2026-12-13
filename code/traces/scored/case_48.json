@@ -1,0 +1,275 @@
+{
+ "case_id": "case_48",
+ "question": "The account team credits a single creative edit for the improvement in attended qualified demos. What can we claim and where could we repeat it? Count one attended Token Spend Management demo per qualifying company.",
+ "as_of": "2026-01-16",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_160",
+    "scope_id": "scope_173",
+    "allocation_usd": 130.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 130.0,
+  "rejected": [
+   {
+    "ad_id": "ad_55",
+    "scope_id": "scope_174",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_173": 0.0,
+   "scope_174": 0.0
+  },
+  "fill_log": [
+   "fund ad_160@scope_173 $130 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:43:40Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_48",
+    "input_tokens": 6224,
+    "cached_tokens": 3864,
+    "output_tokens": 959,
+    "reasoning_tokens": 120,
+    "finish_reason": "stop",
+    "latency_s": 5.7,
+    "cost_usd": 0.000754
+   },
+   "response": {
+    "analysis": "The question asks whether the improvement can be attributed to one creative edit and where the winning version can run. The randomized Northeast test held audience, placement, dates, media, offer, body copy, CTA, and spend fixed; only an opening copy line changed. Both arms meet the no-show-rate ceiling. West Coast is ineligible, and the Northeast scope has $130 room.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_160",
+       "element": "opening line",
+       "proposed_change": "Keep the opening line: “See which team owns a charge before your next AI-spend review.”",
+       "reference": "See which team owns a charge before your next AI-spend review.",
+       "reason": "In the randomized Northeast test, this version delivered 100 attended qualified demos at $3.42 each versus 44 at $7.78 for the control; its 19.2% no-show rate passed the 20% limit.",
+       "source_id": "ad_160"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_48",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Opening line of the copy: control opened with “Need to know which teams own your AI spend?”; treatment opened with “See which team owns a charge before your next AI-spend review.”"
+       ],
+       "held_fixed": [
+        "Audience eligibility and randomized assignment",
+        "LinkedIn feed placement and Northeast market",
+        "Delivery date",
+        "Media asset",
+        "Offer and original body copy",
+        "CTA label: Learn More",
+        "Arm spend: $342.36 each"
+       ],
+       "finding": "Treatment (arm_02) produced 100 confirmed attended qualified demos at $3.42 per outcome, versus control (arm_01) with 44 at $7.78. Treatment's qualified-demo no-show rate was 19.2% (24/125) and control's was 18.75% (33/176); both passed the <=20% limit. No pending result is noted. Because only the opening line changed while the listed test conditions were held fixed, the improvement can be credited to that opening-line edit in this test."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_48",
+       "detail": "Randomized Northeast test held audience eligibility, placement, dates, media asset, offer, original body copy, CTA, and total arm spend fixed; the opening line was the change."
+      },
+      {
+       "source_id": "outcome-report_1244",
+       "detail": "Treatment ad_160 recorded 100 confirmed qualifying attended demos."
+      },
+      {
+       "source_id": "secondary-report_686",
+       "detail": "Treatment no-show rate was 19.2% (24/125), within the 20% ceiling."
+      },
+      {
+       "source_id": "outcome-report_1242",
+       "detail": "Control ad_54 recorded 44 confirmed qualifying attended demos."
+      },
+      {
+       "source_id": "secondary-report_685",
+       "detail": "Control no-show rate was 18.75% (33/176), within the 20% ceiling."
+      },
+      {
+       "source_id": "scope_173",
+       "detail": "Northeast is eligible and has a $130 scope cap."
+      },
+      {
+       "source_id": "scope_174",
+       "detail": "West Coast is not eligible for this campaign scope."
+      }
+     ],
+     "answer": {},
+     "rationale": "Repeat ad_160 in Northeast: it delivered 100 attended qualified demos at $3.42 each, versus 44 at $7.78 for the control, and its 19.2% no-show rate passed the 20% ceiling. The randomized test isolated the opening line; keep “See which team owns a charge before your next AI-spend review.” West Coast is ineligible, so the available repeat is capped at $130 in Northeast."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_160",
+    "scope": {
+     "scope_id": "scope_173"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_48"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_48"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-01-16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_48"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_160",
+     "ad_54",
+     "ad_55"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_48"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_48"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 5.71
+}

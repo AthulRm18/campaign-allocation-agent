@@ -1,0 +1,372 @@
+{
+ "case_id": "case_12",
+ "question": "Barnes & Noble has $125 to commit before the playset shipping cutoff. Use the stated retained-order value to show net contribution per dollar of observed ad spend for each bookable winner. Give the buyer the order in which to reserve the eligible Northeast and Midwest inventory. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+ "as_of": "2026-12-16",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_53",
+    "scope_id": "scope_101",
+    "allocation_usd": 75.0,
+    "bound_by": "scope_cap"
+   },
+   {
+    "ad_id": "ad_53",
+    "scope_id": "scope_46",
+    "allocation_usd": 50.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_52",
+    "scope_id": "scope_101",
+    "reason": "secondary metric pending (settles 2026-12-17)"
+   },
+   {
+    "ad_id": "ad_51",
+    "scope_id": "scope_101",
+    "reason": "secondary 18.18% fails <= 13% limit"
+   },
+   {
+    "ad_id": "ad_50",
+    "scope_id": "scope_102",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_52",
+    "scope_id": "scope_102",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_51",
+    "scope_id": "scope_102",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_53",
+    "scope_id": "scope_102",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_51",
+    "scope_id": "scope_41",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_53",
+    "scope_id": "scope_41",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_50",
+    "scope_id": "scope_41",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_52",
+    "scope_id": "scope_41",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_51",
+    "scope_id": "scope_46",
+    "reason": "secondary 17.39% fails <= 13% limit"
+   },
+   {
+    "ad_id": "ad_52",
+    "scope_id": "scope_46",
+    "reason": "secondary metric pending (settles 2026-12-17)"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_41": 0.0,
+   "scope_46": 39.0,
+   "scope_101": 0.0,
+   "scope_102": 0.0
+  },
+  "fill_log": [
+   "fund ad_53@scope_101 $75 (bound by scope_cap)",
+   "fund ad_53@scope_46 $50 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:42:15Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_12",
+    "input_tokens": 12190,
+    "cached_tokens": 3864,
+    "output_tokens": 343,
+    "reasoning_tokens": 162,
+    "finish_reason": "stop",
+    "latency_s": 3.78,
+    "cost_usd": 0.001043
+   },
+   "response": {
+    "analysis": "The buyer needs the reservation order for eligible inventory and net contribution per dollar of observed spend for each winner. Only ad_53 passes the settled return-rate ceiling in both eligible scopes; pending reports do not qualify, and the larger Northeast 18–24 results are ineligible. Calculate each winner’s observed net value divided by observed spend.",
+    "tool_calls": [
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "329/61"
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "343/73"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:42:19Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_12",
+    "input_tokens": 12418,
+    "cached_tokens": 12187,
+    "output_tokens": 552,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 4.17,
+    "cost_usd": 0.000421
+   },
+   "response": {
+    "analysis": "Allocate by net value per dollar of observed spend among eligible, secondary-passing ad-scope pairs. Ad_53 is the only bookable winner in both eligible scopes; its return rates are below the 13% ceiling. The pending Midwest ad_52 report cannot change this booking before it settles on December 17.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_388",
+       "detail": "Midwest ad_53 recorded 15 confirmed retained eligible playset orders at $61 spend and $329 net value."
+      },
+      {
+       "source_id": "secondary-report_216",
+       "detail": "Midwest ad_53's settled playset return rate is 1/16 (6.25%), passing the <=13% limit."
+      },
+      {
+       "source_id": "outcome-report_372",
+       "detail": "Northeast ad_53 recorded 16 confirmed retained eligible playset orders at $73 spend and $343 net value."
+      },
+      {
+       "source_id": "secondary-report_207",
+       "detail": "Northeast ad_53's settled playset return rate is 1/17 (5.88%), passing the <=13% limit."
+      },
+      {
+       "source_id": "secondary-report_217",
+       "detail": "Midwest ad_52's return-rate report is pending until 2026-12-17 and is not usable at the 2026-12-16 cutoff."
+      }
+     ],
+     "answer": {
+      "Midwest ad_53 net contribution per dollar of observed ad spend": 5.393443,
+      "Northeast ad_53 net contribution per dollar of observed ad spend": 4.69863,
+      "first reservation": "Midwest ad_53: $75",
+      "second reservation": "Northeast ad_53: $50"
+     },
+     "rationale": "Reserve Midwest ad_53 first, up to its $75 inventory cap; its observed net contribution is $5.39 per dollar of spend ($329 on $61), with a 6.25% return rate. Then reserve the remaining $50 in eligible Northeast inventory for ad_53, at $4.70 per dollar ($343 on $73) and a 5.88% return rate. Other Midwest ad_52 performance is pending until December 17; its report cannot affect today's booking."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_53",
+    "scope": {
+     "scope_id": "scope_101"
+    },
+    "allocation_usd": 75
+   },
+   {
+    "ad_variant_id": "ad_53",
+    "scope": {
+     "scope_id": "scope_46"
+    },
+    "allocation_usd": 50
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_12"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_12"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "16 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_12"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_50",
+     "ad_51",
+     "ad_52",
+     "ad_53"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "orchestrator",
+   "result_summary": "16 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_12"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_12"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "329/61"
+   },
+   "called_by": "agent",
+   "result_summary": 5.393443
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "343/73"
+   },
+   "called_by": "agent",
+   "result_summary": 4.69863
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "writer",
+   "result_summary": "16 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Midwest ad_53 net contribution per dollar of observed ad spend": 5.393443,
+  "Northeast ad_53 net contribution per dollar of observed ad spend": 4.69863,
+  "first reservation": "Midwest ad_53: $75",
+  "second reservation": "Northeast ad_53: $50"
+ },
+ "seconds": 7.97
+}

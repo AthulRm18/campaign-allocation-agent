@@ -1,0 +1,259 @@
+{
+ "case_id": "case_288",
+ "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for households with four active lines and completed ports? Use delivery_2155 as the reference extract for this review. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+ "as_of": "2026-03-15",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_28",
+    "scope_id": "scope_1220",
+    "allocation_usd": 145.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 145.0,
+  "rejected": [
+   {
+    "ad_id": "ad_28",
+    "scope_id": "scope_1219",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_29",
+    "scope_id": "scope_1221",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1219": 0.0,
+   "scope_1220": 0.0,
+   "scope_1221": 0.0
+  },
+  "fill_log": [
+   "fund ad_28@scope_1220 $145 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:54:29Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_288",
+    "input_tokens": 6447,
+    "cached_tokens": 3864,
+    "output_tokens": 855,
+    "reasoning_tokens": 312,
+    "finish_reason": "stop",
+    "latency_s": 5.59,
+    "cost_usd": 0.000724
+   },
+   "response": {
+    "analysis": "Assess whether delivery_2155 is a usable benchmark for the defined completed-four-line-and-ports outcome, then apply the cutoff-eligible scope and settled secondary-rate rule to the $145 booking. The reference has only non-authoritative funnel counts, no qualifying outcome or secondary result, and ran in an ineligible scope.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_2155",
+       "detail": "The reference extract is the 2026-02-11 ad_28 delivery in Dallas–Fort Worth iOS scope_1219, which is marked ineligible."
+      },
+      {
+       "source_id": "outcome-report_4526",
+       "detail": "The reference reports 145 engaged sessions as a non-authoritative funnel event, not the requested qualifying household outcome."
+      },
+      {
+       "source_id": "outcome-report_4527",
+       "detail": "The reference reports 3,710 landing-page sessions as a non-authoritative funnel denominator; the final day is incomplete."
+      },
+      {
+       "source_id": "delivery_2152",
+       "detail": "In eligible Dallas–Fort Worth scope_1220, ad_28 spent $566.50 for 105 qualifying outcomes, or $5.40 per outcome."
+      },
+      {
+       "source_id": "secondary-report_2194",
+       "detail": "Ad_28 in eligible scope_1220 has a settled 6.67% number-transfer failure rate (15/225), meeting the <=10% limit."
+      },
+      {
+       "source_id": "scope_1220",
+       "detail": "Dallas–Fort Worth Facebook Feed, mobile iOS, en-US, age 18+ is eligible and has a $145 scope cap."
+      }
+     ],
+     "answer": {
+      "allocation: ad_28, Dallas–Fort Worth eligible iOS scope": 145,
+      "delivery_2155 usable benchmark": "No"
+     },
+     "rationale": "Use ad_28 in Dallas–Fort Worth for the $145 booking. Its eligible-scope result is $5.40 per qualifying household (105 outcomes), and its 6.67% transfer-failure rate passes the 10% ceiling. Delivery_2155 is not a usable benchmark: it ran in an ineligible scope and reports only incomplete, non-authoritative funnel sessions—not completed four-line households with ports."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_1220"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_288"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_288"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-03-15"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_288"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_28",
+     "ad_29"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_288"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2155"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_288"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "allocation: ad_28, Dallas–Fort Worth eligible iOS scope": 145,
+  "delivery_2155 usable benchmark": "No"
+ },
+ "seconds": 5.62
+}

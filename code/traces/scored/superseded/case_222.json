@@ -1,0 +1,416 @@
+{
+ "case_id": "case_222",
+ "question": "Review the A/B report for net contribution from retained eligible playsets. Can the team apply the proposed creative edit in Northeast before the next flight? Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+ "as_of": "2026-12-19",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_50",
+    "scope_id": "scope_171",
+    "allocation_usd": 125.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_159",
+    "scope_id": "scope_171",
+    "reason": "secondary metric pending (settles 2026-12-23)"
+   },
+   {
+    "ad_id": "ad_51",
+    "scope_id": "scope_172",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_171": 0.0,
+   "scope_172": 0.0
+  },
+  "fill_log": [
+   "fund ad_50@scope_171 $125 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:52:42Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_222",
+    "input_tokens": 7309,
+    "cached_tokens": 3864,
+    "output_tokens": 1238,
+    "reasoning_tokens": 239,
+    "finish_reason": "stop",
+    "latency_s": 7.51,
+    "cost_usd": 0.001002
+   },
+   "response": {
+    "analysis": "The question asks whether to apply the tested opening-line edit in Northeast before the next flight, using retained eligible playset orders and net contribution as the primary measure. The treatment has higher reported net contribution, but its late-delivery rate is pending and the 8% ceiling is a hard booking requirement. The treatment’s result can be credited to the opening line because the test held the other listed factors fixed; its secondary report arrives after the decision deadline.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_159",
+       "element": "opening line of the copy",
+       "proposed_change": "Use “Check when the Cozy Cottage playset can arrive before ordering.” as the opening line, followed by the existing body copy.",
+       "reference": "“Check when the Cozy Cottage playset can arrive before ordering.”",
+       "reason": "The treatment reported $2,845.38 net contribution from 138 retained eligible orders versus the control’s $1,441.38 from 84, but its late-gift-delivery rate is pending until 2026-12-23, after the 2026-12-22 decision deadline.",
+       "source_id": "ad_159"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_222",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Opening line of the copy"
+       ],
+       "held_fixed": [
+        "Audience eligibility",
+        "Instagram feed placement and platform",
+        "Delivery dates",
+        "Media asset",
+        "Offer",
+        "Original body copy",
+        "CTA label",
+        "Total arm spend"
+       ],
+       "finding": "Arm B (ad_159) reported $2,845.38 net contribution from 138 confirmed retained eligible playset orders on $742.62 spend; its late-gift-delivery rate is pending, with the report due 2026-12-23, so it does not yet meet the <=8% limit. Arm A (ad_50) reported $1,441.38 net contribution from 84 confirmed orders on $742.62 spend and passed the limit at 7.14% (18/252). The opening line can be credited: the test states it was the change while audience, placement, dates, asset, offer, body copy, CTA, and spend were held fixed. The treatment cannot be booked before the deadline on pending secondary evidence."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_222",
+       "detail": "The Northeast test reports $1,441.38 net contribution and 84 confirmed qualifying orders for the control, versus $2,845.38 and 138 for the treatment; it identifies the opening line as the change and lists the held-fixed factors."
+      },
+      {
+       "source_id": "secondary-report_681",
+       "detail": "The control’s confirmed late-gift-delivery rate is 7.14% (18/252), meeting the <=8% limit."
+      },
+      {
+       "source_id": "secondary-report_682",
+       "detail": "The treatment’s late-gift-delivery report is pending and settles 2026-12-23, after the 2026-12-22 decision deadline."
+      },
+      {
+       "source_id": "outcome-report_1238",
+       "detail": "The treatment has 138 confirmed qualifying retained eligible playset orders; order-placement funnel counts are not used as outcomes."
+      },
+      {
+       "source_id": "ad_159",
+       "detail": "The treatment’s opening copy line is “Check when the Cozy Cottage playset can arrive before ordering.”"
+      }
+     ],
+     "answer": {
+      "apply_proposed_edit_before_next_flight": "No",
+      "control_late_gift_delivery_rate_pct": 7.14,
+      "control_net_contribution_usd": 1441.38,
+      "control_retained_eligible_orders": 84,
+      "treatment_net_contribution_usd": 2845.38,
+      "treatment_retained_eligible_orders": 138,
+      "treatment_secondary_report_due": "2026-12-23"
+     },
+     "rationale": "Use ad_50 for Northeast before the next flight. It delivered $1,441.38 net contribution from 84 retained eligible orders and passed the late-delivery ceiling at 7.14% (18/252). The tested opening-line edit reported $2,845.38 from 138 orders, but its late-delivery report is pending until December 23, after the December 22 deadline; revisit the edit once that report lands and apply it only if the rate is at or below 8%."
+    }
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:52:49Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_222",
+    "input_tokens": 8339,
+    "cached_tokens": 7306,
+    "output_tokens": 1428,
+    "reasoning_tokens": 202,
+    "finish_reason": "stop",
+    "latency_s": 7.28,
+    "cost_usd": 0.00089
+   },
+   "response": {
+    "analysis": "The question asks whether to apply the tested opening-line edit in Northeast before the next flight and, as requested, to propose a follow-up creative test. The treatment has higher reported net contribution, but its late-delivery rate is pending and the 8% ceiling is a booking requirement. The treatment’s report lands after the decision deadline; the proposed test would not change today’s allocation.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_159",
+       "element": "opening line of the copy",
+       "proposed_change": "Test the opening line “Check when the Cozy Cottage playset can arrive before ordering.” against the current opening, “Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.”",
+       "reference": "“Check when the Cozy Cottage playset can arrive before ordering.”",
+       "reason": "The treatment reported $2,845.38 net contribution from 138 retained eligible orders versus the control’s $1,441.38 from 84, but its late-gift-delivery rate is pending until 2026-12-23, after the 2026-12-22 decision deadline.",
+       "source_id": "ad_159"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_222",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Opening line of the copy"
+       ],
+       "held_fixed": [
+        "Audience eligibility",
+        "Instagram feed placement and platform",
+        "Delivery dates",
+        "Media asset",
+        "Offer",
+        "Original body copy",
+        "CTA label",
+        "Total arm spend"
+       ],
+       "finding": "Arm A (ad_50) reported $1,441.38 net contribution from 84 confirmed retained eligible playset orders on $742.62 spend and passed the late-gift-delivery limit at 7.14% (18/252). Arm B (ad_159) reported $2,845.38 net contribution from 138 confirmed orders on $742.62 spend, but its late-gift-delivery report is pending until 2026-12-23, so it has not yet met the <=8% limit for this decision. The opening line can be credited because the test identifies it as the change and lists audience, placement, dates, asset, offer, body copy, CTA, and spend as held fixed."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "current opening: “Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.”",
+        "delivery-check opening: “Check when the Cozy Cottage playset can arrive before ordering.”"
+       ],
+       "varied": [
+        "Opening line of the copy"
+       ],
+       "held_fixed": [
+        "Northeast gift shoppers browsing the Calico Critters playsets",
+        "Instagram feed placement",
+        "Cozy Cottage offer and media asset",
+        "Original body copy after the opening line",
+        "CTA label",
+        "Equal spend per arm"
+       ],
+       "decision_rule": "Switch to the delivery-check opening if it produces higher net contribution from retained eligible playset orders and its settled late-gift-delivery rate is at or below 8%; retain the current opening if the treatment does not improve net contribution or fails the secondary limit."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_222",
+       "detail": "The Northeast test reports $1,441.38 net contribution and 84 confirmed qualifying orders for the control, versus $2,845.38 and 138 for the treatment; it identifies the opening line as the change and lists the held-fixed factors."
+      },
+      {
+       "source_id": "secondary-report_681",
+       "detail": "The control’s confirmed late-gift-delivery rate is 7.14% (18/252), meeting the <=8% limit."
+      },
+      {
+       "source_id": "secondary-report_682",
+       "detail": "The treatment’s late-gift-delivery report is pending and settles 2026-12-23, after the 2026-12-22 decision deadline."
+      },
+      {
+       "source_id": "outcome-report_1238",
+       "detail": "The treatment has 138 confirmed qualifying retained eligible playset orders; order-placement funnel counts are not qualifying outcomes."
+      },
+      {
+       "source_id": "ad_159",
+       "detail": "The treatment’s opening copy line is “Check when the Cozy Cottage playset can arrive before ordering.”"
+      },
+      {
+       "source_id": "ad_50",
+       "detail": "The control copy opens with “Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.”"
+      }
+     ],
+     "answer": {
+      "apply_proposed_edit_before_next_flight": "No",
+      "control_late_gift_delivery_rate_pct": 7.14,
+      "control_net_contribution_usd": 1441.38,
+      "control_retained_eligible_orders": 84,
+      "treatment_net_contribution_usd": 2845.38,
+      "treatment_retained_eligible_orders": 138,
+      "treatment_secondary_report_due": "2026-12-23"
+     },
+     "rationale": "Use ad_50 for Northeast before the next flight. It delivered $1,441.38 net contribution from 84 retained eligible orders and passed the late-delivery ceiling at 7.14% (18/252). The tested opening-line edit reported $2,845.38 from 138 orders, but its late-delivery report is pending until December 23, after the December 22 deadline; reconsider the edit once that report lands and apply it only if the rate is at or below 8%."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "repair_request": [
+  "the question asks for a proposed test but comparisons has no status=proposed entry"
+ ],
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_171"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_222"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_222"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-19"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_222"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_159",
+     "ad_50",
+     "ad_51"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_222"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_222"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "apply_proposed_edit_before_next_flight": "No",
+  "control_late_gift_delivery_rate_pct": 7.14,
+  "control_net_contribution_usd": 1441.38,
+  "control_retained_eligible_orders": 84,
+  "treatment_net_contribution_usd": 2845.38,
+  "treatment_retained_eligible_orders": 138,
+  "treatment_secondary_report_due": "2026-12-23"
+ },
+ "seconds": 14.82
+}

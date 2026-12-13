@@ -1,0 +1,268 @@
+{
+ "case_id": "case_620",
+ "question": "The latest performance deck credits one creative for eligible attributed first app opens. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count one eligible first app open following a new install attributed to the ad.",
+ "as_of": "2026-09-16",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_64",
+    "scope_id": "scope_1068",
+    "allocation_usd": 70.0,
+    "bound_by": "scope_cap"
+   },
+   {
+    "ad_id": "ad_64",
+    "scope_id": "scope_1069",
+    "allocation_usd": 35.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 35.0,
+  "budget_usd": 140.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_1068": 0.0,
+   "scope_1069": 0.0
+  },
+  "fill_log": [
+   "fund ad_64@scope_1068 $70 (bound by scope_cap)",
+   "skip ad_63@scope_1068: no room ({'budget': 70.0, 'scope_cap': 0.0, 'ad_limit': 70.0})",
+   "fund ad_64@scope_1069 $35 (bound by scope_cap)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:03:02Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_620",
+    "input_tokens": 6093,
+    "cached_tokens": 3864,
+    "output_tokens": 830,
+    "reasoning_tokens": 180,
+    "finish_reason": "stop",
+    "latency_s": 5.53,
+    "cost_usd": 0.000677
+   },
+   "response": {
+    "analysis": "Fund the campaign creative with the lower cost per eligible attributed first app open, using approved room in both markets. Count only confirmed first opens, not eligible installs. Both versions meet the settled rejection-rate ceiling, but ad_64 is more efficient in Market A; only ad_64 has a current placement limit in Market B.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_4084",
+       "detail": "ad_64 had 120 confirmed eligible attributed first app opens in designated area A, at $5.84 per outcome."
+      },
+      {
+       "source_id": "secondary-report_2012",
+       "detail": "ad_64's install eligibility rejection rate in designated area A was 24/920 (2.61%), below the 5% ceiling."
+      },
+      {
+       "source_id": "ad-limit_474",
+       "detail": "ad_64 has a current $70 placement limit in designated area A."
+      },
+      {
+       "source_id": "outcome-report_4086",
+       "detail": "ad_64 had 48 confirmed eligible attributed first app opens in designated area B, at $15.51 per outcome."
+      },
+      {
+       "source_id": "secondary-report_2013",
+       "detail": "ad_64's rejection rate in designated area B was 8/424 (1.89%), below the 5% ceiling."
+      },
+      {
+       "source_id": "outcome-report_4082",
+       "detail": "ad_63 had 72 confirmed eligible attributed first app opens in designated area A, at $9.73 per outcome."
+      },
+      {
+       "source_id": "secondary-report_2011",
+       "detail": "ad_63's rejection rate in designated area A was 8/312 (2.56%), below the 5% ceiling."
+      },
+      {
+       "source_id": "ad-limit_473",
+       "detail": "ad_63 has a current $70 placement limit in designated area A."
+      },
+      {
+       "source_id": "ad_64",
+       "detail": "The selected image shows a smartphone screen displaying a fantasy football lineup interface."
+      }
+     ],
+     "answer": {
+      "ad_64 designated area A allocation (USD)": 70,
+      "ad_64 designated area B allocation (USD)": 35,
+      "unallocated budget (USD)": 35
+     },
+     "rationale": "Use ad_64 in designated area A for $70 and designated area B for $35, filling the approved room in both markets. Its cost is $5.84 per eligible first app open in area A and $15.51 in area B; rejection rates of 2.61% and 1.89% pass the 5% limit. Ad_63 also passes at 2.56% in area A, but costs $9.73 per open, so ad_64 wins there; its image shows a smartphone with a fantasy football lineup."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1068"
+    },
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1069"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 35
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_620"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_620"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-09-16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_620"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_63",
+     "ad_64"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_620"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_620"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_64 designated area A allocation (USD)": 70,
+  "ad_64 designated area B allocation (USD)": 35,
+  "unallocated budget (USD)": 35
+ },
+ "seconds": 5.53
+}

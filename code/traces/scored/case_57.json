@@ -1,0 +1,249 @@
+{
+ "case_id": "case_57",
+ "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for households with four active lines and completed ports? Use delivery_1967 as the reference extract for this review. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+ "as_of": "2026-03-15",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_28",
+    "scope_id": "scope_1085",
+    "allocation_usd": 145.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 145.0,
+  "rejected": [
+   {
+    "ad_id": "ad_28",
+    "scope_id": "scope_1084",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_29",
+    "scope_id": "scope_1086",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1084": 0.0,
+   "scope_1085": 0.0,
+   "scope_1086": 0.0
+  },
+  "fill_log": [
+   "fund ad_28@scope_1085 $145 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:43:45Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_57",
+    "input_tokens": 6372,
+    "cached_tokens": 3864,
+    "output_tokens": 718,
+    "reasoning_tokens": 203,
+    "finish_reason": "stop",
+    "latency_s": 4.73,
+    "cost_usd": 0.000648
+   },
+   "response": {
+    "analysis": "The referenced extract is not a usable benchmark for completed four-line ports: its scope is ineligible, and it reports outbound clicks rather than the requested confirmed outcome or settled transfer-failure rate. Fund the eligible Dallas–Fort Worth iOS scope, where ad_28 has confirmed outcomes, passes the secondary limit, and is more efficient than ad_29.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_1967",
+       "detail": "Dallas–Fort Worth Facebook/mobile/iOS scope is marked ineligible; delivery reports $404.44 spend and 1,044 clicks."
+      },
+      {
+       "source_id": "outcome-report_4134",
+       "detail": "The 1,044 reported events are outbound clicks, a non-authoritative funnel event, not completed four-line household outcomes."
+      },
+      {
+       "source_id": "ad_28",
+       "detail": "In eligible Dallas–Fort Worth iOS, ad_28 recorded 84 qualifying outcomes from $428.28 spend ($5.10 each); transfer-failure rate was 12/180 = 6.67%, within the 10% ceiling."
+      },
+      {
+       "source_id": "ad_29",
+       "detail": "In the same eligible scope, ad_29 recorded 68 qualifying outcomes from $428.28 spend ($6.30 each); transfer-failure rate was 16/240 = 6.67%, within the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_4132",
+       "detail": "Houston Android ad_29 results are confirmed in the pack, but that exact scope is marked ineligible for this booking."
+      }
+     ],
+     "answer": {},
+     "rationale": "Use ad_28 for Dallas–Fort Worth iOS. It costs $5.10 per qualifying household and its 6.67% transfer-failure rate passes the 10% ceiling; ad_29 also passes but costs $6.30 per household. Delivery_1967 is not a usable benchmark: its iOS scope is ineligible, and its 1,044 outbound clicks are not completed four-line outcomes; the Houston result is also in an ineligible scope."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_1085"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_57"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_57"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-03-15"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_57"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_28",
+     "ad_29"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_57"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1967"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_57"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 4.75
+}

@@ -1,0 +1,279 @@
+{
+ "case_id": "case_578",
+ "question": "The client asks whether to revise the next creative after a disappointing launch for first completed assigned test-mode checkouts. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_107 only if the current cohort has a settled count of zero. Credit the merchant’s first completed checkout on the assigned Payment Link in test mode.",
+ "as_of": "2026-10-21",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_108",
+    "scope_id": "scope_632",
+    "allocation_usd": 70.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 70.0,
+  "budget_usd": 140.0,
+  "rejected": [
+   {
+    "ad_id": "ad_107",
+    "scope_id": "scope_632",
+    "reason": "primary metric unavailable (no qualifying outcomes)"
+   },
+   {
+    "ad_id": "ad_107",
+    "scope_id": "scope_633",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_632": 70.0,
+   "scope_633": 0.0
+  },
+  "fill_log": [
+   "fund ad_108@scope_632 $70 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:01:58Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_578",
+    "input_tokens": 6576,
+    "cached_tokens": 3864,
+    "output_tokens": 747,
+    "reasoning_tokens": 56,
+    "finish_reason": "stop",
+    "latency_s": 10.52,
+    "cost_usd": 0.00664
+   },
+   "response": {
+    "analysis": "The settled Eastern cohort for ad_107 has zero qualifying completions, triggering the conditional test recommendation. Fund ad_108 to its current ceiling; checkout starts are not completions, and Pacific is ineligible. No test price or timing is provided.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_107",
+       "element": "video opening",
+       "proposed_change": "Test opening with a screen recording of completing the assigned Payment Link checkout in test mode instead of the talking-head introduction.",
+       "reference": "00:00.0-00:05.5",
+       "reason": "The Eastern cohort had 564 assigned checkout starts but zero settled first completed assigned test-mode checkouts; the current opening shows a man speaking rather than the checkout.",
+       "source_id": "ad_107"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "Current talking-head opening",
+        "Assigned test-mode checkout completion shot first"
+       ],
+       "varied": [
+        "video opening"
+       ],
+       "held_fixed": [
+        "US Eastern guide-opener audience on YouTube in-feed, Windows desktop, en-US, 18+",
+        "remaining video",
+        "copy",
+        "Sign Up CTA",
+        "offer",
+        "equal spend per arm"
+       ],
+       "decision_rule": "After both arms settle, switch to the checkout opening if it produces a lower cost per first completed assigned test-mode checkout and its live-mode misrouting rate is at or below 2%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2688",
+       "detail": "ad_107 has zero confirmed qualifying completions in US Eastern."
+      },
+      {
+       "source_id": "secondary-report_1347",
+       "detail": "ad_107 recorded zero misroutes in 564 starts in US Eastern."
+      },
+      {
+       "source_id": "outcome-report_2686",
+       "detail": "ad_108 has 52 confirmed qualifying completions in US Eastern at $5.11 each."
+      },
+      {
+       "source_id": "secondary-report_1348",
+       "detail": "ad_108 recorded zero misroutes in 380 starts in US Eastern."
+      },
+      {
+       "source_id": "ad-limit_124",
+       "detail": "The current approved ad_108 delivery-line ceiling is $70."
+      },
+      {
+       "source_id": "scope_633",
+       "detail": "The US Pacific scope is ineligible."
+      }
+     ],
+     "answer": {
+      "Commit to ad_108 in US Eastern (USD)": 70,
+      "Unallocated budget (USD)": 70
+     },
+     "rationale": "Commit $70 to ad_108 in US Eastern: it delivered 52 qualifying checkouts at $5.11 each and zero misroutes in 380 starts, within the 2% limit. Leave $70 unallocated because ad_108 is capped and ad_107 has zero settled completions; its 564 starts are not qualifying outcomes, and US Pacific is ineligible. Propose the ad_107 opening test because the settled count is zero, but do not book it until pricing and timing are confirmed; switch only after both arms settle and the stated decision rule is met."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_632"
+    },
+    "allocation_usd": 70
+   }
+  ],
+  "unallocated_budget_usd": 70
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_578"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_578"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-10-21"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_578"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_107",
+     "ad_108"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_578"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_578"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Commit to ad_108 in US Eastern (USD)": 70,
+  "Unallocated budget (USD)": 70
+ },
+ "seconds": 10.53
+}

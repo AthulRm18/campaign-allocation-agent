@@ -1,0 +1,358 @@
+{
+ "case_id": "case_30",
+ "question": "Cursor wants a Northeast and West Coast booking before the current review window ends. Find a contrasting pair of clearing ads at market level. Then write a testable sentence that tells developers when to run the starter tests and specify the qualifying review result that would justify switching the copy. Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+ "as_of": "2026-10-21",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_135",
+    "scope_id": "scope_71",
+    "allocation_usd": 71.0,
+    "bound_by": "scope_cap"
+   },
+   {
+    "ad_id": "ad_137",
+    "scope_id": "scope_27",
+    "allocation_usd": 81.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 36.0,
+  "budget_usd": 188.0,
+  "rejected": [
+   {
+    "ad_id": "ad_138",
+    "scope_id": "scope_03",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_137",
+    "scope_id": "scope_03",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_135",
+    "scope_id": "scope_03",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_136",
+    "scope_id": "scope_03",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_135",
+    "scope_id": "scope_116",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_137",
+    "scope_id": "scope_116",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_136",
+    "scope_id": "scope_116",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_138",
+    "scope_id": "scope_116",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_136",
+    "scope_id": "scope_27",
+    "reason": "secondary metric pending (settles 2026-10-22)"
+   },
+   {
+    "ad_id": "ad_135",
+    "scope_id": "scope_27",
+    "reason": "secondary 19.05% fails <= 16% limit"
+   },
+   {
+    "ad_id": "ad_136",
+    "scope_id": "scope_71",
+    "reason": "secondary 19.05% fails <= 16% limit"
+   },
+   {
+    "ad_id": "ad_138",
+    "scope_id": "scope_71",
+    "reason": "secondary metric pending (settles 2026-10-22)"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_03": 0.0,
+   "scope_27": 0.0,
+   "scope_71": 0.0,
+   "scope_116": 0.0
+  },
+  "fill_log": [
+   "fund ad_135@scope_71 $71 (bound by scope_cap)",
+   "fund ad_137@scope_27 $81 (bound by scope_cap)",
+   "skip ad_137@scope_71: no room ({'budget': 36.0, 'scope_cap': 0.0})",
+   "skip ad_138@scope_27: no room ({'budget': 36.0, 'scope_cap': 0.0})"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:42:51Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_30",
+    "input_tokens": 11692,
+    "cached_tokens": 3864,
+    "output_tokens": 1230,
+    "reasoning_tokens": 352,
+    "finish_reason": "stop",
+    "latency_s": 8.15,
+    "cost_usd": 0.001436
+   },
+   "response": {
+    "analysis": "Fund the clearing ad in each eligible market, subject to the settled starter-test failure-rate ceiling. The Northeast alternative ad_136 has a pending rate and cannot qualify today; ad_138 is pending in the West Coast. The request asks for a testable copy sentence and a qualifying review condition, so propose a one-element copy test; no test quote is provided.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_135",
+       "element": "copy sentence",
+       "proposed_change": "Add: “Run the starter repository’s tests on your assigned agent change; once they pass, submit your first review.”",
+       "reference": "“Review demos, not diffs.”",
+       "reason": "This makes the intended test-before-review sequence explicit and ties the review to the qualifying event: the assigned change passes the exercise tests and the eligible developer submits the review.",
+       "source_id": "ad_135"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "current ad_135 copy",
+        "ad_135 copy with the test-before-review sentence"
+       ],
+       "varied": [
+        "one copy sentence"
+       ],
+       "held_fixed": [
+        "West Coast eligible-developer audience",
+        "Facebook feed placement",
+        "CTA",
+        "offer",
+        "spend per arm"
+       ],
+       "decision_rule": "Switch to the new copy only if its settled cost per first submitted review of a passing agent change is lower than the current copy’s and its settled starter-review test-failure rate is at or below 16%. Count one review per eligible developer only when the assigned change passes the exercise tests and the review is submitted."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "scope_27",
+       "detail": "Northeast is eligible for eligible developers using the starter repo on Facebook feed; its scope cap is $81."
+      },
+      {
+       "source_id": "scope_71",
+       "detail": "West Coast is eligible for eligible developers using the starter repo on Facebook feed; its scope cap is $71."
+      },
+      {
+       "source_id": "secondary-report_543",
+       "detail": "Northeast ad_137 has a confirmed starter-review test-failure rate of 1/15 (6.67%), passing the <=16% limit."
+      },
+      {
+       "source_id": "secondary-report_552",
+       "detail": "West Coast ad_135 has a confirmed starter-review test-failure rate of 1/17 (5.88%), passing the <=16% limit."
+      },
+      {
+       "source_id": "secondary-report_544",
+       "detail": "Northeast ad_136's secondary metric is pending until 2026-10-22 and cannot qualify for today's booking."
+      },
+      {
+       "source_id": "secondary-report_553",
+       "detail": "West Coast ad_138's secondary metric is pending until 2026-10-22 and cannot qualify for today's booking."
+      },
+      {
+       "source_id": "ad_135",
+       "detail": "West Coast ad_135's copy includes “Review demos, not diffs.”; its CTA is “Open the starter exercise.”"
+      }
+     ],
+     "answer": {
+      "Northeast allocation (ad_137)": 81,
+      "West Coast allocation (ad_135)": 71,
+      "Unallocated budget": 36,
+      "Northeast ad_137 cost per qualifying review": 3.93,
+      "West Coast ad_135 cost per qualifying review": 3.62
+     },
+     "rationale": "Use ad_137 in the Northeast and ad_135 on the West Coast: both pass the 16% failure-rate limit, at 6.67% and 5.88%, respectively. Their cost per qualifying review is $3.93 and $3.62; the pending Northeast ad_136 and West Coast ad_138 reports cannot change today’s booking and are due October 22. The scope caps leave $36 unallocated; test the explicit test-before-review sentence and switch only if cost per qualifying review improves while the settled failure rate stays at or below 16%."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_71"
+    },
+    "allocation_usd": 71
+   },
+   {
+    "ad_variant_id": "ad_137",
+    "scope": {
+     "scope_id": "scope_27"
+    },
+    "allocation_usd": 81
+   }
+  ],
+  "unallocated_budget_usd": 36
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_30"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_30"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-10-21"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "16 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_30"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_135",
+     "ad_136",
+     "ad_137",
+     "ad_138"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "orchestrator",
+   "result_summary": "16 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_30"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_30"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "writer",
+   "result_summary": "16 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Northeast allocation (ad_137)": 81,
+  "West Coast allocation (ad_135)": 71,
+  "Unallocated budget": 36,
+  "Northeast ad_137 cost per qualifying review": 3.93,
+  "West Coast ad_135 cost per qualifying review": 3.62
+ },
+ "seconds": 8.17
+}

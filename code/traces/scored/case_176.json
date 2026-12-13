@@ -1,0 +1,288 @@
+{
+ "case_id": "case_176",
+ "question": "Can we use Google Pixel to set an engagement target for the next creative test? Which client spend still makes sense for retained Fold8 switcher orders? Use delivery_2064 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+ "as_of": "2026-03-28",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_41",
+    "scope_id": "scope_1154",
+    "allocation_usd": 160.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 160.0,
+  "rejected": [
+   {
+    "ad_id": "ad_42",
+    "scope_id": "scope_1155",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1154": 0.0,
+   "scope_1155": 0.0
+  },
+  "fill_log": [
+   "fund ad_41@scope_1154 $160 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:50:10Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_176",
+    "input_tokens": 6780,
+    "cached_tokens": 3864,
+    "output_tokens": 1170,
+    "reasoning_tokens": 389,
+    "finish_reason": "stop",
+    "latency_s": 8.21,
+    "cost_usd": 0.000915
+   },
+   "response": {
+    "analysis": "The request asks whether a Google Pixel delivery can set an engagement target for Samsung’s retained-order creative test, which client spend remains supportable, and for a peer-inspired creative idea. Pixel’s 6,210 interactions are funnel activity, not retained Fold8 orders, and its 120 completed demos measure a different outcome. Fund the eligible California scope using the passing, most efficient client ad; Texas is ineligible.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "element": "creative visual",
+       "proposed_change": "Create a Fold8 shot with a green group-chat notification glowing on the phone screen, then show the conversation continuing on the Fold8.",
+       "reference": "The screen shows a green chat bubble notification typical of messaging apps, with a glowing teal oval light effect on the black display.",
+       "reason": "The peer creative’s glowing chat notification offers a visual way to dramatize keeping conversations easy through a phone switch; treat it as an idea, not evidence of retained-order performance.",
+       "source_id": "delivery_2064"
+      }
+     ],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_2064",
+       "detail": "The Google Pixel delivery recorded 6,210 engagement interactions and 120 completed messaging-feature demos; the interaction count includes clicks and reactions, and neither metric is a retained Fold8 switcher order."
+      },
+      {
+       "source_id": "outcome-report_4337",
+       "detail": "The 6,210 engagement interactions are a funnel-stage, non-authoritative report, not the requested retained-order success event."
+      },
+      {
+       "source_id": "outcome-report_4338",
+       "detail": "The peer campaign reported 120 completed messaging-feature demos, a different outcome from retained Fold8 switcher orders."
+      },
+      {
+       "source_id": "outcome-report_4331",
+       "detail": "In eligible California, ad_41 recorded 195 confirmed qualifying outcomes."
+      },
+      {
+       "source_id": "secondary-report_2116",
+       "detail": "Ad_41’s settled California eligible Fold8 return rate was 7.69%, below the 10% maximum."
+      },
+      {
+       "source_id": "outcome-report_4333",
+       "detail": "In eligible California, ad_42 recorded 143 confirmed qualifying outcomes, at $8.43 per outcome versus ad_41’s $6.18."
+      },
+      {
+       "source_id": "scope_1155",
+       "detail": "The Texas scope is marked ineligible."
+      },
+      {
+       "source_id": "MEDIA_3",
+       "detail": "The peer creative annotation describes a green chat bubble notification with a glowing teal oval light effect on the smartwatch display."
+      }
+     ],
+     "answer": {
+      "Use Google Pixel to set retained Fold8 order engagement target": "No",
+      "Client spend for ad_41 in California": 160,
+      "Ad_41 cost per retained Fold8 switcher order": 6.18,
+      "Ad_41 eligible Fold8 return rate": 7.69,
+      "Secondary limit": 10
+     },
+     "rationale": "Use ad_41 for California: its 195 confirmed retained orders cost $6.18 each, and its 7.69% return rate passes the 10% limit, so the full $160 budget still makes sense there. Do not use Google Pixel’s 6,210 interactions as the target: they include clicks and reactions, while its 120 completed demos are not retained Fold8 orders. Texas is ineligible; the peer’s glowing chat notification can inspire a Fold8 visual, but it does not establish a performance target."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1154"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_176"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_176"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-03-28"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_176"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_41",
+     "ad_42",
+     "ad_44"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_176"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2064"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_176"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_41",
+     "ad_42",
+     "ad_44"
+    ]
+   },
+   "called_by": "validator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Use Google Pixel to set retained Fold8 order engagement target": "No",
+  "Client spend for ad_41 in California": 160,
+  "Ad_41 cost per retained Fold8 switcher order": 6.18,
+  "Ad_41 eligible Fold8 return rate": 7.69,
+  "Secondary limit": 10
+ },
+ "seconds": 8.22
+}

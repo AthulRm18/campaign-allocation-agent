@@ -1,0 +1,351 @@
+{
+ "case_id": "case_16",
+ "question": "The Red Bull retailer will take part of the London booking for the cheapest qualifying multipack ad and offers additional eligible capacity elsewhere. Show the order in which you would place the ad-specific London top-up, the West Midlands buy, and the other London booking. Reconcile what remains after all three. Count each paid order for the featured multipack once it is fulfilled.",
+ "as_of": "2026-12-17",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_69",
+    "scope_id": "scope_93",
+    "allocation_usd": 30.0,
+    "bound_by": "ad_limit"
+   },
+   {
+    "ad_id": "ad_70",
+    "scope_id": "scope_121",
+    "allocation_usd": 89.0,
+    "bound_by": "scope_cap"
+   },
+   {
+    "ad_id": "ad_70",
+    "scope_id": "scope_93",
+    "allocation_usd": 45.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 36.0,
+  "budget_usd": 200.0,
+  "rejected": [
+   {
+    "ad_id": "ad_67",
+    "scope_id": "scope_121",
+    "reason": "secondary 20.00% fails <= 10% limit"
+   },
+   {
+    "ad_id": "ad_69",
+    "scope_id": "scope_121",
+    "reason": "secondary metric pending (settles 2026-12-18)"
+   },
+   {
+    "ad_id": "ad_69",
+    "scope_id": "scope_30",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_67",
+    "scope_id": "scope_30",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_70",
+    "scope_id": "scope_30",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_68",
+    "scope_id": "scope_30",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_69",
+    "scope_id": "scope_77",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_68",
+    "scope_id": "scope_77",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_67",
+    "scope_id": "scope_77",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_70",
+    "scope_id": "scope_77",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_67",
+    "scope_id": "scope_93",
+    "reason": "secondary metric pending (settles 2026-12-18)"
+   },
+   {
+    "ad_id": "ad_68",
+    "scope_id": "scope_93",
+    "reason": "secondary 20.00% fails <= 10% limit"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_30": 0.0,
+   "scope_77": 0.0,
+   "scope_93": 0.0,
+   "scope_121": 0.0
+  },
+  "fill_log": [
+   "fund ad_69@scope_93 $30 (bound by ad_limit)",
+   "fund ad_70@scope_121 $89 (bound by scope_cap)",
+   "skip ad_68@scope_121: no room ({'budget': 81.0, 'scope_cap': 0.0})",
+   "fund ad_70@scope_93 $45 (bound by scope_cap)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:42:25Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_16",
+    "input_tokens": 11768,
+    "cached_tokens": 3864,
+    "output_tokens": 842,
+    "reasoning_tokens": 172,
+    "finish_reason": "stop",
+    "latency_s": 6.13,
+    "cost_usd": 0.00125
+   },
+   "response": {
+    "analysis": "Place the eligible London ad-specific stock top-up first, then the cheapest qualifying West Midlands buy, then the next qualifying London booking. Only fulfilled featured-multipack orders count; started orders do not. The settled secondary rate and exact scope eligibility determine which ads qualify, while the London ad-specific limit caps its top-up at $30.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "secondary-report_283",
+       "detail": "ad_69 in eligible Greater London mobile iOS has a confirmed 5.88% multipack stock-cancellation rate, within the <=10% limit."
+      },
+      {
+       "source_id": "ad-limit_05",
+       "detail": "The in-force London ad_69 limit allows at most $30 additional spend."
+      },
+      {
+       "source_id": "outcome-report_512",
+       "detail": "ad_70 in eligible Greater London has 11 confirmed fulfilled featured-multipack orders from $73 spend, or $6.64 per order."
+      },
+      {
+       "source_id": "secondary-report_286",
+       "detail": "ad_70 in Greater London has a confirmed 8.33% cancellation rate, within the <=10% limit."
+      },
+      {
+       "source_id": "outcome-report_524",
+       "detail": "ad_70 in eligible West Midlands has 18 confirmed fulfilled orders from $82 spend, or $4.56 per order."
+      },
+      {
+       "source_id": "secondary-report_292",
+       "detail": "ad_70 in West Midlands has a confirmed 5.26% cancellation rate, within the <=10% limit."
+      },
+      {
+       "source_id": "scope_93",
+       "detail": "Greater London mobile iOS is eligible and has a $75 scope cap."
+      },
+      {
+       "source_id": "scope_121",
+       "detail": "West Midlands mobile Android is eligible and has an $89 scope cap."
+      },
+      {
+       "source_id": "secondary-report_293",
+       "detail": "ad_69 in West Midlands has pending secondary data at cutoff; it cannot qualify today, with the report expected 2026-12-18."
+      }
+     ],
+     "answer": {
+      "1. London ad-specific top-up: ad_69": 30,
+      "2. West Midlands buy: ad_70": 89,
+      "3. Other London booking: ad_70": 45,
+      "Total allocated USD": 164,
+      "Budget remaining unallocated USD": 36
+     },
+     "rationale": "Place the $30 London ad_69 top-up first: it is the cheapest qualifying London option at $3.62 per fulfilled order, but its stock limit stops further spend. Next put $89 into West Midlands ad_70 at $4.56 per order, then $45 into London ad_70 at $6.64 per order, using the remaining London scope room. Leave $36 unallocated; ad_69’s West Midlands cancellation report is pending until December 18, so it cannot change today’s booking."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_69",
+    "scope": {
+     "scope_id": "scope_93"
+    },
+    "allocation_usd": 30
+   },
+   {
+    "ad_variant_id": "ad_70",
+    "scope": {
+     "scope_id": "scope_121"
+    },
+    "allocation_usd": 89
+   },
+   {
+    "ad_variant_id": "ad_70",
+    "scope": {
+     "scope_id": "scope_93"
+    },
+    "allocation_usd": 45
+   }
+  ],
+  "unallocated_budget_usd": 36
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-17"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "16 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_67",
+     "ad_68",
+     "ad_69",
+     "ad_70"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "orchestrator",
+   "result_summary": "16 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_16"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "writer",
+   "result_summary": "16 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "1. London ad-specific top-up: ad_69": 30,
+  "2. West Midlands buy: ad_70": 89,
+  "3. Other London booking: ad_70": 45,
+  "Total allocated USD": 164,
+  "Budget remaining unallocated USD": 36
+ },
+ "seconds": 6.14
+}

@@ -1,0 +1,248 @@
+{
+ "case_id": "case_329",
+ "question": "The client asks why parlour directions taps and the final result disagree. Where should the next $150 go? Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+ "as_of": "2026-05-21",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_72",
+    "scope_id": "scope_493",
+    "allocation_usd": 150.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 150.0,
+  "rejected": [
+   {
+    "ad_id": "ad_72",
+    "scope_id": "scope_495",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_493": 0.0,
+   "scope_494": null,
+   "scope_495": 0.0
+  },
+  "fill_log": [
+   "fund ad_72@scope_493 $150 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:55:21Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_329",
+    "input_tokens": 5698,
+    "cached_tokens": 3864,
+    "output_tokens": 709,
+    "reasoning_tokens": 167,
+    "finish_reason": "stop",
+    "latency_s": 4.36,
+    "cost_usd": 0.000577
+   },
+   "response": {
+    "analysis": "The client asks why directions taps do not match qualifying purchases and where to put the next $150. Taps are a funnel count, not the requested receipt-verified purchase. Compare only eligible scopes: Parbhani ad_72 is more efficient than Nashik ad_71, and both meet the settled invalid-code ceiling. The apparently strongest result in the nonparticipating catchment is ineligible.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2209",
+       "detail": "Eligible Parbhani ad_72 recorded 120 confirmed qualifying purchases from $335.76 spend, or $2.80 per purchase."
+      },
+      {
+       "source_id": "secondary-report_1135",
+       "detail": "Parbhani ad_72 had 26 invalid codes among 325 directions taps (8.0%), meeting the <=10% limit."
+      },
+      {
+       "source_id": "outcome-report_2211",
+       "detail": "Eligible Nashik ad_71 recorded 84 confirmed qualifying purchases from $335.76 spend, or $4.00 per purchase."
+      },
+      {
+       "source_id": "secondary-report_1136",
+       "detail": "Nashik ad_71 had 30 invalid codes among 450 directions taps (6.67%), meeting the <=10% limit."
+      },
+      {
+       "source_id": "outcome-report_2214",
+       "detail": "The nonparticipating catchment result is not eligible for funding."
+      }
+     ],
+     "answer": {
+      "Parbhani directions taps": 325,
+      "Parbhani qualifying purchases": 120,
+      "Nashik directions taps": 450,
+      "Nashik qualifying purchases": 84,
+      "next allocation to Parbhani ad_72": 150
+     },
+     "rationale": "Put the next $150 into ad_72 in Parbhani. Directions taps are an earlier funnel event; the counted result is one eligible paid purchase per campaign code verified by a store receipt, giving Parbhani 120 purchases at $2.80 each versus Nashik’s 84 at $4.00. Both settled invalid-code rates pass the 10% ceiling; the stronger-looking nonparticipating-catchment result cannot be funded because that scope is ineligible."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_493"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_329"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_329"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-05-21"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_329"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_71",
+     "ad_72"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_329"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_329"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Parbhani directions taps": 325,
+  "Parbhani qualifying purchases": 120,
+  "Nashik directions taps": 450,
+  "Nashik qualifying purchases": 84,
+  "next allocation to Parbhani ad_72": 150
+ },
+ "seconds": 4.38
+}

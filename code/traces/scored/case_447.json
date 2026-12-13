@@ -1,0 +1,273 @@
+{
+ "case_id": "case_447",
+ "question": "Where would the next spend be backed by the most efficient qualified delivery for verified eligible kit requests? Explain which breakdown matters. Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+ "as_of": "2026-01-30",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_05",
+    "scope_id": "scope_930",
+    "allocation_usd": 120.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 120.0,
+  "rejected": [
+   {
+    "ad_id": "ad_01",
+    "scope_id": "scope_929",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_05",
+    "scope_id": "scope_929",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_01",
+    "scope_id": "scope_931",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_05",
+    "scope_id": "scope_931",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_929": 0.0,
+   "scope_930": 0.0,
+   "scope_931": 0.0
+  },
+  "fill_log": [
+   "fund ad_05@scope_930 $120 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:58:42Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_447",
+    "input_tokens": 6084,
+    "cached_tokens": 3864,
+    "output_tokens": 790,
+    "reasoning_tokens": 150,
+    "finish_reason": "stop",
+    "latency_s": 4.8,
+    "cost_usd": 0.000656
+   },
+   "response": {
+    "analysis": "Fund the most efficient passing ad only in an eligible exact scope. The key breakdown is audience, platform, device/OS, language, and age—not market alone: New York City desktop/web is eligible, while New York City mobile/iOS and Chicago mobile/Android are not. Use confirmed fulfilled kit requests, not started requests.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "scope_930",
+       "detail": "New York City dresser owners who opened the model checker on Facebook Feed, desktop/web, English, ages 45–54, is eligible and has a $120 scope cap."
+      },
+      {
+       "source_id": "scope_929",
+       "detail": "The otherwise similar New York City mobile/iOS scope is ineligible."
+      },
+      {
+       "source_id": "scope_931",
+       "detail": "The Chicago mobile/Android scope is ineligible."
+      },
+      {
+       "source_id": "outcome-report_3650",
+       "detail": "Ad_05 in the eligible New York City desktop/web scope had 84 confirmed eligible kit requests from $259.88 spend, or $3.09 per request."
+      },
+      {
+       "source_id": "secondary-report_1805",
+       "detail": "Ad_05's confirmed kit-eligibility rejection rate was 27/258 = 10.47%, below the 12% ceiling."
+      },
+      {
+       "source_id": "outcome-report_3648",
+       "detail": "Ad_01 in the same eligible scope had 32 confirmed requests from $259.88 spend, or $8.12 per request."
+      },
+      {
+       "source_id": "secondary-report_1804",
+       "detail": "Ad_01's confirmed rejection rate was 51/516 = 9.88%, also below the 12% ceiling."
+      }
+     ],
+     "answer": {
+      "funded_ad": "ad_05",
+      "market_and_scope": "New York City; eligible Facebook Feed desktop/web scope",
+      "allocation_usd": 120,
+      "cost_per_confirmed_eligible_request_usd": 3.09,
+      "confirmed_eligible_requests_in_evidence": 84,
+      "kit_eligibility_rejection_rate_pct": 10.47
+     },
+     "rationale": "Use ad_05 for New York City desktop/web, allocating the $120 budget there. It delivered 84 confirmed eligible kit requests at $3.09 each, and its 10.47% rejection rate passes the 12% limit; ad_01 also passes at 9.88% but costs $8.12 per request. The exact audience, platform, device/OS, language, and age breakdown matters: New York City mobile/iOS and Chicago mobile/Android are ineligible. Count fulfillment-confirmed eligible requests once, not request starts."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_930"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_447"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_447"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-01-30"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_447"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_01",
+     "ad_05"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_447"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_447"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "funded_ad": "ad_05",
+  "market_and_scope": "New York City; eligible Facebook Feed desktop/web scope",
+  "allocation_usd": 120,
+  "cost_per_confirmed_eligible_request_usd": 3.09,
+  "confirmed_eligible_requests_in_evidence": 84,
+  "kit_eligibility_rejection_rate_pct": 10.47
+ },
+ "seconds": 4.81
+}

@@ -1,0 +1,278 @@
+{
+ "case_id": "case_384",
+ "question": "Can we use New Balance to set an engagement target for the next creative test? Which client spend still makes sense for retained eligible Air Monarch IV orders? Use delivery_2225 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.",
+ "as_of": "2026-09-27",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_92",
+    "scope_id": "scope_1271",
+    "allocation_usd": 125.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_93",
+    "scope_id": "scope_1272",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1271": 0.0,
+   "scope_1272": 0.0
+  },
+  "fill_log": [
+   "fund ad_92@scope_1271 $125 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:56:47Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_384",
+    "input_tokens": 6140,
+    "cached_tokens": 3864,
+    "output_tokens": 737,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 7.89,
+    "cost_usd": 0.000635
+   },
+   "response": {
+    "analysis": "The client asks whether a peer delivery can set a target, which eligible client spend to book, and for a creative idea inspired by the peer. New Balance’s measured outcome is a different brand’s in-store sale, not a retained Nike order, and its engagement/click volume is funnel activity. Fund only the eligible California scope; New York is ineligible. No test quote or comparable A/B evidence is provided.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "element": "peer-inspired promotional still",
+       "proposed_change": "Create a Nike Air Monarch IV graphic with three shopping bags arranged in a row beside the shoe, and use the headline “Air Monarch IV: ready for days on and off the field.” CTA: “See available sizes.”",
+       "reference": "Three shopping bags of varying sizes and colors arranged in a row; the graphic says “Up to 40% off select styles.”",
+       "reason": "The peer’s delivery recorded 1,000 interactions on $337.85 spend, but its 40 verified outcomes are New Balance in-store footwear sales, not Nike retained orders. Borrow the clear offer-led visual structure, not its sale claim or engagement count as a Nike target.",
+       "source_id": "delivery_2225"
+      }
+     ],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_2225",
+       "detail": "Peer New Balance delivery had 1,000 interactions, 705 outbound clicks, and 40 verified in-store footwear sales on $337.85 spend; those sales are not retained eligible Air Monarch IV orders."
+      },
+      {
+       "source_id": "outcome-report_4677",
+       "detail": "The 40 peer outcomes are defined as New Balance campaign-linked footwear purchases at participating stores."
+      },
+      {
+       "source_id": "ad_92",
+       "detail": "Eligible California client ad has 225 confirmed retained orders at $4.72 each and a 6.25% return rate, below the 10% ceiling."
+      },
+      {
+       "source_id": "ad_93",
+       "detail": "California client ad has 165 confirmed retained orders at $6.43 each and a 7.35% return rate, below the 10% ceiling."
+      },
+      {
+       "source_id": "scope_1272",
+       "detail": "New York scope is marked ineligible, despite its settled 8.0% return rate."
+      },
+      {
+       "source_id": "MEDIA_3",
+       "detail": "Peer creative uses three shopping bags in a row and displays an “Up to 40% off select styles” offer."
+      }
+     ],
+     "answer": {
+      "client_spend_usd": 125,
+      "California_ad": "ad_92",
+      "New_Balance_interactions_reference_only": 1000,
+      "New_Balance_verified_in_store_sales_reference_only": 40
+     },
+     "rationale": "Use ad_92 in California for the full $125: it costs $4.72 per retained order and its 6.25% return rate passes the 10% ceiling. New Balance’s 1,000 interactions and 40 verified sales cannot set a Nike retained-order engagement target; its outcome is a different brand’s in-store sale, and interactions are not the requested success event. New York is ineligible. Try a peer-inspired shopping-bag visual, without importing its sale claim."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_1271"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_384"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_384"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-09-27"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_384"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_92",
+     "ad_93",
+     "ad_95"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_384"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2225"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_384"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_92",
+     "ad_93",
+     "ad_95"
+    ]
+   },
+   "called_by": "validator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "client_spend_usd": 125,
+  "California_ad": "ad_92",
+  "New_Balance_interactions_reference_only": 1000,
+  "New_Balance_verified_in_store_sales_reference_only": 40
+ },
+ "seconds": 7.93
+}

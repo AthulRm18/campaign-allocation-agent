@@ -1,0 +1,273 @@
+{
+ "case_id": "case_610",
+ "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would putting actual sku availability before the collection message help? Placement approval requires the shipped creative to use Coastal Collection open-ear earbuds still. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+ "as_of": "2026-06-19",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_123",
+    "scope_id": "scope_1369",
+    "allocation_usd": 155.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 155.0,
+  "rejected": [
+   {
+    "ad_id": "ad_126",
+    "scope_id": "scope_1370",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1369": 0.0,
+   "scope_1370": 0.0
+  },
+  "fill_log": [
+   "fund ad_123@scope_1369 $155 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:02:52Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_610",
+    "input_tokens": 5714,
+    "cached_tokens": 3864,
+    "output_tokens": 1422,
+    "reasoning_tokens": 553,
+    "finish_reason": "stop",
+    "latency_s": 9.36,
+    "cost_usd": 0.000935
+   },
+   "response": {
+    "analysis": "The request is to fund an eligible ad under the placement’s still-image requirement and recommend whether to lead with actual SKU availability. Only New York is eligible. Both New York ads have 112 confirmed retained orders and pass the 8% return-rate ceiling, but the video is not the required still; the image ad shows the open-ear product. Treat availability-first as a proposed one-element copy test, not a proven improvement.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_123",
+       "element": "image and opening copy order",
+       "proposed_change": "Keep the still showing the blue Bose Sport Open Earbuds visible. Test leading with the live availability for that exact SKU, followed by the Coastal Collection message; do not state an availability status unless it is verified.",
+       "reference": "The bottom panel is a close-up of his ear featuring the product; copy: \"Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.\"",
+       "reason": "The image ad generated 112 confirmed retained eligible orders and had a 5.0% return rate, below the 8.0% ceiling. No evidence establishes that availability-first copy improves outcomes, so test the order of the message rather than assuming a lift.",
+       "source_id": "delivery_2357"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "Current copy order: \"Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.\"",
+        "SKU availability first: verified live availability for Bose Sport Open Earbuds, followed by the Coastal Collection message"
+       ],
+       "varied": [
+        "copy message order: current open-ear/collection message first versus actual SKU availability first"
+       ],
+       "held_fixed": [
+        "New York audience and market",
+        "the ad_123 open-ear earbuds still",
+        "CTA",
+        "offer",
+        "Facebook feed placement",
+        "spend per arm"
+       ],
+       "decision_rule": "Switch to availability-first if it lowers cost per retained eligible Coastal Collection order and the settled coastal_collection_return_rate remains at or below 8.0% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "scope_1369",
+       "detail": "New York Facebook Feed, iOS, en-US, age 55+ is eligible with a $155 scope cap."
+      },
+      {
+       "source_id": "scope_1370",
+       "detail": "Massachusetts is ineligible, so its ad cannot be funded for this booking."
+      },
+      {
+       "source_id": "outcome-report_4950",
+       "detail": "ad_123 in New York has 112 confirmed qualifying retained eligible Coastal Collection orders."
+      },
+      {
+       "source_id": "secondary-report_2368",
+       "detail": "ad_123 has 18 returns among 360 orders, a confirmed 5.0% return rate against the 8.0% maximum."
+      },
+      {
+       "source_id": "outcome-report_4952",
+       "detail": "ad_124 in New York also has 112 confirmed qualifying orders; its video format does not meet the stated still-image placement requirement."
+      },
+      {
+       "source_id": "secondary-report_2369",
+       "detail": "ad_124 has a confirmed 4.84% return rate, below the 8.0% maximum."
+      },
+      {
+       "source_id": "delivery_2357",
+       "detail": "ad_123 is an image creative with a close-up of blue Bose Sport Open Earbuds and copy naming the Coastal Collection."
+      }
+     ],
+     "answer": {},
+     "rationale": "Fund ad_123 in New York for $155: its still shows the blue Sport Open Earbuds, and it has 112 confirmed retained orders with a 5.0% return rate against the 8.0% limit. Keep the earbuds visible and test verified SKU availability before the Coastal Collection message; the current evidence does not prove that copy order helps. ad_124 also passes the return limit, but its video is not the required still."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1369"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_610"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_610"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-06-19"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_610"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_123",
+     "ad_124",
+     "ad_126"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_610"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_610"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 9.38
+}

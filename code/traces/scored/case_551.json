@@ -1,0 +1,254 @@
+{
+ "case_id": "case_551",
+ "question": "Which creative earns the next $125 when the client is optimizing for first submitted reviews of passing agent changes and caps the first exercise test failure rate at 12%? Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+ "as_of": "2026-10-10",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_136",
+    "scope_id": "scope_613",
+    "allocation_usd": 125.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_135",
+    "scope_id": "scope_613",
+    "reason": "secondary 13.00% fails <= 12% limit"
+   },
+   {
+    "ad_id": "ad_135",
+    "scope_id": "scope_614",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_613": 0.0,
+   "scope_614": 0.0
+  },
+  "fill_log": [
+   "fund ad_136@scope_613 $125 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:01:21Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_551",
+    "input_tokens": 5976,
+    "cached_tokens": 3864,
+    "output_tokens": 640,
+    "reasoning_tokens": 129,
+    "finish_reason": "stop",
+    "latency_s": 4.96,
+    "cost_usd": 0.00057
+   },
+   "response": {
+    "analysis": "Fund the next $125 among eligible campaign ads, counting only first submitted reviews after a passing change. The Northeast is eligible; the West Coast is not. Ad_135 is cheaper but its confirmed failure rate exceeds the 12% ceiling, while ad_136 passes. Starter-review opens are funnel activity, not qualifying outcomes. No test or comparison is supplied.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2620",
+       "detail": "Ad_136 in the Northeast recorded 51 confirmed qualifying reviews on $307.74 spend, or $6.03 per review."
+      },
+      {
+       "source_id": "secondary-report_1318",
+       "detail": "Ad_136's confirmed first-exercise failure rate was 10% (26/260), meeting the <=12% ceiling."
+      },
+      {
+       "source_id": "secondary-report_1317",
+       "detail": "Ad_135's confirmed first-exercise failure rate was 13% (26/200), exceeding the <=12% ceiling."
+      },
+      {
+       "source_id": "scope_613",
+       "detail": "The Northeast LinkedIn desktop/Linux/en-US/age 25–34 scope is eligible and has a $125 cap."
+      },
+      {
+       "source_id": "scope_614",
+       "detail": "The West Coast scope is not eligible."
+      }
+     ],
+     "answer": {
+      "funded_ad": "ad_136",
+      "market": "Northeast",
+      "allocation_usd": 125,
+      "cost_per_qualifying_review_usd": 6.03,
+      "confirmed_qualifying_reviews": 51,
+      "first_exercise_test_failure_rate_pct": 10
+     },
+     "rationale": "Use ad_136 in the Northeast for the next $125: it costs $6.03 per confirmed first submitted review and its failure rate is 10% (26/260), within the 12% cap. Ad_135 is cheaper at $4.66 per review, but its 13% failure rate (26/200) fails the limit. The West Coast scope is ineligible."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_613"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_551"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_551"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-10-10"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_551"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_135",
+     "ad_136"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_551"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_551"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "funded_ad": "ad_136",
+  "market": "Northeast",
+  "allocation_usd": 125,
+  "cost_per_qualifying_review_usd": 6.03,
+  "confirmed_qualifying_reviews": 51,
+  "first_exercise_test_failure_rate_pct": 10
+ },
+ "seconds": 4.97
+}

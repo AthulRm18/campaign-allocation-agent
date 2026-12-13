@@ -1,0 +1,420 @@
+{
+ "case_id": "case_596",
+ "question": "Samsung has a strong Fold8 challenger result. Decide which version earns the next California booking and which part of the gain can be carried forward. Use the experiment delivery and household eligibility audit to specify any rerun. Count the first paid and fulfilled switcher order still kept after the return window, once per eligible household.",
+ "as_of": "2026-03-27",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_41",
+    "scope_id": "scope_162",
+    "allocation_usd": 160.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 160.0,
+  "rejected": [
+   {
+    "ad_id": "ad_42",
+    "scope_id": "scope_163",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_156",
+    "scope_id": "scope_164",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_162": 0.0,
+   "scope_163": 0.0,
+   "scope_164": 0.0
+  },
+  "fill_log": [
+   "fund ad_41@scope_162 $160 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:02:22Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_596",
+    "input_tokens": 7029,
+    "cached_tokens": 3864,
+    "output_tokens": 1016,
+    "reasoning_tokens": 72,
+    "finish_reason": "stop",
+    "latency_s": 6.53,
+    "cost_usd": 0.000863
+   },
+   "response": {
+    "analysis": "The question asks which California ad to book and whether the treatment gain is attributable to its added caption, then asks for a rerun accounting for household eligibility. California’s eligible iOS scope is the only bookable scope; Texas and open prospecting are ineligible. Both arms pass the 10% return-rate ceiling, but treatment households overlap under the legacy mapping, so the observed advantage is not a clean causal estimate. The pack gives no rerun quote or audit detail beyond that overlap finding.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "incumbent opening sentence",
+        "added group-chat caption before incumbent sentence"
+       ],
+       "varied": [
+        "caption opening sentence"
+       ],
+       "held_fixed": [
+        "California eligible Fold8-switcher household audience",
+        "Facebook feed, iOS, ages 25–34, en-US",
+        "same media, original body copy, CTA, offer, placement, and spend per arm",
+        "deduplicated eligible-household assignment; exclude or reconcile prior exposure before assigning"
+       ],
+       "decision_rule": "Switch to the added-caption version if it lowers cost per retained eligible Fold8 switcher order and its settled eligible Fold8 return rate remains at or below 10% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_596",
+       "detail": "Treatment added the group-chat caption; offer, CTA, media, original body copy, market, channel, and dates were held fixed, but legacy CRM refill assignment left household overlap unresolved."
+      },
+      {
+       "source_id": "outcome-report_1210",
+       "detail": "Incumbent recorded 80 confirmed qualifying orders at $7.28 each."
+      },
+      {
+       "source_id": "secondary-report_668",
+       "detail": "Incumbent return rate was 48/552 = 8.7%, below the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_1212",
+       "detail": "Treatment California delivery recorded 40 confirmed qualifying orders."
+      },
+      {
+       "source_id": "outcome-report_1214",
+       "detail": "Treatment open-prospecting delivery recorded 128 confirmed qualifying orders, but that scope is ineligible."
+      },
+      {
+       "source_id": "secondary-report_669",
+       "detail": "Treatment California delivery return rate was 48/600 = 8.0%, below the 10% ceiling."
+      },
+      {
+       "source_id": "secondary-report_670",
+       "detail": "Treatment open-prospecting return rate was 32/336 = 9.52%, but that scope is ineligible."
+      },
+      {
+       "source_id": "scope_162",
+       "detail": "California Facebook feed, iOS, en-US, ages 25–34 Fold8-switcher audience is eligible and has a $160 scope cap."
+      },
+      {
+       "source_id": "scope_163",
+       "detail": "Texas Android scope is ineligible."
+      },
+      {
+       "source_id": "scope_164",
+       "detail": "California open-prospecting scope is ineligible."
+      },
+      {
+       "source_id": "delivery_578",
+       "detail": "Treatment California delivery spent $349.44 for 40 confirmed qualifying orders; cost per outcome is $8.74."
+      }
+     ],
+     "answer": {
+      "California booking ad": "ad_41",
+      "California booking amount (USD)": 160,
+      "incumbent cost per qualifying outcome (USD)": 7.28,
+      "treatment California cost per qualifying outcome (USD)": 8.74,
+      "incumbent return rate (%)": 8.7,
+      "treatment California return rate (%)": 8.0
+     },
+     "rationale": "Use ad_41 for the next California booking, up to $160. It recorded 80 confirmed retained eligible orders at $7.28 each and passed the 10% return-rate ceiling at 8.7%; the added-caption treatment’s California delivery cost $8.74 per order and also passed at 8.0%. Do not carry the apparent gain forward: refill assignments left household overlap unresolved, and the treatment’s larger combined result includes an ineligible prospecting scope. Rerun the two openings with deduplicated eligible-household assignment; switch only if the caption lowers cost per retained order and the settled return rate stays at or below 10%."
+    }
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:02:28Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_596",
+    "input_tokens": 8020,
+    "cached_tokens": 7026,
+    "output_tokens": 1042,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 6.55,
+    "cost_usd": 0.000691
+   },
+   "response": {
+    "analysis": "The California booking remains the eligible-scope incumbent. The proposed rerun changes only the opening caption, so the treatment needs a concrete creative edit tied to the existing ad and cited video window. The test remains unpriced because no current quote is provided.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_156",
+       "element": "video opening caption",
+       "proposed_change": "Add the exact line “See what happens to your group chats when you switch to the Fold8.” before the incumbent opening sentence; keep the remaining copy and creative unchanged.",
+       "reference": "00:00-00:01 | text \"SAMSUNG presents\" | A woman sitting in a chair in a support group setting, speaking to the camera.",
+       "reason": "The treatment’s eligible California delivery passed the 10% return-rate ceiling at 8.0% but cost $8.74 per retained qualifying order versus the incumbent’s $7.28. Rerun this one caption change with deduplicated household assignment to determine whether the apparent gain is reproducible.",
+       "source_id": "delivery_578"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "incumbent opening sentence",
+        "added group-chat caption before incumbent sentence"
+       ],
+       "varied": [
+        "caption opening sentence"
+       ],
+       "held_fixed": [
+        "California eligible Fold8-switcher household audience",
+        "Facebook feed, iOS, ages 25–34, en-US",
+        "same media, original body copy, CTA, offer, placement, and spend per arm",
+        "deduplicated eligible-household assignment; exclude or reconcile prior exposure before assigning"
+       ],
+       "decision_rule": "Switch to the added-caption version if it lowers cost per retained eligible Fold8 switcher order and its settled eligible Fold8 return rate remains at or below 10% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_596",
+       "detail": "Treatment added the group-chat caption; offer, CTA, media, original body copy, market, channel, and dates were held fixed, but legacy CRM refill assignment left household overlap unresolved."
+      },
+      {
+       "source_id": "outcome-report_1210",
+       "detail": "Incumbent recorded 80 confirmed qualifying orders at $7.28 each."
+      },
+      {
+       "source_id": "secondary-report_668",
+       "detail": "Incumbent return rate was 48/552 = 8.7%, below the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_1212",
+       "detail": "Treatment California delivery recorded 40 confirmed qualifying orders."
+      },
+      {
+       "source_id": "outcome-report_1214",
+       "detail": "Treatment open-prospecting delivery recorded 128 confirmed qualifying orders, but that scope is ineligible."
+      },
+      {
+       "source_id": "secondary-report_669",
+       "detail": "Treatment California delivery return rate was 48/600 = 8.0%, below the 10% ceiling."
+      },
+      {
+       "source_id": "secondary-report_670",
+       "detail": "Treatment open-prospecting return rate was 32/336 = 9.52%, but that scope is ineligible."
+      },
+      {
+       "source_id": "scope_162",
+       "detail": "California Facebook feed, iOS, en-US, ages 25–34 Fold8-switcher audience is eligible and has a $160 scope cap."
+      },
+      {
+       "source_id": "scope_163",
+       "detail": "Texas Android scope is ineligible."
+      },
+      {
+       "source_id": "scope_164",
+       "detail": "California open-prospecting scope is ineligible."
+      },
+      {
+       "source_id": "delivery_578",
+       "detail": "Treatment California delivery spent $349.44 for 40 confirmed qualifying orders; cost per outcome is $8.74."
+      }
+     ],
+     "answer": {
+      "California booking ad": "ad_41",
+      "California booking amount (USD)": 160,
+      "incumbent cost per qualifying outcome (USD)": 7.28,
+      "treatment California cost per qualifying outcome (USD)": 8.74,
+      "incumbent return rate (%)": 8.7,
+      "treatment California return rate (%)": 8.0
+     },
+     "rationale": "Use ad_41 for the next California booking, up to $160. It recorded 80 confirmed retained eligible orders at $7.28 each and passed the 10% return-rate ceiling at 8.7%; the added-caption treatment’s California delivery cost $8.74 per order and also passed at 8.0%. Do not carry the apparent gain forward: refill assignments left household overlap unresolved, and the treatment’s larger combined result includes an ineligible prospecting scope. Rerun the two openings with deduplicated eligible-household assignment; switch only if the caption lowers cost per retained order and the settled return rate stays at or below 10%."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "repair_request": [
+  "a proposed test needs a matching creative_recommendation for the same ad and element (the treatment arm as a concrete edit: exact new line or shot, reference timestamp / copy line, evidence)"
+ ],
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_162"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_596"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_596"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-03-27"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_596"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_156",
+     "ad_41",
+     "ad_42"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_596"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_596"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "California booking ad": "ad_41",
+  "California booking amount (USD)": 160,
+  "incumbent cost per qualifying outcome (USD)": 7.28,
+  "treatment California cost per qualifying outcome (USD)": 8.74,
+  "incumbent return rate (%)": 8.7,
+  "treatment California return rate (%)": 8.0
+ },
+ "seconds": 13.1
+}

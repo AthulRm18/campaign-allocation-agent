@@ -1,0 +1,256 @@
+{
+ "case_id": "case_107",
+ "question": "Samsung has a strong Fold8 challenger result. Decide which version earns the next California booking and which part of the gain can be carried forward. Use the experiment delivery and household eligibility audit to specify any rerun. Count the first paid and fulfilled switcher order still kept after the return window, once per eligible household.",
+ "as_of": "2026-03-27",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_156",
+    "scope_id": "scope_160",
+    "allocation_usd": 160.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 160.0,
+  "rejected": [
+   {
+    "ad_id": "ad_42",
+    "scope_id": "scope_161",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_160": 0.0,
+   "scope_161": 0.0
+  },
+  "fill_log": [
+   "fund ad_156@scope_160 $160 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:46:34Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_107",
+    "input_tokens": 6795,
+    "cached_tokens": 3864,
+    "output_tokens": 1200,
+    "reasoning_tokens": 468,
+    "finish_reason": "stop",
+    "latency_s": 8.57,
+    "cost_usd": 0.000932
+   },
+   "response": {
+    "analysis": "Fund the California challenger, ad_156, which has the lower cost per retained eligible order and passes the settled return-rate ceiling. The experiment changed only the added opening caption sentence; the roster reconciliation confirms distinct eligible keys and one assignment per subject across arms, so the measured gain is attributable to that sentence in this test. No rerun is needed to make this booking.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_107",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "The treatment added “See what happens to your group chats when you switch to the Fold8.” before the incumbent’s original first sentence."
+       ],
+       "held_fixed": [
+        "Offer and CTA",
+        "Same media and original body copy",
+        "California market and Facebook Feed channel",
+        "Delivery dates",
+        "Mutually exclusive assignment roster and matched audit window"
+       ],
+       "finding": "The treatment (ad_156) recorded 168 confirmed retained eligible orders at $3.47 each; its eligible Fold8 return rate was 80/936 = 8.55%, passing the <=10% limit. The control (ad_41) recorded 80 confirmed orders at $7.28 each; its rate was 48/552 = 8.7%, also passing. The post-flight roster reconciliation found one eligible assignment per subject across arms, with disjoint subjects and distinct eligible keys. The added opening sentence is the isolated change, so the observed gain can be credited to it in this test; no rerun is needed for the current booking, and no result is pending."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_107",
+       "detail": "The test changed the caption by adding the group-chats opening sentence; offer, CTA, media, original body copy, market, channel, delivery dates, assignment roster, and audit window were held fixed. Roster reconciliation found one eligible assignment per subject, disjoint subjects, and distinct eligible keys across arms."
+      },
+      {
+       "source_id": "outcome-report_1204",
+       "detail": "Treatment ad_156 had 168 confirmed qualifying outcomes across its two treatment deliveries."
+      },
+      {
+       "source_id": "secondary-report_665",
+       "detail": "Treatment return-rate report recorded 80 returns among 936 eligible orders, 8.55%, passing the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_1202",
+       "detail": "Control ad_41 had 80 confirmed qualifying outcomes."
+      },
+      {
+       "source_id": "secondary-report_664",
+       "detail": "Control return-rate report recorded 48 returns among 552 eligible orders, 8.7%, passing the 10% ceiling."
+      }
+     ],
+     "answer": {},
+     "rationale": "Use ad_156 for California and carry forward the added group-chats opening sentence. It delivered 168 retained eligible orders at $3.47 each, versus 80 at $7.28 for the control; both arms passed the 10% return-rate ceiling at 8.55% and 8.7%. The household roster audit confirms unique assignments across arms, and the test isolated the caption addition, so no rerun is needed for this booking."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_156",
+    "scope": {
+     "scope_id": "scope_160"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_107"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_107"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-03-27"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_107"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_156",
+     "ad_41",
+     "ad_42"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_107"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_107"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 8.65
+}

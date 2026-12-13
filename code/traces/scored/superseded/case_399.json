@@ -1,0 +1,428 @@
+{
+ "case_id": "case_399",
+ "question": "Review the A/B report for net contribution from retained Coastal Collection orders. Can the team apply the proposed creative edit in New York before the next flight? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+ "as_of": "2026-06-20",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_123",
+    "scope_id": "scope_233",
+    "allocation_usd": 155.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 155.0,
+  "rejected": [
+   {
+    "ad_id": "ad_182",
+    "scope_id": "scope_233",
+    "reason": "secondary metric pending (settles 2026-06-24)"
+   },
+   {
+    "ad_id": "ad_124",
+    "scope_id": "scope_234",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_233": 0.0,
+   "scope_234": 0.0
+  },
+  "fill_log": [
+   "fund ad_123@scope_233 $155 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:57:26Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_399",
+    "input_tokens": 6384,
+    "cached_tokens": 3864,
+    "output_tokens": 1303,
+    "reasoning_tokens": 206,
+    "finish_reason": "stop",
+    "latency_s": 9.28,
+    "cost_usd": 0.000942
+   },
+   "response": {
+    "analysis": "Review the randomized New York A/B on net contribution from paid, fulfilled Coastal Collection orders after returns, and decide whether the treatment edit can be used before the next flight. The treatment has higher confirmed net value, but its return-rate report is pending beyond the decision deadline, so it does not pass the secondary limit today. Order-placed funnel counts are not qualifying outcomes.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_182",
+       "element": "opening line of the copy",
+       "proposed_change": "Use the treatment opening: “Check availability for the Coastal Collection open earbuds first.” Hold this edit from the New York flight until its return-rate report settles and meets the 8% limit.",
+       "reference": "Check availability for the Coastal Collection open earbuds first.",
+       "reason": "The treatment recorded $4,246.60 net value on 110 qualifying orders versus the control’s $2,356.60 on 65, but its return rate is pending until 2026-06-24; the control’s settled rate was 6.61%, within the 8% limit.",
+       "source_id": "ad_182"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_399",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Opening line of the ad copy: control opened with “Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal…”; treatment added “Check availability for the Coastal Collection open earbuds first.”"
+       ],
+       "held_fixed": [
+        "Audience eligibility",
+        "Instagram feed placement in New York",
+        "Delivery date",
+        "Media asset",
+        "Offer",
+        "Original body copy",
+        "CTA label (Shop Now)",
+        "Arm spend ($373.40 each)"
+       ],
+       "finding": "Treatment (arm_02) produced $4,246.60 net value from 110 qualifying retained orders on $373.40 spend; its coastal_collection_return_rate is pending (0/0 denominator) and is not cleared against the <=8% limit, with a report due 2026-06-24. Control (arm_01) produced $2,356.60 net value from 65 qualifying retained orders on the same spend; its settled return rate was 16/242 = 6.61%, which passes. Because the test changed only the opening line while holding the listed factors fixed, the result can be credited to that copy opening as tested. The treatment’s return report arrives after the 2026-06-23 decision deadline."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_399",
+       "detail": "Randomized New York comparison reported 2026-06-18; both arms had equal spend and held audience, placement, date, asset, offer, original body copy, and CTA fixed, varying the added opening line."
+      },
+      {
+       "source_id": "outcome-report_1424",
+       "detail": "Control had 65 confirmed qualifying retained eligible orders; its net value was $2,356.60."
+      },
+      {
+       "source_id": "secondary-report_780",
+       "detail": "Control return rate was 16/242 = 6.61%, confirmed and within the <=8% limit."
+      },
+      {
+       "source_id": "outcome-report_1426",
+       "detail": "Treatment had 110 confirmed qualifying retained eligible orders; its net value was $4,246.60."
+      },
+      {
+       "source_id": "secondary-report_781",
+       "detail": "Treatment return-rate metric had a zero denominator and is pending, with settlement due 2026-06-24."
+      },
+      {
+       "source_id": "secondary-report_782",
+       "detail": "A later treatment report is dated 2026-06-25 and was not visible at the 2026-06-20 cutoff."
+      },
+      {
+       "source_id": "scope_233",
+       "detail": "New York Instagram Feed, iOS, English, ages 35–54 is eligible and has a $155 scope cap."
+      }
+     ],
+     "answer": {
+      "control_net_value_usd": 2356.6,
+      "treatment_net_value_usd": 4246.6,
+      "treatment_incremental_net_value_usd": 1890.0,
+      "control_qualifying_retained_orders": 65,
+      "treatment_qualifying_retained_orders": 110,
+      "control_return_rate_pct": 6.61,
+      "treatment_return_rate_status": "pending; due 2026-06-24",
+      "decision_deadline": "2026-06-23"
+     },
+     "rationale": "Hold the New York copy edit for this flight. The treatment showed $4,246.60 net value from 110 retained orders, versus the control’s $2,356.60 from 65, but its return-rate report is pending until June 24, after the June 23 deadline, so it cannot yet pass the 8% limit. The control’s settled 6.61% rate passes; reconsider the treatment when its report settles."
+    }
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:57:35Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_399",
+    "input_tokens": 7512,
+    "cached_tokens": 6381,
+    "output_tokens": 1422,
+    "reasoning_tokens": 228,
+    "finish_reason": "stop",
+    "latency_s": 9.36,
+    "cost_usd": 0.000888
+   },
+   "response": {
+    "analysis": "Review the New York A/B on net contribution from paid, fulfilled Coastal Collection orders after returns, and address whether to test the treatment edit before the next flight. The treatment generated higher net value and more qualifying orders, but its return-rate metric is pending past the decision deadline and cannot pass the 8% limit today. Funnel order-placed counts are not qualifying outcomes.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_182",
+       "element": "opening line of the copy",
+       "proposed_change": "Test the treatment opening, “Check availability for the Coastal Collection open earbuds first.”, against the current control opening.",
+       "reference": "Check availability for the Coastal Collection open earbuds first.",
+       "reason": "The treatment produced $4,246.60 net value from 110 qualifying retained orders versus the control’s $2,356.60 from 65, but the treatment return rate is pending until 2026-06-24 and must settle at or below 8% before it can be used.",
+       "source_id": "ad_182"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_399",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Opening line of the ad copy: control opened with “Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal…”; treatment added “Check availability for the Coastal Collection open earbuds first.”"
+       ],
+       "held_fixed": [
+        "Audience eligibility",
+        "Instagram feed placement in New York",
+        "Delivery date",
+        "Media asset",
+        "Offer",
+        "Original body copy",
+        "CTA label (Shop Now)",
+        "Arm spend ($373.40 each)"
+       ],
+       "finding": "Treatment (arm_02) produced $4,246.60 net value from 110 qualifying retained orders on $373.40 spend; its coastal_collection_return_rate is pending (0/0 denominator) and cannot be cleared against the <=8% limit. Control (arm_01) produced $2,356.60 net value from 65 qualifying retained orders on the same spend; its settled return rate was 16/242 = 6.61%, which passes. The test isolated the added opening line, so the result can be credited to that copy change. The treatment return-rate report is due 2026-06-24, after the 2026-06-23 decision deadline."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "current opening: “Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal…”",
+        "treatment opening: “Check availability for the Coastal Collection open earbuds first.”"
+       ],
+       "varied": [
+        "Opening line of the ad copy only"
+       ],
+       "held_fixed": [
+        "New York audience and market",
+        "Instagram Feed placement",
+        "Original body copy after the opening line",
+        "Shop Now CTA",
+        "Offer",
+        "Media asset",
+        "Spend per arm"
+       ],
+       "decision_rule": "Switch to the treatment opening only if its net value per paid, fulfilled, retained eligible Coastal Collection order is higher and its settled coastal_collection_return_rate is at or below 8% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_399",
+       "detail": "Randomized New York comparison reported 2026-06-18; both arms had equal spend and held audience, placement, date, asset, offer, original body copy, and CTA fixed, varying the added opening line."
+      },
+      {
+       "source_id": "outcome-report_1424",
+       "detail": "Control had 65 confirmed qualifying retained eligible orders; its net value was $2,356.60."
+      },
+      {
+       "source_id": "secondary-report_780",
+       "detail": "Control return rate was 16/242 = 6.61%, confirmed and within the <=8% limit."
+      },
+      {
+       "source_id": "outcome-report_1426",
+       "detail": "Treatment had 110 confirmed qualifying retained eligible orders; its net value was $4,246.60."
+      },
+      {
+       "source_id": "secondary-report_781",
+       "detail": "Treatment return-rate metric had a zero denominator and is pending, with settlement due 2026-06-24."
+      },
+      {
+       "source_id": "scope_233",
+       "detail": "New York Instagram Feed, iOS, English, ages 35–54 is eligible and has a $155 scope cap."
+      }
+     ],
+     "answer": {
+      "control_net_value_usd": 2356.6,
+      "treatment_net_value_usd": 4246.6,
+      "treatment_incremental_net_value_usd": 1890.0,
+      "control_qualifying_retained_orders": 65,
+      "treatment_qualifying_retained_orders": 110,
+      "control_return_rate_pct": 6.61,
+      "treatment_return_rate_status": "pending; due 2026-06-24",
+      "decision_deadline": "2026-06-23"
+     },
+     "rationale": "Hold the New York copy edit for this flight. The treatment showed $4,246.60 net value from 110 retained orders, versus the control’s $2,356.60 from 65, but its return-rate report is pending until June 24, after the June 23 deadline, so it cannot yet pass the 8% limit. Re-test the opening line only after the pending report settles; adopt the treatment only if its settled return rate passes and net value per retained order is higher."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "repair_request": [
+  "the question asks for a proposed test but comparisons has no status=proposed entry"
+ ],
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_233"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_399"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_399"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-06-20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_399"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_123",
+     "ad_124",
+     "ad_182"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_399"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_399"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "control_net_value_usd": 2356.6,
+  "treatment_net_value_usd": 4246.6,
+  "treatment_incremental_net_value_usd": 1890.0,
+  "control_qualifying_retained_orders": 65,
+  "treatment_qualifying_retained_orders": 110,
+  "control_return_rate_pct": 6.61,
+  "treatment_return_rate_status": "pending; due 2026-06-24",
+  "decision_deadline": "2026-06-23"
+ },
+ "seconds": 18.68
+}

@@ -1,0 +1,269 @@
+{
+ "case_id": "case_336",
+ "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for eligible attributed first app opens? Use delivery_2191 as the reference extract for this review. Count one eligible first app open following a new install attributed to the ad.",
+ "as_of": "2026-09-19",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_63",
+    "scope_id": "scope_1246",
+    "allocation_usd": 140.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 140.0,
+  "rejected": [
+   {
+    "ad_id": "ad_63",
+    "scope_id": "scope_1245",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_64",
+    "scope_id": "scope_1247",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1245": 0.0,
+   "scope_1246": 0.0,
+   "scope_1247": 0.0
+  },
+  "fill_log": [
+   "fund ad_63@scope_1246 $140 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:55:31Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_336",
+    "input_tokens": 6487,
+    "cached_tokens": 3864,
+    "output_tokens": 789,
+    "reasoning_tokens": 151,
+    "finish_reason": "stop",
+    "latency_s": 4.8,
+    "cost_usd": 0.000695
+   },
+   "response": {
+    "analysis": "Assess whether delivery_2191 is a comparable, usable benchmark for eligible attributed first app opens, then fund eligible ad-scope pairs under the $140 budget and 5% rejection-rate ceiling. The reference delivery is in an ineligible scope and reports funnel sessions, not qualifying first app opens; use settled campaign outcomes from an eligible scope instead.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_2191",
+       "detail": "The reference delivery ran in designated area A on iOS, but that exact scope is ineligible; its reports show 450 engaged sessions and 8,703 landing-page sessions, not eligible attributed first app opens."
+      },
+      {
+       "source_id": "outcome-report_4603",
+       "detail": "The 450 engaged sessions are explicitly a funnel-stage measure and the final day is a partial export."
+      },
+      {
+       "source_id": "outcome-report_4604",
+       "detail": "The 8,703 landing-page sessions are a funnel-stage denominator, and the final day is incomplete."
+      },
+      {
+       "source_id": "outcome-report_4597",
+       "detail": "Ad_63 in eligible designated area A delivered 171 confirmed qualifying outcomes at $4.34 each."
+      },
+      {
+       "source_id": "secondary-report_2224",
+       "detail": "Ad_63's settled install-eligibility rejection rate was 9/351, or 2.56%, passing the 5% ceiling."
+      },
+      {
+       "source_id": "outcome-report_4599",
+       "detail": "Ad_64 in eligible designated area A delivered 135 confirmed qualifying outcomes at $5.49 each."
+      },
+      {
+       "source_id": "secondary-report_2225",
+       "detail": "Ad_64's settled rejection rate was 9/432, or 2.08%, also within the ceiling."
+      }
+     ],
+     "answer": {
+      "usable_benchmark": "No",
+      "ad_63_allocation_usd": 140,
+      "ad_63_cost_per_eligible_attributed_first_app_open_usd": 4.34,
+      "ad_63_confirmed_eligible_attributed_first_app_opens": 171,
+      "ad_63_install_eligibility_rejection_rate_pct": 2.56
+     },
+     "rationale": "Do not use delivery_2191 as a benchmark: it ran in ineligible designated area A iOS, and its session counts are funnel activity, not eligible attributed first app opens. Spend $140 on ad_63 in eligible designated area A; it delivered 171 confirmed opens at $4.34 each and passed the 5% rejection-rate limit at 2.56%. Ad_64 also passed at 2.08%, but cost more per qualifying open at $5.49."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1246"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_336"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_336"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-09-19"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_336"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_63",
+     "ad_64"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_336"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2191"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_336"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "usable_benchmark": "No",
+  "ad_63_allocation_usd": 140,
+  "ad_63_cost_per_eligible_attributed_first_app_open_usd": 4.34,
+  "ad_63_confirmed_eligible_attributed_first_app_opens": 171,
+  "ad_63_install_eligibility_rejection_rate_pct": 2.56
+ },
+ "seconds": 4.84
+}

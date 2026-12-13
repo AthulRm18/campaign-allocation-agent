@@ -1,0 +1,271 @@
+{
+ "case_id": "case_538",
+ "question": "Where would the next spend be backed by the most efficient qualified delivery for confirmed free-gift claims? Explain which breakdown matters. A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+ "as_of": "2026-12-12",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_23",
+    "scope_id": "scope_999",
+    "allocation_usd": 135.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 135.0,
+  "rejected": [
+   {
+    "ad_id": "ad_21",
+    "scope_id": "scope_1000",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_23",
+    "scope_id": "scope_1000",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_21",
+    "scope_id": "scope_998",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_23",
+    "scope_id": "scope_998",
+    "reason": "scope has no spend room ($0 cap)"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_998": 0.0,
+   "scope_999": 0.0,
+   "scope_1000": 0.0
+  },
+  "fill_log": [
+   "fund ad_23@scope_999 $135 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:01:06Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_538",
+    "input_tokens": 6532,
+    "cached_tokens": 3864,
+    "output_tokens": 854,
+    "reasoning_tokens": 200,
+    "finish_reason": "stop",
+    "latency_s": 5.62,
+    "cost_usd": 0.000732
+   },
+   "response": {
+    "analysis": "Fund the most efficient eligible, uncapped exact scope using confirmed eligible gift claims and the settled rejected-claim limit. The best result is ad_23 in Greater London desktop/web at $3.18 per confirmed claim with a 3.51% rejection rate, below the 8% ceiling. Do not treat claim starts as outcomes or generalize across OS/platform scopes: iOS has zero room and West Midlands is ineligible.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "scope_999",
+       "detail": "Greater London Facebook desktop/web, 18+, en-GB is eligible and has a $135 scope cap."
+      },
+      {
+       "source_id": "outcome-report_3857",
+       "detail": "Ad_23 in Greater London desktop/web recorded 168 confirmed eligible gift claims from $533.84 spend, or $3.18 per claim."
+      },
+      {
+       "source_id": "secondary-report_1904",
+       "detail": "Ad_23 in Greater London desktop/web had 16 rejected eligible-area claims among 456 starts: 3.51%, meeting the <=8% limit."
+      },
+      {
+       "source_id": "outcome-report_3855",
+       "detail": "Ad_21 in Greater London desktop/web recorded 64 confirmed claims from $533.84 spend, or $8.34 per claim."
+      },
+      {
+       "source_id": "secondary-report_1903",
+       "detail": "Ad_21 in Greater London desktop/web rejection rate was 5.62%, also within the <=8% limit."
+      },
+      {
+       "source_id": "scope_998",
+       "detail": "Greater London Facebook mobile/iOS is eligible but has a $0 scope cap, so it cannot receive spend."
+      },
+      {
+       "source_id": "scope_1000",
+       "detail": "West Midlands Facebook mobile/Android is ineligible."
+      }
+     ],
+     "answer": {
+      "allocation_usd": 135,
+      "market_and_scope": "Greater London, Facebook desktop/web, 18+, en-GB",
+      "ad_23_confirmed_claims_in_comparable_delivery": 168,
+      "ad_23_cost_per_confirmed_claim_usd": 3.18,
+      "ad_23_rejected_eligible_area_claim_rate_pct": 3.51
+     },
+     "rationale": "Use ad_23 for Greater London desktop/web, funding the full $135 available there. It delivered 168 confirmed free-gift claims at $3.18 each, and its 3.51% rejected-claim rate passes the 8% ceiling; ad_21 also passes at 5.62% but costs $8.34 per confirmed claim. The breakdown that matters is the exact eligible audience, platform, OS and device scope: Greater London iOS has no spend room and West Midlands is ineligible. Count confirmed gift claims, not claim starts."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_999"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_538"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_538"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-12"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_538"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_21",
+     "ad_23"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_538"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_538"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "allocation_usd": 135,
+  "market_and_scope": "Greater London, Facebook desktop/web, 18+, en-GB",
+  "ad_23_confirmed_claims_in_comparable_delivery": 168,
+  "ad_23_cost_per_confirmed_claim_usd": 3.18,
+  "ad_23_rejected_eligible_area_claim_rate_pct": 3.51
+ },
+ "seconds": 5.63
+}

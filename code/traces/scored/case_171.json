@@ -1,0 +1,335 @@
+{
+ "case_id": "case_171",
+ "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should retailer availability appear before the festive montage? Placement approval requires the shipped creative to use weekend retailer availability multipack video. Count each paid order for the featured multipack once it is fulfilled.",
+ "as_of": "2026-12-18",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_67",
+    "scope_id": "scope_1151",
+    "allocation_usd": 145.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 145.0,
+  "rejected": [
+   {
+    "ad_id": "ad_70",
+    "scope_id": "scope_1152",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1151": 0.0,
+   "scope_1152": 0.0
+  },
+  "fill_log": [
+   "fund ad_67@scope_1151 $145 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:33:17Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_171",
+    "input_tokens": 6184,
+    "cached_tokens": 3949,
+    "output_tokens": 245,
+    "reasoning_tokens": 61,
+    "finish_reason": "stop",
+    "latency_s": 5.86,
+    "cost_usd": 0.003657
+   },
+   "response": {
+    "analysis": "The placement requires a weekend retailer-availability multipack video, but neither London video shows that. Exclude both London pairs; the West Midlands scope is ineligible. Count fulfilled paid featured-pack orders once, not order starts.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_67@scope_1151",
+         "ad_68@scope_1151"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:33:28Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_171",
+    "input_tokens": 6547,
+    "cached_tokens": 6181,
+    "output_tokens": 814,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 11.73,
+    "cost_usd": 0.004745
+   },
+   "response": {
+    "analysis": "Neither existing London video shows the required weekend retailer-availability multipack; the West Midlands placement is ineligible. The order-counting rule must be explicit.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_67@scope_1151",
+       "ad_68@scope_1151"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_68",
+       "element": "video opening",
+       "proposed_change": "Open with the featured multipack and a clearly visible weekend retailer-availability message, then run the festive montage; retain the availability message and featured pack visibly in the shipped video.",
+       "reference": "00:00-00:00.500",
+       "reason": "The current opening shows dancing characters, not retailer availability or the featured multipack. The ad's 119 fulfilled orders cost $4.60 each, with stock-related cancellations of 21 in 350 starts, or 6%, within the 8% limit.",
+       "source_id": "ad_68"
+      }
+     ],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "ad_67",
+       "detail": "The video opens with dancing characters at 00:00-00:00.500 and ends with individual cans at 00:04-00:05.500, not a retailer-availability multipack shot."
+      },
+      {
+       "source_id": "ad_68",
+       "detail": "The video opens with dancing characters at 00:00-00:00.500; individual cans appear in a sleigh at 00:04-00:05.500."
+      },
+      {
+       "source_id": "outcome-report_4325",
+       "detail": "Ad 67 recorded 119 confirmed qualifying orders at $4.60 per order."
+      },
+      {
+       "source_id": "secondary-report_2113",
+       "detail": "Ad 67 had 21 stock-related cancellations in 420 starts, or 5%."
+      },
+      {
+       "source_id": "outcome-report_4327",
+       "detail": "Ad 68 recorded 119 confirmed qualifying orders at $4.60 per order."
+      },
+      {
+       "source_id": "secondary-report_2114",
+       "detail": "Ad 68 had 21 stock-related cancellations in 350 starts, or 6%."
+      },
+      {
+       "source_id": "scope_1152",
+       "detail": "The West Midlands placement is ineligible."
+      }
+     ],
+     "answer": {
+      "unallocated_budget_usd": 145
+     },
+     "sub_questions": [
+      {
+       "ask": "Which existing ad can we fund under the placement review?",
+       "answer": "None; hold the $145. Both London videos fail the required retailer-availability multipack placement, and the West Midlands placement is ineligible."
+      },
+      {
+       "ask": "What exactly should we keep visible?",
+       "answer": "The featured multipack and a clear weekend retailer-availability message in the shipped video."
+      },
+      {
+       "ask": "Should retailer availability appear before the festive montage?",
+       "answer": "Yes. Open with the featured multipack and weekend retailer availability, before the montage; this is a proposed edit, not an approved existing placement."
+      },
+      {
+       "ask": "Confirm the order-counting rule.",
+       "answer": "Count each paid order for the featured multipack once when it is fulfilled; order starts do not qualify."
+      }
+     ],
+     "rationale": "Hold the $145: neither existing Greater London video shows the required weekend retailer-availability multipack, and the West Midlands placement is ineligible. Ad 68 has 119 fulfilled orders at $4.60 each and 6% stock-related cancellations, below the 8% limit, but its opening shows a festive dance rather than the required placement content. For a revised video, show the featured multipack and weekend retailer availability before the festive montage and keep them visible in the shipped creative. Count each paid featured-multipack order once when fulfilled; retailer order starts do not qualify."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Confirm that each paid order for the featured multipack will be counted once when it is fulfilled.",
+  "independent judge FAIL (The allocation and creative recommendation are otherwise well supported, but the plan fails to explicitly address the required fulfilled-order counting rule.): ",
+  "the final plan differs from the deterministic draft (draft funds ad_67@scope_1151 $145): confirm every added constraint is required by the request or a record"
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_67@scope_1151",
+   "ad_68@scope_1151"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [],
+  "unallocated_budget_usd": 145
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_171"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_171"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-18"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_171"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_67",
+     "ad_68",
+     "ad_70"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_171"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_171"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_67@scope_1151",
+      "ad_68@scope_1151"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_67@scope_1151",
+      "ad_68@scope_1151"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "unallocated_budget_usd": 145
+ },
+ "seconds": 17.64
+}

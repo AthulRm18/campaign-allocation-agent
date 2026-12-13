@@ -1,0 +1,353 @@
+{
+ "case_id": "case_228",
+ "question": "The Northeast Lovable account must reserve one workspace creative. The edits came from the same master, so check the portion that actually ran and the current handoff. Explain what the readout supports and give a follow-up test for the eligible edit. Credit the first qualifying project publication after the assigned starter workflow works and the published URL is verified. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+ "as_of": "2026-02-06",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_199",
+    "scope_id": "scope_1174",
+    "allocation_usd": 145.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 145.0,
+  "rejected": [
+   {
+    "ad_id": "ad_116",
+    "scope_id": "scope_1175",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1174": 0.0,
+   "scope_1175": 0.0
+  },
+  "fill_log": [
+   "fund ad_199@scope_1174 $145 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:52:51Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_228",
+    "input_tokens": 8284,
+    "cached_tokens": 3864,
+    "output_tokens": 208,
+    "reasoning_tokens": 43,
+    "finish_reason": "stop",
+    "latency_s": 4.81,
+    "cost_usd": 0.005653
+   },
+   "response": {
+    "analysis": "The cheaper prompt-only edit fails the current signed schedule requirement. The constrained allocation funds the compliant edit. The follow-up must retain the approved schedule cue and vary only one element.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_199@scope_1174"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:53:04Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_228",
+    "input_tokens": 8637,
+    "cached_tokens": 8281,
+    "output_tokens": 927,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 13.47,
+    "cost_usd": 0.005405
+   },
+   "response": {
+    "analysis": "Reserve the compliant schedule edit, not the cheaper prompt-only edit. The completed experiment compares different playback windows; the proposed test changes only the on-video headline while retaining the approved schedule cue.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_199@scope_1174"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_198",
+       "element": "on-video headline",
+       "proposed_change": "Test replacing “One schedule the whole team can see” with “See the whole team's shifts in one place,” keeping the populated schedule visible.",
+       "reference": "00:09.500-00:12 | text “One schedule the whole team can see”",
+       "reason": "The rollout-ready edit produced 39 verified projects at $20.56 each and a 7.35% verification failure rate; test the headline without removing its required schedule cue.",
+       "source_id": "ad_198"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_228",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Played portion and resulting presentation: populated schedule versus prompt and typing"
+       ],
+       "held_fixed": [
+        "Eligible randomized Northeast audience",
+        "Placement",
+        "Delivery dates and qualifying cohort",
+        "Offer",
+        "Destination",
+        "Spend per arm",
+        "Caption"
+       ],
+       "finding": "Arm 01, ad_198, delivered 39 verified projects at $20.56 each; 45 of 612 checks failed verification (7.35%), passing the 10% limit. Arm 02, ad_199, delivered 53 at $15.13 each; 36 of 558 failed (6.45%), also passing. Both arms are settled. The playback windows show different content from the same master, so the result compares the served edits, not an isolated headline or shot."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Current schedule headline",
+        "Revised schedule headline"
+       ],
+       "varied": [
+        "On-video headline"
+       ],
+       "held_fixed": [
+        "Populated weekly shift schedule cue",
+        "Northeast first-time Lovable audience, Facebook mobile iOS, ages 35–44, en-US",
+        "Placement",
+        "Offer",
+        "Destination",
+        "CTA",
+        "Caption",
+        "Playback window and remaining footage",
+        "Equal spend per arm"
+       ],
+       "decision_rule": "Switch to the revised headline if it lowers cost per verified first published working project and its post-publish verification failure rate is at or below 10% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_814",
+       "detail": "The current signed handoff requires the populated weekly shift schedule in the footage actually played."
+      },
+      {
+       "source_id": "video-segment_549",
+       "detail": "The compliant edit begins its served window at 00:06.3; the schedule dashboard is visible in the served window."
+      },
+      {
+       "source_id": "ad-limit_813",
+       "detail": "The same current schedule requirement applies to ad_199; its 00:00–00:05.2 served window shows the prompt and typing, not the schedule."
+      },
+      {
+       "source_id": "ab-test_228",
+       "detail": "Both arms used $801.90 and settled with 39 versus 53 qualifying projects."
+      },
+      {
+       "source_id": "ad-limit_810",
+       "detail": "The different awareness-slot proposal is dated February 7 and was not published at the February 6 cutoff."
+      }
+     ],
+     "answer": {
+      "ad_198 Northeast allocation_usd": 145,
+      "unallocated_budget_usd": 0
+     },
+     "rationale": "Reserve $145 for ad_198 in the Northeast: its 00:06.3–00:11.5 served window shows the populated schedule required by the signed handoff. It cost $20.56 per verified project and passed the 10% failure limit at 7.35%; cheaper ad_199 cost $15.13 and passed at 6.45%, but its 00:00–00:05.2 window shows only the prompt and typing. The completed readout compares the served edits, not one isolated element; starter projects are not verified publications. Test the schedule headline after rollout, retaining the required cue; the different slot proposal arrives February 7 and cannot change today's booking."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_199@scope_1174"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_198",
+    "scope": {
+     "scope_id": "scope_1174"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_228"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_228"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-02-06"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_228"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_116",
+     "ad_198",
+     "ad_199"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_228"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_228"
+   },
+   "called_by": "suggest",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_199@scope_1174"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_199@scope_1174"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "2 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_198 Northeast allocation_usd": 145,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 18.3
+}

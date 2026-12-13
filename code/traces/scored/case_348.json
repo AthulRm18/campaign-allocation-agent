@@ -1,0 +1,238 @@
+{
+ "case_id": "case_348",
+ "question": "Can we commit the last $150 today? The client needs retained eligible case orders and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+ "as_of": "2026-05-13",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_33",
+    "scope_id": "scope_506",
+    "allocation_usd": 150.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 150.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_506": null
+  },
+  "fill_log": [
+   "fund ad_33@scope_506 $150 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:55:45Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_348",
+    "input_tokens": 5510,
+    "cached_tokens": 3864,
+    "output_tokens": 740,
+    "reasoning_tokens": 224,
+    "finish_reason": "stop",
+    "latency_s": 6.02,
+    "cost_usd": 0.000573
+   },
+   "response": {
+    "analysis": "The client asks whether the remaining $150 can be booked before the deadline. Both campaign ads have at least 11 confirmed retained eligible orders and settled return rates under the 10% ceiling. Ad_33 is more efficient; ad_34 is also eligible but costs more per outcome and has a current $75 ceiling. The draft allocates the full balance to ad_33.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2254",
+       "detail": "ad_33 has 22 confirmed qualifying retained eligible orders."
+      },
+      {
+       "source_id": "secondary-report_1153",
+       "detail": "ad_33 has 8 eligible returns among 108 orders, a confirmed 7.41% rate against the 10% maximum."
+      },
+      {
+       "source_id": "outcome-report_2252",
+       "detail": "ad_34 has 13 confirmed qualifying retained eligible orders."
+      },
+      {
+       "source_id": "secondary-report_1154",
+       "detail": "ad_34 has 8 eligible returns among 100 orders, a confirmed 8.0% rate against the 10% maximum."
+      },
+      {
+       "source_id": "ad-limit_105",
+       "detail": "ad_34 has a current approved $75 ceiling, effective May 12, 2026."
+      }
+     ],
+     "answer": {
+      "booking_amount_usd": 150,
+      "ad_33_allocation_usd": 150,
+      "ad_33_cost_per_retained_eligible_order_usd": 6.16,
+      "ad_34_cost_per_retained_eligible_order_usd": 10.43
+     },
+     "rationale": "Commit the last $150 to ad_33 in Mumbai. It has 22 confirmed retained eligible orders at $6.16 each and a 7.41% eligible-case return rate, below the 10% limit. Ad_34 also clears the 11-order minimum with 13 orders and an 8.0% return rate, but costs $10.43 per order and has a $75 ceiling, so ad_33 is the more efficient use of the booking."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_506"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_348"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_348"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-05-13"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_348"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_33",
+     "ad_34"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_348"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_348"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "booking_amount_usd": 150,
+  "ad_33_allocation_usd": 150,
+  "ad_33_cost_per_retained_eligible_order_usd": 6.16,
+  "ad_34_cost_per_retained_eligible_order_usd": 10.43
+ },
+ "seconds": 6.06
+}

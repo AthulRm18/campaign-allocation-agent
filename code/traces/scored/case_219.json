@@ -1,0 +1,293 @@
+{
+ "case_id": "case_219",
+ "question": "Seattle needs one version of the Starbucks pickup ad for the next booking. Review the two delivery blocks behind the reported caption lift. Can we credit the new opening and promote it, or does the next test need a different assignment? Count the first paid app order from an attributed new install only when a participating store fulfills it.",
+ "as_of": "2026-06-05",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_13",
+    "scope_id": "scope_137",
+    "allocation_usd": 130.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 130.0,
+  "rejected": [
+   {
+    "ad_id": "ad_12",
+    "scope_id": "scope_138",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_146",
+    "scope_id": "scope_139",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_137": 0.0,
+   "scope_138": 0.0,
+   "scope_139": 0.0
+  },
+  "fill_log": [
+   "fund ad_13@scope_137 $130 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:52:38Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_219",
+    "input_tokens": 6374,
+    "cached_tokens": 3864,
+    "output_tokens": 1282,
+    "reasoning_tokens": 279,
+    "finish_reason": "stop",
+    "latency_s": 7.56,
+    "cost_usd": 0.000931
+   },
+   "response": {
+    "analysis": "The request asks whether the reported caption lift supports crediting the new opening and promoting it, or whether the next test needs a different assignment. The comparison is confounded by audience expansion and mixed Seattle scopes, so the pooled treatment result cannot isolate the caption change. For today, only eligible Seattle pickup scope performance counts; both ads pass the uninstall limit, and ad_13 is more efficient there.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_146",
+       "element": "opening caption line",
+       "proposed_change": "Test the current opening against an opening that adds “Choose a pickup time in the Starbucks app before you leave.” before the original first sentence.",
+       "reference": "Choose a pickup time in the Starbucks app before you leave.",
+       "reason": "The mixed-assignment treatment was cheaper overall, but it cannot establish that this line caused the difference; in eligible Seattle scope, ad_146 cost $11.00 per fulfilled order versus $8.46 for ad_13.",
+       "source_id": "ad_146"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_219",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Caption opening: the incumbent retains the original first sentence; the treatment adds “Choose a pickup time in the Starbucks app before you leave.” before it."
+       ],
+       "held_fixed": [
+        "Offer and CTA",
+        "Same media and original body copy",
+        "Same market, channel and delivery dates"
+       ],
+       "finding": "Control (ad_13): $8.46 per qualifying fulfilled order, 104 outcomes, and 8.73% seven-day uninstall (88/1,008), passing the <=10% limit. Treatment (ad_146): $4.58 per qualifying fulfilled order, 192 outcomes, and 8.89% uninstall (64/720), also passing. But treatment delivery expanded into the general Seattle install pool and included both eligible pickup and ineligible open-prospecting scopes; the late delivery did not use the first-install assignment roster. The apparent lift cannot be credited to the caption line because assignment and audience delivery were not held consistent."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "current opening caption",
+        "added pickup-time opening caption"
+       ],
+       "varied": [
+        "Opening caption line only"
+       ],
+       "held_fixed": [
+        "Seattle iPhone pickup audience and first-install assignment roster throughout both arms",
+        "Facebook feed placement and delivery dates",
+        "Offer, CTA, media, remaining copy and spend per arm"
+       ],
+       "decision_rule": "Switch to the added pickup-time opening only if it lowers cost per first fulfilled attributed app order and its settled seven-day uninstall rate remains at or below 10% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_219",
+       "detail": "The treatment delivery replenished from the general Seattle install pool, did not retain the first-install assignment roster, and mixed eligible pickup delivery with open-prospecting delivery."
+      },
+      {
+       "source_id": "outcome-report_1134",
+       "detail": "Ad_13 in eligible Seattle pickup scope recorded 104 confirmed qualifying outcomes from $880.16 spend, or $8.46 per outcome."
+      },
+      {
+       "source_id": "secondary-report_629",
+       "detail": "Ad_13's confirmed seven-day uninstall rate was 8.73% (88/1,008), below the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_1136",
+       "detail": "Ad_146 in eligible Seattle pickup scope recorded 48 confirmed qualifying outcomes from $528.08 spend, or $11.00 per outcome."
+      },
+      {
+       "source_id": "secondary-report_630",
+       "detail": "Ad_146's confirmed seven-day uninstall rate in eligible Seattle pickup scope was 8.0% (32/400), below the 10% ceiling."
+      },
+      {
+       "source_id": "scope_137",
+       "detail": "Seattle iPhone pickup audience on Facebook feed is eligible, with a $130 scope cap."
+      },
+      {
+       "source_id": "scope_139",
+       "detail": "Seattle open prospecting is ineligible and cannot be included in today's booking."
+      }
+     ],
+     "answer": {},
+     "rationale": "Use ad_13 for Seattle pickup; it costs $8.46 per fulfilled order versus $11.00 for ad_146 in the eligible scope, and both pass the 10% uninstall ceiling. The reported $4.58 treatment result combines different assignment and audience delivery, so it does not prove the added caption caused the lift. Test that line next with the first-install assignment roster and audience held consistent throughout."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_137"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_219"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_219"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-06-05"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_219"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_12",
+     "ad_13",
+     "ad_146"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_219"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_219"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 7.57
+}

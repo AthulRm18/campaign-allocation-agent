@@ -1,0 +1,420 @@
+{
+ "case_id": "case_153",
+ "question": "Ramp wants more qualified demo attendees from finance teams. Design a comparison that tests whether a concrete cost-ownership example makes the offer clearer. Use the mature evidence to fund the approved rollout placements in Northeast and West Coast up to their applicable caps. Assess a separate test slot in Northeast using the balance after those rollout allocations. A useful comparison requires at least $24 of media per arm plus a one-time $12 setup fee. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. Count one attended Token Spend Management demo per qualifying company.",
+ "as_of": "2026-01-13",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_54",
+    "scope_id": "scope_309",
+    "allocation_usd": 80.0,
+    "bound_by": "ad_limit"
+   },
+   {
+    "ad_id": "ad_55",
+    "scope_id": "scope_310",
+    "allocation_usd": 73.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 43.0,
+  "budget_usd": 196.0,
+  "rejected": [
+   {
+    "ad_id": "ad_55",
+    "scope_id": "scope_309",
+    "reason": "secondary 23.33% fails <= 20% limit"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_309": 18.0,
+   "scope_310": 0.0
+  },
+  "fill_log": [
+   "fund ad_54@scope_309 $80 (bound by ad_limit)",
+   "fund ad_55@scope_310 $73 (bound by scope_cap)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:52:14Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_153",
+    "input_tokens": 5965,
+    "cached_tokens": 3864,
+    "output_tokens": 338,
+    "reasoning_tokens": 107,
+    "finish_reason": "stop",
+    "latency_s": 8.98,
+    "cost_usd": 0.003984
+   },
+   "response": {
+    "analysis": "Use the mature passing ads and current rollout caps. The proposed single-element test must be assessed separately against the remaining budget; no test review duration is stated.",
+    "tool_calls": [
+     {
+      "name": "test_feasibility",
+      "args": {
+       "quote": {
+        "per_arm_media_usd": 24,
+        "setup_fee_usd": 12,
+        "arms": 2,
+        "result_needed_by": "2026-01-17",
+        "source_id": "case_153"
+       }
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "24*2+12-43"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:52:26Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_153",
+    "input_tokens": 6306,
+    "cached_tokens": 5962,
+    "output_tokens": 869,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 11.72,
+    "cost_usd": 0.004987
+   },
+   "response": {
+    "analysis": "The draft funds both approved rollout placements using the current clearance. A one-element Northeast copy test costs $60, exceeding the $43 balance; timing cannot be assessed without a review duration.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_54",
+       "element": "second sentence of copy",
+       "proposed_change": "Test replacing the second sentence with: “See how Ramp Token Spend Management helps finance trace AI costs to the team and project responsible.”",
+       "reference": "See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.",
+       "reason": "The Northeast control delivered 25 qualified demo attendees at $4.08 each and a 17.31% no-show rate; a controlled copy test can assess a more concrete ownership example.",
+       "source_id": "ad_54"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "Current ownership copy",
+        "Team-and-project ownership example"
+       ],
+       "varied": [
+        "Second sentence of copy"
+       ],
+       "held_fixed": [
+        "Northeast qualified finance and operations audience",
+        "Facebook desktop feed placement",
+        "Image",
+        "First sentence",
+        "Learn More CTA",
+        "Offer",
+        "Equal media spend per arm"
+       ],
+       "decision_rule": "Switch after both arms settle if the example lowers cost per attended qualified demo and its qualified-demo no-show rate is at or below 20%. Count one attended demo per qualifying company.",
+       "test_quote": {
+        "per_arm_media_usd": 24,
+        "setup_fee_usd": 12,
+        "arms": 2,
+        "result_needed_by": "2026-01-17",
+        "source_id": "case_153"
+       }
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_1565",
+       "detail": "Northeast ad_54 recorded 25 qualified attendees at $4.08 each."
+      },
+      {
+       "source_id": "secondary-report_852",
+       "detail": "Northeast ad_54 had 9 no-shows in 52 bookings, or 17.31%."
+      },
+      {
+       "source_id": "secondary-report_854",
+       "detail": "Northeast ad_55 had 14 no-shows in 60 bookings, or 23.33%, above the 20% limit."
+      },
+      {
+       "source_id": "outcome-report_1567",
+       "detail": "West Coast ad_55 recorded 20 qualified attendees at $5.10 each."
+      },
+      {
+       "source_id": "secondary-report_853",
+       "detail": "West Coast ad_55 had 9 no-shows in 50 bookings, or 18%."
+      },
+      {
+       "source_id": "ad-limit_43",
+       "detail": "The current signed Northeast clearance for ad_54 is $80."
+      },
+      {
+       "source_id": "ad-limit_44",
+       "detail": "The revised $55 clearance is not published at the cutoff and is scheduled for January 14."
+      },
+      {
+       "source_id": "case_153",
+       "detail": "The test requires at least $24 per arm plus a $12 setup fee; the decision deadline is January 17."
+      }
+     ],
+     "answer": {
+      "Northeast rollout: ad_54": 80,
+      "West Coast rollout: ad_55": 73,
+      "Unallocated budget after rollout": 43,
+      "Minimum test cost": 60,
+      "Test budget shortfall": 17
+     },
+     "rationale": "Fund ad_54 at $80 in Northeast and ad_55 at $73 on the West Coast; their no-show rates pass the 20% limit. Northeast ad_55 is cheaper at $3.19 per attendee but fails at 23.33% no-shows; the revised Northeast clearance lands January 14 and does not govern today. Defer the proposed copy test: its $60 minimum exceeds the $43 balance by $17, and no review duration is stated to establish whether results can settle by January 17."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_309"
+    },
+    "allocation_usd": 80
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_310"
+    },
+    "allocation_usd": 73
+   }
+  ],
+  "unallocated_budget_usd": 43
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_153"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_153"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-01-13"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_153"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_54",
+     "ad_55"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_153"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_153"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "verify_quote",
+   "args": {
+    "dropped": [
+     "result_needed_by"
+    ]
+   },
+   "called_by": "verifier",
+   "result_summary": "dropped"
+  },
+  {
+   "tool": "test_feasibility",
+   "args": {
+    "quote": {
+     "per_arm_media_usd": 24,
+     "setup_fee_usd": 12,
+     "arms": 2,
+     "source_id": "case_153"
+    },
+    "available_usd": 43.0
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "24*2+12-43"
+   },
+   "called_by": "agent",
+   "result_summary": 17
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "verify_quote",
+   "args": {
+    "dropped": [
+     "result_needed_by"
+    ]
+   },
+   "called_by": "verifier",
+   "result_summary": "dropped"
+  },
+  {
+   "tool": "verify_quote",
+   "args": {
+    "dropped": [
+     "result_needed_by"
+    ]
+   },
+   "called_by": "verifier",
+   "result_summary": "dropped"
+  },
+  {
+   "tool": "test_feasibility",
+   "args": {
+    "quote": {
+     "per_arm_media_usd": 24,
+     "setup_fee_usd": 12,
+     "arms": 2,
+     "source_id": "case_153"
+    },
+    "available_usd": 43.0
+   },
+   "called_by": "writer",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Northeast rollout: ad_54": 80,
+  "West Coast rollout: ad_55": 73,
+  "Unallocated budget after rollout": 43,
+  "Minimum test cost": 60,
+  "Test budget shortfall": 17
+ },
+ "seconds": 256.75
+}

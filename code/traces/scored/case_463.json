@@ -1,0 +1,270 @@
+{
+ "case_id": "case_463",
+ "question": "The latest performance deck credits one creative for retained eligible Air Monarch IV orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.",
+ "as_of": "2026-09-24",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_92",
+    "scope_id": "scope_940",
+    "allocation_usd": 62.0,
+    "bound_by": "scope_cap"
+   },
+   {
+    "ad_id": "ad_93",
+    "scope_id": "scope_941",
+    "allocation_usd": 35.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 28.0,
+  "budget_usd": 125.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_940": 0.0,
+   "scope_941": 0.0
+  },
+  "fill_log": [
+   "fund ad_92@scope_940 $62 (bound by scope_cap)",
+   "skip ad_93@scope_940: no room ({'budget': 63.0, 'scope_cap': 0.0, 'ad_limit': 62.0})",
+   "fund ad_93@scope_941 $35 (bound by scope_cap)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:59:25Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_463",
+    "input_tokens": 5664,
+    "cached_tokens": 3864,
+    "output_tokens": 955,
+    "reasoning_tokens": 286,
+    "finish_reason": "stop",
+    "latency_s": 5.76,
+    "cost_usd": 0.000696
+   },
+   "response": {
+    "analysis": "Choose the eligible campaign ad/scope pairs using confirmed retained Air Monarch IV orders and settled return rates at the cutoff. Both ads pass the <=10% return-rate limit; ad_92 is more efficient in California, while only ad_93 has a current limit in New York. The approved scope caps leave $28 unallocated. Cite the served image detail, but no creative edit or test is requested.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_3684",
+       "detail": "ad_92 in California had 200 confirmed retained eligible orders; cost per outcome was $3.31."
+      },
+      {
+       "source_id": "secondary-report_1822",
+       "detail": "ad_92 in California had 16 returns among 240 placed orders, a 6.67% settled return rate, below the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_3686",
+       "detail": "ad_93 in California had 140 confirmed retained eligible orders; cost per outcome was $4.73."
+      },
+      {
+       "source_id": "secondary-report_1823",
+       "detail": "ad_93 in California had 33 returns among 440 placed orders, a 7.5% settled return rate, below the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_3688",
+       "detail": "ad_93 in New York had 110 confirmed retained eligible orders; cost per outcome was $6.40."
+      },
+      {
+       "source_id": "secondary-report_1824",
+       "detail": "ad_93 in New York had 9 returns among 189 placed orders, a 4.76% settled return rate, below the 10% ceiling."
+      },
+      {
+       "source_id": "ad-limit_358",
+       "detail": "ad_92 is approved in California with a $62 maximum spend in force at the cutoff."
+      },
+      {
+       "source_id": "ad-limit_359",
+       "detail": "ad_93 is approved in California with a $62 maximum spend in force at the cutoff."
+      },
+      {
+       "source_id": "ad_93",
+       "detail": "The served creative is a centered studio product shot of a black Nike Air Monarch IV sneaker on a white background."
+      }
+     ],
+     "answer": {
+      "California allocation": 62,
+      "New York allocation": 35,
+      "Total allocated": 97,
+      "Unallocated budget": 28
+     },
+     "rationale": "Use ad_92 in California for $62 and ad_93 in New York for $35; both settled return rates pass the 10% ceiling. ad_92 is cheaper in California at $3.31 per retained order versus ad_93 at $4.73, while ad_93’s New York result costs $6.40 per order. The scope caps limit total funding to $97 of the $125 budget; ad_93’s served creative is a black Air Monarch IV product shot on white."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_940"
+    },
+    "allocation_usd": 62
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_941"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 28
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_463"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_463"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-09-24"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_463"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_92",
+     "ad_93"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_463"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_463"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "California allocation": 62,
+  "New York allocation": 35,
+  "Total allocated": 97,
+  "Unallocated budget": 28
+ },
+ "seconds": 5.77
+}

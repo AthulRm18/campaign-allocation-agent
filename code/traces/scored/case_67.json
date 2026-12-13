@@ -1,0 +1,245 @@
+{
+ "case_id": "case_67",
+ "question": "The client asks why featured Coastal Collection orders placed and the final result disagree. Where should the next $155 go? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+ "as_of": "2026-06-19",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_124",
+    "scope_id": "scope_349",
+    "allocation_usd": 155.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 155.0,
+  "rejected": [
+   {
+    "ad_id": "ad_123",
+    "scope_id": "scope_350",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_349": 0.0,
+   "scope_350": 0.0
+  },
+  "fill_log": [
+   "fund ad_124@scope_349 $155 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:44:09Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_67",
+    "input_tokens": 5596,
+    "cached_tokens": 3864,
+    "output_tokens": 640,
+    "reasoning_tokens": 176,
+    "finish_reason": "stop",
+    "latency_s": 4.45,
+    "cost_usd": 0.000532
+   },
+   "response": {
+    "analysis": "The request asks why placed-order totals differ from the campaign’s qualifying result and where to put $155. The success event is retained eligible orders after returns, not orders placed; use the confirmed net-value results and settled return rates. New York is the only eligible scope; Osaka is ineligible.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_1695",
+       "detail": "ad_124 in New York has 112 confirmed retained eligible Coastal Collection orders."
+      },
+      {
+       "source_id": "secondary-report_913",
+       "detail": "ad_124's settled return rate is 12/190 = 6.32%, below the 8% limit."
+      },
+      {
+       "source_id": "outcome-report_1696",
+       "detail": "ad_123 in New York has 80 confirmed retained eligible Coastal Collection orders, despite 488 placed orders."
+      },
+      {
+       "source_id": "secondary-report_912",
+       "detail": "ad_123's settled return rate is 28/488 = 5.74%, also below the 8% limit."
+      },
+      {
+       "source_id": "scope_349",
+       "detail": "New York is eligible and has a $155 scope cap."
+      },
+      {
+       "source_id": "scope_350",
+       "detail": "Osaka is ineligible, so its performance cannot be funded."
+      }
+     ],
+     "answer": {
+      "allocation_ad_124_New_York_USD": 155,
+      "unallocated_USD": 0
+     },
+     "rationale": "Put the next $155 into ad_124 in New York. Its 112 confirmed retained orders produce $3,745.92 net value at a 6.32% return rate, within the 8% limit; ad_123's 488 placed orders are not the success event, and it has only 80 confirmed retained orders. Osaka is ineligible, so it cannot receive the budget."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_349"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_67"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_67"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-06-19"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_67"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_123",
+     "ad_124"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_67"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_67"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "allocation_ad_124_New_York_USD": 155,
+  "unallocated_USD": 0
+ },
+ "seconds": 4.46
+}

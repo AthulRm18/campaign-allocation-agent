@@ -1,0 +1,353 @@
+{
+ "case_id": "case_93",
+ "question": "The California trade-in placement needs one existing iPhone render. Check the actual product image against the active inventory requirement, summarize the past readout, and suggest a controlled next test. Count one verified trade-in estimate for an eligible model and condition according to the request. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+ "as_of": "2026-11-06",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_215",
+    "scope_id": "scope_1108",
+    "allocation_usd": 155.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 155.0,
+  "rejected": [
+   {
+    "ad_id": "ad_40",
+    "scope_id": "scope_1109",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1108": 0.0,
+   "scope_1109": 0.0
+  },
+  "fill_log": [
+   "fund ad_215@scope_1108 $155 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:45:29Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_93",
+    "input_tokens": 7713,
+    "cached_tokens": 3864,
+    "output_tokens": 227,
+    "reasoning_tokens": 50,
+    "finish_reason": "stop",
+    "latency_s": 9.37,
+    "cost_usd": 0.005177
+   },
+   "response": {
+    "analysis": "The cheaper silver render fails the signed California inventory requirement; the dark render passes. The completed test compares the served images, not finish alone. A follow-up can isolate copy while retaining the approved dark-device cue.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_215@scope_1108"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:46:34Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_93",
+    "input_tokens": 8073,
+    "cached_tokens": 7710,
+    "output_tokens": 932,
+    "reasoning_tokens": 42,
+    "finish_reason": "stop",
+    "latency_s": 16.41,
+    "cost_usd": 0.005409
+   },
+   "response": {
+    "analysis": "The cheaper silver render fails the active California inventory requirement. Fund the compliant dark render and propose a copy-only follow-up without changing today’s booking.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_215@scope_1108"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_214",
+       "element": "caption copy",
+       "proposed_change": "Test: “See whether your current phone model and condition qualify for a trade-in estimate.” Keep the approved dark-device image and CTA unchanged.",
+       "reference": "“Check your current phone model and condition for an eligible trade-in estimate.”",
+       "reason": "The rollout-ready ad produced 74 eligible estimates at $9.51 each and a 4.76% invalid estimate rate. A copy-only test can assess the new wording without changing the approved device cue.",
+       "source_id": "ad_214"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_93",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Served product image: dark front-and-back render versus silver front-and-back render, including composition and screen wallpaper"
+       ],
+       "held_fixed": [
+        "Eligible randomized audience and qualifying cohort",
+        "California Facebook feed placement",
+        "Delivery dates",
+        "Offer and destination",
+        "Caption and CTA",
+        "$703.52 spend per arm"
+       ],
+       "finding": "The silver-render arm delivered 100 eligible estimates at $7.04 each and 32 invalid estimates in 536 starts (5.97%). The dark-render arm delivered 74 eligible estimates at $9.51 each and 24 invalid estimates in 504 starts (4.76%). Both settled rates pass the 8% limit; neither arm is pending. The images differ in more than color, so the result applies to the render as a whole, not finish alone."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Current caption with dark render",
+        "Reworded caption with dark render"
+       ],
+       "varied": [
+        "Caption copy"
+       ],
+       "held_fixed": [
+        "Approved dark-device image",
+        "California Android-owner audience, ages 25–34, en-US",
+        "Facebook mobile iOS feed placement",
+        "Offer and destination",
+        "Check trade-in value CTA",
+        "Equal spend per arm"
+       ],
+       "decision_rule": "After both arms settle, switch to the reworded caption if it lowers cost per completed eligible trade-in estimate and its invalid estimate rate remains at or below 8%, subject to approval of the changed package."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_903",
+       "detail": "The signed handoff clears the dark device hero and does not approve a silver front-and-back render."
+      },
+      {
+       "source_id": "ad-limit_904",
+       "detail": "The same active inventory requirement applies to ad_215."
+      },
+      {
+       "source_id": "ad_214",
+       "detail": "The served image shows dark smartphones in front and back view; its CTA is “Check trade-in value”."
+      },
+      {
+       "source_id": "ad_215",
+       "detail": "The served image shows front and back views of a silver smartphone."
+      },
+      {
+       "source_id": "ab-test_93",
+       "detail": "Both randomized arms have confirmed outcomes and settled invalid estimate rates."
+      },
+      {
+       "source_id": "ad-limit_902",
+       "detail": "A different silver-device proposal is reported and effective November 7, after the cutoff."
+      }
+     ],
+     "answer": {
+      "ad_214 California allocation_usd": 155,
+      "unallocated_budget_usd": 0
+     },
+     "rationale": "Fund ad_214 with $155 in California: its dark front-and-back render satisfies the signed inventory requirement and produced 74 eligible estimates at $9.51 each, with 4.76% invalid. Ad_215 was cheaper at $7.04 for 100 estimates and passed the 8% invalid limit at 5.97%, but its silver render is not approved for this reservation. The different silver-device proposal lands November 7 and cannot change today’s booking; test the caption separately after securing approval for the changed package."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_215@scope_1108"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_214",
+    "scope": {
+     "scope_id": "scope_1108"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_93"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_93"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-11-06"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_93"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_214",
+     "ad_215",
+     "ad_40"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_93"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_93"
+   },
+   "called_by": "suggest",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_215@scope_1108"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_215@scope_1108"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_214 California allocation_usd": 155,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 74.69
+}

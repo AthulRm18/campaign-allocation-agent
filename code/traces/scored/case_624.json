@@ -1,0 +1,281 @@
+{
+ "case_id": "case_624",
+ "question": "Where would the next spend be backed by the most efficient qualified delivery for retained Soundgear Clips orders? Explain which breakdown matters. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+ "as_of": "2026-07-17",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_117",
+    "scope_id": "scope_1074",
+    "allocation_usd": 150.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 150.0,
+  "rejected": [
+   {
+    "ad_id": "ad_117",
+    "scope_id": "scope_1075",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_118",
+    "scope_id": "scope_1075",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_117",
+    "scope_id": "scope_1076",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_118",
+    "scope_id": "scope_1076",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1074": 0.0,
+   "scope_1075": 0.0,
+   "scope_1076": 0.0
+  },
+  "fill_log": [
+   "fund ad_117@scope_1074 $150 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:03:08Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_624",
+    "input_tokens": 6932,
+    "cached_tokens": 3864,
+    "output_tokens": 848,
+    "reasoning_tokens": 172,
+    "finish_reason": "stop",
+    "latency_s": 6.2,
+    "cost_usd": 0.000769
+   },
+   "response": {
+    "analysis": "Fund the most efficient passing ad only in the exact eligible breakdown. In California’s eligible Facebook mobile/iOS, 18–24 audience, ad_117 has the lower cost per retained order and its settled return rate passes the ceiling. Other California device and Florida OS breakdowns are ineligible; placed orders are funnel counts, not retained-order outcomes.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "scope_1074",
+       "detail": "California Facebook Feed, mobile/iOS, English, age 18–24, for JBL shoppers who opened the clips fit guide, is eligible and has a $150 scope cap."
+      },
+      {
+       "source_id": "outcome-report_4097",
+       "detail": "Ad_117 recorded 180 confirmed retained eligible Soundgear Clips orders in the eligible California breakdown."
+      },
+      {
+       "source_id": "secondary-report_2018",
+       "detail": "Ad_117's settled return rate was 72 of 945 placed orders (7.62%), below the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_4099",
+       "detail": "Ad_118 recorded 84 confirmed retained eligible Soundgear Clips orders in the same eligible breakdown."
+      },
+      {
+       "source_id": "secondary-report_2019",
+       "detail": "Ad_118's settled return rate was 84 of 1,020 placed orders (8.24%), also below the 10% ceiling."
+      },
+      {
+       "source_id": "scope_1075",
+       "detail": "California desktop/web is ineligible."
+      },
+      {
+       "source_id": "scope_1076",
+       "detail": "Florida Facebook mobile/Android is ineligible."
+      }
+     ],
+     "answer": {
+      "recommended_ad": "ad_117",
+      "recommended_market": "California",
+      "recommended_breakdown": "Facebook mobile/iOS, English, age 18–24; JBL shoppers who opened the clips fit guide",
+      "allocation_usd": 150,
+      "ad_117_cost_per_retained_order_usd": 5.88,
+      "ad_117_confirmed_retained_orders": 180,
+      "ad_117_return_rate_pct": 7.62,
+      "ad_118_cost_per_retained_order_usd": 12.61,
+      "ad_118_confirmed_retained_orders": 84,
+      "ad_118_return_rate_pct": 8.24
+     },
+     "rationale": "Use ad_117 for California’s eligible Facebook mobile/iOS audience, allocating the $150 available. It delivered 180 retained orders at $5.88 each with a 7.62% return rate, below the 10% limit; ad_118 also passes at 8.24% but costs $12.61 per retained order. The exact audience, platform, device/OS, and age breakdown matters: California desktop and Florida Android are ineligible, and placed orders are not retained-order outcomes."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1074"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_624"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_624"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-07-17"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_624"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_117",
+     "ad_118"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_624"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_624"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "recommended_ad": "ad_117",
+  "recommended_market": "California",
+  "recommended_breakdown": "Facebook mobile/iOS, English, age 18–24; JBL shoppers who opened the clips fit guide",
+  "allocation_usd": 150,
+  "ad_117_cost_per_retained_order_usd": 5.88,
+  "ad_117_confirmed_retained_orders": 180,
+  "ad_117_return_rate_pct": 7.62,
+  "ad_118_cost_per_retained_order_usd": 12.61,
+  "ad_118_confirmed_retained_orders": 84,
+  "ad_118_return_rate_pct": 8.24
+ },
+ "seconds": 6.21
+}

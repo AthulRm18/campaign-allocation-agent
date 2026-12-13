@@ -1,0 +1,242 @@
+{
+ "case_id": "case_327",
+ "question": "Can we commit the last $120 today? The client needs first paid delivered eligible app orders and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+ "as_of": "2026-11-17",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_86",
+    "scope_id": "scope_492",
+    "allocation_usd": 60.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 60.0,
+  "budget_usd": 120.0,
+  "rejected": [
+   {
+    "ad_id": "ad_85",
+    "scope_id": "scope_492",
+    "reason": "primary outcome pending"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_492": 60.0
+  },
+  "fill_log": [
+   "fund ad_86@scope_492 $60 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:55:18Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_327",
+    "input_tokens": 5242,
+    "cached_tokens": 3864,
+    "output_tokens": 663,
+    "reasoning_tokens": 187,
+    "finish_reason": "stop",
+    "latency_s": 5.37,
+    "cost_usd": 0.000508
+   },
+   "response": {
+    "analysis": "The client asks whether the full $120 can be booked by the deadline. Only ad_86 has at least 11 confirmed qualifying orders and a settled delivery-failure rate within the 10% ceiling, but its current approved limit is $60. Ad_85’s outcomes are pending and its later report arrives after the booking deadline, so it cannot support funding today.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2205",
+       "detail": "ad_86 has 13 confirmed first paid, delivered eligible app orders."
+      },
+      {
+       "source_id": "secondary-report_1134",
+       "detail": "ad_86's confirmed delivery-failure rate is 6/73, or 8.22%, below the 10% ceiling."
+      },
+      {
+       "source_id": "ad-limit_104",
+       "detail": "ad_86's current approved spend ceiling in Hyderabad is $60."
+      },
+      {
+       "source_id": "outcome-report_2206",
+       "detail": "ad_85's qualifying outcomes are pending at the cutoff."
+      },
+      {
+       "source_id": "outcome-report_2207",
+       "detail": "ad_85's later outcome report is dated 2026-11-22 and was not visible at the cutoff."
+      }
+     ],
+     "answer": {
+      "funded_today_usd": 60,
+      "unallocated_budget_usd": 60,
+      "ad_86_cost_per_confirmed_order_usd": 6.33
+     },
+     "rationale": "Use ad_86 for Hyderabad, booking $60: it produced 13 confirmed first orders at $6.33 each, with an 8.22% delivery-failure rate against the 10% ceiling. Its current approved limit is $60, so the remaining $60 cannot be committed to it today. Ad_85 has no confirmed qualifying outcomes at the cutoff; its report lands November 22, after the November 20 deadline."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_492"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_budget_usd": 60
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_327"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_327"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-11-17"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_327"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_85",
+     "ad_86"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_327"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_327"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "funded_today_usd": 60,
+  "unallocated_budget_usd": 60,
+  "ad_86_cost_per_confirmed_order_usd": 6.33
+ },
+ "seconds": 5.39
+}

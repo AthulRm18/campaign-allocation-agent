@@ -1,0 +1,327 @@
+{
+ "case_id": "case_64",
+ "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the draft-to-publish step appear before the high-level benefit? Placement approval requires the shipped creative to use views-without-conversions creative and copy. Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+ "as_of": "2026-08-27",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_131",
+    "scope_id": "scope_1089",
+    "allocation_usd": 120.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 120.0,
+  "rejected": [
+   {
+    "ad_id": "ad_134",
+    "scope_id": "scope_1090",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1089": 0.0,
+   "scope_1090": 0.0
+  },
+  "fill_log": [
+   "fund ad_131@scope_1089 $120 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:32:13Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_64",
+    "input_tokens": 5750,
+    "cached_tokens": 3949,
+    "output_tokens": 283,
+    "reasoning_tokens": 72,
+    "finish_reason": "stop",
+    "latency_s": 7.2,
+    "cost_usd": 0.003413
+   },
+   "response": {
+    "analysis": "The placement requires the views-without-conversions creative and copy, so the draft’s ad_131 is ineligible despite passing the performance limit. Exclude that Texas pair and rerun the allocator; equal publish results do not establish whether the draft-to-publish step should lead.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_131@scope_1089"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:32:25Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_64",
+    "input_tokens": 6124,
+    "cached_tokens": 5747,
+    "output_tokens": 811,
+    "reasoning_tokens": 66,
+    "finish_reason": "stop",
+    "latency_s": 12.31,
+    "cost_usd": 0.004719
+   },
+   "response": {
+    "analysis": "Placement approval excludes ad_131 despite its passing results. The eligible, compliant ad_132 ties it on verified publish cost; the comparison does not isolate message order.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_131@scope_1089"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_132",
+       "element": "placement creative and copy",
+       "proposed_change": "Keep the woman and steaming coffee image, the visible “Cut the bull$pend.” text, and the existing views-without-conversions copy and CTA unchanged.",
+       "reference": "A woman looking at a steaming coffee setup; on-image text “Cut the bull$pend.”",
+       "reason": "The placement requires the views-without-conversions creative and copy. This ad delivered 36 verified first publishes at $8.17 each, with a 6.35% failure rate.",
+       "source_id": "ad_132"
+      }
+     ],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "ad_132",
+       "detail": "The copy reads “3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads”; its CTA is “Try the campaign exercise.”"
+      },
+      {
+       "source_id": "outcome-report_4144",
+       "detail": "Ad_132 produced 36 confirmed qualifying publishes at $8.17 per publish."
+      },
+      {
+       "source_id": "secondary-report_2039",
+       "detail": "Ad_132 had 16 failures in 252 drafts, a confirmed 6.35% failure rate."
+      },
+      {
+       "source_id": "outcome-report_4142",
+       "detail": "Ad_131 also produced 36 confirmed qualifying publishes at $8.17 per publish."
+      },
+      {
+       "source_id": "secondary-report_2038",
+       "detail": "Ad_131 had 16 failures in 204 drafts, a confirmed 7.84% failure rate."
+      },
+      {
+       "source_id": "scope_1090",
+       "detail": "The New York placement is ineligible."
+      }
+     ],
+     "answer": {
+      "ad_132 Texas allocation_usd": 120,
+      "unallocated_budget_usd": 0
+     },
+     "sub_questions": [
+      {
+       "ask": "Which existing ad can we fund under the placement review, and what exactly should we keep visible?",
+       "answer": "Fund ad_132 in Texas for $120. Keep the woman and steaming coffee image, “Cut the bull$pend.” on-image text, views-without-conversions copy, and existing CTA."
+      },
+      {
+       "ask": "Should the draft-to-publish step appear before the high-level benefit?",
+       "answer": "Do not reorder the approved copy on this evidence. The ads changed more than message order, so their equal publish costs do not establish which sequence works better."
+      }
+     ],
+     "rationale": "Fund ad_132 in Texas for $120, keeping the woman and steaming coffee image, “Cut the bull$pend.” text and views-without-conversions copy visible. It produced 36 verified first publishes at $8.17 each and had a 6.35% failure rate, below the 10% limit; drafts are not qualifying publishes. Ad_131 also cost $8.17 per publish but lacks the required copy, while New York is ineligible. Do not move the draft-to-publish step ahead of the benefit: the existing ads differ in more than sequence, so the results cannot establish an ordering effect."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "needed a repair turn: the rationale funds ad_132 but the allocator plan (from your constraints) does not fund it - fix the constraints (e.g. unit_values, blocks, excluded_pairs, shared_caps) or the rationale",
+  "the final plan differs from the deterministic draft (draft funds ad_131@scope_1089 $120): confirm every added constraint is required by the request or a record"
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_131@scope_1089"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_1089"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_64"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_64"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-08-27"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_64"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_131",
+     "ad_132",
+     "ad_134"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_64"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_64"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_131@scope_1089"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_131@scope_1089"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_132 Texas allocation_usd": 120,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 19.58
+}

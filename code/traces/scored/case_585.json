@@ -1,0 +1,258 @@
+{
+ "case_id": "case_585",
+ "question": "The latest performance deck credits one creative for retained Soundgear Clips orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+ "as_of": "2026-07-15",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_118",
+    "scope_id": "scope_1035",
+    "allocation_usd": 75.0,
+    "bound_by": "scope_cap"
+   },
+   {
+    "ad_id": "ad_118",
+    "scope_id": "scope_1036",
+    "allocation_usd": 35.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 40.0,
+  "budget_usd": 150.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_1035": 0.0,
+   "scope_1036": 0.0
+  },
+  "fill_log": [
+   "fund ad_118@scope_1035 $75 (bound by scope_cap)",
+   "skip ad_117@scope_1035: no room ({'budget': 75.0, 'scope_cap': 0.0, 'ad_limit': 75.0})",
+   "fund ad_118@scope_1036 $35 (bound by scope_cap)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:02:04Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_585",
+    "input_tokens": 6560,
+    "cached_tokens": 3864,
+    "output_tokens": 1030,
+    "reasoning_tokens": 500,
+    "finish_reason": "stop",
+    "latency_s": 6.46,
+    "cost_usd": 0.000823
+   },
+   "response": {
+    "analysis": "Fund the eligible campaign ad/scope pairs with the lowest confirmed cost per retained eligible Soundgear Clips order, subject to the settled return-rate ceiling and current caps. Do not treat placed orders, clicks, or deck credits as qualifying outcomes. Ad 118 leads in California and is the only supported option in Florida; its served video first shows the product at 00:20.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_3964",
+       "detail": "Ad 118 in California delivered 234 confirmed qualifying retained orders at $3.58 per outcome."
+      },
+      {
+       "source_id": "secondary-report_1954",
+       "detail": "Ad 118 in California had a confirmed 6.67% eligible return rate, below the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_3968",
+       "detail": "Ad 118 in Florida delivered 117 confirmed qualifying retained orders at $7.61 per outcome."
+      },
+      {
+       "source_id": "secondary-report_1956",
+       "detail": "Ad 118 in Florida had a confirmed 7.28% eligible return rate, below the 10% ceiling."
+      },
+      {
+       "source_id": "ad-limit_458",
+       "detail": "Ad 118 has a current $75 California spend limit."
+      },
+      {
+       "source_id": "MEDIA_2",
+       "detail": "Ad 118's video first shows earbuds at 00:16–00:23.500; the annotation identifies Soundgear Sense earbuds at 00:20."
+      }
+     ],
+     "answer": {
+      "California allocation (ad_118)": 75,
+      "Florida allocation (ad_118)": 35,
+      "Total allocated": 110,
+      "Unallocated budget": 40
+     },
+     "rationale": "Use ad_118 for California pickup at $75 and Florida pickup at $35. Its confirmed cost per retained order is $3.58 in California and $7.61 in Florida, with return rates of 6.67% and 7.28%, both within the 10% limit. Ad_117 is less efficient in California at $5.37 per retained order; the remaining $40 cannot fit the approved market room."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1035"
+    },
+    "allocation_usd": 75
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1036"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 40
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_585"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_585"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-07-15"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_585"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_117",
+     "ad_118"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_585"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_585"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "California allocation (ad_118)": 75,
+  "Florida allocation (ad_118)": 35,
+  "Total allocated": 110,
+  "Unallocated budget": 40
+ },
+ "seconds": 6.47
+}

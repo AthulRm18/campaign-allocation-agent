@@ -1,0 +1,288 @@
+{
+ "case_id": "case_486",
+ "question": "The account team credits a single creative edit for the improvement in eligible attributed first app opens. What can we claim and where could we repeat it? Count one eligible first app open following a new install attributed to the ad.",
+ "as_of": "2026-09-18",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_165",
+    "scope_id": "scope_183",
+    "allocation_usd": 140.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 140.0,
+  "rejected": [
+   {
+    "ad_id": "ad_64",
+    "scope_id": "scope_184",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_183": 0.0,
+   "scope_184": 0.0
+  },
+  "fill_log": [
+   "fund ad_165@scope_183 $140 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:59:55Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_486",
+    "input_tokens": 6509,
+    "cached_tokens": 3864,
+    "output_tokens": 1178,
+    "reasoning_tokens": 238,
+    "finish_reason": "stop",
+    "latency_s": 6.84,
+    "cost_usd": 0.000892
+   },
+   "response": {
+    "analysis": "The test improved eligible first app opens per dollar, and both arms met the 5% rejection-rate ceiling. But it changed both the opening line and CTA, so it cannot establish that one creative edit caused the improvement. Repeat the tested ad only in eligible designated area A; designated area B is ineligible. Recommend isolating the opening in a follow-up test.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_165",
+       "element": "copy opening line",
+       "proposed_change": "Test the opening line “Eligible adults can open the fantasy app to see the Battle Royale format.” while keeping the CTA at “Install Now”; compare it with the current opening and the same CTA.",
+       "reference": "Eligible adults can open the fantasy app to see the Battle Royale format.",
+       "reason": "The tested treatment had $3.25 per eligible first app open versus $6.75 for control, and rejection rates of 4.35% versus 3.66% both passed the 5% ceiling. Because the CTA also changed, the opening's independent effect is unknown.",
+       "source_id": "ab-test_486"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_486",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "opening copy line",
+        "CTA"
+       ],
+       "held_fixed": [
+        "audience eligibility",
+        "platform and Facebook feed placement",
+        "delivery dates",
+        "media asset",
+        "offer",
+        "original body copy",
+        "total arm spend"
+       ],
+       "finding": "Arm B (ad_165) produced 189 eligible first app opens at $3.25 each; its install-eligibility rejection rate was 24/552 = 4.35%, passing the <=5% limit. Arm A (ad_63) produced 91 eligible first app opens at $6.75 each; its rate was 15/410 = 3.66%, also passing. Both arms' outcomes and secondary reports are confirmed; eligible app installs are funnel counts, not the qualifying first app opens. Since the opening line and CTA both changed, the improvement applies to the whole ad as tested, not to a single edit."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "current opening with Install Now CTA",
+        "Battle Royale opening with Install Now CTA"
+       ],
+       "varied": [
+        "opening copy line"
+       ],
+       "held_fixed": [
+        "designated area A audience",
+        "Facebook feed placement",
+        "Install Now CTA",
+        "offer",
+        "media asset",
+        "original body copy",
+        "spend per arm"
+       ],
+       "decision_rule": "Switch to the Battle Royale opening if it lowers cost per eligible attributed first app open and its settled install-eligibility rejection rate is <=5% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_486",
+       "detail": "Randomized arms in designated area A shared audience, platform and placement, dates, media asset, offer, original body copy, and total spend; the opening line and CTA both changed."
+      },
+      {
+       "source_id": "outcome-report_1274",
+       "detail": "Ad_165 recorded 189 confirmed qualifying first app opens at $3.25 per outcome."
+      },
+      {
+       "source_id": "secondary-report_701",
+       "detail": "Ad_165 had 24 rejections among 552 installs, a confirmed 4.35% rate against the 5% ceiling."
+      },
+      {
+       "source_id": "outcome-report_1272",
+       "detail": "Ad_63 recorded 91 confirmed qualifying first app opens at $6.75 per outcome."
+      },
+      {
+       "source_id": "secondary-report_700",
+       "detail": "Ad_63 had 15 rejections among 410 installs, a confirmed 3.66% rate against the 5% ceiling."
+      }
+     ],
+     "answer": {},
+     "rationale": "Use ad_165 in designated area A; it delivered eligible first app opens at $3.25 each versus $6.75 for the control, and its 4.35% rejection rate passed the 5% limit. The test changed both the opening line and CTA, so the gain belongs to the whole ad as tested, not a single edit. Designated area B is ineligible; repeat the ad only in area A and isolate the opening in a follow-up test."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_165",
+    "scope": {
+     "scope_id": "scope_183"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_486"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_486"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-09-18"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_486"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_165",
+     "ad_63",
+     "ad_64"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_486"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_486"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 6.86
+}

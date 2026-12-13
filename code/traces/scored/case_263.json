@@ -1,0 +1,267 @@
+{
+ "case_id": "case_263",
+ "question": "The client asks whether to revise the next creative after a disappointing launch for first verified two-channel cross-posts. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_58 only if the current cohort has a settled count of zero. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+ "as_of": "2026-04-07",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_61",
+    "scope_id": "scope_459",
+    "allocation_usd": 67.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 68.0,
+  "budget_usd": 135.0,
+  "rejected": [
+   {
+    "ad_id": "ad_58",
+    "scope_id": "scope_459",
+    "reason": "primary outcome pending"
+   },
+   {
+    "ad_id": "ad_58",
+    "scope_id": "scope_460",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_459": null,
+   "scope_460": 0.0
+  },
+  "fill_log": [
+   "fund ad_61@scope_459 $67 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:34:12Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_263",
+    "input_tokens": 5480,
+    "cached_tokens": 3949,
+    "output_tokens": 667,
+    "reasoning_tokens": 80,
+    "finish_reason": "stop",
+    "latency_s": 10.62,
+    "cost_usd": 0.005063
+   },
+   "response": {
+    "analysis": "The settled Eastern option supports $67, limited by its approved ceiling. Ad_58’s outcome is pending, not a settled zero, so the explicit condition for proposing a follow-up test is not met. Pacific is ineligible and the pending report arrives after the decision deadline.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2089",
+       "detail": "Ad_61 has 44 confirmed Eastern cross-posts at $7.16 each."
+      },
+      {
+       "source_id": "secondary-report_1083",
+       "detail": "Ad_61 has 36 publication failures in 356 scheduled announcements, a 10.11% rate."
+      },
+      {
+       "source_id": "ad-limit_99",
+       "detail": "Ad_61’s approved Eastern ceiling is $67."
+      },
+      {
+       "source_id": "outcome-report_2090",
+       "detail": "Ad_58’s Eastern qualifying outcome count is pending."
+      },
+      {
+       "source_id": "outcome-report_2091",
+       "detail": "The later Ad_58 outcome report is dated April 12, after the cutoff and decision deadline."
+      },
+      {
+       "source_id": "secondary-report_1082",
+       "detail": "Ad_58’s Eastern failure rate is 10.32%, or 26 in 252."
+      },
+      {
+       "source_id": "scope_460",
+       "detail": "The Pacific scope is ineligible."
+      }
+     ],
+     "answer": {
+      "ad_61 Eastern allocation_usd": 67,
+      "unallocated_budget_usd": 68
+     },
+     "sub_questions": [
+      {
+       "ask": "What can we commit now?",
+       "answer": "Commit $67 to ad_61 in US Eastern and leave $68 unallocated."
+      },
+      {
+       "ask": "Should the next creative be revised and what should happen to the test?",
+       "answer": "Do not propose the ad_58 follow-up test or commit to a revision now: its qualifying count is pending, not settled at zero. Revisit when the report arrives April 12."
+      }
+     ],
+     "rationale": "Use $67 for ad_61 in US Eastern and leave $68 unallocated; its 44 confirmed cross-posts cost $7.16 each and its 10.11% failure rate passes the 12% ceiling. Ad_58’s 252 scheduled announcements are not confirmed cross-posts, and its qualifying count is pending; Pacific is ineligible. Do not propose the follow-up test or commit to a revision unless the count settles at zero; its report arrives April 12, after the April 10 deadline."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_459"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated_budget_usd": 68
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_263"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_263"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-04-07"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_263"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_58",
+     "ad_61"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_263"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_263"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_61 Eastern allocation_usd": 67,
+  "unallocated_budget_usd": 68
+ },
+ "seconds": 10.65
+}

@@ -1,0 +1,378 @@
+{
+ "case_id": "case_532",
+ "question": "We can run one more $125 block for Target. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-12-15 are $18 per qualifying unit for ad_09 and $25 for ad_11. These amounts already reflect returns and offer credits. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+ "as_of": "2026-12-16",
+ "draft_plan": {
+  "allocations": [],
+  "unallocated_budget_usd": 125.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_09",
+    "scope_id": "scope_1441",
+    "reason": "primary metric unavailable (no qualifying outcomes)"
+   },
+   {
+    "ad_id": "ad_11",
+    "scope_id": "scope_1441",
+    "reason": "primary metric unavailable (no qualifying outcomes)"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1441": 125.0
+  },
+  "fill_log": []
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:00:57Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_532",
+    "input_tokens": 5330,
+    "cached_tokens": 3864,
+    "output_tokens": 425,
+    "reasoning_tokens": 157,
+    "finish_reason": "stop",
+    "latency_s": 3.67,
+    "cost_usd": 0.000398
+   },
+   "response": {
+    "analysis": "The request asks which product should lead one indivisible $125 block, maximizing net contribution while meeting the late-fulfillment ceiling. Both ads have confirmed qualifying-unit counts and settled rates below 6%; the signed per-unit contributions differ. The draft cannot value net_value without those terms, so pass the signed values and block terms to the allocator.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "budget_override": 125,
+        "max_blocks": 1,
+        "unit_values": {
+         "ad_09": 18,
+         "ad_11": 25
+        },
+        "blocks": [
+         {
+          "ad_id": "ad_09",
+          "scope_id": "scope_1441",
+          "price_usd": 125,
+          "unit_value_usd": 18
+         },
+         {
+          "ad_id": "ad_11",
+          "scope_id": "scope_1441",
+          "price_usd": 125,
+          "unit_value_usd": 25
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:01:00Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_532",
+    "input_tokens": 5875,
+    "cached_tokens": 5327,
+    "output_tokens": 533,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 3.83,
+    "cost_usd": 0.000375
+   },
+   "response": {
+    "analysis": "Fund one $125 block in the eligible Twin Cities Target scope. Both ads have confirmed qualifying fulfilled Apple units and settled late-fulfillment rates below the 6% ceiling; the allocator values the blocks using the signed per-unit contributions and selects ad_11 for higher net contribution.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "budget_override": 125,
+      "max_blocks": 1,
+      "unit_values": {
+       "ad_09": 18,
+       "ad_11": 25
+      },
+      "blocks": [
+       {
+        "ad_id": "ad_09",
+        "scope_id": "scope_1441",
+        "price_usd": 125,
+        "unit_value_usd": 18
+       },
+       {
+        "ad_id": "ad_11",
+        "scope_id": "scope_1441",
+        "price_usd": 125,
+        "unit_value_usd": 25
+       }
+      ]
+     },
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "secondary-report_2460",
+       "detail": "ad_09 late-gift fulfillment rate is 3.61% (33 of 913), below the 6% ceiling."
+      },
+      {
+       "source_id": "secondary-report_2461",
+       "detail": "ad_11 late-gift fulfillment rate is 3.85% (24 of 624), below the 6% ceiling."
+      },
+      {
+       "source_id": "outcome-report_5134",
+       "detail": "ad_09 has 240 confirmed qualifying fulfilled Apple units."
+      },
+      {
+       "source_id": "outcome-report_5136",
+       "detail": "ad_11 has 192 confirmed qualifying fulfilled Apple units."
+      }
+     ],
+     "answer": {
+      "funded_product": "AirPods Max 2 (ad_11)",
+      "allocation_usd": 125,
+      "projected_qualifying_units": 19,
+      "projected_net_contribution_usd": 350,
+      "unallocated_budget_usd": 0
+     },
+     "rationale": "Use ad_11 for Twin Cities Target: book one $125 block for AirPods Max 2. Its late-gift fulfillment rate is 3.85% (24 of 624), within the 6% limit, and the signed $25 per qualifying unit yields $350 projected net contribution on the block. ad_09 also passes at 3.61% (33 of 913), but its $18 signed contribution yields $289 projected net contribution."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {
+   "ad_09": 18,
+   "ad_11": 25
+  },
+  "budget_override": 125,
+  "blocks": [
+   {
+    "ad_id": "ad_09",
+    "scope_id": "scope_1441",
+    "price_usd": 125,
+    "unit_value_usd": 18
+   },
+   {
+    "ad_id": "ad_11",
+    "scope_id": "scope_1441",
+    "price_usd": 125,
+    "unit_value_usd": 25
+   }
+  ],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_1441"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_532"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_532"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_532"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_09",
+     "ad_11"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_532"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_532"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "budget_override": 125,
+     "max_blocks": 1,
+     "unit_values": {
+      "ad_09": 18,
+      "ad_11": 25
+     },
+     "blocks": [
+      {
+       "ad_id": "ad_09",
+       "scope_id": "scope_1441",
+       "price_usd": 125,
+       "unit_value_usd": 18
+      },
+      {
+       "ad_id": "ad_11",
+       "scope_id": "scope_1441",
+       "price_usd": 125,
+       "unit_value_usd": 25
+      }
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "budget_override": 125,
+     "max_blocks": 1,
+     "unit_values": {
+      "ad_09": 18,
+      "ad_11": 25
+     },
+     "blocks": [
+      {
+       "ad_id": "ad_09",
+       "scope_id": "scope_1441",
+       "price_usd": 125,
+       "unit_value_usd": 18
+      },
+      {
+       "ad_id": "ad_11",
+       "scope_id": "scope_1441",
+       "price_usd": 125,
+       "unit_value_usd": 25
+      }
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "funded_product": "AirPods Max 2 (ad_11)",
+  "allocation_usd": 125,
+  "projected_qualifying_units": 19,
+  "projected_net_contribution_usd": 350,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 7.51
+}

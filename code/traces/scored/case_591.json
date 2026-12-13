@@ -1,0 +1,344 @@
+{
+ "case_id": "case_591",
+ "question": "The latest performance deck credits one creative for net contribution from retained Coastal Collection orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+ "as_of": "2026-06-18",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_124",
+    "scope_id": "scope_1039",
+    "allocation_usd": 77.0,
+    "bound_by": "scope_cap"
+   },
+   {
+    "ad_id": "ad_124",
+    "scope_id": "scope_1040",
+    "allocation_usd": 35.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 43.0,
+  "budget_usd": 155.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_1039": 0.0,
+   "scope_1040": 0.0
+  },
+  "fill_log": [
+   "fund ad_124@scope_1039 $77 (bound by scope_cap)",
+   "skip ad_123@scope_1039: no room ({'budget': 78.0, 'scope_cap': 0.0, 'ad_limit': 77.0})",
+   "fund ad_124@scope_1040 $35 (bound by scope_cap)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:02:10Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_591",
+    "input_tokens": 5929,
+    "cached_tokens": 3864,
+    "output_tokens": 479,
+    "reasoning_tokens": 262,
+    "finish_reason": "stop",
+    "latency_s": 4.56,
+    "cost_usd": 0.000485
+   },
+   "response": {
+    "analysis": "The client asks which campaign creative to fund, in which approved markets, and how much, using retained paid-and-fulfilled Coastal Collection orders and net contribution. The draft allocates ad_124 to both eligible markets, capped by their room, leaving $43 unallocated. The tempting New York alternative, ad_123, also meets the return-rate ceiling but has lower net value; verify the delivery records before finalizing.",
+    "tool_calls": [
+     {
+      "name": "get_delivery",
+      "args": {
+       "delivery_id": "delivery_1890"
+      }
+     },
+     {
+      "name": "get_delivery",
+      "args": {
+       "delivery_id": "delivery_1891"
+      }
+     },
+     {
+      "name": "get_delivery",
+      "args": {
+       "delivery_id": "delivery_1892"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:02:17Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_591",
+    "input_tokens": 7614,
+    "cached_tokens": 5926,
+    "output_tokens": 895,
+    "reasoning_tokens": 133,
+    "finish_reason": "stop",
+    "latency_s": 7.07,
+    "cost_usd": 0.000676
+   },
+   "response": {
+    "analysis": "Fund the campaign creative with the strongest confirmed net contribution per eligible market, not the version credited in the planning deck. The authoritative retained-order reports attribute 176 outcomes to ad_124 and 110 to ad_123 in New York; the deck’s 176 for ad_123 is non-authoritative, and placed orders are funnel events. Both ads meet the 8% return-rate ceiling, but ad_124 has higher net value. The draft respects approved scope and ad limits.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_3975",
+       "detail": "Ad_124 has 176 confirmed retained eligible Coastal Collection orders in New York, reported by the cutoff."
+      },
+      {
+       "source_id": "secondary-report_1959",
+       "detail": "Ad_124's New York return rate is 27/486 = 5.56%, within the 8% maximum."
+      },
+      {
+       "source_id": "outcome-report_3977",
+       "detail": "Ad_123 has 110 confirmed retained eligible orders in New York; this is the qualifying count, not the planning-deck credit."
+      },
+      {
+       "source_id": "outcome-report_3980",
+       "detail": "The 176 outcomes credited to ad_123 are explicitly a non-authoritative planning attribution, not the confirmed qualifying count."
+      },
+      {
+       "source_id": "secondary-report_1960",
+       "detail": "Ad_123's New York return rate is 58/928 = 6.25%, also within the 8% maximum."
+      },
+      {
+       "source_id": "outcome-report_3979",
+       "detail": "Ad_124 has 77 confirmed retained eligible Coastal Collection orders in Massachusetts."
+      },
+      {
+       "source_id": "secondary-report_1961",
+       "detail": "Ad_124's Massachusetts return rate is 32/704 = 4.55%, within the 8% maximum."
+      },
+      {
+       "source_id": "ad-limit_464",
+       "detail": "Ad_124 is approved in New York for up to $77 at the cutoff."
+      },
+      {
+       "source_id": "ad-limit_465",
+       "detail": "Ad_123 is approved in New York for up to $77 at the cutoff."
+      }
+     ],
+     "answer": {
+      "New York funding: ad_124": 77,
+      "Massachusetts funding: ad_124": 35,
+      "Total allocated USD": 112,
+      "Unallocated budget USD": 43,
+      "Ad_124 New York net value USD (historical delivery)": 6110.72,
+      "Ad_123 New York net value USD (historical delivery)": 3338.72,
+      "Ad_124 Massachusetts net value USD (historical delivery)": 1872.64
+     },
+     "rationale": "Use ad_124 in New York for $77 and Massachusetts for $35, exhausting the approved room and leaving $43 unallocated. Ad_124’s confirmed historical net value was $6,110.72 in New York and $1,872.64 in Massachusetts; its return rates were 5.56% and 4.55%, below the 8% ceiling. Ad_123 also passed in New York at 6.25%, but delivered lower net value ($3,338.72); the deck’s 176 attributed outcomes are not authoritative, while its confirmed retained-order count is 110."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1039"
+    },
+    "allocation_usd": 77
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1040"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 43
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_591"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_591"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-06-18"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_591"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_123",
+     "ad_124"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_591"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_591"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1890"
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1891"
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1892"
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "New York funding: ad_124": 77,
+  "Massachusetts funding: ad_124": 35,
+  "Total allocated USD": 112,
+  "Unallocated budget USD": 43,
+  "Ad_124 New York net value USD (historical delivery)": 6110.72,
+  "Ad_123 New York net value USD (historical delivery)": 3338.72,
+  "Ad_124 Massachusetts net value USD (historical delivery)": 1872.64
+ },
+ "seconds": 11.66
+}

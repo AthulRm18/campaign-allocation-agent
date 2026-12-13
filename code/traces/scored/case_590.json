@@ -1,0 +1,245 @@
+{
+ "case_id": "case_590",
+ "question": "Which creative earns the next $120 when the client is optimizing for verified first sandbox campaigns published and caps the first sandbox publish failure rate at 10%? Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+ "as_of": "2026-08-29",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_131",
+    "scope_id": "scope_640",
+    "allocation_usd": 120.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 120.0,
+  "rejected": [
+   {
+    "ad_id": "ad_131",
+    "scope_id": "scope_641",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_640": 0.0,
+   "scope_641": 0.0
+  },
+  "fill_log": [
+   "fund ad_131@scope_640 $120 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:02:10Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_590",
+    "input_tokens": 5446,
+    "cached_tokens": 3864,
+    "output_tokens": 701,
+    "reasoning_tokens": 209,
+    "finish_reason": "stop",
+    "latency_s": 5.52,
+    "cost_usd": 0.000547
+   },
+   "response": {
+    "analysis": "Fund the eligible Texas placement only. Both ads meet the settled failure-rate ceiling, but ad_131 has the lower cost per verified first sandbox campaign published. New York is ineligible, and drafts or other funnel activity do not count as qualifying outcomes.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2712",
+       "detail": "ad_131 in Texas produced 80 confirmed qualifying outcomes on $397.12 spend, or $4.96 per outcome."
+      },
+      {
+       "source_id": "secondary-report_1359",
+       "detail": "ad_131's failure rate was 21/210 (10.0%), meeting the <=10% limit."
+      },
+      {
+       "source_id": "outcome-report_2714",
+       "detail": "ad_132 in Texas produced 60 confirmed qualifying outcomes on $397.12 spend, or $6.62 per outcome."
+      },
+      {
+       "source_id": "secondary-report_1360",
+       "detail": "ad_132's failure rate was 32/400 (8.0%), meeting the <=10% limit."
+      },
+      {
+       "source_id": "ad_131",
+       "detail": "The funded creative's copy begins, “New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.” Its image shows a man using a laptop in a curved chair."
+      }
+     ],
+     "answer": {
+      "allocation_usd": 120,
+      "ad_131_cost_per_outcome_usd": 4.96,
+      "ad_131_confirmed_outcomes": 80,
+      "ad_131_failure_rate_pct": 10
+     },
+     "rationale": "Use ad_131 in Texas for the next $120. It costs $4.96 per verified first sandbox campaign published, with 80 confirmed outcomes, and its 10.0% failure rate meets the cap. Ad_132 also passes at 8.0%, but costs more at $6.62 per outcome; New York is not eligible."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_640"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_590"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_590"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-08-29"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_590"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_131",
+     "ad_132"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_590"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_590"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "allocation_usd": 120,
+  "ad_131_cost_per_outcome_usd": 4.96,
+  "ad_131_confirmed_outcomes": 80,
+  "ad_131_failure_rate_pct": 10
+ },
+ "seconds": 5.52
+}

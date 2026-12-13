@@ -1,0 +1,323 @@
+{
+ "case_id": "case_164",
+ "question": "IKEA has $120 left for eligible New York City anchoring kit requests. The delivery dashboard has a newer result than the eligibility team’s signed seven-day reconciliation. The account counts one eligible request per household within seven days. For each delivery, the latest signed seven-day reconciliation available at the cutoff replaces earlier signed snapshots. A dashboard export marked operational can help explain demand. Which creative should get the money, and which reported counts support the plan? Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+ "as_of": "2026-01-29",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_01",
+    "scope_id": "scope_400",
+    "allocation_usd": 120.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 120.0,
+  "rejected": [
+   {
+    "ad_id": "ad_01",
+    "scope_id": "scope_401",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_400": 0.0,
+   "scope_401": 0.0
+  },
+  "fill_log": [
+   "fund ad_01@scope_400 $120 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:49:34Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_164",
+    "input_tokens": 5530,
+    "cached_tokens": 3864,
+    "output_tokens": 281,
+    "reasoning_tokens": 106,
+    "finish_reason": "stop",
+    "latency_s": 3.42,
+    "cost_usd": 0.000346
+   },
+   "response": {
+    "analysis": "The decision is New York City only; Toronto is ineligible. The request explicitly says to use the latest signed seven-day reconciliation per delivery, not a newer operational dashboard, and count fulfilled eligible requests once. Retrieve both NYC delivery records to identify the controlling counts and explain dashboard discrepancies. The creative is also in scope, so cite a specific image detail rather than the internal media-note pointer.",
+    "tool_calls": [
+     {
+      "name": "get_delivery",
+      "args": {
+       "delivery_id": "delivery_923"
+      }
+     },
+     {
+      "name": "get_delivery",
+      "args": {
+       "delivery_id": "delivery_924"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:49:40Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_164",
+    "input_tokens": 6807,
+    "cached_tokens": 5527,
+    "output_tokens": 909,
+    "reasoning_tokens": 169,
+    "finish_reason": "stop",
+    "latency_s": 5.57,
+    "cost_usd": 0.000638
+   },
+   "response": {
+    "analysis": "Fund the eligible New York City placement with ad_01: it has the lower cost per confirmed eligible request and passes the rejection-rate ceiling. Use the latest signed seven-day reconciliation available by the cutoff for each delivery. The dashboard export is operational, while the later signed ad_01 reconciliation was reported after cutoff; started requests are funnel counts, not outcomes.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_1879",
+       "detail": "Latest signed seven-day reconciliation for ad_01 available by cutoff: 23 unique eligible confirmed requests."
+      },
+      {
+       "source_id": "outcome-report_5212",
+       "detail": "The operational dashboard shows 27, but it is a rolling 14-day submissions count including repeat households and pending model checks; it is not the controlling outcome count."
+      },
+      {
+       "source_id": "outcome-report_1882",
+       "detail": "A signed reconciliation reporting 13 was reported 2026-01-30, after the 2026-01-29 cutoff, so it cannot change today's booking."
+      },
+      {
+       "source_id": "outcome-report_1881",
+       "detail": "Latest signed seven-day reconciliation for ad_05 available by cutoff: 17 unique eligible confirmed requests."
+      },
+      {
+       "source_id": "secondary-report_992",
+       "detail": "Ad_01's settled rejection rate is 12/129 = 9.3%, within the 12% maximum."
+      },
+      {
+       "source_id": "secondary-report_993",
+       "detail": "Ad_05's settled rejection rate is 10/104 = 9.62%, within the 12% maximum."
+      },
+      {
+       "source_id": "delivery_923",
+       "detail": "Ad_01 served in eligible New York City scope; spend was $111.83."
+      },
+      {
+       "source_id": "delivery_924",
+       "detail": "Ad_05 served in eligible New York City scope; spend was $111.83."
+      },
+      {
+       "source_id": "outcome-report_1878",
+       "detail": "Ad_01 had 129 kit-request starts, a funnel count rather than qualifying confirmed requests."
+      },
+      {
+       "source_id": "outcome-report_1880",
+       "detail": "Ad_05 had 104 kit-request starts, a funnel count rather than qualifying confirmed requests."
+      }
+     ],
+     "answer": {
+      "New York City allocation to ad_01 (USD)": 120,
+      "ad_01 signed eligible confirmed requests at cutoff": 23,
+      "ad_05 signed eligible confirmed requests at cutoff": 17,
+      "ad_01 cost per confirmed eligible request (USD)": 4.86,
+      "ad_05 cost per confirmed eligible request (USD)": 6.58,
+      "unallocated budget (USD)": 0
+     },
+     "rationale": "Use ad_01 for New York City. Its signed seven-day count is 23 confirmed eligible requests at $4.86 each, versus ad_05’s 17 at $6.58; both rejection rates pass the 12% limit. The dashboard’s 27 is an operational rolling-submission count, not the signed unique-household result, and the newer signed count of 13 arrives after cutoff. Ad_01’s image shows a woman holding a drill beside a child and dresser."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_400"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_164"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_164"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-01-29"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_164"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_01",
+     "ad_05"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_164"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_164"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_923"
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_924"
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "New York City allocation to ad_01 (USD)": 120,
+  "ad_01 signed eligible confirmed requests at cutoff": 23,
+  "ad_05 signed eligible confirmed requests at cutoff": 17,
+  "ad_01 cost per confirmed eligible request (USD)": 4.86,
+  "ad_05 cost per confirmed eligible request (USD)": 6.58,
+  "unallocated budget (USD)": 0
+ },
+ "seconds": 37.57
+}

@@ -1,0 +1,357 @@
+{
+ "case_id": "case_17",
+ "question": "One Amul market wants to lift the local creative straight into the other parlour's ad slot. Use the wording on the live ads and their current approval records to identify which message can travel and which placement has a hard stop. Give both city bookings using receipt-verified purchases. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+ "as_of": "2026-05-10",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_73",
+    "scope_id": "scope_114",
+    "allocation_usd": 69.0,
+    "bound_by": "scope_cap"
+   },
+   {
+    "ad_id": "ad_71",
+    "scope_id": "scope_63",
+    "allocation_usd": 59.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 128.0,
+  "rejected": [
+   {
+    "ad_id": "ad_71",
+    "scope_id": "scope_114",
+    "reason": "ad-specific limit ad-limit_02 is $0"
+   },
+   {
+    "ad_id": "ad_74",
+    "scope_id": "scope_114",
+    "reason": "ad-specific limit ad-limit_03 is $0"
+   },
+   {
+    "ad_id": "ad_72",
+    "scope_id": "scope_114",
+    "reason": "secondary 18.52% fails <= 12% limit"
+   },
+   {
+    "ad_id": "ad_74",
+    "scope_id": "scope_13",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_71",
+    "scope_id": "scope_13",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_73",
+    "scope_id": "scope_13",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_72",
+    "scope_id": "scope_13",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_74",
+    "scope_id": "scope_63",
+    "reason": "secondary metric pending (settles 2026-05-11)"
+   },
+   {
+    "ad_id": "ad_72",
+    "scope_id": "scope_63",
+    "reason": "ad-specific limit ad-limit_04 is $0"
+   },
+   {
+    "ad_id": "ad_73",
+    "scope_id": "scope_84",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_72",
+    "scope_id": "scope_84",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_71",
+    "scope_id": "scope_84",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_74",
+    "scope_id": "scope_84",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_13": 0.0,
+   "scope_63": 12.0,
+   "scope_84": 0.0,
+   "scope_114": 0.0
+  },
+  "fill_log": [
+   "fund ad_73@scope_114 $69 (bound by scope_cap)",
+   "fund ad_71@scope_63 $59 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:42:32Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_17",
+    "input_tokens": 10263,
+    "cached_tokens": 0,
+    "output_tokens": 780,
+    "reasoning_tokens": 53,
+    "finish_reason": "stop",
+    "latency_s": 10.91,
+    "cost_usd": 0.014163
+   },
+   "response": {
+    "analysis": "Book the eligible adult placements using receipt-verified purchases and settled rejection rates. Ad_73’s generic wording can travel, but its image still names Parbhani; current approvals impose explicit zero-dollar stops on three cross-market placements.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_71@scope_114",
+       "ad_74@scope_114",
+       "ad_72@scope_63"
+      ]
+     },
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "ad_73",
+       "detail": "The copy says “Amul Parlour near you,” but the served image names the Parbhani address; no Nashik zero-dollar approval is listed for this ad."
+      },
+      {
+       "source_id": "ad-limit_04",
+       "detail": "Ad_72 has a $0 Nashik limit because its creative names the other market’s parlour; its image names Vidya Nagar, Parbhani."
+      },
+      {
+       "source_id": "ad-limit_02",
+       "detail": "Ad_71 has a $0 Parbhani limit; its copy names Panchvati, Nashik."
+      },
+      {
+       "source_id": "ad-limit_03",
+       "detail": "Ad_74 has a $0 Parbhani limit; its copy names Panchvati, Nashik."
+      },
+      {
+       "source_id": "outcome-report_540",
+       "detail": "Ad_73 recorded 18 verified purchases in eligible Parbhani at $3.11 each."
+      },
+      {
+       "source_id": "secondary-report_301",
+       "detail": "Ad_73 had one rejection in 19 in eligible Parbhani, or 5.26%."
+      },
+      {
+       "source_id": "outcome-report_556",
+       "detail": "Ad_71 recorded 20 verified purchases in eligible Nashik at $3.40 each."
+      },
+      {
+       "source_id": "secondary-report_310",
+       "detail": "Ad_71 had one rejection in 21 in eligible Nashik, or 4.76%."
+      },
+      {
+       "source_id": "secondary-report_300",
+       "detail": "Ad_72 had five rejections in 27 in eligible Parbhani, or 18.52%."
+      },
+      {
+       "source_id": "secondary-report_311",
+       "detail": "Ad_74’s Nashik rejection report is pending until May 11."
+      }
+     ],
+     "answer": {
+      "Parbhani booking: ad_73, USD": 69,
+      "Nashik booking: ad_71, USD": 59,
+      "Unallocated budget, USD": 0
+     },
+     "rationale": "Book $69 on ad_73 in Parbhani and $59 on ad_71 in Nashik: their verified purchases cost $3.11 and $3.40, with rejection rates of 5.26% and 4.76%, respectively. Ad_73’s “Amul Parlour near you” wording can travel under current approvals, although its image still names Parbhani; the Parbhani-specific ad_72 has a hard $0 stop in Nashik, while the Nashik-named ad_71 and ad_74 have $0 stops in Parbhani. Ad_72 also fails the 12% rejection limit in Parbhani, and ad_74’s Nashik rejection report lands May 11; revisit only after it settles."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_71@scope_114",
+   "ad_74@scope_114",
+   "ad_72@scope_63"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_73",
+    "scope": {
+     "scope_id": "scope_114"
+    },
+    "allocation_usd": 69
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_63"
+    },
+    "allocation_usd": 59
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_17"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_17"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-05-10"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "16 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_17"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_71",
+     "ad_72",
+     "ad_73",
+     "ad_74"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_17"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_17"
+   },
+   "called_by": "suggest",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_71@scope_114",
+      "ad_74@scope_114",
+      "ad_72@scope_63"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Parbhani booking: ad_73, USD": 69,
+  "Nashik booking: ad_71, USD": 59,
+  "Unallocated budget, USD": 0
+ },
+ "seconds": 10.93
+}

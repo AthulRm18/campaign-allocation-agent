@@ -1,0 +1,340 @@
+{
+ "case_id": "case_44",
+ "question": "We can run one more $125 block for Barnes & Noble. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-12-15 are $22 per qualifying unit for ad_50 and $25 for ad_51. These amounts already reflect returns and offer credits. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+ "as_of": "2026-12-16",
+ "draft_plan": {
+  "allocations": [],
+  "unallocated_budget_usd": 125.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_50",
+    "scope_id": "scope_1380",
+    "reason": "primary metric unavailable (no qualifying outcomes)"
+   },
+   {
+    "ad_id": "ad_51",
+    "scope_id": "scope_1380",
+    "reason": "primary metric unavailable (no qualifying outcomes)"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1380": 125.0
+  },
+  "fill_log": []
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:31:57Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_44",
+    "input_tokens": 6473,
+    "cached_tokens": 3949,
+    "output_tokens": 279,
+    "reasoning_tokens": 28,
+    "finish_reason": "stop",
+    "latency_s": 7.56,
+    "cost_usd": 0.004116
+   },
+   "response": {
+    "analysis": "The signed per-unit contributions are required to value the two ads; the draft omitted them. Compare only retained eligible orders, apply the settled service ceiling, and allocate the one available block.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "unit_values": {
+         "ad_50": 22,
+         "ad_51": 25
+        }
+       }
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "200*22-775.1"
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "160*25-775.1"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:32:06Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_44",
+    "input_tokens": 6929,
+    "cached_tokens": 6470,
+    "output_tokens": 529,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 9.01,
+    "cost_usd": 0.003427
+   },
+   "response": {
+    "analysis": "The signed unit values make both ads evaluable. Cozy Cottage generates higher historical net contribution from retained eligible orders, and both ads meet the settled delivery limit.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "unit_values": {
+       "ad_50": 22,
+       "ad_51": 25
+      }
+     },
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_4984",
+       "detail": "Ad 50 recorded 200 confirmed retained eligible orders on $775.10 spend."
+      },
+      {
+       "source_id": "outcome-report_4986",
+       "detail": "Ad 51 recorded 160 confirmed retained eligible orders on $775.10 spend."
+      },
+      {
+       "source_id": "secondary-report_2385",
+       "detail": "Ad 50 had 18 late deliveries in 420 orders, or 4.29%."
+      },
+      {
+       "source_id": "secondary-report_2386",
+       "detail": "Ad 51 had 24 late deliveries in 496 orders, or 4.84%."
+      },
+      {
+       "source_id": "case_44",
+       "detail": "The signed contributions are $22 per qualifying unit for ad 50 and $25 for ad 51; the late-delivery ceiling is 8%."
+      }
+     ],
+     "answer": {
+      "Ad 50 historical net contribution USD": 3624.9,
+      "Ad 51 historical net contribution USD": 3224.9
+     },
+     "sub_questions": [
+      {
+       "ask": "Which product should lead?",
+       "answer": "Fund the full $125 block for ad 50, Cozy Cottage, in the eligible Northeast Instagram feed scope."
+      },
+      {
+       "ask": "Calculate value using the signed contribution per qualifying unit for each product.",
+       "answer": "Historical net contribution is $3,624.90 for Cozy Cottage and $3,224.90 for Country Home, after ad spend."
+      }
+     ],
+     "rationale": "Use ad 50, Cozy Cottage, for the $125 Northeast block. Its 200 retained eligible orders produced $3,624.90 in historical net contribution, versus $3,224.90 from 160 for Country Home. Both pass the 8% late-delivery limit, at 4.29% and 4.84% respectively. Placed orders are not the retained qualifying outcomes used for value."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "the final plan differs from the deterministic draft (draft funds nothing): confirm every added constraint is required by the request or a record"
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {
+   "ad_50": 22,
+   "ad_51": 25
+  },
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1380"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_44"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_44"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_44"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_50",
+     "ad_51"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_44"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_44"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "unit_values": {
+      "ad_50": 22,
+      "ad_51": 25
+     }
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "200*22-775.1"
+   },
+   "called_by": "agent",
+   "result_summary": 3624.9
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "160*25-775.1"
+   },
+   "called_by": "agent",
+   "result_summary": 3224.9
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "unit_values": {
+      "ad_50": 22,
+      "ad_51": 25
+     }
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Ad 50 historical net contribution USD": 3624.9,
+  "Ad 51 historical net contribution USD": 3224.9
+ },
+ "seconds": 16.72
+}

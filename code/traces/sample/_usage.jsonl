@@ -1,0 +1,1 @@
+{"ts": "2026-12-12T20:18:04Z", "provider": "openai", "model": "gpt-6.1-terra", "model_snapshot": "gpt-6.1-terra", "tag": "agent_turn", "case_id": "case_01", "input_tokens": 6976, "cached_tokens": 0, "output_tokens": 1355, "reasoning_tokens": 60, "finish_reason": "stop", "latency_s": 16.93, "cost_usd": 0.013751}

@@ -1,0 +1,421 @@
+{
+ "case_id": "case_352",
+ "question": "AT&T is seeing interest from households that may have fewer than four eligible phones. Recommend a test that could qualify them earlier. Use the mature evidence to fund the approved rollout placements in Dallas–Fort Worth and Houston up to their applicable caps. Assess a separate test slot in Dallas–Fort Worth using the balance after those rollout allocations. A useful comparison requires at least $32 of media per arm. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+ "as_of": "2026-03-11",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_28",
+    "scope_id": "scope_299",
+    "allocation_usd": 69.0,
+    "bound_by": "ad_limit"
+   },
+   {
+    "ad_id": "ad_29",
+    "scope_id": "scope_300",
+    "allocation_usd": 75.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 71.0,
+  "budget_usd": 215.0,
+  "rejected": [
+   {
+    "ad_id": "ad_29",
+    "scope_id": "scope_299",
+    "reason": "secondary 13.11% fails <= 10% limit"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_299": 45.0,
+   "scope_300": 0.0
+  },
+  "fill_log": [
+   "fund ad_28@scope_299 $69 (bound by ad_limit)",
+   "fund ad_29@scope_300 $75 (bound by scope_cap)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:55:59Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_352",
+    "input_tokens": 6185,
+    "cached_tokens": 3864,
+    "output_tokens": 525,
+    "reasoning_tokens": 171,
+    "finish_reason": "stop",
+    "latency_s": 13.15,
+    "cost_usd": 0.005139
+   },
+   "response": {
+    "analysis": "Fund the passing rollout placements first. Test an earlier four-phone qualifier separately; assess the stated minimum media against the remaining budget, without assuming a start or review date.",
+    "tool_calls": [
+     {
+      "name": "test_feasibility",
+      "args": {
+       "quote": {
+        "per_arm_media_usd": 32,
+        "arms": 2,
+        "result_needed_by": "2026-03-15",
+        "source_id": "case_352"
+       }
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "71-2*32"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:56:13Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_352",
+    "input_tokens": 6505,
+    "cached_tokens": 6182,
+    "output_tokens": 930,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 13.83,
+    "cost_usd": 0.005282
+   },
+   "response": {
+    "analysis": "The mature passing placements use $144, leaving $71. The proposed two-arm test meets the $32-per-arm minimum within that balance, but no review timing is stated.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_28",
+       "element": "opening copy",
+       "proposed_change": "Test replacing the opening sentence with: \"Does your household have four eligible phones? Check before you switch to the advertised AT&T unlimited plan.\"",
+       "reference": "Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan.",
+       "reason": "The current Dallas–Fort Worth ad produced 26 qualifying households at $3.58 each and a 7.55% transfer failure rate; an explicit question may qualify households earlier.",
+       "source_id": "ad_28"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "Current opening sentence",
+        "Four-eligible-phone question first"
+       ],
+       "varied": [
+        "Opening copy"
+       ],
+       "held_fixed": [
+        "Dallas–Fort Worth eligible four-line households",
+        "Facebook mobile iOS feed",
+        "en-US, age 18+",
+        "Remaining copy",
+        "Image",
+        "Shop Now CTA",
+        "Offer",
+        "$32 media per arm"
+       ],
+       "decision_rule": "Switch after both arms settle if the question-first arm lowers cost per qualifying household and its number transfer failure rate remains at or below 10%.",
+       "test_quote": {
+        "per_arm_media_usd": 32,
+        "arms": 2,
+        "result_needed_by": "2026-03-15",
+        "source_id": "case_352"
+       }
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_1535",
+       "detail": "Dallas–Fort Worth ad_28 produced 26 qualifying households at $3.58 each."
+      },
+      {
+       "source_id": "secondary-report_837",
+       "detail": "Dallas–Fort Worth ad_28 had four transfer failures in 53 starts, or 7.55%."
+      },
+      {
+       "source_id": "outcome-report_1539",
+       "detail": "Dallas–Fort Worth ad_29 produced 33 qualifying households at $2.82 each."
+      },
+      {
+       "source_id": "secondary-report_839",
+       "detail": "Dallas–Fort Worth ad_29 had eight transfer failures in 61 starts, or 13.11%."
+      },
+      {
+       "source_id": "outcome-report_1537",
+       "detail": "Houston ad_29 produced 21 qualifying households at $4.43 each."
+      },
+      {
+       "source_id": "secondary-report_838",
+       "detail": "Houston ad_29 had four transfer failures in 51 starts, or 7.84%."
+      },
+      {
+       "source_id": "ad-limit_28",
+       "detail": "The current signed Dallas–Fort Worth clearance for ad_28 is $69."
+      },
+      {
+       "source_id": "ad-limit_29",
+       "detail": "The revised $64 clearance is scheduled for March 12, after the cutoff."
+      },
+      {
+       "source_id": "case_352",
+       "detail": "The request sets a $215 budget, a $32 minimum per test arm and a March 15 decision deadline."
+      }
+     ],
+     "answer": {
+      "Dallas–Fort Worth rollout: ad_28 USD": 69,
+      "Houston rollout: ad_29 USD": 75,
+      "Balance after rollout USD": 71,
+      "Minimum two-arm test media USD": 64,
+      "Balance after minimum test media USD": 7
+     },
+     "rationale": "Fund ad_28 with $69 in Dallas–Fort Worth and ad_29 with $75 in Houston; their transfer failure rates are 7.55% and 7.84%, both below the 10% limit. Dallas–Fort Worth ad_29 is cheaper at $2.82 per qualifying household but fails at 13.11%; the revised ad_28 clearance lands March 12 and does not change today’s booking. The separate test needs at least $64 in media against the $71 balance, but no review schedule is stated to establish readiness by March 15. Switch only if the question-first copy improves cost per qualifying household while meeting the transfer-failure limit after both arms settle."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_299"
+    },
+    "allocation_usd": 69
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_300"
+    },
+    "allocation_usd": 75
+   }
+  ],
+  "unallocated_budget_usd": 71
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_352"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_352"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-03-11"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_352"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_28",
+     "ad_29"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_352"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_352"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "verify_quote",
+   "args": {
+    "dropped": [
+     "result_needed_by"
+    ]
+   },
+   "called_by": "verifier",
+   "result_summary": "dropped"
+  },
+  {
+   "tool": "test_feasibility",
+   "args": {
+    "quote": {
+     "per_arm_media_usd": 32,
+     "arms": 2,
+     "source_id": "case_352"
+    },
+    "available_usd": 71.0
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "71-2*32"
+   },
+   "called_by": "agent",
+   "result_summary": 7
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "verify_quote",
+   "args": {
+    "dropped": [
+     "result_needed_by"
+    ]
+   },
+   "called_by": "verifier",
+   "result_summary": "dropped"
+  },
+  {
+   "tool": "verify_quote",
+   "args": {
+    "dropped": [
+     "result_needed_by"
+    ]
+   },
+   "called_by": "verifier",
+   "result_summary": "dropped"
+  },
+  {
+   "tool": "test_feasibility",
+   "args": {
+    "quote": {
+     "per_arm_media_usd": 32,
+     "arms": 2,
+     "source_id": "case_352"
+    },
+    "available_usd": 71.0
+   },
+   "called_by": "writer",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Dallas–Fort Worth rollout: ad_28 USD": 69,
+  "Houston rollout: ad_29 USD": 75,
+  "Balance after rollout USD": 71,
+  "Minimum two-arm test media USD": 64,
+  "Balance after minimum test media USD": 7
+ },
+ "seconds": 27.03
+}

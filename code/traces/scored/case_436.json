@@ -1,0 +1,241 @@
+{
+ "case_id": "case_436",
+ "question": "Which additional spend can we actually use for fulfilled featured multipack orders before the next operating cutoff? Count each paid order for the featured multipack once it is fulfilled.",
+ "as_of": "2026-12-17",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_68",
+    "scope_id": "scope_920",
+    "allocation_usd": 72.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 73.0,
+  "budget_usd": 145.0,
+  "rejected": [
+   {
+    "ad_id": "ad_67",
+    "scope_id": "scope_919",
+    "reason": "ad-specific limit ad-limit_341 is $0"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_919": 15.0,
+   "scope_920": null
+  },
+  "fill_log": [
+   "fund ad_68@scope_920 $72 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:58:21Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_436",
+    "input_tokens": 6096,
+    "cached_tokens": 3864,
+    "output_tokens": 592,
+    "reasoning_tokens": 136,
+    "finish_reason": "stop",
+    "latency_s": 4.23,
+    "cost_usd": 0.000558
+   },
+   "response": {
+    "analysis": "The client asks how much of the $145 can be booked before the next operating cutoff. Fund only the eligible West Midlands ad with current capacity; Greater London’s current limit is zero. The later Greater London release is not effective by the December 20 decision deadline, and fulfilled orders—not order starts—are the qualifying outcome.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_341",
+       "detail": "Greater London ad_67 has a current $0 limit effective December 16."
+      },
+      {
+       "source_id": "ad-limit_342",
+       "detail": "Greater London’s $145 next-release limit is not effective until December 21, after the December 20 decision deadline."
+      },
+      {
+       "source_id": "ad-limit_343",
+       "detail": "West Midlands ad_68 has $72 of approved local backup capacity."
+      },
+      {
+       "source_id": "outcome-report_3617",
+       "detail": "West Midlands ad_68 recorded 156 confirmed fulfilled featured multipack orders at $8.62 per qualifying order."
+      },
+      {
+       "source_id": "secondary-report_1790",
+       "detail": "West Midlands ad_68’s confirmed stock-related cancellation rate is 6.35%, below the 8% ceiling."
+      }
+     ],
+     "answer": {
+      "West Midlands spend available now (USD)": 72,
+      "Unallocated budget (USD)": 73
+     },
+     "rationale": "Use ad_68 in West Midlands for $72: it recorded 156 fulfilled featured multipack orders at $8.62 each, and its 6.35% stock-related cancellation rate passes the 8% limit. Do not book Greater London: ad_67’s current limit is $0, and its $145 next release is not effective until December 21. Leave the remaining $73 unallocated before the December 20 cutoff."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_920"
+    },
+    "allocation_usd": 72
+   }
+  ],
+  "unallocated_budget_usd": 73
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_436"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_436"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-17"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_436"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_67",
+     "ad_68"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_436"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_436"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "West Midlands spend available now (USD)": 72,
+  "Unallocated budget (USD)": 73
+ },
+ "seconds": 4.23
+}

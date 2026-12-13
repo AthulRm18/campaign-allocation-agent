@@ -1,0 +1,271 @@
+{
+ "case_id": "case_232",
+ "question": "The client asks whether to revise the next creative after a disappointing launch for fulfilled paid featured-drink orders. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_102 only if the current cohort has a settled count of zero. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+ "as_of": "2026-07-22",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_101",
+    "scope_id": "scope_440",
+    "allocation_usd": 67.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 68.0,
+  "budget_usd": 135.0,
+  "rejected": [
+   {
+    "ad_id": "ad_102",
+    "scope_id": "scope_440",
+    "reason": "primary outcome pending"
+   },
+   {
+    "ad_id": "ad_102",
+    "scope_id": "scope_441",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_440": 68.0,
+   "scope_441": 0.0
+  },
+  "fill_log": [
+   "fund ad_101@scope_440 $67 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:34:00Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_232",
+    "input_tokens": 6047,
+    "cached_tokens": 3949,
+    "output_tokens": 727,
+    "reasoning_tokens": 73,
+    "finish_reason": "stop",
+    "latency_s": 12.25,
+    "cost_usd": 0.00593
+   },
+   "response": {
+    "analysis": "Fund the proven eligible Los Angeles ad up to its current limit. The ad_102 cohort is pending, not settled at zero, so the account condition for proposing a follow-up test is not met. Placed orders are not fulfilled orders.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2017",
+       "detail": "ad_101 has 48 confirmed qualifying orders in Los Angeles at $10.01 per order."
+      },
+      {
+       "source_id": "secondary-report_1053",
+       "detail": "ad_101 had 12 cancellations in 202 paid pickups, or 5.94%, below the 8% limit."
+      },
+      {
+       "source_id": "ad-limit_93",
+       "detail": "The current approved Los Angeles ceiling for ad_101 is $67."
+      },
+      {
+       "source_id": "outcome-report_2018",
+       "detail": "The Los Angeles qualifying outcome count for ad_102 is pending."
+      },
+      {
+       "source_id": "secondary-report_1052",
+       "detail": "ad_102 had 11 cancellations in 198 paid pickups, or 5.56%, below the 8% limit."
+      },
+      {
+       "source_id": "outcome-report_2019",
+       "detail": "The subsequent ad_102 outcome report is dated July 26, after the cutoff and decision deadline."
+      },
+      {
+       "source_id": "outcome-report_2021",
+       "detail": "ad_102 has 8 confirmed qualifying orders in Orange County, but that exact scope is ineligible."
+      }
+     ],
+     "answer": {
+      "ad_101 Los Angeles commitment_usd": 67,
+      "unallocated_usd": 68
+     },
+     "sub_questions": [
+      {
+       "ask": "Should the next creative be revised?",
+       "answer": "Do not decide on a revision yet. The ad_102 Los Angeles fulfilled-order count is pending, not a settled zero."
+      },
+      {
+       "ask": "What can be committed now?",
+       "answer": "Commit $67 to ad_101 in eligible Los Angeles and leave $68 unallocated."
+      },
+      {
+       "ask": "What should happen to the test?",
+       "answer": "Do not propose the conditional ad_102 follow-up test now. Revisit after the July 26 outcome report lands; propose it only if the cohort's settled count is zero."
+      }
+     ],
+     "rationale": "Commit $67 to ad_101 in Los Angeles and leave $68 unallocated: its 48 fulfilled orders cost $10.01 each, and 12 cancellations in 202 paid pickups passed the 8% limit. Its current approved ceiling prevents further funding. The ad_102 Los Angeles fulfilled-order count is pending; its 198 placed orders are not qualifying fulfilled orders, and its Orange County scope is ineligible. Defer any creative revision and the conditional follow-up test until the July 26 report lands; propose the test only if the settled cohort count is zero."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_440"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated_budget_usd": 68
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_232"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_232"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-07-22"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_232"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_101",
+     "ad_102"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_232"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_232"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_101 Los Angeles commitment_usd": 67,
+  "unallocated_usd": 68
+ },
+ "seconds": 12.28
+}

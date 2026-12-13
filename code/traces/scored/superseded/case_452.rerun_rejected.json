@@ -1,0 +1,468 @@
+{
+ "case_id": "case_452",
+ "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would showing the correct parlour name first reduce location errors? Placement approval requires the shipped creative to use Parbhani participating parlour wording and storefront creative. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+ "as_of": "2026-05-21",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_71",
+    "scope_id": "scope_1296",
+    "allocation_usd": 150.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 150.0,
+  "rejected": [
+   {
+    "ad_id": "ad_73",
+    "scope_id": "scope_1298",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1296": 0.0,
+   "scope_1297": 150.0,
+   "scope_1298": 0.0
+  },
+  "fill_log": [
+   "fund ad_71@scope_1296 $150 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:35:52Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_452",
+    "input_tokens": 6009,
+    "cached_tokens": 3949,
+    "output_tokens": 229,
+    "reasoning_tokens": 48,
+    "finish_reason": "stop",
+    "latency_s": 5.48,
+    "cost_usd": 0.003402
+   },
+   "response": {
+    "analysis": "The placement requires Parbhani wording and storefront creative, which excludes the Nashik ad despite its passing performance. The Parbhani ad passes the invalid-code limit; the location-name-first idea is an untested hypothesis, not evidence of fewer location errors.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_71@scope_1296"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:36:06Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_452",
+    "input_tokens": 6387,
+    "cached_tokens": 6006,
+    "output_tokens": 954,
+    "reasoning_tokens": 101,
+    "finish_reason": "stop",
+    "latency_s": 14.12,
+    "cost_usd": 0.005451
+   },
+   "response": {
+    "analysis": "The placement requires Parbhani participating-parlour wording and storefront creative. Ad_72 meets the performance limit and placement requirement; whether a location-first headline reduces errors remains untested.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_71@scope_1296"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_72",
+       "element": "image headline",
+       "proposed_change": "Test replacing the current top headline with “AMUL PARLOUR, PARBHANI” while keeping the storefront, address and copy unchanged.",
+       "reference": "ALL OF AMUL. ALL IN ONE PLACE.",
+       "reason": "The existing Parbhani ad produced 96 verified purchases at $5.09 each and an 8% invalid-code rate. A location-first headline could be tested, but its effect on location errors is not established.",
+       "source_id": "ad_72"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "Current image headline",
+        "Parbhani parlour name first in image headline"
+       ],
+       "varied": [
+        "image headline"
+       ],
+       "held_fixed": [
+        "Parbhani nearby-shoppers audience, iOS, en-IN, age 55+",
+        "Facebook feed placement",
+        "participating-parlour copy",
+        "Learn more CTA",
+        "offer",
+        "storefront and address",
+        "equal spend per arm"
+       ],
+       "decision_rule": "Switch after both arms settle if the location-first headline reduces measured location errors and cost per verified purchase while the invalid campaign code rate remains at or below 10%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_4749",
+       "detail": "Ad_72 recorded 96 verified eligible purchases at $5.09 per purchase."
+      },
+      {
+       "source_id": "secondary-report_2285",
+       "detail": "Ad_72 had 24 invalid codes out of 300, an 8% rate against the 10% ceiling."
+      },
+      {
+       "source_id": "ad_72",
+       "detail": "The copy names a participating Amul parlour in Parbhani; the image shows the parlour storefront and its full Parbhani address."
+      },
+      {
+       "source_id": "ad_71",
+       "detail": "The copy names Nashik, while the storefront image shows a Sambhajinagar address, not the required Parbhani placement."
+      },
+      {
+       "source_id": "outcome-report_4751",
+       "detail": "Ad_73 cost $4.29 per verified purchase, but its exact scope is ineligible."
+      }
+     ],
+     "answer": {
+      "ad_72 allocation_usd": 150,
+      "unallocated_budget_usd": 0
+     },
+     "sub_questions": [
+      {
+       "ask": "Which existing ad can we fund under the placement review?",
+       "answer": "Fund ad_72 with $150 in the eligible Parbhani placement."
+      },
+      {
+       "ask": "What exactly should we keep visible?",
+       "answer": "Keep the participating Amul parlour in Parbhani wording, the Amul storefront, and the on-image address “VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401” visible."
+      },
+      {
+       "ask": "Would showing the correct parlour name first reduce location errors?",
+       "answer": "That is not established by the available evidence. Test a location-first headline against the current headline without changing today’s booking."
+      }
+     ],
+     "rationale": "Use ad_72 for the $150 Parbhani placement: it delivered 96 verified purchases at $5.09 each and an 8% invalid-code rate, below the 10% limit. Keep its participating-parlour wording, storefront and full Parbhani address visible; the Nashik ad does not meet that placement requirement, and the cheaper ad_73’s exact scope is ineligible. Whether putting the Parbhani parlour name first reduces location errors is unproven; test the headline without changing today’s allocation."
+    }
+   }
+  },
+  {
+   "turn": 2,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:36:19Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_452",
+    "input_tokens": 7313,
+    "cached_tokens": 6384,
+    "output_tokens": 866,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 13.09,
+    "cost_usd": 0.005578
+   },
+   "response": {
+    "analysis": "The placement requires Parbhani participating-parlour wording and storefront creative. Ad_72 passes the performance limit; whether a location-first headline reduces errors remains untested.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_71@scope_1296"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_72",
+       "element": "image headline",
+       "proposed_change": "Test replacing the current top headline with “AMUL PARLOUR, PARBHANI” while keeping the storefront, address and copy unchanged.",
+       "reference": "ALL OF AMUL. ALL IN ONE PLACE.",
+       "reason": "The existing Parbhani ad produced 96 verified purchases at $5.09 each and an 8% invalid-code rate. The effect of a location-first headline on location errors is not established.",
+       "source_id": "ad_72"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "Current image headline",
+        "Parbhani parlour name first in image headline"
+       ],
+       "varied": [
+        "image headline"
+       ],
+       "held_fixed": [
+        "Parbhani nearby-shoppers audience, iOS, en-IN, age 55+",
+        "Facebook feed placement",
+        "participating-parlour copy",
+        "Learn more CTA",
+        "offer",
+        "storefront and address",
+        "equal spend per arm"
+       ],
+       "decision_rule": "Switch after both arms settle if the location-first headline reduces measured location errors and cost per verified purchase while the invalid campaign code rate remains at or below 10%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_4749",
+       "detail": "Ad_72 recorded 96 verified eligible purchases at $5.09 per purchase."
+      },
+      {
+       "source_id": "secondary-report_2285",
+       "detail": "Ad_72 had 24 invalid codes out of 300, an 8% rate against the 10% ceiling."
+      },
+      {
+       "source_id": "ad_72",
+       "detail": "The copy names a participating Amul parlour in Parbhani; the image shows the parlour storefront and its full Parbhani address."
+      },
+      {
+       "source_id": "ad_71",
+       "detail": "The copy names Nashik, while the storefront image shows a Sambhajinagar address, not the required Parbhani placement."
+      },
+      {
+       "source_id": "outcome-report_4751",
+       "detail": "Ad_73 cost $4.29 per verified purchase, but its exact scope is ineligible."
+      }
+     ],
+     "answer": {
+      "ad_72 allocation_usd": 150,
+      "unallocated_budget_usd": 0
+     },
+     "sub_questions": [
+      {
+       "ask": "Which existing ad can we fund under the placement review?",
+       "answer": "Fund ad_72 with $150 in the eligible Parbhani placement."
+      },
+      {
+       "ask": "What exactly should we keep visible?",
+       "answer": "Keep the participating Amul parlour in Parbhani wording, the Amul storefront, and the on-image address “VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401” visible."
+      },
+      {
+       "ask": "Would showing the correct parlour name first reduce location errors?",
+       "answer": "That is not established by the available evidence. Test a location-first headline against the current headline without changing today’s booking."
+      }
+     ],
+     "rationale": "Use ad_72 for the $150 Parbhani placement: it delivered 96 verified purchases at $5.09 each and an 8% invalid-code rate, below the 10% limit. Keep the participating Amul parlour in Parbhani wording, the storefront, and “VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401” visible. The Nashik ad does not meet the placement requirement, and cheaper ad_73’s exact scope is ineligible. Whether putting the Parbhani parlour name first reduces location errors is unproven; test the headline without changing today’s allocation."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "needed a repair turn: reference quotes \"VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA\" but that line is not in ad_72's copy or on-media text; quote it verbatim or describe the image detail",
+  "the final plan differs from the deterministic draft (draft funds ad_71@scope_1296 $150): confirm every added constraint is required by the request or a record"
+ ],
+ "model_route": "strong_first",
+ "repair_request": [
+  "the rationale does not answer the sub-question 'What exactly should we keep visible?' (your answer: 'Keep the participating Amul parlour in Parbhani wording, the Amul storefront, and the on-image address “VIDYA NAGAR, NAN'): add it to the rationale"
+ ],
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_71@scope_1296"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_1297"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_452"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_452"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-05-21"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_452"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_71",
+     "ad_72",
+     "ad_73"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_452"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_452"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_71@scope_1296"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_71@scope_1296"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_71@scope_1296"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_72 allocation_usd": 150,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 32.75
+}

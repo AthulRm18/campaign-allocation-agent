@@ -1,0 +1,258 @@
+{
+ "case_id": "case_33",
+ "question": "Meesho's first-order ad mentions free delivery alongside several incentives. The Hyderabad Flipkart buyer wants to borrow that angle for the $50 decision. Read the actual peer creative, identify one bundled incentive and explain why the peer performance cannot set a fair benchmark. Propose an approved delivery-message test alongside the client-funded booking. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+ "as_of": "2026-11-18",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_85",
+    "scope_id": "scope_124",
+    "allocation_usd": 50.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 50.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_124": 0.0
+  },
+  "fill_log": [
+   "fund ad_85@scope_124 $50 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:42:57Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_33",
+    "input_tokens": 4823,
+    "cached_tokens": 3864,
+    "output_tokens": 1209,
+    "reasoning_tokens": 465,
+    "finish_reason": "stop",
+    "latency_s": 7.42,
+    "cost_usd": 0.000739
+   },
+   "response": {
+    "analysis": "The $50 booking can follow the draft: ad_85 has 10 confirmed qualifying first orders at $4 each and a confirmed 4% delivery-failure rate against the 10% ceiling. The pack contains neither Meesho’s peer creative nor its performance, so the bundled incentive and benchmark comparability cannot be verified; do not invent either. Propose a one-element delivery-message test, but no approved test quote or terms are supplied.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_85",
+       "element": "delivery-message copy",
+       "proposed_change": "Test an approved, accurate free-delivery message in place of the current delivery-PIN phrase; use the exact approved offer wording, and do not claim free delivery unless the offer applies to the eligible serviceable PIN codes.",
+       "reference": "shop styles that can be delivered to your PIN code.",
+       "reason": "The existing ad has 10 confirmed qualifying orders at $4 each and a 4% confirmed delivery-failure rate, below the 10% limit. The proposed test isolates the delivery message; no peer creative or approved test terms are included in the evidence.",
+       "source_id": "ad_85"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "Current delivery-PIN message",
+        "Approved free-delivery message"
+       ],
+       "varied": [
+        "Delivery-message wording only"
+       ],
+       "held_fixed": [
+        "Hyderabad eligible first-time app shoppers",
+        "Facebook feed, mobile iOS, en-IN, 18+",
+        "All other copy, creative, CTA, offer eligibility and placement",
+        "Equal spend per arm"
+       ],
+       "decision_rule": "Switch to the approved free-delivery message only if, after both arms settle, it lowers cost per first paid, delivered, eligible app order and its first-order delivery-failure rate is at or below 10%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_519",
+       "detail": "The Hyderabad ad delivery record reports $40 spend and 10 confirmed qualifying first paid, delivered, eligible app orders."
+      },
+      {
+       "source_id": "secondary-report_580",
+       "detail": "The confirmed delivery-failure rate is 2 of 50 (4%), meeting the 10% maximum."
+      },
+      {
+       "source_id": "ad_85",
+       "detail": "The client creative's copy says: “shop styles that can be delivered to your PIN code.” The pack contains no Meesho peer creative."
+      }
+     ],
+     "answer": {
+      "Hyderabad allocation (USD)": 50,
+      "Unallocated budget (USD)": 0,
+      "Confirmed qualifying first orders": 10,
+      "Cost per qualifying order (USD)": 4,
+      "Delivery-failure rate (%)": 4
+     },
+     "rationale": "Use ad_85 for Hyderabad and allocate the full $50: it has 10 confirmed qualifying first orders at $4 each, and its 4% delivery-failure rate passes the 10% limit. The pack does not include Meesho’s actual creative, bundled incentives, or peer results, so its incentive and benchmark fairness cannot be established from this evidence. Test current delivery-PIN wording against an approved free-delivery message only after the exact offer wording and test terms are confirmed."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_124"
+    },
+    "allocation_usd": 50
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_33"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_33"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-11-18"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_33"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_85"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 1
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 1
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_33"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_33"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 1
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Hyderabad allocation (USD)": 50,
+  "Unallocated budget (USD)": 0,
+  "Confirmed qualifying first orders": 10,
+  "Cost per qualifying order (USD)": 4,
+  "Delivery-failure rate (%)": 4
+ },
+ "seconds": 7.43
+}

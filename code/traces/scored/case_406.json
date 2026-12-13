@@ -1,0 +1,273 @@
+{
+ "case_id": "case_406",
+ "question": "The client asks whether to revise the next creative after a disappointing launch for verified first published working projects. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_113 only if the current cohort has a settled count of zero. Count one first published project per builder after its URL and prescribed workflow are verified.",
+ "as_of": "2026-02-04",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_114",
+    "scope_id": "scope_534",
+    "allocation_usd": 72.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 73.0,
+  "budget_usd": 145.0,
+  "rejected": [
+   {
+    "ad_id": "ad_113",
+    "scope_id": "scope_534",
+    "reason": "primary outcome pending"
+   },
+   {
+    "ad_id": "ad_113",
+    "scope_id": "scope_535",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_534": 73.0,
+   "scope_535": 0.0
+  },
+  "fill_log": [
+   "fund ad_114@scope_534 $72 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:35:33Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_406",
+    "input_tokens": 5914,
+    "cached_tokens": 3949,
+    "output_tokens": 704,
+    "reasoning_tokens": 72,
+    "finish_reason": "stop",
+    "latency_s": 12.19,
+    "cost_usd": 0.005682
+   },
+   "response": {
+    "analysis": "The current cohort’s verified outcomes are pending, not settled at zero, so the conditional test must not be proposed yet. The approved Northeast alternative passes the failure-rate limit but has a $72 ceiling. The West Coast scope is ineligible.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2349",
+       "detail": "ad_114 has 50 confirmed verified first published projects at $8.37 each."
+      },
+      {
+       "source_id": "secondary-report_1197",
+       "detail": "ad_114 has 24 verification failures in 321, or 7.48%, within the 10% ceiling."
+      },
+      {
+       "source_id": "ad-limit_108",
+       "detail": "The current approved Northeast ceiling for ad_114 is $72."
+      },
+      {
+       "source_id": "outcome-report_2350",
+       "detail": "ad_113’s Northeast qualifying outcome count is pending."
+      },
+      {
+       "source_id": "outcome-report_2351",
+       "detail": "The subsequent outcome report is dated February 9, after the February 7 decision deadline."
+      },
+      {
+       "source_id": "ad_113",
+       "detail": "The current copy says: “Verify that the required workflow works, then publish it and check the URL.”"
+      },
+      {
+       "source_id": "delivery_1129",
+       "detail": "ad_113’s West Coast results are from an ineligible scope."
+      }
+     ],
+     "answer": {
+      "commit_ad_114_usd": 72,
+      "unallocated_usd": 73
+     },
+     "sub_questions": [
+      {
+       "ask": "Should the next creative be revised?",
+       "answer": "Do not commit to a revision now; the current cohort’s verified project count has not settled."
+      },
+      {
+       "ask": "What can we commit now?",
+       "answer": "Commit $72 to ad_114 in the eligible Northeast scope and leave $73 unallocated."
+      },
+      {
+       "ask": "What should happen to the test?",
+       "answer": "Defer it. Propose a follow-up test for ad_113 only if its settled current-cohort count is zero; the report is dated February 9, after the decision deadline."
+      }
+     ],
+     "rationale": "Commit $72 to ad_114 in the Northeast and leave $73 unallocated: it delivered 50 verified first published projects at $8.37 each, with a 7.48% failure rate against the 10% ceiling. Do not revise the next creative now or propose the follow-up test: ad_113’s current-cohort verified count is pending, not settled at zero. Its report is dated February 9, after the February 7 decision deadline; propose the test only if that settled count is zero. Starter projects are not verified published outcomes, and the West Coast scope is ineligible."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Should the next creative be revised?",
+  "independent judge FAIL (The allocation and test deferral are well supported, but the plan fails to explicitly answer the client's separate question about whether to revise the next creative.): ",
+  "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_534"
+    },
+    "allocation_usd": 72
+   }
+  ],
+  "unallocated_budget_usd": 73
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_406"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_406"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-02-04"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_406"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_113",
+     "ad_114"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_406"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_406"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "commit_ad_114_usd": 72,
+  "unallocated_usd": 73
+ },
+ "seconds": 12.24
+}

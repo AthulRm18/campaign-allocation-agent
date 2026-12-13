@@ -1,0 +1,384 @@
+{
+ "case_id": "case_638",
+ "question": "The Panchvati, Nashik Amul parlour needs a rollout decision. Both arms use the same storefront image. Check the address visible in the asset and the account’s production rule before authorizing spend. A rollout ad can use confirmed Panchvati copy with a creative that shows the correct location or displays no other store address. The creative team can ship a signed placement crop before the deadline: display only the top 76% of the image, and keep the copy and CTA unchanged. No other asset changes are approved. What can go live, and what did the historical test isolate? Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+ "as_of": "2026-05-22",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_188",
+    "scope_id": "scope_1453",
+    "allocation_usd": 150.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 150.0,
+  "rejected": [
+   {
+    "ad_id": "ad_72",
+    "scope_id": "scope_1454",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1453": 0.0,
+   "scope_1454": 0.0
+  },
+  "fill_log": [
+   "fund ad_188@scope_1453 $150 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:37:52Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_638",
+    "input_tokens": 6687,
+    "cached_tokens": 3949,
+    "output_tokens": 223,
+    "reasoning_tokens": 70,
+    "finish_reason": "stop",
+    "latency_s": 7.95,
+    "cost_usd": 0.00405
+   },
+   "response": {
+    "analysis": "The shared image names Sambhajinagar, not Panchvati. The approved crop can support rollout only if the top 76% excludes the entire other-store address; inspect the asset before accepting the draft allocation.",
+    "tool_calls": [
+     {
+      "name": "inspect_media",
+      "args": {
+       "ad_id": "ad_188",
+       "question": "For the signed crop displaying only the top 76% of this image, is any part of the Sambhajinagar address visible? Identify the exact address and its position relative to the crop boundary."
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:38:04Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_638",
+    "input_tokens": 7161,
+    "cached_tokens": 6684,
+    "output_tokens": 439,
+    "reasoning_tokens": 138,
+    "finish_reason": "stop",
+    "latency_s": 11.75,
+    "cost_usd": 0.003006
+   },
+   "response": {
+    "analysis": "The shared image contains a Sambhajinagar address. The cached inspection does not establish whether the signed top-76% crop removes it completely, so neither Nashik creative has verified placement compliance. Exclude both pending that check and rerun the allocator.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_71@scope_1453",
+         "ad_188@scope_1453"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 2,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:38:17Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_638",
+    "input_tokens": 7530,
+    "cached_tokens": 7158,
+    "output_tokens": 861,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 12.98,
+    "cost_usd": 0.005035
+   },
+   "response": {
+    "analysis": "The shared asset shows another store’s address. The available inspection does not establish whether the approved crop removes it, so placement compliance is unverified. The historical randomized test isolated copy language, and Marathi won on confirmed purchase cost while both arms passed the invalid-code limit.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_71@scope_1453",
+       "ad_188@scope_1453"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_188",
+       "element": "placement crop",
+       "proposed_change": "Display only the top 76% of the image, retaining the existing Marathi copy and Learn more CTA. Verify that no part of the other-store address remains visible before launch.",
+       "reference": "The lower dark blue section contains the Sambhajinagar store address.",
+       "reason": "The shared image names another location; the available inspection does not establish whether the crop removes the entire address. The Marathi arm produced 27 verified purchases at $4.28 each.",
+       "source_id": "ad_188"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_638",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Primary copy language: English versus Marathi"
+       ],
+       "held_fixed": [
+        "Marathi-preference Nashik audience eligibility",
+        "Facebook feed placement",
+        "delivery date",
+        "storefront image",
+        "offer",
+        "destination",
+        "Learn more CTA",
+        "$115.62 spend per arm"
+       ],
+       "finding": "The Marathi arm recorded 27 verified purchases at $4.28 each and 9 invalid codes in 107 (8.41%); the English arm recorded 16 at $7.23 each and 10 invalid codes in 109 (9.17%). Both passed the 10% limit, and both results are settled. The randomized test isolates copy language for this audience and shared image."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ad_188",
+       "detail": "The Marathi copy names Panchvati, Nashik; the shared image displays a Sambhajinagar address in its lower dark blue section."
+      },
+      {
+       "source_id": "ab-test_638",
+       "detail": "The randomized arms changed primary copy language while holding audience eligibility, placement, image, offer, destination, CTA and spend fixed."
+      },
+      {
+       "source_id": "secondary-report_2479",
+       "detail": "The English arm had 10 invalid codes in 109, or 9.17%."
+      },
+      {
+       "source_id": "secondary-report_2480",
+       "detail": "The Marathi arm's pooled settled invalid-code result is 9 in 107, or 8.41%, across its two reports."
+      },
+      {
+       "source_id": "delivery_2471",
+       "detail": "The Parbhani delivery belongs to an ineligible scope."
+      }
+     ],
+     "answer": {
+      "Currently allocated USD": 0,
+      "Unallocated USD": 150
+     },
+     "sub_questions": [
+      {
+       "ask": "Check the address and production rule; what can go live?",
+       "answer": "Nothing is authorized yet. Verify that the signed top-76% crop removes the entire Sambhajinagar address; if it does, ad_188 is the preferred Nashik rollout with unchanged copy and CTA."
+      },
+      {
+       "ask": "What did the historical test isolate?",
+       "answer": "Primary copy language, English versus Marathi, for the same Marathi-preference Nashik audience and shared image."
+      }
+     ],
+     "rationale": "Hold the $150 until the signed crop is verified to show no part of the Sambhajinagar address; the available inspection does not confirm the crop boundary. If it passes, use ad_188 for Panchvati: its Marathi arm delivered 27 verified purchases at $4.28 each and an 8.41% invalid-code rate, below the 10% limit. The English arm delivered 16 at $7.23 each and passed at 9.17%; the randomized test isolated copy language. Parbhani is not eligible for this booking."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "needed a repair turn: reference quotes \"PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALU\" but that line is not in ad_188's copy or on-media text; quote it verbatim or describe the image detail"
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_71@scope_1453",
+   "ad_188@scope_1453"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [],
+  "unallocated_budget_usd": 150
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_638"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_638"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-05-22"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_638"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_188",
+     "ad_71",
+     "ad_72"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_638"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_638"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "inspect_media",
+   "args": {
+    "ad_id": "ad_188",
+    "question": "For the signed crop displaying only the top 76% of this image, is any part of the Sambhajinagar address visible? Identify the exact address and its position relative to the crop boundary."
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_71@scope_1453",
+      "ad_188@scope_1453"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_71@scope_1453",
+      "ad_188@scope_1453"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Currently allocated USD": 0,
+  "Unallocated USD": 150
+ },
+ "seconds": 32.74
+}

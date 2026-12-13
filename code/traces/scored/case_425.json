@@ -1,0 +1,255 @@
+{
+ "case_id": "case_425",
+ "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for fulfilled first app orders? Use delivery_2248 as the reference extract for this review. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+ "as_of": "2026-10-18",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_97",
+    "scope_id": "scope_1287",
+    "allocation_usd": 130.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 130.0,
+  "rejected": [
+   {
+    "ad_id": "ad_97",
+    "scope_id": "scope_1286",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_98",
+    "scope_id": "scope_1288",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1286": 0.0,
+   "scope_1287": 0.0,
+   "scope_1288": 0.0
+  },
+  "fill_log": [
+   "fund ad_97@scope_1287 $130 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:58:06Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_425",
+    "input_tokens": 6157,
+    "cached_tokens": 3864,
+    "output_tokens": 675,
+    "reasoning_tokens": 176,
+    "finish_reason": "stop",
+    "latency_s": 4.55,
+    "cost_usd": 0.000605
+   },
+   "response": {
+    "analysis": "The question asks whether delivery_2248 is a comparable benchmark and where to allocate $130 toward fulfilled first app orders. Its reports measure funnel sessions, not the requested success event, and it is in an ineligible scope with no settled uninstall report. The eligible Colorado option has confirmed qualifying orders and passes the uninstall limit.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_2248",
+       "detail": "Delivery was in the ineligible Colorado iOS scope; the extract reports $898.44 spend, 2,148 clicks, and no qualifying fulfilled first app orders."
+      },
+      {
+       "source_id": "outcome-report_4724",
+       "detail": "The 216 reported events are engaged sessions, explicitly a funnel metric and not fulfilled first app orders."
+      },
+      {
+       "source_id": "outcome-report_4725",
+       "detail": "The 8,388 landing-page sessions are a funnel denominator, with the final day incomplete."
+      },
+      {
+       "source_id": "outcome-report_4718",
+       "detail": "In eligible Colorado, ad_97 produced 168 confirmed fulfilled first app orders on $951.36 spend, at $5.66 per order."
+      },
+      {
+       "source_id": "secondary-report_2272",
+       "detail": "Eligible Colorado ad_97 had 48 uninstallations among 564 installs, an 8.51% settled seven-day uninstall rate, passing the 10% ceiling."
+      }
+     ],
+     "answer": {
+      "Colorado eligible-scope allocation to ad_97 (USD)": 130,
+      "Unallocated budget (USD)": 0
+     },
+     "rationale": "Use ad_97 in eligible Colorado for the $130 booking: it has 168 confirmed fulfilled first app orders at $5.66 each and an 8.51% seven-day uninstall rate, below the 10% ceiling. delivery_2248 is not a usable benchmark for this goal: its 216 engaged sessions and 8,388 landing-page sessions are funnel measures, and its scope is ineligible with no settled uninstall report."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1287"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_425"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_425"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-10-18"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_425"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_97",
+     "ad_98"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_425"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2248"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_425"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Colorado eligible-scope allocation to ad_97 (USD)": 130,
+  "Unallocated budget (USD)": 0
+ },
+ "seconds": 4.56
+}

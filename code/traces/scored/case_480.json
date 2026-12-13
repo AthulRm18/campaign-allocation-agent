@@ -1,0 +1,243 @@
+{
+ "case_id": "case_480",
+ "question": "Which additional spend can we actually use for first verified two-channel cross-posts before the next operating cutoff? A workspace counts once its first announcement is confirmed live on both assigned channels.",
+ "as_of": "2026-04-08",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_58",
+    "scope_id": "scope_955",
+    "allocation_usd": 135.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 135.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_955": 0.0,
+   "scope_956": 135.0
+  },
+  "fill_log": [
+   "fund ad_58@scope_955 $135 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:59:45Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_480",
+    "input_tokens": 5331,
+    "cached_tokens": 3864,
+    "output_tokens": 781,
+    "reasoning_tokens": 226,
+    "finish_reason": "stop",
+    "latency_s": 5.25,
+    "cost_usd": 0.000576
+   },
+   "response": {
+    "analysis": "The $135 campaign budget can go to the best-performing eligible pair, ad_58 in US Eastern: its confirmed cost per first cross-post is $5.17 and its settled failure rate passes the 12% ceiling. Ad_61 also passes but is less efficient, and its current local limit is $67. The draft allocation is valid; the Pacific capacity cannot be used without more budget.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_3726",
+       "detail": "ad_58 recorded 76 confirmed first two-channel cross-posts in US Eastern at $5.17 per outcome."
+      },
+      {
+       "source_id": "secondary-report_1842",
+       "detail": "ad_58's confirmed two-channel publication failure rate was 8.75% (28 of 320), below the 12% ceiling."
+      },
+      {
+       "source_id": "ad-limit_379",
+       "detail": "The in-force US Eastern limit for ad_58 is $135."
+      },
+      {
+       "source_id": "outcome-report_3728",
+       "detail": "ad_61 recorded 52 confirmed first two-channel cross-posts in US Pacific at $7.55 per outcome."
+      },
+      {
+       "source_id": "secondary-report_1843",
+       "detail": "ad_61's confirmed two-channel publication failure rate was 9.21% (28 of 304), below the 12% ceiling."
+      },
+      {
+       "source_id": "ad-limit_381",
+       "detail": "The in-force US Pacific limit for ad_61 is $67."
+      }
+     ],
+     "answer": {
+      "additional_spend_allocated_usd": 135,
+      "US_Eastern_ad_58_allocation_usd": 135,
+      "US_Pacific_ad_61_current_capacity_usd": 67,
+      "unallocated_budget_usd": 0
+     },
+     "rationale": "Use ad_58 in US Eastern for the additional $135. It costs $5.17 per confirmed first cross-post and its 8.75% failure rate passes the 12% limit. Ad_61 in US Pacific also passes at 9.21%, but costs $7.55 per outcome; its $67 local capacity is not usable within this budget after funding the more efficient Eastern option. Scheduled announcements are funnel counts, not confirmed two-channel outcomes."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_955"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_480"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_480"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-04-08"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_480"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_58",
+     "ad_61"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_480"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_480"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "additional_spend_allocated_usd": 135,
+  "US_Eastern_ad_58_allocation_usd": 135,
+  "US_Pacific_ad_61_current_capacity_usd": 67,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 5.25
+}

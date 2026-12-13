@@ -1,0 +1,237 @@
+{
+ "case_id": "case_629",
+ "question": "Which additional spend can we actually use for attended eligible Kangoo E-Tech test drives before the next operating cutoff? Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+ "as_of": "2026-04-23",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_76",
+    "scope_id": "scope_1078",
+    "allocation_usd": 77.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 78.0,
+  "budget_usd": 155.0,
+  "rejected": [
+   {
+    "ad_id": "ad_75",
+    "scope_id": "scope_1077",
+    "reason": "ad-specific limit ad-limit_484 is $0"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1077": 120.0,
+   "scope_1078": 53.0
+  },
+  "fill_log": [
+   "fund ad_76@scope_1078 $77 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:03:12Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_629",
+    "input_tokens": 5693,
+    "cached_tokens": 3864,
+    "output_tokens": 420,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 4.2,
+    "cost_usd": 0.000432
+   },
+   "response": {
+    "analysis": "The question asks how much of the $155 additional budget can be booked for the qualifying attended test drive before the next cutoff. The current local ad limit blocks Greater London and caps West Midlands at $77. Both settled secondary rates pass, but booked-drive funnel counts are not qualifying attended outcomes. No test is indicated or supported by a quote.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_484",
+       "detail": "In-force Greater London limit for ad_75 is $0; the $155 limit is not effective until April 28."
+      },
+      {
+       "source_id": "ad-limit_486",
+       "detail": "In-force West Midlands backup capacity for ad_76 is capped at $77."
+      },
+      {
+       "source_id": "secondary-report_2025",
+       "detail": "West Midlands dealer no-show rate is 44/292, or 15.07%, confirmed and within the 18% ceiling."
+      },
+      {
+       "source_id": "outcome-report_4111",
+       "detail": "West Midlands has 64 confirmed qualifying attended eligible test drives; booked drives are not the success event."
+      }
+     ],
+     "answer": {
+      "additional spend usable before next operating cutoff (USD)": 77,
+      "unallocated budget (USD)": 78
+     },
+     "rationale": "Use ad_76 in West Midlands for $77 before the next operating cutoff; its settled no-show rate is 15.07%, below the 18% ceiling. Greater London is blocked by the in-force $0 limit, and its $155 next-release limit starts April 28, after the April 27 decision deadline. The remaining $78 cannot be used under current local capacity."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_1078"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated_budget_usd": 78
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_629"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_629"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-04-23"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_629"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_75",
+     "ad_76"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_629"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_629"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "additional spend usable before next operating cutoff (USD)": 77,
+  "unallocated budget (USD)": 78
+ },
+ "seconds": 4.21
+}

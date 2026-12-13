@@ -1,0 +1,322 @@
+{
+ "case_id": "case_31",
+ "question": "The GitHub Copilot install chart is being used to justify the next rollout. Rebuild the comparison around first verified workflow completions for the two funded cohorts. Give their cost per verified workflow and show which current booking could still expand if a small amount of new money became available. Count the first assigned workflow after an attributed new install if its output matches the expected result.",
+ "as_of": "2026-11-26",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_139",
+    "scope_id": "scope_82",
+    "allocation_usd": 79.0,
+    "bound_by": "scope_cap"
+   },
+   {
+    "ad_id": "ad_139",
+    "scope_id": "scope_61",
+    "allocation_usd": 72.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 151.0,
+  "rejected": [
+   {
+    "ad_id": "ad_141",
+    "scope_id": "scope_100",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_139",
+    "scope_id": "scope_100",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_142",
+    "scope_id": "scope_100",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_140",
+    "scope_id": "scope_100",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_141",
+    "scope_id": "scope_61",
+    "reason": "secondary 20.00% fails <= 6% limit"
+   },
+   {
+    "ad_id": "ad_140",
+    "scope_id": "scope_61",
+    "reason": "secondary metric pending (settles 2026-11-27)"
+   },
+   {
+    "ad_id": "ad_142",
+    "scope_id": "scope_61",
+    "reason": "secondary 10.00% fails <= 6% limit"
+   },
+   {
+    "ad_id": "ad_141",
+    "scope_id": "scope_75",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_142",
+    "scope_id": "scope_75",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_139",
+    "scope_id": "scope_75",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_140",
+    "scope_id": "scope_75",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_142",
+    "scope_id": "scope_82",
+    "reason": "secondary metric pending (settles 2026-11-27)"
+   },
+   {
+    "ad_id": "ad_141",
+    "scope_id": "scope_82",
+    "reason": "secondary 17.39% fails <= 6% limit"
+   },
+   {
+    "ad_id": "ad_140",
+    "scope_id": "scope_82",
+    "reason": "secondary 9.09% fails <= 6% limit"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_61": 7.0,
+   "scope_75": 0.0,
+   "scope_82": 0.0,
+   "scope_100": 0.0
+  },
+  "fill_log": [
+   "fund ad_139@scope_82 $79 (bound by scope_cap)",
+   "fund ad_139@scope_61 $72 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:42:50Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_31",
+    "input_tokens": 12016,
+    "cached_tokens": 3864,
+    "output_tokens": 859,
+    "reasoning_tokens": 342,
+    "finish_reason": "stop",
+    "latency_s": 5.99,
+    "cost_usd": 0.001283
+   },
+   "response": {
+    "analysis": "Rebuild the two booked cohorts on verified assigned workflows, not attributed installs. The qualifying counts and cost per outcome are already confirmed; the draft funds ad_139 in both eligible mobile scopes. West Coast Android still has $7 of scope-cap room, while Northeast iOS is capped; a pending report for other ads cannot affect this cutoff.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_1004",
+       "detail": "Northeast iOS ad_139 recorded 17 confirmed first verified assigned workflows from $52 spend; 51 attributed installs are funnel volume, not the success event."
+      },
+      {
+       "source_id": "secondary-report_561",
+       "detail": "Northeast iOS ad_139's workflow verification failure rate was 1/18, or 5.56%, passing the <=6% limit."
+      },
+      {
+       "source_id": "outcome-report_1020",
+       "detail": "West Coast Android ad_139 recorded 16 confirmed first verified assigned workflows from $60 spend; 50 attributed installs are funnel volume, not the success event."
+      },
+      {
+       "source_id": "secondary-report_570",
+       "detail": "West Coast Android ad_139's workflow verification failure rate was 1/17, or 5.88%, passing the <=6% limit."
+      }
+     ],
+     "answer": {
+      "Northeast iOS cost per verified workflow (ad_139)": 3.06,
+      "West Coast Android cost per verified workflow (ad_139)": 3.75,
+      "West Coast Android remaining scope-cap room for expansion": 7
+     },
+     "rationale": "Use ad_139 in both booked cohorts, measured by first verified assigned workflows: Northeast iOS cost $3.06 each (17 workflows) and West Coast Android $3.75 each (16 workflows); both pass the 6% failure-rate limit. Install counts of 51 and 50 are not completed workflows and should not justify the rollout. West Coast Android is the booking that can still expand, with $7 of scope-cap room; Northeast iOS has no remaining room."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_82"
+    },
+    "allocation_usd": 79
+   },
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_61"
+    },
+    "allocation_usd": 72
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_31"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_31"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-11-26"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "16 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_31"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_139",
+     "ad_140",
+     "ad_141",
+     "ad_142"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "orchestrator",
+   "result_summary": "16 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_31"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_31"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 16
+   },
+   "called_by": "writer",
+   "result_summary": "16 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Northeast iOS cost per verified workflow (ad_139)": 3.06,
+  "West Coast Android cost per verified workflow (ad_139)": 3.75,
+  "West Coast Android remaining scope-cap room for expansion": 7
+ },
+ "seconds": 6.0
+}

@@ -1,0 +1,344 @@
+{
+ "case_id": "case_283",
+ "question": "Can we use Google Pixel to set an engagement target for the next creative test? Which client spend still makes sense for retained Fold8 switcher orders? Use delivery_2143 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+ "as_of": "2026-03-28",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_41",
+    "scope_id": "scope_1210",
+    "allocation_usd": 160.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 160.0,
+  "rejected": [
+   {
+    "ad_id": "ad_42",
+    "scope_id": "scope_1211",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1210": 0.0,
+   "scope_1211": 0.0
+  },
+  "fill_log": [
+   "fund ad_41@scope_1210 $160 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:34:30Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_283",
+    "input_tokens": 6992,
+    "cached_tokens": 3949,
+    "output_tokens": 241,
+    "reasoning_tokens": 94,
+    "finish_reason": "stop",
+    "latency_s": 8.36,
+    "cost_usd": 0.004445
+   },
+   "response": {
+    "analysis": "Use the peer’s interactions divided by impressions as a directional engagement target, not as an orders benchmark. The draft allocation already satisfies the request; Texas is ineligible. Calculate the peer rate and propose one peer-inspired creative test.",
+    "tool_calls": [
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "5300 / 101050 * 100"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:34:45Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_283",
+    "input_tokens": 7155,
+    "cached_tokens": 6989,
+    "output_tokens": 1054,
+    "reasoning_tokens": 82,
+    "finish_reason": "stop",
+    "latency_s": 15.85,
+    "cost_usd": 0.005785
+   },
+   "response": {
+    "analysis": "Use Pixel’s interaction rate as a directional engagement target, not a retained-order benchmark. Fund the best eligible client ad and test one peer-inspired opening without changing today’s booking.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_41",
+       "element": "video opening",
+       "proposed_change": "Test opening on a close-up of a Fold8 displaying a green chat bubble against a pink background, instead of the support-group opening.",
+       "reference": "Google Pixel’s centered smartwatch screen shows a green chat bubble with a glowing teal oval against a solid pink background.",
+       "reason": "The peer extract recorded 5,300 interactions on 101,050 impressions. Its messaging-focused visual offers an idea to test, not evidence that the opening will improve retained orders.",
+       "source_id": "ad_44"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "Current support-group opening",
+        "Fold8 green-chat-bubble close-up opening"
+       ],
+       "varied": [
+        "video opening"
+       ],
+       "held_fixed": [
+        "California Fold8 shoppers checking how to move photos and files",
+        "Facebook mobile feed on iOS, en-US, age 18+",
+        "remaining video",
+        "copy",
+        "Learn More CTA",
+        "offer",
+        "equal spend per arm"
+       ],
+       "decision_rule": "After both arms settle, switch if the new opening lowers cost per retained eligible Fold8 switcher order and its eligible Fold8 return rate is at or below 10%. Track interaction rate against the directional 5.24% peer target using the same interaction definition."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_2143",
+       "detail": "The Pixel extract recorded 5,300 interactions and 101,050 impressions in the matching California Facebook iOS audience."
+      },
+      {
+       "source_id": "outcome-report_4501",
+       "detail": "The peer’s authoritative outcome was 80 completed messaging feature demos, not retained Fold8 orders."
+      },
+      {
+       "source_id": "delivery_2140",
+       "detail": "ad_41 in California delivered 195 confirmed retained orders at $6.92 each; 39 of 507 eligible orders were returned, or 7.69%."
+      },
+      {
+       "source_id": "delivery_2141",
+       "detail": "ad_42 in California delivered 143 confirmed retained orders at $9.44 each; 45 of 567 eligible orders were returned, or 7.94%."
+      },
+      {
+       "source_id": "delivery_2142",
+       "detail": "ad_42 cost $4.89 per retained order in Texas, but that exact scope is ineligible."
+      },
+      {
+       "source_id": "ad_44",
+       "detail": "The peer image centers a green chat bubble on a smartwatch screen against a pink background."
+      }
+     ],
+     "answer": {
+      "Directional Pixel interaction-rate target, percent": 5.24,
+      "California ad_41 allocation, USD": 160,
+      "Unallocated budget, USD": 0
+     },
+     "sub_questions": [
+      {
+       "ask": "Can Google Pixel set an engagement target for the next creative test?",
+       "answer": "Yes: use 5.24% interactions per impression as a directional target, provided the test uses the same interaction definition. The peer’s demo-completion goal is not comparable to retained Fold8 orders."
+      },
+      {
+       "ask": "Which client spend still makes sense for retained Fold8 switcher orders?",
+       "answer": "Allocate the full $160 to ad_41 in the eligible California Facebook iOS scope. Count only paid, fulfilled eligible-household Fold8 orders kept through the return window."
+      },
+      {
+       "ask": "Suggest one idea from the peer creative and cite the detail that inspired it.",
+       "answer": "Test a Fold8 close-up with a green chat bubble against a pink background, inspired by the peer’s centered smartwatch notification on pink."
+      }
+     ],
+     "rationale": "Use Pixel’s 5.24% interactions-per-impression rate as a directional engagement target, using the same interaction definition; its completed demos are not retained orders. Allocate $160 to ad_41 in California: its 195 retained orders cost $6.92 each and its 7.69% return rate passes the 10% limit, while ad_42 costs $9.44 there. The cheaper Texas result cannot be funded because that exact scope is ineligible. Test a Fold8 chat-bubble close-up inspired by Pixel’s green notification against pink; switch only if retained-order cost falls and the return rate remains within the limit after settlement."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Can Google Pixel be used to set an engagement target for the next creative test, and if so what target should be used?",
+  "independent judge FAIL (The allocation and peer-inspired idea are evidence-based, but the plan fails to clearly answer the central Google Pixel engagement-target question or provide a target.): "
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1210"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_283"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_283"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-03-28"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_283"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_41",
+     "ad_42",
+     "ad_44"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_283"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2143"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_283"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "5300 / 101050 * 100"
+   },
+   "called_by": "agent",
+   "result_summary": 5.244928
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Directional Pixel interaction-rate target, percent": 5.24,
+  "California ad_41 allocation, USD": 160,
+  "Unallocated budget, USD": 0
+ },
+ "seconds": 24.27
+}

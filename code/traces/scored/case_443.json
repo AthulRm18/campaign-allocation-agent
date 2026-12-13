@@ -1,0 +1,237 @@
+{
+ "case_id": "case_443",
+ "question": "Which additional spend can we actually use for eligible attributed first app opens before the next operating cutoff? Count one eligible first app open following a new install attributed to the ad.",
+ "as_of": "2026-09-16",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_63",
+    "scope_id": "scope_923",
+    "allocation_usd": 140.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 140.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_923": 0.0,
+   "scope_924": 140.0
+  },
+  "fill_log": [
+   "fund ad_63@scope_923 $140 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:58:37Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_443",
+    "input_tokens": 5996,
+    "cached_tokens": 3864,
+    "output_tokens": 746,
+    "reasoning_tokens": 225,
+    "finish_reason": "stop",
+    "latency_s": 5.02,
+    "cost_usd": 0.000625
+   },
+   "response": {
+    "analysis": "The question asks how much of the $140 booking is usable before the cutoff and which eligible campaign ad can take it. Both ads meet the settled 5% rejection-rate ceiling, but ad_63 is more efficient and has $140 of current local approval; ad_64 has only $70 of local backup capacity. Count confirmed eligible attributed first app opens, not install funnel counts.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_3626",
+       "detail": "ad_63 in designated area A has 231 confirmed eligible attributed first app opens from $986.15 spend, at $4.27 per outcome."
+      },
+      {
+       "source_id": "secondary-report_1794",
+       "detail": "ad_63's confirmed install eligibility rejection rate is 2.54% (18 of 708), meeting the 5% ceiling."
+      },
+      {
+       "source_id": "ad-limit_347",
+       "detail": "ad_63 has an in-force $140 local spend limit in designated area A."
+      },
+      {
+       "source_id": "outcome-report_3628",
+       "detail": "ad_64 in designated area B has 165 confirmed eligible attributed first app opens from $986.15 spend, at $5.98 per outcome."
+      },
+      {
+       "source_id": "secondary-report_1795",
+       "detail": "ad_64's confirmed install eligibility rejection rate is 1.92% (18 of 936), meeting the 5% ceiling."
+      },
+      {
+       "source_id": "ad-limit_349",
+       "detail": "ad_64 has $70 of approved local backup capacity in designated area B."
+      }
+     ],
+     "answer": {
+      "usable_additional_spend_usd": 140
+     },
+     "rationale": "Use ad_63 in designated area A for the full $140 booking; its confirmed cost is $4.27 per eligible first app open and its 2.54% rejection rate passes the 5% ceiling. Ad_64 in designated area B also passes at 1.92%, but costs more at $5.98 per outcome and has only $70 of local backup capacity. Its install counts are funnel volume, not qualifying first app opens."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_923"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_443"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_443"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-09-16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_443"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_63",
+     "ad_64"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_443"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_443"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "usable_additional_spend_usd": 140
+ },
+ "seconds": 5.03
+}

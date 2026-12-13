@@ -1,0 +1,279 @@
+{
+ "case_id": "case_172",
+ "question": "The client asks whether to revise the next creative after a disappointing launch for attended eligible Kangoo E-Tech test drives. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_75 only if the current cohort has a settled count of zero. Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+ "as_of": "2026-04-22",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_76",
+    "scope_id": "scope_406",
+    "allocation_usd": 77.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 78.0,
+  "budget_usd": 155.0,
+  "rejected": [
+   {
+    "ad_id": "ad_75",
+    "scope_id": "scope_406",
+    "reason": "primary metric unavailable (no qualifying outcomes)"
+   },
+   {
+    "ad_id": "ad_75",
+    "scope_id": "scope_407",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_406": 78.0,
+   "scope_407": 0.0
+  },
+  "fill_log": [
+   "fund ad_76@scope_406 $77 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:50:03Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_172",
+    "input_tokens": 5614,
+    "cached_tokens": 3864,
+    "output_tokens": 797,
+    "reasoning_tokens": 53,
+    "finish_reason": "stop",
+    "latency_s": 11.27,
+    "cost_usd": 0.005928
+   },
+   "response": {
+    "analysis": "The settled zero for ad_75 triggers the conditional follow-up test, but its bookings are not qualifying attended drives. Fund the eligible, proven ad_76 only up to its current ceiling; the West Midlands scope is ineligible. No test price or timing is supplied.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_75",
+       "element": "image",
+       "proposed_change": "Test a replacement image showing a Kangoo E-Tech Electric van with the E-Tech Electric identification clearly visible; keep the existing copy and CTA.",
+       "reference": "White Renault Kangoo Van against a grey studio background, with on-image text “KANGOO VAN”.",
+       "reason": "The current Greater London cohort has zero confirmed eligible attended drives from 244 bookings; the image revision is a test hypothesis, not a proven cause.",
+       "source_id": "ad_75"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "Current studio van image",
+        "Kangoo E-Tech Electric image with clear model identification"
+       ],
+       "varied": [
+        "image"
+       ],
+       "held_fixed": [
+        "Greater London audience: local tradespeople browsing electric vans, ages 45–54, en-GB",
+        "Instagram Stories placement on iOS mobile",
+        "ad_75 copy",
+        "Learn More CTA",
+        "offer",
+        "equal spend per arm"
+       ],
+       "decision_rule": "Switch to the revised image if it lowers cost per confirmed attended eligible Kangoo E-Tech test drive and its settled dealer no-show rate remains at or below 18% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_1903",
+       "detail": "ad_75 has zero confirmed qualifying attended drives in Greater London."
+      },
+      {
+       "source_id": "secondary-report_1001",
+       "detail": "ad_75 has 38 no-shows in 244 bookings, or 15.57%, below the 18% limit."
+      },
+      {
+       "source_id": "outcome-report_1901",
+       "detail": "ad_76 has 44 confirmed qualifying attended drives at $12.11 per drive in Greater London."
+      },
+      {
+       "source_id": "secondary-report_1002",
+       "detail": "ad_76 has 72 no-shows in 452 bookings, or 15.93%, below the 18% limit."
+      },
+      {
+       "source_id": "ad-limit_88",
+       "detail": "The current approved ceiling for ad_76 in Greater London is $77."
+      },
+      {
+       "source_id": "ad_75",
+       "detail": "The current image shows a white Kangoo Van in a studio with “KANGOO VAN” on the image."
+      }
+     ],
+     "answer": {
+      "Commit to ad_76 in Greater London, USD": 77,
+      "Unallocated budget, USD": 78
+     },
+     "rationale": "Commit $77 to ad_76 in Greater London: it delivered 44 qualifying attended drives at $12.11 each, with a 15.93% no-show rate below the 18% limit. Leave $78 unallocated: ad_76 is at its approved ceiling, while ad_75 has zero confirmed qualifying drives; its 244 bookings are not attended eligible drives. The settled zero triggers a follow-up image test, but do not book it without test price and timing; the West Midlands placement is ineligible."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_406"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated_budget_usd": 78
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_172"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_172"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-04-22"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_172"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_75",
+     "ad_76"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_172"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_172"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Commit to ad_76 in Greater London, USD": 77,
+  "Unallocated budget, USD": 78
+ },
+ "seconds": 11.28
+}

@@ -1,0 +1,240 @@
+{
+ "case_id": "case_395",
+ "question": "Which creative earns the next $120 when the client is optimizing for first paid delivered eligible app orders and caps the first-order delivery failure rate at 10%? A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+ "as_of": "2026-11-21",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_86",
+    "scope_id": "scope_530",
+    "allocation_usd": 120.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 120.0,
+  "rejected": [
+   {
+    "ad_id": "ad_85",
+    "scope_id": "scope_530",
+    "reason": "secondary 11.00% fails <= 10% limit"
+   },
+   {
+    "ad_id": "ad_85",
+    "scope_id": "scope_531",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_530": 0.0,
+   "scope_531": 0.0
+  },
+  "fill_log": [
+   "fund ad_86@scope_530 $120 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:57:16Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_395",
+    "input_tokens": 5412,
+    "cached_tokens": 3864,
+    "output_tokens": 589,
+    "reasoning_tokens": 153,
+    "finish_reason": "stop",
+    "latency_s": 6.35,
+    "cost_usd": 0.000488
+   },
+   "response": {
+    "analysis": "Fund the eligible Hyderabad creative for the next $120. Ad_85 is more efficient on cost per qualifying order but fails the settled 10% delivery-failure ceiling; Pune is ineligible. Identify the selected existing creative using its image detail, without proposing a creative edit.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "secondary-report_1191",
+       "detail": "Ad_86 in Hyderabad had 104 failures among 1,300 first orders: 8%, passing the <=10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_2338",
+       "detail": "Ad_86 in Hyderabad recorded 156 qualifying first paid, delivered eligible app orders at $5.30 per order."
+      },
+      {
+       "source_id": "secondary-report_1190",
+       "detail": "Ad_85 in Hyderabad had 143 failures among 1,300 first orders: 11%, above the ceiling."
+      },
+      {
+       "source_id": "outcome-report_2336",
+       "detail": "Ad_85 in Hyderabad recorded 221 qualifying orders at $3.74 per order."
+      },
+      {
+       "source_id": "ad_86",
+       "detail": "The served image shows a red waist-twisting exercise disc with textured foot placements against a plain white background."
+      }
+     ],
+     "answer": {},
+     "rationale": "Use ad_86 in Hyderabad for the next $120; its red exercise-disc image accompanies a confirmed $5.30 cost per qualifying order and an 8% delivery-failure rate (104 of 1,300), within the 10% cap. Ad_85 is cheaper at $3.74 per order, but its 11% failure rate (143 of 1,300) misses the limit. Pune is not eligible for this booking."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_530"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_395"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_395"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-11-21"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_395"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_85",
+     "ad_86"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_395"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_395"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 6.38
+}

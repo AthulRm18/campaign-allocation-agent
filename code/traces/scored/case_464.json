@@ -1,0 +1,343 @@
+{
+ "case_id": "case_464",
+ "question": "Where would the next spend be backed by the most efficient qualified delivery for net fulfilled featured Apple units? Explain which breakdown matters. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+ "as_of": "2026-12-19",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_11",
+    "scope_id": "scope_943",
+    "allocation_usd": 125.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_09",
+    "scope_id": "scope_942",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_11",
+    "scope_id": "scope_942",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_09",
+    "scope_id": "scope_944",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_11",
+    "scope_id": "scope_944",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_942": 0.0,
+   "scope_943": 0.0,
+   "scope_944": 0.0
+  },
+  "fill_log": [
+   "fund ad_11@scope_943 $125 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:59:24Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_464",
+    "input_tokens": 6205,
+    "cached_tokens": 3864,
+    "output_tokens": 370,
+    "reasoning_tokens": 158,
+    "finish_reason": "stop",
+    "latency_s": 3.78,
+    "cost_usd": 0.000458
+   },
+   "response": {
+    "analysis": "The question asks which eligible delivery breakdown offers the strongest confirmed net fulfilled Apple-unit yield, not which market-level or funnel total looks largest. Exact audience, platform, device/OS, language and age define a scope: only Twin Cities desktop/web is eligible; mobile results cannot be booked. Compare qualifying outcomes per dollar there, using settled late-gift rates against the 6% ceiling.",
+    "tool_calls": [
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "92/388.4"
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "40/388.4"
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "125*92/388.4"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:59:28Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_464",
+    "input_tokens": 6528,
+    "cached_tokens": 6202,
+    "output_tokens": 683,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 4.13,
+    "cost_usd": 0.000436
+   },
+   "response": {
+    "analysis": "The eligible Twin Cities desktop/web breakdown is the only fundable scope. Within it, ad_11 yields 92 confirmed net fulfilled units on $388.40 versus ad_09’s 40, and both settled late-gift rates pass the 6% ceiling. Funnel ordered-unit totals are not the requested paid-and-fulfilled outcome; ineligible mobile breakdowns cannot support today’s spend.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "scope_943",
+       "detail": "Twin Cities Target Circle Apple-item savers, Facebook feed, desktop/web, en-US, ages 25–34 is eligible and has a $125 scope cap."
+      },
+      {
+       "source_id": "outcome-report_3697",
+       "detail": "Ad_11 in the eligible Twin Cities desktop/web scope had 92 confirmed qualifying net fulfilled featured Apple units on $388.40 spend."
+      },
+      {
+       "source_id": "secondary-report_1828",
+       "detail": "Ad_11's settled late-gift fulfillment rate was 12/360 = 3.33%, meeting the <=6% limit."
+      },
+      {
+       "source_id": "outcome-report_3695",
+       "detail": "Ad_09 in the same eligible scope had 40 confirmed qualifying units on $388.40 spend."
+      },
+      {
+       "source_id": "secondary-report_1827",
+       "detail": "Ad_09's settled late-gift fulfillment rate was 15/432 = 3.47%, also meeting the <=6% limit."
+      },
+      {
+       "source_id": "scope_942",
+       "detail": "Twin Cities mobile/iOS scope is ineligible."
+      },
+      {
+       "source_id": "scope_944",
+       "detail": "Chicago mobile/Android scope is ineligible."
+      }
+     ],
+     "answer": {
+      "next_spend_ad": "ad_11",
+      "next_spend_market": "Twin Cities",
+      "next_spend_scope": "Facebook feed, desktop/web, en-US, ages 25–34; Target Circle members who saved an Apple item for later",
+      "confirmed_units_per_dollar_ad_11": 0.236869,
+      "confirmed_units_per_dollar_ad_09": 0.102987,
+      "projected_units_from_125_at_ad_11_historical_yield": 29.608651,
+      "unallocated_budget_usd": 0
+     },
+     "rationale": "Put the next $125 into ad_11 for Twin Cities desktop/web: it delivered 92 confirmed net fulfilled Apple units on $388.40, or 0.237 units per dollar, and its 3.33% late-gift rate passes the 6% limit. Ad_09 in that same eligible breakdown yielded 40 units, or 0.103 per dollar, despite 432 featured units ordered; ordered units are a funnel count, not the requested paid-and-fulfilled outcome. The exact audience, platform and device/OS breakdown matters: the mobile scopes in Twin Cities and Chicago are ineligible."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_943"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_464"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_464"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-19"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_464"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_09",
+     "ad_11"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_464"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_464"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "92/388.4"
+   },
+   "called_by": "agent",
+   "result_summary": 0.236869
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "40/388.4"
+   },
+   "called_by": "agent",
+   "result_summary": 0.102987
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "125*92/388.4"
+   },
+   "called_by": "agent",
+   "result_summary": 29.608651
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "next_spend_ad": "ad_11",
+  "next_spend_market": "Twin Cities",
+  "next_spend_scope": "Facebook feed, desktop/web, en-US, ages 25–34; Target Circle members who saved an Apple item for later",
+  "confirmed_units_per_dollar_ad_11": 0.236869,
+  "confirmed_units_per_dollar_ad_09": 0.102987,
+  "projected_units_from_125_at_ad_11_historical_yield": 29.608651,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 7.95
+}

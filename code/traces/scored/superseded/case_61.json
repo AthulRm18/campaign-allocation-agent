@@ -1,0 +1,309 @@
+{
+ "case_id": "case_61",
+ "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would explaining the first session more plainly improve verified opens? Placement approval requires the shipped creative to use football-season first-app-session explainer. Count one eligible first app open following a new install attributed to the ad.",
+ "as_of": "2026-09-17",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_63",
+    "scope_id": "scope_1087",
+    "allocation_usd": 140.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 140.0,
+  "rejected": [
+   {
+    "ad_id": "ad_164",
+    "scope_id": "scope_1088",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1087": 0.0,
+   "scope_1088": 0.0
+  },
+  "fill_log": [
+   "fund ad_63@scope_1087 $140 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:43:59Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_61",
+    "input_tokens": 5894,
+    "cached_tokens": 3864,
+    "output_tokens": 501,
+    "reasoning_tokens": 266,
+    "finish_reason": "stop",
+    "latency_s": 3.96,
+    "cost_usd": 0.000492
+   },
+   "response": {
+    "analysis": "The placement requires a football-season first-app-session explainer, but neither existing creative visibly supplies it: ad_63 shows Battle Royale branding, while ad_64 shows a winning lineup and prize. Both otherwise pass the settled rejection-rate limit in the eligible scope. Exclude both from this placement pending a compliant creative; the Android scope is ineligible. Plain-language explanation is a hypothesis, not a proven lift—there is no A/B test evidence.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_63@scope_1087",
+         "ad_64@scope_1087"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:44:04Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_61",
+    "input_tokens": 6302,
+    "cached_tokens": 5891,
+    "output_tokens": 656,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 4.95,
+    "cost_usd": 0.000428
+   },
+   "response": {
+    "analysis": "The review asks which existing ad qualifies for this placement and whether a plainer first-session explanation should be tested. Neither eligible-scope creative meets the required football-season first-app-session explainer; both pass the settled rejection-rate cap, but the Android option is in an ineligible scope. The plain-language idea has no supporting A/B evidence, so recommend the specific creative change without claiming it will improve verified opens.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_63@scope_1087",
+       "ad_64@scope_1087"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "element": "image and explanatory copy",
+       "proposed_change": "Create a football-season explainer showing the first app session, with the headline “New to fantasy football? See what your first app session looks like.” Show the app opening to a simple first-session walkthrough; use the CTA “Install Now.”",
+       "reference": "A smartphone screen displaying a fantasy football lineup interface",
+       "reason": "Neither eligible-scope ad shows the required first-app-session explainer: ad_63 is a Battle Royale promotional graphic and ad_64 emphasizes a $50,000 win. Ad_64’s new-user copy describes the first session, but its served image remains a winning lineup/prize execution. No A/B evidence establishes that plainer copy improves verified opens.",
+       "source_id": "ad_64"
+      }
+     ],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "ad_63",
+       "detail": "In designated area A, this image is a Battle Royale promotional graphic; its confirmed rejection rate is 1.67%, below the 5% limit, and it recorded 78 eligible first app opens at $8.14 each."
+      },
+      {
+       "source_id": "ad_64",
+       "detail": "In designated area A, its served image shows a winning lineup and $50,000 prize rather than the required first-session explainer; its confirmed rejection rate is 2.27%, below the 5% limit, and it recorded 78 eligible first app opens at $8.14 each."
+      },
+      {
+       "source_id": "scope_1088",
+       "detail": "Designated area B is not eligible, so ad_164 cannot be funded there despite its confirmed 2.24% rejection rate."
+      }
+     ],
+     "answer": {
+      "fundable existing ads for the placement": "None",
+      "unallocated budget USD": 140
+     },
+     "rationale": "Hold the $140: neither existing ad in designated area A has the required football-season first-app-session explainer, despite settled rejection rates of 1.67% and 2.27% against the 5% cap. Ad_64’s copy mentions a first session, but its image is a winning lineup and prize; ad_63 is a Battle Royale graphic. Build a compliant explainer and test plain-language copy against current copy before claiming it improves eligible first app opens."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_63@scope_1087",
+   "ad_64@scope_1087"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [],
+  "unallocated_budget_usd": 140
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_61"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_61"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-09-17"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_61"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_164",
+     "ad_63",
+     "ad_64"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_61"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_61"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_63@scope_1087",
+      "ad_64@scope_1087"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_63@scope_1087",
+      "ad_64@scope_1087"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_164",
+     "ad_63",
+     "ad_64"
+    ]
+   },
+   "called_by": "validator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "fundable existing ads for the placement": "None",
+  "unallocated budget USD": 140
+ },
+ "seconds": 8.95
+}

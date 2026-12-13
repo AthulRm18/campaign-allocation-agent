@@ -1,0 +1,265 @@
+{
+ "case_id": "case_208",
+ "question": "Where would the next spend be backed by the most efficient qualified delivery for households with four active lines and completed ports? Explain which breakdown matters. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+ "as_of": "2026-03-14",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_28",
+    "scope_id": "scope_766",
+    "allocation_usd": 145.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 145.0,
+  "rejected": [
+   {
+    "ad_id": "ad_28",
+    "scope_id": "scope_767",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_29",
+    "scope_id": "scope_767",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_28",
+    "scope_id": "scope_768",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_29",
+    "scope_id": "scope_768",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_766": 0.0,
+   "scope_767": 0.0,
+   "scope_768": 0.0
+  },
+  "fill_log": [
+   "fund ad_28@scope_766 $145 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:52:20Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_208",
+    "input_tokens": 6423,
+    "cached_tokens": 3864,
+    "output_tokens": 751,
+    "reasoning_tokens": 170,
+    "finish_reason": "stop",
+    "latency_s": 7.5,
+    "cost_usd": 0.00067
+   },
+   "response": {
+    "analysis": "Recommend the eligible scope/ad pair with the lowest confirmed cost per qualifying household, subject to the transfer-failure ceiling. Compare performance within exact scope breakdowns: desktop has no spend room and Houston is ineligible. Count completed four-line activations with required ports, not household-switch starts.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_3123",
+       "detail": "ad_28 in eligible Dallas–Fort Worth mobile iOS delivered 132 confirmed qualifying households on $737.16 spend, or $5.58 per outcome."
+      },
+      {
+       "source_id": "secondary-report_1553",
+       "detail": "ad_28's settled number-transfer failure rate was 10/175 = 5.71%, passing the <=10% limit."
+      },
+      {
+       "source_id": "outcome-report_3125",
+       "detail": "ad_29 in the same eligible Dallas–Fort Worth mobile iOS scope delivered 84 confirmed qualifying households on $737.16 spend, or $8.78 per outcome."
+      },
+      {
+       "source_id": "secondary-report_1554",
+       "detail": "ad_29's settled number-transfer failure rate was 25/345 = 7.25%, passing the <=10% limit."
+      },
+      {
+       "source_id": "outcome-report_3129",
+       "detail": "Desktop ad_29 had 156 qualifying households at $4.73 each, but that scope has a $0 cap."
+      }
+     ],
+     "answer": {
+      "recommended_market": "Dallas–Fort Worth",
+      "recommended_scope": "Facebook feed, mobile, iOS, English, ages 45–54",
+      "recommended_ad": "ad_28",
+      "cost_per_qualifying_household_usd": 5.58,
+      "confirmed_qualifying_households": 132,
+      "number_transfer_failure_rate_pct": 5.71
+     },
+     "rationale": "Put the next spend into ad_28 for Dallas–Fort Worth mobile iOS: it delivered 132 qualifying four-line households at $5.58 each, with a 5.71% transfer-failure rate against the 10% limit. ad_29 in the same scope also passes, but costs $8.78 per outcome. The desktop ad_29 result is cheaper at $4.73, but that scope has no spend room; Houston is ineligible. Household-switch starts are funnel activity, not qualifying outcomes."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_766"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_208"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_208"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-03-14"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_208"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_28",
+     "ad_29"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_208"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_208"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "recommended_market": "Dallas–Fort Worth",
+  "recommended_scope": "Facebook feed, mobile, iOS, English, ages 45–54",
+  "recommended_ad": "ad_28",
+  "cost_per_qualifying_household_usd": 5.58,
+  "confirmed_qualifying_households": 132,
+  "number_transfer_failure_rate_pct": 5.71
+ },
+ "seconds": 7.5
+}

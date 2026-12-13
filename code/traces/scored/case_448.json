@@ -1,0 +1,253 @@
+{
+ "case_id": "case_448",
+ "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for fulfilled first app orders? Use delivery_2255 as the reference extract for this review. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+ "as_of": "2026-10-18",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_97",
+    "scope_id": "scope_1292",
+    "allocation_usd": 130.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 130.0,
+  "rejected": [
+   {
+    "ad_id": "ad_97",
+    "scope_id": "scope_1291",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_98",
+    "scope_id": "scope_1293",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1291": 0.0,
+   "scope_1292": 0.0,
+   "scope_1293": 0.0
+  },
+  "fill_log": [
+   "fund ad_97@scope_1292 $130 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:58:44Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_448",
+    "input_tokens": 6076,
+    "cached_tokens": 3864,
+    "output_tokens": 670,
+    "reasoning_tokens": 184,
+    "finish_reason": "stop",
+    "latency_s": 4.61,
+    "cost_usd": 0.000595
+   },
+   "response": {
+    "analysis": "The client asks whether delivery_2255 is a valid benchmark and where to place the $130 for fulfilled first app orders. Its extract reports outbound clicks only, not fulfilled first orders or a settled uninstall rate, and its Colorado scope is ineligible. Fund the eligible Colorado scope using the passing ad_97 results there; exclude the Texas result because that exact scope is ineligible.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_2255",
+       "detail": "The reference extract reports 2,980 outbound clicks, a funnel event, and contains no qualifying fulfilled-first-order or secondary-rate report."
+      },
+      {
+       "source_id": "scope_1291",
+       "detail": "The Colorado iOS scope used by delivery_2255 is marked ineligible."
+      },
+      {
+       "source_id": "outcome-report_4733",
+       "detail": "Ad_97 in eligible Colorado has 140 confirmed fulfilled first app orders."
+      },
+      {
+       "source_id": "secondary-report_2278",
+       "detail": "Ad_97 in eligible Colorado has a settled seven-day uninstall rate of 40/470, or 8.51%, below the 10% ceiling."
+      },
+      {
+       "source_id": "scope_1292",
+       "detail": "The Colorado Facebook mobile iOS English 18+ scope is eligible and has a $130 cap."
+      },
+      {
+       "source_id": "outcome-report_4737",
+       "detail": "Ad_98 in Texas has 240 confirmed outcomes, but its Android scope is ineligible."
+      }
+     ],
+     "answer": {},
+     "rationale": "Use ad_97 in Colorado, with the $130 budget going to the eligible scope. It costs $5.88 per fulfilled first app order and its seven-day uninstall rate is 8.51%, below the 10% limit. Delivery_2255 is not a usable benchmark: its 2,980 outbound clicks are not fulfilled orders, it has no settled uninstall result, and its scope is ineligible; Texas ad_98 is also in an ineligible scope."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1292"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_448"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_448"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-10-18"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_448"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_97",
+     "ad_98"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_448"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2255"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_448"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 4.62
+}

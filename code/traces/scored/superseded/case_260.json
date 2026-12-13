@@ -1,0 +1,325 @@
+{
+ "case_id": "case_260",
+ "question": "The client asks whether to revise the next creative after a disappointing launch for unique confirmed AI factory guide downloads. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_46 only if the current cohort has a settled count of zero. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+ "as_of": "2026-08-19",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_47",
+    "scope_id": "scope_457",
+    "allocation_usd": 60.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 60.0,
+  "budget_usd": 120.0,
+  "rejected": [
+   {
+    "ad_id": "ad_46",
+    "scope_id": "scope_457",
+    "reason": "primary outcome pending"
+   },
+   {
+    "ad_id": "ad_46",
+    "scope_id": "scope_458",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_457": 60.0,
+   "scope_458": 0.0
+  },
+  "fill_log": [
+   "fund ad_47@scope_457 $60 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:53:54Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_260",
+    "input_tokens": 5599,
+    "cached_tokens": 3864,
+    "output_tokens": 541,
+    "reasoning_tokens": 66,
+    "finish_reason": "stop",
+    "latency_s": 8.27,
+    "cost_usd": 0.004633
+   },
+   "response": {
+    "analysis": "The current cohort’s confirmed download count is pending, not settled at zero. The conditional test should not be proposed now. Fund the eligible, proven ad to its current ceiling and leave the balance unallocated.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2081",
+       "detail": "Ad_47 recorded 36 confirmed downloads at $5.29 each in the Northeast."
+      },
+      {
+       "source_id": "secondary-report_1080",
+       "detail": "Ad_47 had 12 failed deliveries in 226 submissions, a 5.31% rate."
+      },
+      {
+       "source_id": "ad-limit_98",
+       "detail": "Ad_47’s current Northeast ceiling is $60."
+      },
+      {
+       "source_id": "outcome-report_2082",
+       "detail": "Ad_46’s Northeast confirmed outcome count is pending."
+      },
+      {
+       "source_id": "outcome-report_2083",
+       "detail": "Ad_46’s later outcome report is dated August 24, after the cutoff and decision deadline."
+      },
+      {
+       "source_id": "secondary-report_1079",
+       "detail": "Ad_46’s Northeast failed delivery rate is 16 in 290, or 5.52%."
+      }
+     ],
+     "answer": {
+      "Commit to ad_47 in the Northeast (USD)": 60,
+      "Unallocated budget (USD)": 60
+     },
+     "rationale": "Use ad_47 in the Northeast for $60 and leave $60 unallocated: it delivered 36 confirmed downloads at $5.29 each, with 5.31% failed deliveries against the 8% ceiling. Ad_46’s 290 form submissions are not confirmed downloads, and its current outcome count is pending; its West Coast placement is ineligible. Do not revise or propose the conditional follow-up test now: the required settled zero is not established, and the outcome report lands August 24, after the August 22 decision deadline."
+    }
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:54:03Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_260",
+    "input_tokens": 6105,
+    "cached_tokens": 5596,
+    "output_tokens": 559,
+    "reasoning_tokens": 46,
+    "finish_reason": "stop",
+    "latency_s": 8.27,
+    "cost_usd": 0.003584
+   },
+   "response": {
+    "analysis": "The requested follow-up test is conditional on a settled count of zero. The count is pending, so proposing a test now would violate that condition. The later report arrives after the decision deadline.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2081",
+       "detail": "Ad_47 recorded 36 confirmed downloads at $5.29 each in the Northeast."
+      },
+      {
+       "source_id": "secondary-report_1080",
+       "detail": "Ad_47 had 12 failed deliveries in 226 submissions, a 5.31% rate."
+      },
+      {
+       "source_id": "ad-limit_98",
+       "detail": "Ad_47’s current Northeast ceiling is $60."
+      },
+      {
+       "source_id": "outcome-report_2082",
+       "detail": "Ad_46’s Northeast confirmed outcome count is pending, not settled at zero."
+      },
+      {
+       "source_id": "outcome-report_2083",
+       "detail": "Ad_46’s later outcome report is dated August 24, after the cutoff and decision deadline."
+      },
+      {
+       "source_id": "secondary-report_1079",
+       "detail": "Ad_46’s Northeast failed delivery rate is 16 in 290, or 5.52%."
+      },
+      {
+       "source_id": "ad_46",
+       "detail": "The current image shows a woman adjusting a server blade in a data center rack."
+      }
+     ],
+     "answer": {
+      "Commit to ad_47 in the Northeast (USD)": 60,
+      "Unallocated budget (USD)": 60
+     },
+     "rationale": "Use ad_47 in the Northeast for $60 and leave $60 unallocated: it delivered 36 confirmed downloads at $5.29 each, with 5.31% failed deliveries against the 8% ceiling. Ad_46’s 290 form submissions are not confirmed downloads, and its current outcome count is pending; its West Coast placement is ineligible. Do not revise the creative or propose the conditional test now: a settled zero is required, and the outcome report lands August 24, after the August 22 decision deadline. Revisit the test if that report establishes a settled zero."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "repair_request": [
+  "the question asks for a proposed test but comparisons has no status=proposed entry"
+ ],
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_457"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_budget_usd": 60
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_260"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_260"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-08-19"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_260"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_46",
+     "ad_47"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_260"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_260"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Commit to ad_47 in the Northeast (USD)": 60,
+  "Unallocated budget (USD)": 60
+ },
+ "seconds": 16.56
+}

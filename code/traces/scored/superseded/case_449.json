@@ -1,0 +1,389 @@
+{
+ "case_id": "case_449",
+ "question": "California has a proposed change to the Nike size message. Use the completed comparison and the latest returns review to decide what goes live, and say what the test supports even if the better sales result cannot ship. If needed, propose one way to reduce the return risk in a follow-up. Count one kept eligible Air Monarch IV order after the return window.",
+ "as_of": "2026-09-26",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_173",
+    "scope_id": "scope_206",
+    "allocation_usd": 125.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_93",
+    "scope_id": "scope_207",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_206": 0.0,
+   "scope_207": 0.0
+  },
+  "fill_log": [
+   "fund ad_173@scope_206 $125 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:58:46Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_449",
+    "input_tokens": 6037,
+    "cached_tokens": 3864,
+    "output_tokens": 959,
+    "reasoning_tokens": 259,
+    "finish_reason": "stop",
+    "latency_s": 6.0,
+    "cost_usd": 0.000735
+   },
+   "response": {
+    "analysis": "Decide whether the size-message treatment can go live in eligible California, using the completed isolated comparison and settled return rates. Both arms meet the 10% return ceiling; the treatment has more confirmed retained orders at lower cost per order, so the “cannot ship” condition does not apply. New York is ineligible, and placed-order funnel counts are not the qualifying outcome.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_449",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Opening sentence: incumbent original first sentence vs. treatment adds “Check available Air Monarch IV sizes before ordering.”"
+       ],
+       "held_fixed": [
+        "Offer and CTA",
+        "Same media and original body copy",
+        "California market, channel and delivery dates",
+        "Mutually exclusive assignment roster and matched audit window"
+       ],
+       "finding": "The treatment (arm_02) produced 120 confirmed retained eligible orders at $5.32 per order, versus 65 at $9.83 for the incumbent (arm_01). The treatment return rate was 50/545 (9.17%); the incumbent was 50/535 (9.35%). Both settled rates meet the <=10% limit. The test isolates the added opening sentence, so it supports that change; the treatment can ship because its settled return rate passes."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_449",
+       "detail": "The comparison reports the added size-check opening as the changed element, with offer, CTA, media, body copy, market, channel, dates and assignment controls held fixed."
+      },
+      {
+       "source_id": "outcome-report_1346",
+       "detail": "Treatment arm's qualifying retained eligible orders are confirmed; the treatment has 120 confirmed outcomes across its outcome reports."
+      },
+      {
+       "source_id": "secondary-report_738",
+       "detail": "Treatment return review reports 50 returns among 545 eligible orders, a confirmed 9.17%, below the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_1342",
+       "detail": "Incumbent arm has 65 confirmed qualifying retained eligible orders."
+      },
+      {
+       "source_id": "secondary-report_737",
+       "detail": "Incumbent return review reports 50 returns among 535 eligible orders, a confirmed 9.35%, below the 10% ceiling."
+      },
+      {
+       "source_id": "scope_206",
+       "detail": "California is eligible for the campaign and has $125 scope room."
+      },
+      {
+       "source_id": "scope_207",
+       "detail": "New York is marked ineligible for this campaign."
+      }
+     ],
+     "answer": {},
+     "rationale": "Use the size-check opening in California: it delivered 120 retained eligible orders at $5.32 each, versus 65 at $9.83 for the incumbent. Its settled return rate was 9.17% (50/545), below the 10% limit; the incumbent also passed at 9.35% (50/535). The completed test isolates the added opening sentence, and New York is ineligible."
+    }
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:58:52Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_449",
+    "input_tokens": 6767,
+    "cached_tokens": 6034,
+    "output_tokens": 1216,
+    "reasoning_tokens": 192,
+    "finish_reason": "stop",
+    "latency_s": 6.83,
+    "cost_usd": 0.000742
+   },
+   "response": {
+    "analysis": "The completed comparison supports shipping the size-check opening: its confirmed retained-order cost is lower and its settled return rate passes. Add a separate, proposed one-element follow-up test to address return risk with clearer fit guidance; it must not change today’s allocation. California is eligible and New York is not.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_173",
+       "element": "second sentence of the copy",
+       "proposed_change": "Test adding this fit prompt after the current size-check opening: “Not sure of your fit? Check Nike’s size guide before ordering.”",
+       "reference": "A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.",
+       "reason": "The shipped treatment delivered 120 confirmed retained eligible orders at $5.32 each and passed the return ceiling at 9.17% (50/545). The follow-up should test whether explicit fit guidance can further reduce returns while preserving retained-order efficiency.",
+       "source_id": "ad_173"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_449",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Opening sentence: incumbent retains its original first sentence; treatment adds “Check available Air Monarch IV sizes before ordering.”"
+       ],
+       "held_fixed": [
+        "Offer and CTA",
+        "Same media and original body copy",
+        "California market, channel and delivery dates",
+        "Mutually exclusive assignment roster and matched audit window"
+       ],
+       "finding": "Treatment (arm_02) produced 120 confirmed retained eligible orders at $5.32 per order, versus 65 at $9.83 for the incumbent (arm_01). Treatment returns were 50/545 (9.17%); incumbent returns were 50/535 (9.35%). Both settled rates pass the <=10% limit. The test isolates the added opening sentence, so it supports that change; the better-sales treatment can ship because its return rate also passes."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "current size-check opening and existing copy",
+        "current size-check opening plus fit-guidance sentence"
+       ],
+       "varied": [
+        "Add one fit-guidance sentence: “Not sure of your fit? Check Nike’s size guide before ordering.”"
+       ],
+       "held_fixed": [
+        "California audience and market",
+        "Current size-check opening and all other copy",
+        "CTA and offer",
+        "Image, placement and delivery settings",
+        "Equal spend per arm"
+       ],
+       "decision_rule": "Switch to the fit-guidance version if, after both arms’ return windows settle, it lowers cost per retained eligible Air Monarch IV order and its eligible Air Monarch IV return rate remains at or below 10%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_449",
+       "detail": "The completed comparison identifies the added size-check opening as the changed element; offer, CTA, media, original body copy, market, channel, dates and assignment controls were held fixed."
+      },
+      {
+       "source_id": "outcome-report_1344",
+       "detail": "Treatment-arm outcome reporting contributes to its 120 confirmed qualifying retained eligible orders."
+      },
+      {
+       "source_id": "outcome-report_1346",
+       "detail": "Treatment-arm outcome reporting contributes to its 120 confirmed qualifying retained eligible orders."
+      },
+      {
+       "source_id": "secondary-report_738",
+       "detail": "Treatment return review reports 50 returns among 545 eligible orders, a confirmed 9.17%, below the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_1342",
+       "detail": "Incumbent arm has 65 confirmed qualifying retained eligible orders."
+      },
+      {
+       "source_id": "secondary-report_737",
+       "detail": "Incumbent return review reports 50 returns among 535 eligible orders, a confirmed 9.35%, below the 10% ceiling."
+      },
+      {
+       "source_id": "scope_206",
+       "detail": "California is eligible for the campaign and has a $125 scope cap."
+      },
+      {
+       "source_id": "scope_207",
+       "detail": "New York is marked ineligible for this campaign."
+      },
+      {
+       "source_id": "ad_173",
+       "detail": "The treatment creative copy begins with the size-check sentence and continues with the original product copy."
+      }
+     ],
+     "answer": {},
+     "rationale": "Use the size-check opening in California: it delivered 120 retained eligible orders at $5.32 each, versus 65 at $9.83 for the incumbent. Its settled return rate was 9.17% (50/545), below the 10% limit; the incumbent also passed at 9.35% (50/535). The completed test supports the added opening sentence; test a separate fit-guidance line next, holding the rest of the execution fixed."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "repair_request": [
+  "the question asks for a proposed test but comparisons has no status=proposed entry"
+ ],
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_173",
+    "scope": {
+     "scope_id": "scope_206"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_449"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_449"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-09-26"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_449"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_173",
+     "ad_92",
+     "ad_93"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_449"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_449"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 12.86
+}

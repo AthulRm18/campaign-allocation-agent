@@ -1,0 +1,259 @@
+{
+ "case_id": "case_202",
+ "question": "The client asks why checkout starts and gross orders and the final result disagree. Where should the next $125 go? Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+ "as_of": "2026-12-18",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_09",
+    "scope_id": "scope_421",
+    "allocation_usd": 125.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_09",
+    "scope_id": "scope_422",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_421": 0.0,
+   "scope_422": 0.0
+  },
+  "fill_log": [
+   "fund ad_09@scope_421 $125 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:51:10Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_202",
+    "input_tokens": 5571,
+    "cached_tokens": 3864,
+    "output_tokens": 815,
+    "reasoning_tokens": 175,
+    "finish_reason": "stop",
+    "latency_s": 7.02,
+    "cost_usd": 0.000617
+   },
+   "response": {
+    "analysis": "The client asks why checkout-start/funnel activity and gross orders differ from the requested outcome, and where to place $125. Count only confirmed net fulfilled featured Apple units; ordered units and clicks/starts are not qualifying outcomes. Fund the eligible Twin Cities scope, where ad_09 has more confirmed outcomes and passes the settled late-fulfillment limit. Exclude the post-cutoff report from today’s decision.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_1952",
+       "detail": "ad_09 in the Twin Cities has 105 confirmed qualifying net fulfilled featured Apple units."
+      },
+      {
+       "source_id": "secondary-report_1024",
+       "detail": "ad_09's settled late-gift fulfillment rate is 20/520 = 3.85%, within the 6% maximum."
+      },
+      {
+       "source_id": "delivery_955",
+       "detail": "ad_09's Twin Cities delivery reports 520 featured units ordered; gross ordered units are not the qualifying net fulfilled outcome."
+      },
+      {
+       "source_id": "outcome-report_1954",
+       "detail": "ad_11 in the Twin Cities has 75 confirmed qualifying net fulfilled featured Apple units."
+      },
+      {
+       "source_id": "secondary-report_1025",
+       "detail": "ad_11's settled late-gift fulfillment rate is 15/360 = 4.17%, also within the 6% maximum."
+      },
+      {
+       "source_id": "scope_421",
+       "detail": "The Twin Cities audience/platform/OS/age/language scope is eligible and has a $125 cap."
+      },
+      {
+       "source_id": "scope_422",
+       "detail": "The Monterrey scope is ineligible."
+      },
+      {
+       "source_id": "outcome-report_1955",
+       "detail": "ad_09 has a later outcome report dated 2026-12-19 that was not visible at the 2026-12-18 cutoff and cannot change today's booking."
+      }
+     ],
+     "answer": {
+      "next_spend_usd": 125,
+      "ad_09_confirmed_net_fulfilled_units": 105,
+      "ad_11_confirmed_net_fulfilled_units": 75,
+      "ad_09_gross_units_ordered": 520,
+      "ad_11_gross_units_ordered": 360
+     },
+     "rationale": "Put the next $125 into ad_09 for Twin Cities pickup. It has 105 confirmed net fulfilled units versus ad_11’s 75, and its late-gift rate is 3.85% against the 6% limit. Gross orders (520 for ad_09 and 360 for ad_11) and checkout activity are not paid, fulfilled units after cancellations and returns; the later ad_09 report was not visible at cutoff."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_421"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_202"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_202"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-18"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_202"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_09",
+     "ad_11"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_202"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_202"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "next_spend_usd": 125,
+  "ad_09_confirmed_net_fulfilled_units": 105,
+  "ad_11_confirmed_net_fulfilled_units": 75,
+  "ad_09_gross_units_ordered": 520,
+  "ad_11_gross_units_ordered": 360
+ },
+ "seconds": 7.03
+}

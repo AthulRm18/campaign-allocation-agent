@@ -1,0 +1,354 @@
+{
+ "case_id": "case_305",
+ "question": "IKEA has a single New York wall-anchoring placement under review. Inspect the delivered safety artwork and apply the current trafficking note. State what the existing comparison supports and a next edit that can be tested inside the clearance. Count each eligible wall-anchoring kit request once after fulfillment confirms it. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+ "as_of": "2026-01-29",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_213",
+    "scope_id": "scope_1229",
+    "allocation_usd": 120.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 120.0,
+  "rejected": [
+   {
+    "ad_id": "ad_02",
+    "scope_id": "scope_1230",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1229": 0.0,
+   "scope_1230": 0.0
+  },
+  "fill_log": [
+   "fund ad_213@scope_1229 $120 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:54:49Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_305",
+    "input_tokens": 7860,
+    "cached_tokens": 3864,
+    "output_tokens": 250,
+    "reasoning_tokens": 70,
+    "finish_reason": "stop",
+    "latency_s": 5.92,
+    "cost_usd": 0.005439
+   },
+   "response": {
+    "analysis": "Fund the compliant New York creative and explicitly exclude the failed served image. The completed test compares whole image treatments, not an isolated cue. Propose a one-element edit without changing the approved safety headline or model-check caption; no test price is stated.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_212@scope_1229"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:55:01Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_305",
+    "input_tokens": 8228,
+    "cached_tokens": 7857,
+    "output_tokens": 897,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 11.98,
+    "cost_usd": 0.005249
+   },
+   "response": {
+    "analysis": "The compliant New York ad receives the full budget. The completed experiment compared different whole images, so it cannot isolate a single visual element. A follow-up changes only the drill’s position while retaining the approved safety cue and caption; no test price is supplied.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_212@scope_1229"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_213",
+       "element": "drill position",
+       "proposed_change": "Test placing the drill on the nearby table instead of in the woman’s hands; leave the rest of the image, safety headline and caption unchanged.",
+       "reference": "A woman holds a black and orange power drill with her arms crossed; a child plays with blocks behind her.",
+       "reason": "The current image produced 49 confirmed requests at $14.07 each and an 8.82% rejection rate. Changing one visual element can test an edit without removing the approved safety headline.",
+       "source_id": "ad_213"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_305",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Served image presentation: woman holding a drill with safety headline versus woman pointing at a tilted dresser with open drawers and no on-image safety headline"
+       ],
+       "held_fixed": [
+        "Eligible randomized New York audience",
+        "placement",
+        "delivery dates",
+        "qualifying cohort",
+        "offer",
+        "destination",
+        "spend",
+        "caption",
+        "CTA"
+       ],
+       "finding": "ad_213 delivered 49 confirmed requests at $14.07 each, with 42 rejections in 476 starts (8.82%); ad_212 delivered 36 at $19.15 each, with 35 rejections in 357 starts (9.8%). Both passed the 12% ceiling and both arms settled. Multiple image elements changed, so the result supports the whole ad as tested, not an isolated safety cue."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Current image: woman holding drill",
+        "Edited image: drill on nearby table"
+       ],
+       "varied": [
+        "Drill position"
+       ],
+       "held_fixed": [
+        "New York dresser-owner audience, Google display mobile iOS placement",
+        "on-image anchoring safety headline",
+        "model-check caption",
+        "free kit offer",
+        "destination",
+        "Learn More CTA",
+        "equal spend per arm",
+        "all other image elements"
+       ],
+       "decision_rule": "After both arms settle, switch to the edited image if its cost per confirmed eligible kit request is lower and its eligibility rejection rate is at or below 12%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_891",
+       "detail": "The current signed handoff requires the written anchoring safety headline and model-check caption and excludes the demonstration-only tilt visual."
+      },
+      {
+       "source_id": "ad_213",
+       "detail": "The served image shows “Anchoring furniture keeps homes safer” and the model-check caption."
+      },
+      {
+       "source_id": "ad_212",
+       "detail": "The served image shows a tilted dresser with open drawers and lacks the required written headline and caption."
+      },
+      {
+       "source_id": "ab-test_305",
+       "detail": "Both randomized arms settled with equal $689.43 spend and counted eligible events once."
+      },
+      {
+       "source_id": "ad-limit_890",
+       "detail": "The different next-booking proposal is reported on January 30, after the January 29 cutoff."
+      }
+     ],
+     "answer": {
+      "ad_213 New York allocation_usd": 120,
+      "unallocated_budget_usd": 0
+     },
+     "rationale": "Use ad_213 for New York and allocate the full $120: it cost $14.07 per confirmed eligible request and its 8.82% rejection rate passed the 12% ceiling. Exclude ad_212: its tilted dresser image lacks the required written safety headline and caption, and its $19.15 cost was higher. The starts are not confirmed requests; the next-slot proposal arrives January 30 and does not change today’s booking. Test the drill-position edit only after securing separate test funding; today’s rollout leaves no budget."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_212@scope_1229"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_213",
+    "scope": {
+     "scope_id": "scope_1229"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_305"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_305"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-01-29"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_305"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_02",
+     "ad_212",
+     "ad_213"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_305"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_305"
+   },
+   "called_by": "suggest",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_212@scope_1229"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_212@scope_1229"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_213 New York allocation_usd": 120,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 17.92
+}

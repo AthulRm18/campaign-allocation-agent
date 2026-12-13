@@ -1,0 +1,251 @@
+{
+ "case_id": "case_243",
+ "question": "Which creative earns the next $155 when the client is optimizing for net contribution from retained Coastal Collection orders and caps the Coastal Collection return rate at 8%? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+ "as_of": "2026-06-21",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_123",
+    "scope_id": "scope_447",
+    "allocation_usd": 155.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 155.0,
+  "rejected": [
+   {
+    "ad_id": "ad_123",
+    "scope_id": "scope_448",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_447": 0.0,
+   "scope_448": 0.0
+  },
+  "fill_log": [
+   "fund ad_123@scope_447 $155 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:53:20Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_243",
+    "input_tokens": 5634,
+    "cached_tokens": 3864,
+    "output_tokens": 807,
+    "reasoning_tokens": 262,
+    "finish_reason": "stop",
+    "latency_s": 5.07,
+    "cost_usd": 0.000619
+   },
+   "response": {
+    "analysis": "Choose the eligible New York creative for the $155 based on net contribution from confirmed retained Coastal Collection orders, subject to the settled return-rate ceiling. Both New York ads pass the 8% limit; ad_123 has higher confirmed net value at the same historical spend. Massachusetts is ineligible, and placed-order funnel counts do not qualify.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2043",
+       "detail": "ad_123 in New York had 192 confirmed qualifying retained orders and $7,094.28 net value on $969.72 spend."
+      },
+      {
+       "source_id": "secondary-report_1063",
+       "detail": "ad_123's confirmed Coastal Collection return rate was 8.0%, meeting the <=8% ceiling."
+      },
+      {
+       "source_id": "outcome-report_2045",
+       "detail": "ad_124 in New York had 132 confirmed qualifying retained orders and $4,574.28 net value on the same $969.72 spend."
+      },
+      {
+       "source_id": "secondary-report_1064",
+       "detail": "ad_124's confirmed Coastal Collection return rate was 6.0%, also meeting the <=8% ceiling."
+      },
+      {
+       "source_id": "scope_447",
+       "detail": "New York is eligible and has a $155 scope cap."
+      },
+      {
+       "source_id": "scope_448",
+       "detail": "Massachusetts is not eligible for this booking."
+      },
+      {
+       "source_id": "ad_123",
+       "detail": "The funded image shows blue Sport Open Earbuds, with a close-up of the product in the wearer's ear."
+      }
+     ],
+     "answer": {
+      "funded_ad": "ad_123",
+      "market": "New York",
+      "allocation_usd": 155
+     },
+     "rationale": "Use ad_123 in New York for the next $155. It produced 192 confirmed retained orders and $7,094.28 net value at the same historical spend as ad_124, which produced 132 orders and $4,574.28 net value; both settled return rates pass the 8% cap, at 8% and 6% respectively. The image features blue Sport Open Earbuds with a close-up of the product in the wearer’s ear. Massachusetts is ineligible."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_447"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_243"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_243"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-06-21"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_243"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_123",
+     "ad_124"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_243"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_243"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "funded_ad": "ad_123",
+  "market": "New York",
+  "allocation_usd": 155
+ },
+ "seconds": 5.09
+}

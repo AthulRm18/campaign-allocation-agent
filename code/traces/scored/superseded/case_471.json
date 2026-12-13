@@ -1,0 +1,413 @@
+{
+ "case_id": "case_471",
+ "question": "Review the A/B report for retained eligible case orders. Can the team apply the proposed creative edit in Mumbai before the next flight? Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+ "as_of": "2026-05-16",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_153",
+    "scope_id": "scope_152",
+    "allocation_usd": 150.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 150.0,
+  "rejected": [
+   {
+    "ad_id": "ad_34",
+    "scope_id": "scope_153",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_152": 0.0,
+   "scope_153": 0.0
+  },
+  "fill_log": [
+   "fund ad_153@scope_152 $150 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:59:33Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_471",
+    "input_tokens": 6382,
+    "cached_tokens": 3864,
+    "output_tokens": 874,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 5.24,
+    "cost_usd": 0.000727
+   },
+   "response": {
+    "analysis": "The request asks whether the proposed copy-opening edit can be used in Mumbai before the next flight, using only paid, fulfilled, retained eligible Stack Leatherette orders. The randomized Mumbai test isolates the opening line and both arms have settled return rates under the 10% ceiling. The treatment wins on cost per qualifying order; order-placed funnel counts are not the success event.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_153",
+       "element": "opening line of the caption",
+       "proposed_change": "Open with “Check your iPhone model before choosing a Stack Leatherette color.”",
+       "reference": "Check your iPhone model before choosing a Stack Leatherette color.",
+       "reason": "The treatment generated 184 retained eligible orders at $5.33 each versus 112 at $8.76 for control; its settled eligible-case return rate was 9.2%, within the 10% ceiling.",
+       "source_id": "ad_153"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_471",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Opening line of the existing ad copy"
+       ],
+       "held_fixed": [
+        "Audience eligibility",
+        "Platform and Instagram feed placement",
+        "Delivery date",
+        "Media asset",
+        "Offer",
+        "Original body copy",
+        "CTA label",
+        "Total arm spend"
+       ],
+       "finding": "Arm B (ad_153), opening with “Check your iPhone model before choosing a Stack Leatherette color,” had 184 retained eligible orders at $5.33 per order and a confirmed 9.2% eligible-case return rate (64/696), passing the <=10% limit. Arm A (ad_33) had 112 retained eligible orders at $8.76 per order and a confirmed 8.74% return rate (72/824), also passing. The test isolates the opening line; both secondary reports are settled. Case orders placed (1,568 and 1,616) are funnel counts, not qualifying retained orders."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_471",
+       "detail": "Randomized Mumbai arms ran on the same date with the same audience eligibility, placement, asset, offer, body copy, CTA label and total arm spend; the opening line changed."
+      },
+      {
+       "source_id": "outcome-report_1180",
+       "detail": "Treatment ad_153 recorded 184 confirmed qualifying retained eligible orders."
+      },
+      {
+       "source_id": "secondary-report_652",
+       "detail": "Treatment eligible-case return rate was 64/696 = 9.2%, confirmed and within the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_1178",
+       "detail": "Control ad_33 recorded 112 confirmed qualifying retained eligible orders."
+      },
+      {
+       "source_id": "secondary-report_651",
+       "detail": "Control eligible-case return rate was 72/824 = 8.74%, confirmed and within the 10% ceiling."
+      },
+      {
+       "source_id": "ad_153",
+       "detail": "Treatment caption begins with “Check your iPhone model before choosing a Stack Leatherette color.”"
+      }
+     ],
+     "answer": {
+      "Mumbai retained eligible orders, control": 112,
+      "Mumbai retained eligible orders, treatment": 184,
+      "control cost per retained eligible order (USD)": 8.76,
+      "treatment cost per retained eligible order (USD)": 5.33,
+      "control eligible-case return rate (%)": 8.74,
+      "treatment eligible-case return rate (%)": 9.2
+     },
+     "rationale": "Apply the tested opening-line edit in Mumbai before the next flight. The treatment delivered 184 retained eligible orders at $5.33 each, versus 112 at $8.76 for control, and its settled 9.2% return rate passes the 10% ceiling. The reported 1,568 and 1,616 orders placed are funnel events, not retained qualifying orders."
+    }
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:59:40Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_471",
+    "input_tokens": 7293,
+    "cached_tokens": 6379,
+    "output_tokens": 1294,
+    "reasoning_tokens": 235,
+    "finish_reason": "stop",
+    "latency_s": 6.61,
+    "cost_usd": 0.000802
+   },
+   "response": {
+    "analysis": "The completed randomized test supports the Mumbai copy-opening edit: treatment produced more confirmed retained eligible orders at lower cost, and both arms met the settled return-rate ceiling. Include a proposed one-element validation test as requested, but no test price or timing terms are stated, so omit a test quote and do not imply it fits the budget or deadline. Order-placed counts are not qualifying outcomes.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_153",
+       "element": "opening line of the caption",
+       "proposed_change": "Open with “Check your iPhone model before choosing a Stack Leatherette color.”",
+       "reference": "Check your iPhone model before choosing a Stack Leatherette color.",
+       "reason": "The treatment produced 184 retained eligible orders at $5.33 each versus 112 at $8.76 for control; its settled eligible-case return rate was 9.2%, within the 10% ceiling.",
+       "source_id": "ad_153"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_471",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Opening line of the existing ad copy"
+       ],
+       "held_fixed": [
+        "Audience eligibility",
+        "Platform and Instagram feed placement",
+        "Delivery date",
+        "Media asset",
+        "Offer",
+        "Original body copy",
+        "CTA label",
+        "Total arm spend"
+       ],
+       "finding": "Arm B (ad_153), opening with “Check your iPhone model before choosing a Stack Leatherette color,” had 184 retained eligible orders at $5.33 per order and a confirmed 9.2% eligible-case return rate (64/696), passing the <=10% limit. Arm A (ad_33) had 112 retained eligible orders at $8.76 per order and a confirmed 8.74% return rate (72/824), also passing. The test isolates the opening line; both secondary reports are settled. Case orders placed (1,568 and 1,616) are funnel counts, not qualifying retained orders."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "current opening: “Find the Stack Leatherette case for your phone model and pick the colour that suits you.”",
+        "order-check opening: “Check your iPhone model before choosing a Stack Leatherette color.”"
+       ],
+       "varied": [
+        "Caption opening line only"
+       ],
+       "held_fixed": [
+        "Mumbai iPhone owners browsing Stack Leatherette colors",
+        "Instagram feed placement",
+        "Same original body copy after the opening",
+        "CTA label",
+        "Offer",
+        "Media asset",
+        "Equal spend per arm"
+       ],
+       "decision_rule": "Switch to the order-check opening if it lowers cost per retained eligible Stack Leatherette order and its settled eligible-case return rate remains at or below 10% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_471",
+       "detail": "Randomized Mumbai arms ran on the same date with the same audience eligibility, placement, asset, offer, body copy, CTA label and total arm spend; the opening line changed."
+      },
+      {
+       "source_id": "outcome-report_1180",
+       "detail": "Treatment ad_153 recorded 184 confirmed qualifying retained eligible orders."
+      },
+      {
+       "source_id": "secondary-report_652",
+       "detail": "Treatment eligible-case return rate was 64/696 = 9.2%, confirmed and within the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_1178",
+       "detail": "Control ad_33 recorded 112 confirmed qualifying retained eligible orders."
+      },
+      {
+       "source_id": "secondary-report_651",
+       "detail": "Control eligible-case return rate was 72/824 = 8.74%, confirmed and within the 10% ceiling."
+      },
+      {
+       "source_id": "ad_153",
+       "detail": "Treatment caption begins with “Check your iPhone model before choosing a Stack Leatherette color.”"
+      }
+     ],
+     "answer": {
+      "Mumbai retained eligible orders, control": 112,
+      "Mumbai retained eligible orders, treatment": 184,
+      "control cost per retained eligible order (USD)": 8.76,
+      "treatment cost per retained eligible order (USD)": 5.33,
+      "control eligible-case return rate (%)": 8.74,
+      "treatment eligible-case return rate (%)": 9.2
+     },
+     "rationale": "Apply the tested opening-line edit in Mumbai before the next flight. The treatment delivered 184 retained eligible orders at $5.33 each, versus 112 at $8.76 for control, and its settled 9.2% return rate passes the 10% ceiling. A proposed one-element validation test compares the current opening with the order-check opening; no test quote or timing terms are stated. The reported 1,568 and 1,616 orders placed are funnel events, not retained qualifying orders."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "repair_request": [
+  "the question asks for a proposed test but comparisons has no status=proposed entry"
+ ],
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_153",
+    "scope": {
+     "scope_id": "scope_152"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_471"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_471"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-05-16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_471"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_153",
+     "ad_33",
+     "ad_34"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_471"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_471"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Mumbai retained eligible orders, control": 112,
+  "Mumbai retained eligible orders, treatment": 184,
+  "control cost per retained eligible order (USD)": 8.76,
+  "treatment cost per retained eligible order (USD)": 5.33,
+  "control eligible-case return rate (%)": 8.74,
+  "treatment eligible-case return rate (%)": 9.2
+ },
+ "seconds": 11.86
+}

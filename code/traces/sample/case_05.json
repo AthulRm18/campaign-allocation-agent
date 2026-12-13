@@ -1,0 +1,381 @@
+{
+ "case_id": "case_05",
+ "question": "Cadbury can still book ads around participating Secret Santa posters in Greater London and the West Midlands. Turn the confirmed gift claims for your two selected placements into claims per $100 of observed ad spend so the field team knows which booking to call first. Use the reviewed rejection counts and leave room where a booking cap binds. A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+ "as_of": "2026-12-07",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_21",
+    "scope_id": "scope_117",
+    "allocation_usd": 87.0,
+    "bound_by": "scope_cap"
+   },
+   {
+    "ad_id": "ad_23",
+    "scope_id": "scope_88",
+    "allocation_usd": 74.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 21.0,
+  "budget_usd": 182.0,
+  "rejected": [
+   {
+    "ad_id": "ad_23",
+    "scope_id": "scope_117",
+    "reason": "secondary 18.75% fails <= 11% limit"
+   },
+   {
+    "ad_id": "ad_19",
+    "scope_id": "scope_117",
+    "reason": "secondary metric pending (settles 2026-12-08)"
+   },
+   {
+    "ad_id": "ad_22",
+    "scope_id": "scope_33",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_19",
+    "scope_id": "scope_33",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_18",
+    "scope_id": "scope_33",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_23",
+    "scope_id": "scope_33",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_21",
+    "scope_id": "scope_33",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_19",
+    "scope_id": "scope_67",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_21",
+    "scope_id": "scope_67",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_23",
+    "scope_id": "scope_67",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_22",
+    "scope_id": "scope_67",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_18",
+    "scope_id": "scope_67",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_22",
+    "scope_id": "scope_88",
+    "reason": "secondary metric pending (settles 2026-12-08)"
+   },
+   {
+    "ad_id": "ad_19",
+    "scope_id": "scope_88",
+    "reason": "secondary 20.00% fails <= 11% limit"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_33": 0.0,
+   "scope_67": 0.0,
+   "scope_88": 0.0,
+   "scope_117": 0.0
+  },
+  "fill_log": [
+   "fund ad_21@scope_117 $87 (bound by scope_cap)",
+   "fund ad_23@scope_88 $74 (bound by scope_cap)",
+   "skip ad_18@scope_117: no room ({'budget': 21.0, 'scope_cap': 0.0})",
+   "skip ad_21@scope_88: no room ({'budget': 21.0, 'scope_cap': 0.0})",
+   "skip ad_18@scope_88: no room ({'budget': 21.0, 'scope_cap': 0.0})",
+   "skip ad_22@scope_117: no room ({'budget': 21.0, 'scope_cap': 0.0})"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:42:05Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_05",
+    "input_tokens": 13459,
+    "cached_tokens": 3864,
+    "output_tokens": 336,
+    "reasoning_tokens": 167,
+    "finish_reason": "stop",
+    "latency_s": 3.96,
+    "cost_usd": 0.001166
+   },
+   "response": {
+    "analysis": "The client wants confirmed gift claims normalized to $100 of observed spend for the two draft-selected placements, plus which to call first. Use only eligible scopes and settled rejection rates at the 11% ceiling; the draft allocations are bound by each booking cap, leaving $21 unallocated. Started claims and ineligible Welsh-language scopes are not qualifying outcomes.",
+    "tool_calls": [
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "22/53*100"
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "22/77*100"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:42:09Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_05",
+    "input_tokens": 13702,
+    "cached_tokens": 13456,
+    "output_tokens": 481,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 3.89,
+    "cost_usd": 0.0004
+   },
+   "response": {
+    "analysis": "The client asks for confirmed eligible gift claims per $100 of observed spend for each of the two selected placements and which booking to call first. The West Midlands ad’s rejection rate passes the 11% ceiling; the Greater London ad also passes. Both allocations are limited by their scope booking caps, leaving $21 unallocated. Started claims are not qualifying outcomes.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_152",
+       "detail": "West Midlands ad_21 recorded 22 confirmed eligible gift claims on $53 observed spend, or 41.51 claims per $100."
+      },
+      {
+       "source_id": "secondary-report_84",
+       "detail": "West Midlands ad_21 had 1 rejection among 23 reviewed claims (4.35%), passing the <=11% limit."
+      },
+      {
+       "source_id": "outcome-report_132",
+       "detail": "Greater London ad_23 recorded 22 confirmed eligible gift claims on $77 observed spend, or 28.57 claims per $100."
+      },
+      {
+       "source_id": "secondary-report_73",
+       "detail": "Greater London ad_23 had 1 rejection among 23 reviewed claims (4.35%), passing the <=11% limit."
+      }
+     ],
+     "answer": {
+      "West Midlands ad_21 confirmed gift claims per $100 observed spend": 41.51,
+      "Greater London ad_23 confirmed gift claims per $100 observed spend": 28.57,
+      "Unallocated budget USD": 21
+     },
+     "rationale": "Call West Midlands first: ad_21 delivered 22 confirmed gift claims on $53 observed spend, or 41.51 per $100, with a 4.35% rejection rate. Greater London ad_23 delivered 22 claims on $77, or 28.57 per $100, also passing at 4.35%; both bookings are capped, leaving $21 unallocated. Gift-claim starts are not counted as confirmed gifts."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_117"
+    },
+    "allocation_usd": 87
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_88"
+    },
+    "allocation_usd": 74
+   }
+  ],
+  "unallocated_budget_usd": 21
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_05"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_05"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-07"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "20 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_05"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_18",
+     "ad_19",
+     "ad_21",
+     "ad_22",
+     "ad_23"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "5 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 20
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 20
+   },
+   "called_by": "orchestrator",
+   "result_summary": "20 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_05"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_05"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "22/53*100"
+   },
+   "called_by": "agent",
+   "result_summary": 41.509434
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "22/77*100"
+   },
+   "called_by": "agent",
+   "result_summary": 28.571429
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 20
+   },
+   "called_by": "writer",
+   "result_summary": "20 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "West Midlands ad_21 confirmed gift claims per $100 observed spend": 41.51,
+  "Greater London ad_23 confirmed gift claims per $100 observed spend": 28.57,
+  "Unallocated budget USD": 21
+ },
+ "seconds": 7.87
+}

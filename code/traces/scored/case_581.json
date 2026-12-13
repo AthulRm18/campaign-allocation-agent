@@ -1,0 +1,334 @@
+{
+ "case_id": "case_581",
+ "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should retailer availability appear before the festive montage? Placement approval requires the shipped creative to use festive get-together multipack video. Count each paid order for the featured multipack once it is fulfilled.",
+ "as_of": "2026-12-18",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_67",
+    "scope_id": "scope_1344",
+    "allocation_usd": 145.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 145.0,
+  "rejected": [
+   {
+    "ad_id": "ad_70",
+    "scope_id": "scope_1345",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1344": 0.0,
+   "scope_1345": 0.0
+  },
+  "fill_log": [
+   "fund ad_67@scope_1344 $145 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:37:18Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_581",
+    "input_tokens": 6264,
+    "cached_tokens": 3949,
+    "output_tokens": 273,
+    "reasoning_tokens": 72,
+    "finish_reason": "stop",
+    "latency_s": 6.93,
+    "cost_usd": 0.003877
+   },
+   "response": {
+    "analysis": "The placement requires a festive get-together multipack video, but neither eligible creative is documented showing the featured multipack. Exclude both eligible pairs and hold the budget; individual cans are not proof of the required pack. Count paid fulfilled featured-pack orders once by unique order ID. No test isolates availability order.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_67@scope_1344",
+         "ad_68@scope_1344"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:37:33Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_581",
+    "input_tokens": 6644,
+    "cached_tokens": 6261,
+    "output_tokens": 888,
+    "reasoning_tokens": 35,
+    "finish_reason": "stop",
+    "latency_s": 14.55,
+    "cost_usd": 0.005136
+   },
+   "response": {
+    "analysis": "Neither eligible served video demonstrates the featured multipack required for placement approval. Hold the budget until a compliant creative is supplied and reviewed; performance alone cannot establish compliance.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_67@scope_1344",
+       "ad_68@scope_1344"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_67",
+       "element": "video product shot",
+       "proposed_change": "Retain the festive get-together montage and replace or supplement the closing can shot with clearly visible footage of the featured multipack; submit the finished video for placement review before booking.",
+       "reference": "00:04-00:05.500 | A Red Bull Zero can and a Red Bull The Pink Edition can sit in a small sleigh.",
+       "reason": "The documented ending shows individual cans, not the required featured multipack. Ad 67 delivered 136 fulfilled orders at $4.48 each and a 5% stock-related cancellation rate.",
+       "source_id": "ad_67"
+      }
+     ],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "ad_67",
+       "detail": "The documented festive video ends with individual cans in a sleigh, not a visibly identified featured multipack."
+      },
+      {
+       "source_id": "outcome-report_4883",
+       "detail": "Ad 67 recorded 136 qualifying fulfilled orders at $4.48 per order."
+      },
+      {
+       "source_id": "secondary-report_2341",
+       "detail": "Ad 67 had 24 stock-related cancellations in 480 starts, or 5%, within the 8% limit."
+      },
+      {
+       "source_id": "outcome-report_4885",
+       "detail": "Ad 68 recorded 136 qualifying fulfilled orders at $4.48 per order."
+      },
+      {
+       "source_id": "secondary-report_2342",
+       "detail": "Ad 68 had 24 stock-related cancellations in 400 starts, or 6%, within the 8% limit."
+      },
+      {
+       "source_id": "ad_68",
+       "detail": "The documented festive video shows individual cans in a sleigh, not a visibly identified featured multipack."
+      },
+      {
+       "source_id": "delivery_2327",
+       "detail": "Ad 70 ran in the ineligible West Midlands scope."
+      }
+     ],
+     "answer": {
+      "unallocated_budget_usd": 145
+     },
+     "sub_questions": [
+      {
+       "ask": "Which existing ad can be funded under the placement review?",
+       "answer": "None as documented. Hold $145; ad 67 is the preferred performance candidate once a compliant video is supplied and approved."
+      },
+      {
+       "ask": "What exactly should remain visible in the shipped creative?",
+       "answer": "Keep the festive get-together montage and make the featured multipack clearly visible in the video. The documented closing shot shows individual cans, so it does not establish compliance."
+      },
+      {
+       "ask": "Should retailer availability appear before the festive montage?",
+       "answer": "No change to the opening is supported by the evidence. Keep the montage first and retailer availability in the existing copy; no isolated test establishes that an earlier availability message would improve results."
+      },
+      {
+       "ask": "How should fulfilled orders be counted?",
+       "answer": "Count each paid, fulfilled order for the featured multipack once, deduplicated by unique order ID; do not count order starts as fulfilled orders."
+      }
+     ],
+     "rationale": "Hold the $145: neither eligible video is documented showing the featured multipack, so neither can pass placement review as served. Ad 67 is the preferred candidate once approved, with 136 fulfilled orders at $4.48 each and a 5% cancellation rate; ad 68 tied on cost but had a 6% rate. Ship a reviewed video retaining the festive get-together montage and clearly showing the featured multipack; the current closing shot shows individual cans only. Keep the montage before retailer availability because no isolated test supports moving availability earlier. Count each paid, fulfilled featured-multipack order once using its unique order ID, not its order start."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: How exactly will the shipped creative use the required festive get-together multipack video? | How will each paid fulfilled featured-multipack order be counted once?",
+  "independent judge FAIL (Although ad_67 is the best eligible funding choice on the recorded metrics and the montage-before-availability recommendation is supported, the plan fails to demonstrate the required compliant multipa): decision: Funding $145 to ad_67 in eligible Greater London is consistent with the scope cap, budget, objective, and secondary limit, but the decision is not placement-approvable as written. The plan selects an existing creative whose documented media does not show the required featured multipack and merely says to make it visible without specifying or supplying an approved multipack video. It also does not explicitly state the once-per-paid-fulfilled-order counting implementation."
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_67@scope_1344",
+   "ad_68@scope_1344"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [],
+  "unallocated_budget_usd": 145
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_581"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_581"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-18"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_581"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_67",
+     "ad_68",
+     "ad_70"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_581"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_581"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_67@scope_1344",
+      "ad_68@scope_1344"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_67@scope_1344",
+      "ad_68@scope_1344"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "unallocated_budget_usd": 145
+ },
+ "seconds": 21.53
+}

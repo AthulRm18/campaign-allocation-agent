@@ -1,0 +1,482 @@
+{
+ "case_id": "case_442",
+ "question": "Build tomorrow’s Starbucks rollout to maximize expected first fulfilled app orders with $120 available. The signed media plan offers three fixed booking options. Seattle video: spend $60 on ad_13 in Seattle for 12 qualifying orders from 20 installs with 3 expected uninstalls. Boston text: spend $60 on ad_12 in Boston for 8 qualifying orders from 20 installs with 1 expected uninstall. Two-market bundle: spend $42 on Seattle ad_13 for 10 qualifying orders and $58 on Boston ad_12 for 7. The bundle projects 1 uninstall from 12 Seattle installs and 1 from 18 Boston installs. Buy each option at most once. The bundle overlaps both standalone buys. The booking options and projected counts are fixed and cannot be prorated. Use the SQLite scope and current ad caps. Apply the 10% secondary limit to the rollout using its combined projected uninstall and install counts. There is also a 12% uninstall cap in every funded market. State the planned counts and which option you would book. Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+ "as_of": "2026-06-02",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_13",
+    "scope_id": "scope_293",
+    "allocation_usd": 62.0,
+    "bound_by": "ad_limit"
+   },
+   {
+    "ad_id": "ad_12",
+    "scope_id": "scope_294",
+    "allocation_usd": 58.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 120.0,
+  "rejected": [
+   {
+    "ad_id": "ad_12",
+    "scope_id": "scope_293",
+    "reason": "secondary 12.07% fails <= 10% limit"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_293": 18.0,
+   "scope_294": 6.0
+  },
+  "fill_log": [
+   "fund ad_13@scope_293 $62 (bound by ad_limit)",
+   "fund ad_12@scope_294 $58 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:35:52Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_442",
+    "input_tokens": 6514,
+    "cached_tokens": 3949,
+    "output_tokens": 518,
+    "reasoning_tokens": 102,
+    "finish_reason": "stop",
+    "latency_s": 9.29,
+    "cost_usd": 0.005352
+   },
+   "response": {
+    "analysis": "The fixed, overlapping booking options cannot be prorated. The bundle has 17 projected orders and passes both the combined and market uninstall caps; the allocator’s historical-rate projections must not replace those signed counts.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "max_blocks": 2,
+        "blocks": [
+         {
+          "ad_id": "ad_13",
+          "scope_id": "scope_293",
+          "price_usd": 42
+         },
+         {
+          "ad_id": "ad_12",
+          "scope_id": "scope_294",
+          "price_usd": 58
+         }
+        ]
+       }
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "100*2/30"
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "100/12"
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "100/18"
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "100*3/20"
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "120-42-58"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:36:06Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_442",
+    "input_tokens": 7297,
+    "cached_tokens": 6511,
+    "output_tokens": 925,
+    "reasoning_tokens": 49,
+    "finish_reason": "stop",
+    "latency_s": 13.29,
+    "cost_usd": 0.005737
+   },
+   "response": {
+    "analysis": "The bundle is the highest-order compliant fixed option. Its signed projections, not the allocator’s historical-rate estimates, determine planned counts; its two components must be booked together.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "max_blocks": 2,
+      "blocks": [
+       {
+        "ad_id": "ad_13",
+        "scope_id": "scope_293",
+        "price_usd": 42
+       },
+       {
+        "ad_id": "ad_12",
+        "scope_id": "scope_294",
+        "price_usd": 58
+       }
+      ]
+     },
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "case_442",
+       "detail": "The indivisible bundle projects 10 Seattle and 7 Boston fulfilled orders for $100; its components cannot be bought separately or combined with the standalone options."
+      },
+      {
+       "source_id": "case_442",
+       "detail": "The bundle projects one uninstall from 12 Seattle installs and one from 18 Boston installs."
+      },
+      {
+       "source_id": "case_442",
+       "detail": "The Seattle standalone projects three uninstalls from 20 installs; the Boston standalone projects eight orders and one uninstall from 20 installs."
+      },
+      {
+       "source_id": "ad-limit_19",
+       "detail": "The in-force Seattle ad_13 spending cap is $62."
+      },
+      {
+       "source_id": "ad-limit_20",
+       "detail": "The $57 Seattle ad_13 clearance is not published at the cutoff and is scheduled after the next inventory check."
+      },
+      {
+       "source_id": "secondary-report_828",
+       "detail": "Seattle ad_13 has a settled uninstall rate of 4 out of 50 installs."
+      },
+      {
+       "source_id": "secondary-report_829",
+       "detail": "Boston ad_12 has a settled uninstall rate of 4 out of 48 installs."
+      }
+     ],
+     "answer": {
+      "Seattle spend USD": 42,
+      "Seattle projected fulfilled orders": 10,
+      "Seattle projected installs": 12,
+      "Seattle projected uninstalls": 1,
+      "Seattle projected uninstall rate percent": 8.33,
+      "Boston spend USD": 58,
+      "Boston projected fulfilled orders": 7,
+      "Boston projected installs": 18,
+      "Boston projected uninstalls": 1,
+      "Boston projected uninstall rate percent": 5.56,
+      "Total spend USD": 100,
+      "Total projected fulfilled orders": 17,
+      "Total projected installs": 30,
+      "Total projected uninstalls": 2,
+      "Combined projected uninstall rate percent": 6.67,
+      "Unallocated budget USD": 20
+     },
+     "sub_questions": [
+      {
+       "ask": "Which option should be booked and what are the planned counts?",
+       "answer": "Book the indivisible two-market bundle: $42 for 10 Seattle orders and $58 for 7 Boston orders. Plan 30 installs, 2 uninstalls and 17 fulfilled orders in total; leave $20 unallocated."
+      },
+      {
+       "ask": "Does the rollout meet the combined and market uninstall limits?",
+       "answer": "Yes. Combined, 2 of 30 installs is 6.67%, below 10%; Seattle is 1 of 12, or 8.33%, and Boston is 1 of 18, or 5.56%, both below 12%."
+      }
+     ],
+     "rationale": "Book the $100 two-market bundle: Seattle ad_13 projects 10 fulfilled orders and Boston ad_12 projects 7, leaving $20 unallocated. Its projected uninstall rate is 2 of 30 installs, or 6.67%; Seattle’s 8.33% and Boston’s 5.56% also pass their market caps. The Seattle standalone misses the market cap at 15%, even when paired with Boston; Boston alone projects only 8 orders. The bundle fits the current scope and ad caps; the revised Seattle cap is scheduled after the next inventory check and does not apply at the cutoff."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "independent judge FAIL (The selected bundle and compliance checks are appropriate, but the plan materially misstates the fixed projected order counts as 9 per market and 18 total instead of 10, 7, and 17.): reasoning: The eligibility and uninstall calculations are sound: the bundle is $100, has 10 Seattle plus 7 Boston projected qualifying orders, and has 2/30 = 6.67% combined projected uninstalls; Seattle is 1/12 = 8.33% and Boston is 1/18 = 5.56%. However, the plan incorrectly projects 9 outcomes for each market and 18 total instead of the fixed quoted counts of 10 Seattle, 7 Boston, and 17 total.; decision: Booking the two-market bundle is the correct option because its fixed 17 projected orders",
+  "the final plan differs from the deterministic draft (draft funds ad_12@scope_294 $58, ad_13@scope_293 $62): confirm every added constraint is required by the request or a record"
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [
+   {
+    "ad_id": "ad_13",
+    "scope_id": "scope_293",
+    "price_usd": 42
+   },
+   {
+    "ad_id": "ad_12",
+    "scope_id": "scope_294",
+    "price_usd": 58
+   }
+  ],
+  "max_blocks": 2,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_293"
+    },
+    "allocation_usd": 42
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_294"
+    },
+    "allocation_usd": 58
+   }
+  ],
+  "unallocated_budget_usd": 20
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_442"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_442"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-06-02"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_442"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_12",
+     "ad_13"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_442"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_442"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "max_blocks": 2,
+     "blocks": [
+      {
+       "ad_id": "ad_13",
+       "scope_id": "scope_293",
+       "price_usd": 42
+      },
+      {
+       "ad_id": "ad_12",
+       "scope_id": "scope_294",
+       "price_usd": 58
+      }
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "100*2/30"
+   },
+   "called_by": "agent",
+   "result_summary": 6.666667
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "100/12"
+   },
+   "called_by": "agent",
+   "result_summary": 8.333333
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "100/18"
+   },
+   "called_by": "agent",
+   "result_summary": 5.555556
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "100*3/20"
+   },
+   "called_by": "agent",
+   "result_summary": 15.0
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "120-42-58"
+   },
+   "called_by": "agent",
+   "result_summary": 20
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "max_blocks": 2,
+     "blocks": [
+      {
+       "ad_id": "ad_13",
+       "scope_id": "scope_293",
+       "price_usd": 42
+      },
+      {
+       "ad_id": "ad_12",
+       "scope_id": "scope_294",
+       "price_usd": 58
+      }
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "1 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Seattle spend USD": 42,
+  "Seattle projected fulfilled orders": 10,
+  "Seattle projected installs": 12,
+  "Seattle projected uninstalls": 1,
+  "Seattle projected uninstall rate percent": 8.33,
+  "Boston spend USD": 58,
+  "Boston projected fulfilled orders": 7,
+  "Boston projected installs": 18,
+  "Boston projected uninstalls": 1,
+  "Boston projected uninstall rate percent": 5.56,
+  "Total spend USD": 100,
+  "Total projected fulfilled orders": 17,
+  "Total projected installs": 30,
+  "Total projected uninstalls": 2,
+  "Combined projected uninstall rate percent": 6.67,
+  "Unallocated budget USD": 20
+ },
+ "seconds": 22.65
+}

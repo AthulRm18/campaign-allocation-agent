@@ -1,0 +1,344 @@
+{
+ "case_id": "case_407",
+ "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would a delivery promise callout help late gift shoppers? Placement approval requires the shipped creative to use Country Home play-focused creative. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+ "as_of": "2026-12-18",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_50",
+    "scope_id": "scope_1279",
+    "allocation_usd": 125.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_53",
+    "scope_id": "scope_1280",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1279": 0.0,
+   "scope_1280": 0.0
+  },
+  "fill_log": [
+   "fund ad_50@scope_1279 $125 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:35:30Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_407",
+    "input_tokens": 6783,
+    "cached_tokens": 3949,
+    "output_tokens": 293,
+    "reasoning_tokens": 91,
+    "finish_reason": "stop",
+    "latency_s": 8.15,
+    "cost_usd": 0.004496
+   },
+   "response": {
+    "analysis": "The draft funds Cozy Cottage, which fails the explicit Country Home placement requirement. Exclude that ad only in the affected placement and rerun the allocator. The two eligible-scope ads do not isolate a delivery callout, so their results cannot establish its effect.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_50@scope_1279"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:35:44Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_407",
+    "input_tokens": 7153,
+    "cached_tokens": 6780,
+    "output_tokens": 979,
+    "reasoning_tokens": 92,
+    "finish_reason": "stop",
+    "latency_s": 13.91,
+    "cost_usd": 0.005607
+   },
+   "response": {
+    "analysis": "The Country Home requirement excludes the draft’s Cozy Cottage ad. Ad 51 passes the late-delivery limit in the eligible Northeast placement. The existing ads do not isolate a delivery callout, so its effect is unproven.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_50@scope_1279"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_51",
+       "element": "delivery callout",
+       "proposed_change": "For a future test, add “Check delivery before you order.” Keep the existing Country Home play footage and copy unchanged; do not promise a delivery date.",
+       "reference": "00:04-00:07",
+       "reason": "The eligible ads each produced 77 retained orders, but changed both product creative and copy, so they do not establish whether a delivery callout helps.",
+       "source_id": "ad_51"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "Current Country Home ad",
+        "Country Home ad with delivery-check callout"
+       ],
+       "varied": [
+        "Delivery callout"
+       ],
+       "held_fixed": [
+        "Northeast adults comparing Cozy Cottage and Country Home as gifts",
+        "Instagram feed on iPadOS tablets, age 55+, en-US",
+        "Existing video and copy",
+        "Shop Now CTA",
+        "Offer",
+        "Equal spend per arm"
+       ],
+       "decision_rule": "After both arms settle, switch if the callout raises net value and the late gift delivery rate remains at or below 8%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_4699",
+       "detail": "Ad 51 recorded 77 confirmed retained eligible playset orders."
+      },
+      {
+       "source_id": "secondary-report_2264",
+       "detail": "Ad 51 had 21 late deliveries in 427 placed orders, a 4.92% rate."
+      },
+      {
+       "source_id": "outcome-report_4697",
+       "detail": "Ad 50 recorded 77 confirmed retained eligible playset orders."
+      },
+      {
+       "source_id": "secondary-report_2263",
+       "detail": "Ad 50 had 21 late deliveries in 364 placed orders, a 5.77% rate."
+      },
+      {
+       "source_id": "ad_51",
+       "detail": "The Country Home video shows a child playing with the dollhouse at 00:04-00:07 and identifies the Country Home Gift Set at 00:27.500-00:29.500."
+      },
+      {
+       "source_id": "ad_50",
+       "detail": "The creative features Cozy Cottage rather than Country Home."
+      },
+      {
+       "source_id": "ad_53",
+       "detail": "The Country Home ad was measured in the ineligible Midwest placement."
+      }
+     ],
+     "answer": {},
+     "sub_questions": [
+      {
+       "ask": "Which existing ad can we fund under the placement review, and what exactly should we keep visible?",
+       "answer": "Fund ad 51 for $125 in the eligible Northeast placement. Keep the Country Home dollhouse play at 00:04-00:07 and the Country Home Gift Set identification at 00:27.500-00:29.500 visible."
+      },
+      {
+       "ask": "Would a delivery promise callout help late gift shoppers?",
+       "answer": "The evidence does not establish that it would. Test a delivery-check callout separately without promising a date; the current booking leaves no budget for the test."
+      }
+     ],
+     "rationale": "Fund ad 51 for $125 in the Northeast and keep the Country Home play footage at 00:04-00:07 and product identification at 00:27.500-00:29.500 visible. It produced 77 retained orders and $1,315.51 net value, with 21 late deliveries in 427 placed orders, or 4.92%, below the 8% limit. Ad 50 matched the retained-order and net-value results but shows Cozy Cottage, so it fails the placement requirement; placed orders are not the qualifying outcome. A delivery callout’s effect is unproven because the ads differ in more than that element; test a delivery-check line separately when funding is available, without changing today’s booking."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "the final plan differs from the deterministic draft (draft funds ad_50@scope_1279 $125): confirm every added constraint is required by the request or a record"
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_50@scope_1279"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_1279"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_407"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_407"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-18"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_407"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_50",
+     "ad_51",
+     "ad_53"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_407"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_407"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_50@scope_1279"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_50@scope_1279"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 22.09
+}

@@ -1,0 +1,335 @@
+{
+ "case_id": "case_371",
+ "question": "Can we use Ford Pro UK to set an engagement target for the next creative test? Which client spend still makes sense for attended eligible Kangoo E-Tech test drives? Use delivery_2211 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+ "as_of": "2026-04-26",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_75",
+    "scope_id": "scope_1261",
+    "allocation_usd": 155.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 155.0,
+  "rejected": [
+   {
+    "ad_id": "ad_76",
+    "scope_id": "scope_1262",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1261": 0.0,
+   "scope_1262": 0.0
+  },
+  "fill_log": [
+   "fund ad_75@scope_1261 $155 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:56:18Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_371",
+    "input_tokens": 6149,
+    "cached_tokens": 3864,
+    "output_tokens": 533,
+    "reasoning_tokens": 409,
+    "finish_reason": "stop",
+    "latency_s": 5.59,
+    "cost_usd": 0.000534
+   },
+   "response": {
+    "analysis": "Assess whether the peer delivery can set an engagement target, retain only client spend eligible for attended test drives, and propose a single-element creative test inspired by the peer image. Do not treat Ford's clicks or qualified enquiries as Renault test-drive outcomes; Greater London is the only eligible client scope.",
+    "tool_calls": [
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "316/9000*100"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:56:25Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_371",
+    "input_tokens": 6316,
+    "cached_tokens": 6146,
+    "output_tokens": 916,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 6.73,
+    "cost_usd": 0.000536
+   },
+   "response": {
+    "analysis": "The peer extract can inform an engagement benchmark, not a target for attended eligible Kangoo test drives: its 316 interactions are engagement and its eight enquiries are for Ford. Keep the client allocation to the eligible Greater London scope. The request asks for a test idea inspired by the peer image, so propose one concrete creative treatment without inventing test pricing.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_76",
+       "element": "image creative",
+       "proposed_change": "Test a working-day scene showing a Kangoo E-Tech with the rear doors open and a small fleet operator loading crates, against the current street-side van image.",
+       "reference": "The peer image shows two people unloading goods from the open rear doors, with illuminated cargo space and stacked crates and boxes.",
+       "reason": "The peer extract recorded 316 interactions from 9,000 impressions (3.51%), but those engagements are not attended Renault test drives; use the workday-loading scene as a creative idea to test against the current image.",
+       "source_id": "delivery_2211"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "current street-side Kangoo image",
+        "workday-loading Kangoo image"
+       ],
+       "varied": [
+        "image scene"
+       ],
+       "held_fixed": [
+        "Greater London eligible audience and Facebook mobile iOS placement",
+        "ad_76 copy and CTA",
+        "offer",
+        "spend per arm"
+       ],
+       "decision_rule": "Switch to the workday-loading image only if it lowers cost per attended eligible Kangoo E-Tech test drive and its settled dealer no-show rate remains at or below 18% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_2211",
+       "detail": "Ford Pro UK peer delivery recorded 316 interactions on 9,000 impressions and $85 spend; its outcome report records eight qualified E-Transit enquiries, not attended Kangoo test drives."
+      },
+      {
+       "source_id": "scope_1261",
+       "detail": "Greater London Facebook Feed, mobile iOS, en-GB, age 18+ is eligible and has a $155 scope cap."
+      },
+      {
+       "source_id": "scope_1262",
+       "detail": "West Midlands Android scope is marked ineligible."
+      },
+      {
+       "source_id": "outcome-report_4640",
+       "detail": "ad_75 has 120 confirmed qualifying outcomes on $600.88 spend, at $5.01 per outcome."
+      },
+      {
+       "source_id": "secondary-report_2239",
+       "detail": "ad_75's settled dealer no-show rate is 25/175, or 14.29%, meeting the <=18% limit."
+      },
+      {
+       "source_id": "outcome-report_4642",
+       "detail": "ad_76 has 88 confirmed qualifying outcomes on $600.88 spend, at $6.83 per outcome in Greater London."
+      },
+      {
+       "source_id": "secondary-report_2240",
+       "detail": "ad_76's settled Greater London dealer no-show rate is 27/192, or 14.06%, meeting the <=18% limit."
+      },
+      {
+       "source_id": "MEDIA_2",
+       "detail": "The current ad_76 image shows a white Kangoo E-Tech Electric parked on a street beside a blue brick building and green wall."
+      },
+      {
+       "source_id": "MEDIA_3",
+       "detail": "The peer image depicts two people unloading goods from the van's open rear doors, with illuminated cargo space and stacked crates and boxes."
+      }
+     ],
+     "answer": {
+      "peer_interactions_per_1000_impressions": 35.111111,
+      "client_spend_Greater_London_USD": 155,
+      "unallocated_budget_USD": 0
+     },
+     "rationale": "Use ad_75 for Greater London: it delivered 120 attended eligible test drives at $5.01 each, and its 14.29% no-show rate passes the 18% limit. ad_76 also passes at 14.06%, but costs $6.83 per outcome; West Midlands is ineligible. Ford Pro UK’s 316 interactions per 9,000 impressions can inform an engagement benchmark, not a Kangoo attendance target: its eight outcomes were qualified Ford enquiries, not test drives."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_1261"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_371"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_371"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-04-26"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_371"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_75",
+     "ad_76",
+     "ad_78"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_371"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2211"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_371"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "316/9000*100"
+   },
+   "called_by": "agent",
+   "result_summary": 3.511111
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "peer_interactions_per_1000_impressions": 35.111111,
+  "client_spend_Greater_London_USD": 155,
+  "unallocated_budget_USD": 0
+ },
+ "seconds": 12.39
+}

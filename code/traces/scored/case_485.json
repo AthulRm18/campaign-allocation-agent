@@ -1,0 +1,259 @@
+{
+ "case_id": "case_485",
+ "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for unique confirmed AI factory guide downloads? Use delivery_2286 as the reference extract for this review. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+ "as_of": "2026-08-23",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_46",
+    "scope_id": "scope_1315",
+    "allocation_usd": 120.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 120.0,
+  "rejected": [
+   {
+    "ad_id": "ad_46",
+    "scope_id": "scope_1314",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_47",
+    "scope_id": "scope_1316",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1314": 0.0,
+   "scope_1315": 0.0,
+   "scope_1316": 0.0
+  },
+  "fill_log": [
+   "fund ad_46@scope_1315 $120 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:59:53Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_485",
+    "input_tokens": 5994,
+    "cached_tokens": 3864,
+    "output_tokens": 718,
+    "reasoning_tokens": 201,
+    "finish_reason": "stop",
+    "latency_s": 5.86,
+    "cost_usd": 0.000611
+   },
+   "response": {
+    "analysis": "The client asks whether delivery_2286 is a usable benchmark and how to allocate $120 for unique confirmed guide downloads. It reports only outbound clicks, not the success event or settled failed-delivery rate, and its exact scope is ineligible. Fund the eligible Northeast ad-scope pair using confirmed campaign results; do not treat form submissions as downloads.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_2286",
+       "detail": "The reference delivery spent $362.44 and recorded 776 outbound clicks; its only outcome report is a non-authoritative funnel report, not confirmed guide deliveries."
+      },
+      {
+       "source_id": "scope_1314",
+       "detail": "The delivery's Northeast iOS scope is ineligible for funding."
+      },
+      {
+       "source_id": "outcome-report_4795",
+       "detail": "Ad_46 in the eligible Northeast scope has 80 confirmed qualifying downloads."
+      },
+      {
+       "source_id": "secondary-report_2305",
+       "detail": "Ad_46's failed-delivery rate is 6/147 = 4.08%, below the 8% ceiling."
+      },
+      {
+       "source_id": "outcome-report_4797",
+       "detail": "Ad_47 in the eligible Northeast scope has 64 confirmed qualifying downloads."
+      },
+      {
+       "source_id": "secondary-report_2306",
+       "detail": "Ad_47's failed-delivery rate is 12/196 = 6.12%, also below the 8% ceiling."
+      }
+     ],
+     "answer": {
+      "budget_allocated_usd": 120,
+      "budget_unallocated_usd": 0
+     },
+     "rationale": "Use ad_46 for Northeast. Delivery_2286 is not a usable benchmark for confirmed guide downloads: it records 776 outbound clicks, has no confirmed download or settled failed-delivery rate, and ran in an ineligible scope. In the eligible Northeast scope, ad_46 costs $4.80 per confirmed download and its 4.08% failed-delivery rate passes the 8% limit; ad_47 costs $6.00 and also passes at 6.12%, so ad_46 gets the $120."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1315"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_485"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_485"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-08-23"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_485"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_46",
+     "ad_47"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_485"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2286"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_485"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "budget_allocated_usd": 120,
+  "budget_unallocated_usd": 0
+ },
+ "seconds": 5.88
+}

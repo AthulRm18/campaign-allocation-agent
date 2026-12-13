@@ -1,0 +1,308 @@
+{
+ "case_id": "case_541",
+ "question": "For the Northeast GitHub exercise, reconstruct the opening-line experiment before we assign the next spend. Does the new line improve verified completion for this cohort, and what part of the design would you change if the evidence is inconclusive? Credit a developer’s first verified result for the assigned workflow after installation.",
+ "as_of": "2026-11-14",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_139",
+    "scope_id": "scope_250",
+    "allocation_usd": 130.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 130.0,
+  "rejected": [
+   {
+    "ad_id": "ad_140",
+    "scope_id": "scope_251",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_187",
+    "scope_id": "scope_252",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_250": 0.0,
+   "scope_251": 0.0,
+   "scope_252": 0.0
+  },
+  "fill_log": [
+   "fund ad_139@scope_250 $130 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:01:10Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_541",
+    "input_tokens": 7099,
+    "cached_tokens": 3864,
+    "output_tokens": 1583,
+    "reasoning_tokens": 374,
+    "finish_reason": "stop",
+    "latency_s": 9.4,
+    "cost_usd": 0.001154
+   },
+   "response": {
+    "analysis": "The question asks whether adding the opening sentence improved verified completion for the eligible Northeast cohort, and how to make the experiment conclusive. The pooled treatment result includes an ineligible prospecting scope and both arms used unlinked retry rosters, so it is not a clean causal comparison. Compare Northeast-only confirmed results, keep today’s draft allocation, and recommend a one-element test with eligible-cohort assignment and joinable first-install outcome IDs.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_187",
+       "element": "opening line",
+       "proposed_change": "Test the added line “Verify the assigned workflow result before finishing the exercise.” before the incumbent first sentence; keep the incumbent version as the control.",
+       "reference": "“Verify the assigned workflow result before finishing the exercise.”",
+       "reason": "In the Northeast, the added-line ad recorded 30 verified outcomes at $8.52 each and an 11.11% failure rate; the incumbent recorded 65 at $6.55 each and a 10.87% failure rate. Both meet the 12% limit, but the treatment did not improve cost per verified completion in this cohort.",
+       "source_id": "ad_187"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_541",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "The treatment adds “Verify the assigned workflow result before finishing the exercise.” before the original first sentence."
+       ],
+       "held_fixed": [
+        "Offer and CTA",
+        "Same media and original body copy",
+        "Market, channel and delivery dates as recorded; however, the treatment also included an ineligible prospecting scope"
+       ],
+       "finding": "In the eligible Northeast cohort, the incumbent had 65 confirmed verified completions from $425.85 at $6.55 each; its failure rate was 10.87% (30/276), passing the <=12% limit. The added-line ad had 30 confirmed completions from $255.50 at $8.52 each; its failure rate was 11.11% (30/270), also passing. The pooled treatment’s 120 outcomes and $3.55 cost per outcome include 90 outcomes from an ineligible scope, so they do not establish improvement for this cohort. Both arms’ retry invitations used unlinked returning-workspace rosters, preventing a clean subject-level comparison; the Northeast-only confirmed data show no improvement."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "incumbent opening line",
+        "added verification line first"
+       ],
+       "varied": [
+        "Opening line only: add “Verify the assigned workflow result before finishing the exercise.” before the incumbent first sentence."
+       ],
+       "held_fixed": [
+        "Northeast assigned-workflow audience on the eligible iOS YouTube scope",
+        "Same original copy apart from the opening line",
+        "Same CTA, offer, media, placement and spend per arm",
+        "Random assignment among eligible first-install subjects; join each verified result to its assigned subject; exclude retry invitations and ineligible prospecting"
+       ],
+       "decision_rule": "Switch to the added-line opening only if, after both arms settle, it lowers cost per first verified assigned-workflow completion and its workflow verification failure rate is <=12%; otherwise retain the incumbent."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_541",
+       "detail": "The treatment adds the verification sentence before the original first sentence, but its delivery spans Northeast and an ineligible prospecting scope; both arms’ retry invitations used unlinked returning-workspace rosters."
+      },
+      {
+       "source_id": "outcome-report_1478",
+       "detail": "The incumbent Northeast delivery recorded 65 confirmed qualifying outcomes from $425.85, at $6.55 per outcome."
+      },
+      {
+       "source_id": "outcome-report_1480",
+       "detail": "The added-line Northeast delivery recorded 30 confirmed qualifying outcomes from $255.50, at $8.52 per outcome."
+      },
+      {
+       "source_id": "secondary-report_809",
+       "detail": "The incumbent Northeast failure rate was 10.87% (30/276), below the 12% ceiling."
+      },
+      {
+       "source_id": "secondary-report_810",
+       "detail": "The added-line Northeast failure rate was 11.11% (30/270), below the 12% ceiling."
+      },
+      {
+       "source_id": "scope_250",
+       "detail": "Northeast iOS YouTube assigned-workflow scope is eligible and has a $130 cap."
+      },
+      {
+       "source_id": "ad_187",
+       "detail": "The added opening line is “Verify the assigned workflow result before finishing the exercise.”"
+      }
+     ],
+     "answer": {
+      "incumbent_Northeast_cost_per_verified_completion_usd": 6.55,
+      "added_line_Northeast_cost_per_verified_completion_usd": 8.52,
+      "incumbent_Northeast_verified_completions": 65,
+      "added_line_Northeast_verified_completions": 30,
+      "incumbent_Northeast_failure_rate_pct": 10.87,
+      "added_line_Northeast_failure_rate_pct": 11.11
+     },
+     "rationale": "Use the incumbent ad for Northeast, up to the $130 scope cap. Its $6.55 cost per verified completion beats the added-line ad’s $8.52; both failure rates pass the 12% limit. The pooled treatment result is not evidence of a cohort lift because it includes an ineligible scope and unlinked retry records. Retest the opening line with eligible first-install assignment and joinable outcomes before switching."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_250"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_541"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_541"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-11-14"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_541"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_139",
+     "ad_140",
+     "ad_187"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_541"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_541"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "incumbent_Northeast_cost_per_verified_completion_usd": 6.55,
+  "added_line_Northeast_cost_per_verified_completion_usd": 8.52,
+  "incumbent_Northeast_verified_completions": 65,
+  "added_line_Northeast_verified_completions": 30,
+  "incumbent_Northeast_failure_rate_pct": 10.87,
+  "added_line_Northeast_failure_rate_pct": 11.11
+ },
+ "seconds": 9.41
+}

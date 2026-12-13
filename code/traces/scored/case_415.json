@@ -1,0 +1,305 @@
+{
+ "case_id": "case_415",
+ "question": "Review the A/B report for fulfilled featured multipack orders. Can the team apply the proposed creative edit in Greater London before the next flight? Count each paid order for the featured multipack once it is fulfilled.",
+ "as_of": "2026-12-19",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_166",
+    "scope_id": "scope_185",
+    "allocation_usd": 145.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 145.0,
+  "rejected": [
+   {
+    "ad_id": "ad_68",
+    "scope_id": "scope_186",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_185": 0.0,
+   "scope_186": 0.0
+  },
+  "fill_log": [
+   "fund ad_166@scope_185 $145 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:35:37Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_415",
+    "input_tokens": 6711,
+    "cached_tokens": 3949,
+    "output_tokens": 1006,
+    "reasoning_tokens": 52,
+    "finish_reason": "stop",
+    "latency_s": 14.41,
+    "cost_usd": 0.007989
+   },
+   "response": {
+    "analysis": "The completed London A/B test isolates the added opening line. Both arms meet the cancellation ceiling, and the treatment has the lower cost per fulfilled order. The draft allocation is eligible; a proposed confirmation test would not change today’s booking.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_166",
+       "element": "opening line of caption",
+       "proposed_change": "Add “Check participating retailers for the featured multipack before the holidays.” before the existing body copy.",
+       "reference": "“Check participating retailers for the featured multipack before the holidays.”",
+       "reason": "The edited arm delivered 138 fulfilled orders at $4.24 each versus 84 at $6.96 for the control; both met the 8% cancellation ceiling.",
+       "source_id": "ad_166"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_415",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Added opening line of caption"
+       ],
+       "held_fixed": [
+        "Greater London festive grocery shoppers and audience eligibility",
+        "Instagram feed placement",
+        "Delivery dates",
+        "Video asset",
+        "Offer",
+        "Original body copy",
+        "Learn more CTA",
+        "$584.94 spend per arm"
+       ],
+       "finding": "The edited ad delivered 138 fulfilled orders at $4.24 each, with 42 stock-related cancellations in 636, or 6.6%. The control delivered 84 at $6.96 each, with 42 in 576, or 7.29%. Both pass the 8% ceiling and both results are confirmed; the isolated change is the added opening line. Order starts were 653 and 819 respectively, but are not fulfilled orders."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Current opening without added line",
+        "Added retailer-check opening line"
+       ],
+       "varied": [
+        "Opening line of caption"
+       ],
+       "held_fixed": [
+        "Greater London festive grocery shoppers",
+        "Instagram feed placement",
+        "Video asset",
+        "Offer",
+        "Original body copy",
+        "Learn more CTA",
+        "Equal spend per arm"
+       ],
+       "decision_rule": "After both arms settle, retain the edited opening if it lowers cost per fulfilled featured multipack order and its stock-related cancellation rate is at or below 8%; switch back to the current opening if the current opening has lower cost and also meets the ceiling."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_415",
+       "detail": "The randomized arms differed by the added caption opening line and held the audience, placement, media, offer, original copy, CTA and arm spend fixed."
+      },
+      {
+       "source_id": "outcome-report_1278",
+       "detail": "The control recorded 84 confirmed fulfilled featured multipack orders."
+      },
+      {
+       "source_id": "outcome-report_1280",
+       "detail": "The edited ad recorded 138 confirmed fulfilled featured multipack orders."
+      },
+      {
+       "source_id": "secondary-report_703",
+       "detail": "The control had 42 stock-related cancellations in 576, or 7.29%."
+      },
+      {
+       "source_id": "secondary-report_704",
+       "detail": "The edited ad had 42 stock-related cancellations in 636, or 6.6%."
+      },
+      {
+       "source_id": "delivery_613",
+       "detail": "The West Midlands delivery belongs to an ineligible scope."
+      }
+     ],
+     "answer": {},
+     "sub_questions": [
+      {
+       "ask": "Review the A/B report for fulfilled featured multipack orders.",
+       "answer": "The edited opening delivered 138 fulfilled orders at $4.24 each versus 84 at $6.96 for the control; both cancellation rates passed the 8% ceiling."
+      },
+      {
+       "ask": "Can the team apply the proposed creative edit in Greater London before the next flight?",
+       "answer": "Yes. Fund ad_166 with the full $145 in eligible Greater London; the completed test isolates the opening-line edit. A further confirmation test is optional and has no quoted cost or timing."
+      }
+     ],
+     "rationale": "Apply the opening-line edit and fund ad_166 with $145 in Greater London. It delivered 138 fulfilled orders at $4.24 each versus 84 at $6.96 for the control, and both cancellation rates passed the 8% ceiling. Order starts are not qualifying fulfilled orders, and the cheaper West Midlands option is ineligible. An optional confirmation test would not change today’s booking; its cost and timing are not quoted."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_166",
+    "scope": {
+     "scope_id": "scope_185"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_415"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_415"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-19"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_415"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_166",
+     "ad_67",
+     "ad_68"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_415"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_415"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 14.44
+}

@@ -1,0 +1,276 @@
+{
+ "case_id": "case_632",
+ "question": "The account team credits a single creative edit for the improvement in attended eligible Kangoo E-Tech test drives. What can we claim and where could we repeat it? Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+ "as_of": "2026-04-25",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_168",
+    "scope_id": "scope_194",
+    "allocation_usd": 155.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 155.0,
+  "rejected": [
+   {
+    "ad_id": "ad_76",
+    "scope_id": "scope_195",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_194": 0.0,
+   "scope_195": 0.0
+  },
+  "fill_log": [
+   "fund ad_168@scope_194 $155 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:03:20Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_632",
+    "input_tokens": 6130,
+    "cached_tokens": 3864,
+    "output_tokens": 971,
+    "reasoning_tokens": 179,
+    "finish_reason": "stop",
+    "latency_s": 6.19,
+    "cost_usd": 0.000751
+   },
+   "response": {
+    "analysis": "The question asks whether the improvement can be attributed to one creative edit and where the winning version can run. The randomized A/B changed only an opening line, with audience, placement, offer, media asset, CTA, dates and spend held fixed. Both arms meet the no-show ceiling; West Midlands is ineligible despite its results.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_168",
+       "element": "opening line of the copy",
+       "proposed_change": "Open with: \"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\" Keep the existing body copy, image and CTA unchanged.",
+       "reference": "Ask a participating dealer to book a Kangoo E-Tech electric test drive.",
+       "reason": "In the Greater London comparison, the added opening line delivered 104 attended eligible test drives at $4.44 each versus 48 at $9.61 for the control; both arms met the 18% no-show ceiling.",
+       "source_id": "ab-test_632"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_632",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Opening line of the existing ad copy"
+       ],
+       "held_fixed": [
+        "Audience eligibility",
+        "Instagram feed placement",
+        "Delivery dates",
+        "Media asset",
+        "Offer",
+        "Original body copy",
+        "CTA label",
+        "Arm spend"
+       ],
+       "finding": "Arm 02 (added opening line) produced 104 confirmed attended eligible test drives at $4.44 each, with 72 no-shows in 420 (17.14%), passing the <=18% limit. Arm 01 (control opening) produced 48 at $9.61 each, with 63 no-shows in 378 (16.67%), also passing. The randomized comparison held the listed factors fixed, so the improvement can be credited to the added opening line in this test; no result is pending."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_632",
+       "detail": "The randomized Greater London arms changed the added opening line; audience eligibility, placement, dates, asset, offer, body copy, CTA and spend were held fixed."
+      },
+      {
+       "source_id": "outcome-report_1308",
+       "detail": "The treatment arm recorded 104 confirmed qualifying attended eligible test drives."
+      },
+      {
+       "source_id": "outcome-report_1306",
+       "detail": "The control arm recorded 48 confirmed qualifying attended eligible test drives."
+      },
+      {
+       "source_id": "secondary-report_719",
+       "detail": "Treatment no-show rate was 17.14% (72/420), below the 18% ceiling."
+      },
+      {
+       "source_id": "secondary-report_718",
+       "detail": "Control no-show rate was 16.67% (63/378), below the 18% ceiling."
+      },
+      {
+       "source_id": "scope_194",
+       "detail": "Greater London Instagram feed, iOS, en-GB, 18+ scope is eligible and has $155 scope room."
+      },
+      {
+       "source_id": "scope_195",
+       "detail": "West Midlands scope is ineligible for this booking."
+      }
+     ],
+     "answer": {},
+     "rationale": "Repeat the added opening line in Greater London: it produced 104 attended eligible test drives at $4.44 each versus 48 at $9.61 for the control, and both arms passed the 18% no-show limit. Because the test held the other listed factors fixed, the opening-line edit can be credited for the improvement in this comparison. West Midlands is not eligible for this booking, despite its favorable observed results."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_168",
+    "scope": {
+     "scope_id": "scope_194"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_632"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_632"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-04-25"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_632"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_168",
+     "ad_75",
+     "ad_76"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_632"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_632"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 6.2
+}

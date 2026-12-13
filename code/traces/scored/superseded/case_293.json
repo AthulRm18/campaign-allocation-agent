@@ -1,0 +1,374 @@
+{
+ "case_id": "case_293",
+ "question": "Build tomorrow’s Starbucks rollout to maximize expected first fulfilled app orders with $120 available. The signed media plan offers three fixed booking options. Seattle video: spend $60 on ad_13 in Seattle for 12 qualifying orders from 20 installs with 3 expected uninstalls. Boston text: spend $60 on ad_12 in Boston for 8 qualifying orders from 20 installs with 1 expected uninstall. Two-market bundle: spend $42 on Seattle ad_13 for 10 qualifying orders and $58 on Boston ad_12 for 7. The bundle projects 1 uninstall from 12 Seattle installs and 1 from 18 Boston installs. Buy each option at most once. The bundle overlaps both standalone buys. The booking options and projected counts are fixed and cannot be prorated. Use the SQLite scope and current ad caps. Apply the 10% secondary limit to the rollout using its combined projected uninstall and install counts. The signed plan uses the account-wide 10% rate for rollout approval. State the planned counts and which option you would book. Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+ "as_of": "2026-06-02",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_13",
+    "scope_id": "scope_291",
+    "allocation_usd": 62.0,
+    "bound_by": "ad_limit"
+   },
+   {
+    "ad_id": "ad_12",
+    "scope_id": "scope_292",
+    "allocation_usd": 58.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 120.0,
+  "rejected": [
+   {
+    "ad_id": "ad_12",
+    "scope_id": "scope_291",
+    "reason": "secondary 12.07% fails <= 10% limit"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_291": 18.0,
+   "scope_292": 6.0
+  },
+  "fill_log": [
+   "fund ad_13@scope_291 $62 (bound by ad_limit)",
+   "fund ad_12@scope_292 $58 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:54:34Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_293",
+    "input_tokens": 6165,
+    "cached_tokens": 3864,
+    "output_tokens": 644,
+    "reasoning_tokens": 380,
+    "finish_reason": "stop",
+    "latency_s": 4.77,
+    "cost_usd": 0.000591
+   },
+   "response": {
+    "analysis": "The question asks which fixed booking option or combination maximizes qualifying first fulfilled orders within $120, using the combined uninstall rate. The two standalone buys total $120 and project 20 orders with 4 uninstalls from 40 installs, exactly the 10% ceiling. The bundle is mutually exclusive with each overlapping standalone option and projects 17 orders; current Seattle ad cap permits the $60 standalone booking.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "max_blocks": 2,
+        "blocks": [
+         {
+          "ad_id": "ad_13",
+          "scope_id": "scope_291",
+          "price_usd": 60
+         },
+         {
+          "ad_id": "ad_12",
+          "scope_id": "scope_292",
+          "price_usd": 60
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:54:39Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_293",
+    "input_tokens": 6670,
+    "cached_tokens": 6162,
+    "output_tokens": 971,
+    "reasoning_tokens": 400,
+    "finish_reason": "stop",
+    "latency_s": 5.63,
+    "cost_usd": 0.000598
+   },
+   "response": {
+    "analysis": "Book the two non-overlapping $60 standalone options: together they maximize projected first fulfilled orders at 20, and their combined uninstall rate is exactly the 10% ceiling. The bundle projects fewer orders and cannot be combined with either standalone booking. The current Seattle ad cap allows its $60 booking; cite the served video’s order-ahead scene without proposing a creative change.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "max_blocks": 2,
+      "blocks": [
+       {
+        "ad_id": "ad_13",
+        "scope_id": "scope_291",
+        "price_usd": 60
+       },
+       {
+        "ad_id": "ad_12",
+        "scope_id": "scope_292",
+        "price_usd": 60
+       }
+      ]
+     },
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_16",
+       "detail": "The current signed Seattle placement clearance allows up to $62; the $60 fixed booking fits."
+      },
+      {
+       "source_id": "video-segment_446",
+       "detail": "The Seattle video’s 00:03–00:04 played segment had 20 CTA clicks from 377 playbacks at its start (5.31 per 100)."
+      },
+      {
+       "source_id": "scope_291",
+       "detail": "Seattle is eligible with an $80 scope cap."
+      },
+      {
+       "source_id": "scope_292",
+       "detail": "Boston is eligible with a $64 scope cap."
+      }
+     ],
+     "answer": {
+      "option_booked": "Seattle video standalone and Boston text standalone",
+      "spend_usd": 120,
+      "planned_first_fulfilled_orders": 20,
+      "planned_installs": 40,
+      "planned_uninstalls": 4,
+      "combined_uninstall_rate_pct": 10,
+      "bundle_first_fulfilled_orders": 17,
+      "bundle_installs": 30,
+      "bundle_uninstalls": 2,
+      "bundle_uninstall_rate_pct": 6.67
+     },
+     "rationale": "Book Seattle video and Boston text for $60 each, for 20 planned first fulfilled orders from 40 installs. The combined 4 projected uninstalls are exactly 10%, so the rollout meets the signed account-wide limit; the overlapping two-market bundle has a lower 17-order projection. Seattle’s current cap permits the booking, and its served video shows the order-ahead phone scene at 00:03–00:04."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [
+   {
+    "ad_id": "ad_13",
+    "scope_id": "scope_291",
+    "price_usd": 60
+   },
+   {
+    "ad_id": "ad_12",
+    "scope_id": "scope_292",
+    "price_usd": 60
+   }
+  ],
+  "max_blocks": 2,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_291"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_292"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_293"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_293"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-06-02"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_293"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_12",
+     "ad_13"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_293"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_293"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "max_blocks": 2,
+     "blocks": [
+      {
+       "ad_id": "ad_13",
+       "scope_id": "scope_291",
+       "price_usd": 60
+      },
+      {
+       "ad_id": "ad_12",
+       "scope_id": "scope_292",
+       "price_usd": 60
+      }
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "max_blocks": 2,
+     "blocks": [
+      {
+       "ad_id": "ad_13",
+       "scope_id": "scope_291",
+       "price_usd": 60
+      },
+      {
+       "ad_id": "ad_12",
+       "scope_id": "scope_292",
+       "price_usd": 60
+      }
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "1 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "option_booked": "Seattle video standalone and Boston text standalone",
+  "spend_usd": 120,
+  "planned_first_fulfilled_orders": 20,
+  "planned_installs": 40,
+  "planned_uninstalls": 4,
+  "combined_uninstall_rate_pct": 10,
+  "bundle_first_fulfilled_orders": 17,
+  "bundle_installs": 30,
+  "bundle_uninstalls": 2,
+  "bundle_uninstall_rate_pct": 6.67
+ },
+ "seconds": 10.41
+}

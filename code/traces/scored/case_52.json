@@ -1,0 +1,394 @@
+{
+ "case_id": "case_52",
+ "question": "Use the Nashik receipt pilot to reserve the next slot. The treatment looks better on the dashboard. Reconcile the assignment audit, paid receipts and rejected codes, state what can be credited to the new opening line, and give a clean comparison if needed. Count one paid receipt-verified purchase per eligible campaign code. Check the signed storefront artwork clearance for the next booking and say what must be displayed if you fund either supplied caption.",
+ "as_of": "2026-05-22",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_71",
+    "scope_id": "scope_191",
+    "allocation_usd": 150.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 150.0,
+  "rejected": [
+   {
+    "ad_id": "ad_72",
+    "scope_id": "scope_192",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_167",
+    "scope_id": "scope_193",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_191": 0.0,
+   "scope_192": 0.0,
+   "scope_193": 0.0
+  },
+  "fill_log": [
+   "fund ad_71@scope_191 $150 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:43:45Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_52",
+    "input_tokens": 8003,
+    "cached_tokens": 3864,
+    "output_tokens": 278,
+    "reasoning_tokens": 58,
+    "finish_reason": "stop",
+    "latency_s": 7.17,
+    "cost_usd": 0.005722
+   },
+   "response": {
+    "analysis": "The dashboard pools an ineligible open-QR batch with the assigned treatment, without signed cross-list deduplication. Both served images fail the signed next-booking artwork requirement, so the draft allocation must be revised. A clean randomized comparison is needed to isolate the opening line.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_167@scope_191",
+         "ad_71@scope_191"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:44:04Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_52",
+    "input_tokens": 8395,
+    "cached_tokens": 8000,
+    "output_tokens": 1470,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 18.79,
+    "cost_usd": 0.008145
+   },
+   "response": {
+    "analysis": "The pooled treatment dashboard includes an ineligible open-QR batch and lacks signed cross-list deduplication. Both served creatives fail the signed artwork clearance, leaving the booking unallocated. A clean randomized comparison is needed to isolate the opening line.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_167@scope_191",
+       "ad_71@scope_191"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_71",
+       "element": "storefront image crop",
+       "proposed_change": "Use only the top 76% of the storefront image, remove the other-store address from display, and retain the supplied Nashik caption and Learn more CTA unchanged.",
+       "reference": "Store address text on the bottom of the creative: 'PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARAHTRA-431136'",
+       "reason": "The served full image fails the signed clearance; the eligible incumbent recorded 48 purchases at $7.34 each and 30 invalid codes in 327.",
+       "source_id": "ad-limit_703"
+      },
+      {
+       "ad_variant_id": "ad_167",
+       "element": "storefront image crop",
+       "proposed_change": "Use only the top 76% of the storefront image, remove the other-store address from display, and retain the supplied Nashik caption and Learn more CTA unchanged.",
+       "reference": "Store address text on the bottom of the creative: 'PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARAHTRA-431136'",
+       "reason": "The served full image fails the signed clearance; the eligible treatment recorded 24 purchases at $8.80 each and 15 invalid codes in 180.",
+       "source_id": "ad-limit_704"
+      },
+      {
+       "ad_variant_id": "ad_167",
+       "element": "opening line",
+       "proposed_change": "Test adding 'Visit the Panchvati parlour in Nashik for this campaign.' before the original caption against the original caption without that line.",
+       "reference": "Visit the Panchvati parlour in Nashik for this campaign.",
+       "reason": "The eligible treatment had 24 purchases at $8.80 each versus 48 at $7.34 for the incumbent; the pooled dashboard comparison is confounded by the supplemental open-QR batch.",
+       "source_id": "ab-test_52"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_52",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Treatment adds a Nashik opening line; the reported treatment also includes an open-QR supplemental delivery outside the assigned eligibility cohort."
+       ],
+       "held_fixed": [
+        "Offer",
+        "CTA",
+        "Historical full storefront image",
+        "Original body copy",
+        "Market",
+        "Channel",
+        "Delivery dates"
+       ],
+       "finding": "The reported pooled treatment had 81 purchases at $4.35 each and 27 invalid codes in 321 (8.41%); control had 48 at $7.34 and 30 in 327 (9.17%). Both reported rates pass the 10% limit. The eligible assigned treatment alone had 24 purchases at $8.80 and 15 in 180 invalid (8.33%), also passing. Its supplemental delivery had 57 receipts and 12 invalid codes in 141, but is outside the eligible cohort; repeat shoppers occur across lists and no cross-list receipt or shopper key is signed off. Counts reconcile only within deliveries, so the pooled total cannot establish unique eligible purchases or credit the opening line. No pending report date is stated."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Original Nashik caption opening",
+        "Added Panchvati opening line"
+       ],
+       "varied": [
+        "Opening line"
+       ],
+       "held_fixed": [
+        "Randomly assigned, mutually exclusive eligible Nashik nearby-parlour shopper audience, ages 18–24, en-IN, Android",
+        "Facebook mobile feed",
+        "Cleared top-76% storefront image",
+        "Original body copy",
+        "Learn more CTA",
+        "Offer",
+        "Spend per arm",
+        "Delivery dates",
+        "Receipt and invalid-code measurement"
+       ],
+       "decision_rule": "Switch to the added opening line if, after both arms settle, it lowers cost per verified eligible in-store purchase and its invalid campaign code rate remains at or below 10%, using one paid receipt-verified purchase per eligible campaign code and signed cross-arm deduplication."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_52",
+       "detail": "The supplemental open-countertop QR list contains repeat shoppers from the assigned panel; no cross-list receipt or shopper key is signed off."
+      },
+      {
+       "source_id": "outcome-report_1298",
+       "detail": "The eligible incumbent recorded 48 confirmed purchases."
+      },
+      {
+       "source_id": "outcome-report_1300",
+       "detail": "The eligible treatment recorded 24 confirmed purchases."
+      },
+      {
+       "source_id": "outcome-report_1302",
+       "detail": "The open-prospecting treatment delivery recorded 57 confirmed purchases outside the eligible scope."
+      },
+      {
+       "source_id": "secondary-report_714",
+       "detail": "The incumbent had 30 invalid codes in 327, or 9.17%."
+      },
+      {
+       "source_id": "secondary-report_715",
+       "detail": "The eligible treatment had 15 invalid codes in 180, or 8.33%."
+      },
+      {
+       "source_id": "secondary-report_716",
+       "detail": "The open-prospecting treatment delivery had 12 invalid codes in 141."
+      },
+      {
+       "source_id": "ad-limit_703",
+       "detail": "The next Nashik placement requires the top 76% storefront crop and unchanged supplied caption and CTA; other-store addresses are excluded."
+      },
+      {
+       "source_id": "ad-limit_704",
+       "detail": "The same signed crop and caption requirements apply to the treatment."
+      }
+     ],
+     "answer": {
+      "unallocated_budget_usd": 150,
+      "eligible_control_cost_per_purchase_usd": 7.34,
+      "eligible_treatment_cost_per_purchase_usd": 8.8,
+      "eligible_control_invalid_code_rate_pct": 9.17,
+      "eligible_treatment_invalid_code_rate_pct": 8.33
+     },
+     "rationale": "Hold the $150 Nashik booking: both supplied full images show a Sambhajinagar address and fail the signed artwork clearance. The eligible incumbent produced 48 purchases at $7.34 each versus 24 at $8.80 for treatment; invalid-code rates were 9.17% and 8.33%, both within 10%. The dashboard's 81 treatment receipts include an ineligible open-QR batch with repeat shoppers and no signed cross-list key, so no improvement can be credited to the new line. For either caption, display only the cleared top 76% crop with its supplied Nashik caption and CTA unchanged; run a clean comparison before crediting the line."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_167@scope_191",
+   "ad_71@scope_191"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [],
+  "unallocated_budget_usd": 150
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_52"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_52"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-05-22"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_52"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_167",
+     "ad_71",
+     "ad_72"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_52"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_52"
+   },
+   "called_by": "suggest",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_167@scope_191",
+      "ad_71@scope_191"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_167@scope_191",
+      "ad_71@scope_191"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "unallocated_budget_usd": 150,
+  "eligible_control_cost_per_purchase_usd": 7.34,
+  "eligible_treatment_cost_per_purchase_usd": 8.8,
+  "eligible_control_invalid_code_rate_pct": 9.17,
+  "eligible_treatment_invalid_code_rate_pct": 8.33
+ },
+ "seconds": 25.99
+}

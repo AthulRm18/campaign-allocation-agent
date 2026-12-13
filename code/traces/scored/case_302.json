@@ -1,0 +1,316 @@
+{
+ "case_id": "case_302",
+ "question": "Review the A/B report for retained Soundgear Clips orders. Can the team apply the proposed creative edit in California before the next flight? Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+ "as_of": "2026-07-17",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_117",
+    "scope_id": "scope_229",
+    "allocation_usd": 150.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 150.0,
+  "rejected": [
+   {
+    "ad_id": "ad_181",
+    "scope_id": "scope_229",
+    "reason": "secondary metric pending (settles 2026-07-21)"
+   },
+   {
+    "ad_id": "ad_118",
+    "scope_id": "scope_230",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_229": 0.0,
+   "scope_230": 0.0
+  },
+  "fill_log": [
+   "fund ad_117@scope_229 $150 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:34:50Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_302",
+    "input_tokens": 7183,
+    "cached_tokens": 3949,
+    "output_tokens": 1039,
+    "reasoning_tokens": 45,
+    "finish_reason": "stop",
+    "latency_s": 13.93,
+    "cost_usd": 0.008626
+   },
+   "response": {
+    "analysis": "Compare retained orders and settled return rates, not orders placed. The treatment isolates an added opening line but its return rate settles after the flight decision. Fund the eligible control and propose a one-element retest without inventing test terms.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_117",
+       "element": "caption opening line",
+       "proposed_change": "Test adding “See how the clip sits around your ear before choosing a pair.” before the existing caption.",
+       "reference": "Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.",
+       "reason": "The tested line produced 147 retained orders at $6.10 each versus 84 at $10.67 for the control, but its return rate remains pending.",
+       "source_id": "ab-test_302"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_302",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Added opening line in caption"
+       ],
+       "held_fixed": [
+        "California open-ear clip shoppers",
+        "Instagram feed placement",
+        "Delivery dates",
+        "Video asset",
+        "Offer",
+        "Original body copy",
+        "Shop now CTA",
+        "$896.07 spend per arm"
+       ],
+       "finding": "The added-line treatment had 147 retained orders at $6.10 each, but its return rate is pending until July 21 and cannot yet pass the 10% limit. The control had 84 retained orders at $10.67 each and passed at 55 returns in 590, or 9.32%. The isolated change supports attributing the primary difference to the added line, subject to the pending return result."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Current caption opening",
+        "Added fit-focused opening line"
+       ],
+       "varied": [
+        "Caption opening line"
+       ],
+       "held_fixed": [
+        "California shoppers comparing open-ear clips for daily use",
+        "Instagram feed placement",
+        "Video asset",
+        "Original body copy",
+        "Shop now CTA",
+        "Offer",
+        "Equal spend per arm"
+       ],
+       "decision_rule": "Switch to the added line if it lowers cost per retained eligible Soundgear Clips order and its settled return rate is at or below 10% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_302",
+       "detail": "The randomized California comparison isolated an added caption opening line while holding the media asset, offer, placement and arm spend fixed."
+      },
+      {
+       "source_id": "outcome-report_1412",
+       "detail": "The control recorded 84 retained qualifying orders at $10.67 per order."
+      },
+      {
+       "source_id": "outcome-report_1414",
+       "detail": "The treatment recorded 147 retained qualifying orders at $6.10 per order."
+      },
+      {
+       "source_id": "secondary-report_773",
+       "detail": "The control had 55 returns in 590 eligible orders, a 9.32% return rate."
+      },
+      {
+       "source_id": "secondary-report_774",
+       "detail": "The treatment return rate is pending and settles July 21, after the July 20 decision deadline."
+      },
+      {
+       "source_id": "delivery_680",
+       "detail": "The Florida result is in an ineligible scope and cannot be funded."
+      }
+     ],
+     "answer": {
+      "California control allocation_usd": 150,
+      "Unallocated budget_usd": 0
+     },
+     "sub_questions": [
+      {
+       "ask": "Review the A/B report for retained Soundgear Clips orders.",
+       "answer": "The treatment delivered 147 retained orders at $6.10 each versus the control's 84 at $10.67; only the control has a settled return rate that passes the 10% limit."
+      },
+      {
+       "ask": "Can the team apply the proposed creative edit in California before the next flight?",
+       "answer": "No. Fund the unchanged control with $150; the edited ad's return rate settles July 21, after the July 20 deadline. Reconsider it if the settled rate is at or below 10%."
+      }
+     ],
+     "rationale": "Use ad_117 unchanged for the $150 California flight. Its 84 retained orders cost $10.67 each, and 55 returns in 590 eligible orders equal 9.32%, below the 10% limit. The isolated caption edit produced 147 retained orders at $6.10 each, but its return rate is pending until July 21, after the July 20 decision; orders placed are not retained orders. Reconsider the edit if its settled return rate passes, and use the proposed single-line retest to confirm the result."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_229"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_302"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_302"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-07-17"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_302"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_117",
+     "ad_118",
+     "ad_181"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_302"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_302"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "California control allocation_usd": 150,
+  "Unallocated budget_usd": 0
+ },
+ "seconds": 13.94
+}

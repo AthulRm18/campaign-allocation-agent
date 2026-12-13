@@ -1,0 +1,353 @@
+{
+ "case_id": "case_474",
+ "question": "Review the A/B report for net contribution from retained Coastal Collection orders. Can the team apply the proposed creative edit in New York before the next flight? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+ "as_of": "2026-06-20",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_182",
+    "scope_id": "scope_231",
+    "allocation_usd": 155.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 155.0,
+  "rejected": [
+   {
+    "ad_id": "ad_124",
+    "scope_id": "scope_232",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_231": 0.0,
+   "scope_232": 0.0
+  },
+  "fill_log": [
+   "fund ad_182@scope_231 $155 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:36:18Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_474",
+    "input_tokens": 6474,
+    "cached_tokens": 3949,
+    "output_tokens": 217,
+    "reasoning_tokens": 87,
+    "finish_reason": "stop",
+    "latency_s": 7.24,
+    "cost_usd": 0.003807
+   },
+   "response": {
+    "analysis": "The settled New York A/B test isolates the added opening line. Both arms meet the return-rate ceiling; the treatment has higher net contribution. The draft allocation is supported. A proposed confirmation test is unpriced and cannot alter today’s booking.",
+    "tool_calls": [
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "6749.68-3725.68"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:36:33Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_474",
+    "input_tokens": 6640,
+    "cached_tokens": 6471,
+    "output_tokens": 1001,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 15.24,
+    "cost_usd": 0.005498
+   },
+   "response": {
+    "analysis": "The settled New York test isolates the added opening line. Both arms pass the return-rate ceiling, and the treatment yields $3,024 more net contribution at equal spend. The draft allocation stands; an unpriced confirmation test cannot change today’s booking.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_182",
+       "element": "opening line of copy",
+       "proposed_change": "Use “Check availability for the Coastal Collection open earbuds first.” before the existing body copy.",
+       "reference": "“Check availability for the Coastal Collection open earbuds first.”",
+       "reason": "The isolated treatment produced $6,749.68 net contribution versus $3,725.68 for the control, with a 7.53% return rate below the 8% ceiling.",
+       "source_id": "ab-test_474"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_474",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Added opening line of copy"
+       ],
+       "held_fixed": [
+        "New York Coastal Collection stock shoppers",
+        "Instagram feed placement",
+        "delivery date",
+        "media asset",
+        "offer",
+        "original body copy",
+        "Shop Now CTA",
+        "$642.32 spend per arm"
+       ],
+       "finding": "Control ad_123 generated 104 retained eligible orders and $3,725.68 net contribution; 40 of 605 returns were reported, a 6.61% return rate. Treatment ad_182 generated 176 retained eligible orders and $6,749.68 net contribution; 56 of 744 returns were reported, a 7.53% return rate. Both pass the 8% ceiling, and both results are confirmed. The isolated opening line can be credited for the test difference; nothing in these results is pending."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Original opening",
+        "Added availability line first"
+       ],
+       "varied": [
+        "Opening line of copy"
+       ],
+       "held_fixed": [
+        "New York Coastal Collection stock shoppers",
+        "Instagram feed placement",
+        "media asset",
+        "original body copy",
+        "Shop Now CTA",
+        "offer",
+        "equal spend per arm"
+       ],
+       "decision_rule": "After both arms settle, switch to the added line if it produces higher net contribution and its return rate is at or below 8%; otherwise retain the original opening if it meets the return-rate limit."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_474",
+       "detail": "The randomized New York comparison isolated the added opening line with equal arm spend and fixed creative and placement elements."
+      },
+      {
+       "source_id": "outcome-report_1418",
+       "detail": "The control recorded 104 confirmed retained eligible orders."
+      },
+      {
+       "source_id": "outcome-report_1420",
+       "detail": "The treatment recorded 176 confirmed retained eligible orders."
+      },
+      {
+       "source_id": "secondary-report_777",
+       "detail": "The control return rate was 40 of 605, or 6.61%."
+      },
+      {
+       "source_id": "secondary-report_778",
+       "detail": "The treatment return rate was 56 of 744, or 7.53%."
+      },
+      {
+       "source_id": "delivery_683",
+       "detail": "The Massachusetts result is in an ineligible scope and cannot be booked."
+      }
+     ],
+     "answer": {
+      "New York ad_182 allocation USD": 155,
+      "Unallocated budget USD": 0,
+      "Treatment net contribution advantage USD": 3024
+     },
+     "sub_questions": [
+      {
+       "ask": "Review the A/B report for net contribution from retained Coastal Collection orders.",
+       "answer": "At equal $642.32 spend, the treatment produced $6,749.68 net contribution from 176 retained eligible orders, versus $3,725.68 from 104 for the control. Both passed the 8% return-rate ceiling."
+      },
+      {
+       "ask": "Can the team apply the proposed creative edit in New York before the next flight?",
+       "answer": "Yes. Fund ad_182 for $155 in the eligible New York placement and apply its tested opening line. A further confirmation test is unpriced and does not change today’s booking."
+      }
+     ],
+     "rationale": "Use ad_182 for $155 in New York and apply its tested availability-first opening line. It delivered $6,749.68 net contribution from 176 retained eligible orders, versus $3,725.68 from 104 for the control; both return rates passed the 8% limit. The 783 and 697 placed orders are funnel counts, not the retained, paid and fulfilled qualifying orders. Massachusetts is ineligible, and an unpriced confirmation test would not change today’s booking."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_182",
+    "scope": {
+     "scope_id": "scope_231"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_474"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_474"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-06-20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_474"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_123",
+     "ad_124",
+     "ad_182"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_474"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_474"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "6749.68-3725.68"
+   },
+   "called_by": "agent",
+   "result_summary": 3024.0
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "New York ad_182 allocation USD": 155,
+  "Unallocated budget USD": 0,
+  "Treatment net contribution advantage USD": 3024
+ },
+ "seconds": 22.53
+}

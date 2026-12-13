@@ -1,0 +1,305 @@
+{
+ "case_id": "case_479",
+ "question": "Review the A/B report for retained Soundgear Clips orders. Can the team apply the proposed creative edit in California before the next flight? Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+ "as_of": "2026-07-17",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_181",
+    "scope_id": "scope_227",
+    "allocation_usd": 150.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 150.0,
+  "rejected": [
+   {
+    "ad_id": "ad_118",
+    "scope_id": "scope_228",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_227": 0.0,
+   "scope_228": 0.0
+  },
+  "fill_log": [
+   "fund ad_181@scope_227 $150 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:36:27Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_479",
+    "input_tokens": 7120,
+    "cached_tokens": 3949,
+    "output_tokens": 961,
+    "reasoning_tokens": 47,
+    "finish_reason": "stop",
+    "latency_s": 13.34,
+    "cost_usd": 0.008173
+   },
+   "response": {
+    "analysis": "The California A/B test isolates an added opening copy line. Both arms pass the return-rate limit, and the treatment has the lower cost per retained order. The draft allocation is valid; a follow-up test is unpriced and does not change the booking.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_181",
+       "element": "opening copy line",
+       "proposed_change": "For a follow-up test, replace the opening line with “See how JBL Soundgear Clips fit around your ear before choosing a pair.”",
+       "reference": "“See how the clip sits around your ear before choosing a pair.”",
+       "reason": "The tested opening line produced 189 retained orders at $5.87 each, versus 108 at $10.28 for the control; both passed the 10% return-rate limit.",
+       "source_id": "ab-test_479"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_479",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Added opening copy line"
+       ],
+       "held_fixed": [
+        "California audience eligibility",
+        "Instagram feed placement",
+        "delivery dates",
+        "media asset",
+        "offer",
+        "original body copy",
+        "Shop now CTA",
+        "$1,109.88 spend per arm"
+       ],
+       "finding": "The treatment produced 189 retained orders at $5.87 each and a 8.74% return rate (54 of 618); the control produced 108 at $10.28 each and a 9.32% return rate (44 of 472). Both pass the 10% limit, and both results are settled. The added opening line was the isolated change."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Current opening line",
+        "Product-named opening line"
+       ],
+       "varied": [
+        "Opening copy line"
+       ],
+       "held_fixed": [
+        "California shoppers comparing open-ear clips for daily use",
+        "Instagram feed placement",
+        "video asset",
+        "original body copy",
+        "Shop now CTA",
+        "offer",
+        "equal spend per arm"
+       ],
+       "decision_rule": "Switch to the product-named opening if it lowers cost per retained order and its return rate remains at or below 10% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_479",
+       "detail": "The randomized California test isolated an added opening copy line, with equal spend and the other listed creative and delivery elements held fixed."
+      },
+      {
+       "source_id": "outcome-report_1406",
+       "detail": "The control recorded 108 confirmed retained orders."
+      },
+      {
+       "source_id": "outcome-report_1408",
+       "detail": "The treatment recorded 189 confirmed retained orders."
+      },
+      {
+       "source_id": "secondary-report_770",
+       "detail": "The control had 44 returns among 472 eligible orders, a 9.32% return rate."
+      },
+      {
+       "source_id": "secondary-report_771",
+       "detail": "The treatment had 54 returns among 618 eligible orders, an 8.74% return rate."
+      },
+      {
+       "source_id": "scope_228",
+       "detail": "The Florida audience and placement are not eligible for this booking."
+      }
+     ],
+     "answer": {},
+     "sub_questions": [
+      {
+       "ask": "Review the A/B report for retained Soundgear Clips orders.",
+       "answer": "The treatment's added opening line reduced cost per retained order from $10.28 to $5.87; both arms met the 10% return-rate limit."
+      },
+      {
+       "ask": "Can the team apply the proposed creative edit in California before the next flight?",
+       "answer": "Yes. Fund ad_181 with the full $150 in the eligible California audience and placement. The settled test supports its added opening line; an additional test is optional and unpriced."
+      }
+     ],
+     "rationale": "Use ad_181 for the eligible California Instagram feed audience and allocate the full $150. Its added opening line produced 189 retained orders at $5.87 each, versus 108 at $10.28 for the control; both return rates passed the 10% ceiling. Florida is ineligible despite its cheaper result, and placed orders are not retained orders. The follow-up copy test is unpriced and does not change this booking."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_181",
+    "scope": {
+     "scope_id": "scope_227"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_479"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_479"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-07-17"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_479"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_117",
+     "ad_118",
+     "ad_181"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_479"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_479"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 13.38
+}

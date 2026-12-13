@@ -1,0 +1,278 @@
+{
+ "case_id": "case_109",
+ "question": "The client asks whether to revise the next creative after a disappointing launch for first verified two-channel cross-posts. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_58 only if the current cohort has a settled count of zero. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+ "as_of": "2026-04-07",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_61",
+    "scope_id": "scope_366",
+    "allocation_usd": 67.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 68.0,
+  "budget_usd": 135.0,
+  "rejected": [
+   {
+    "ad_id": "ad_58",
+    "scope_id": "scope_366",
+    "reason": "primary metric unavailable (no qualifying outcomes)"
+   },
+   {
+    "ad_id": "ad_58",
+    "scope_id": "scope_367",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_366": null,
+   "scope_367": 0.0
+  },
+  "fill_log": [
+   "fund ad_61@scope_366 $67 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:46:45Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_109",
+    "input_tokens": 5299,
+    "cached_tokens": 3864,
+    "output_tokens": 719,
+    "reasoning_tokens": 56,
+    "finish_reason": "stop",
+    "latency_s": 12.31,
+    "cost_usd": 0.005223
+   },
+   "response": {
+    "analysis": "The settled ad_58 cohort has zero qualifying outcomes, triggering the conditional follow-up test. Ad_61 is the only fundable Eastern option and has a $67 ceiling. Scheduled posts are not confirmed cross-posts; Pacific is ineligible.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_58",
+       "element": "second line of copy",
+       "proposed_change": "Test replacing “Open on the calendar” with “Open on the scheduled post preview”.",
+       "reference": "Open on the calendar",
+       "reason": "The current Eastern cohort produced zero confirmed cross-posts from 378 scheduled announcements; the proposed test isolates the opening destination.",
+       "source_id": "ad_58"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "Current calendar opening",
+        "Scheduled post preview opening"
+       ],
+       "varied": [
+        "second line of copy"
+       ],
+       "held_fixed": [
+        "US Eastern small teams with a launch post saved in their workspace",
+        "Schedule a test post headline and CTA",
+        "offer",
+        "desktop web publishing checklist placement",
+        "spend per arm"
+       ],
+       "decision_rule": "After both arms settle, switch if the preview opening produces a lower cost per first confirmed two-channel cross-post and its publication failure rate is at or below 12%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_1762",
+       "detail": "The Eastern ad_58 cohort settled at zero qualifying outcomes."
+      },
+      {
+       "source_id": "secondary-report_940",
+       "detail": "Eastern ad_58 had 39 publication failures in 378 scheduled announcements, or 10.32%."
+      },
+      {
+       "source_id": "outcome-report_1760",
+       "detail": "Eastern ad_61 produced 44 confirmed cross-posts at $7.33 each."
+      },
+      {
+       "source_id": "secondary-report_941",
+       "detail": "Eastern ad_61 had 36 publication failures in 356 scheduled announcements, or 10.11%."
+      },
+      {
+       "source_id": "ad-limit_79",
+       "detail": "The current approved Eastern ad_61 ceiling is $67."
+      },
+      {
+       "source_id": "scope_367",
+       "detail": "The Pacific scope is ineligible."
+      }
+     ],
+     "answer": {
+      "Commit to ad_61 in US Eastern": 67,
+      "Unallocated budget": 68
+     },
+     "rationale": "Commit $67 to ad_61 in US Eastern and leave $68 unallocated. It delivered 44 confirmed cross-posts at $7.33 each, with a 10.11% failure rate below the 12% limit; its approved ceiling prevents more spend. Ad_58’s Eastern cohort settled at zero confirmed cross-posts: its 378 scheduled announcements are not qualifying outcomes, and Pacific is ineligible. Propose the one-line follow-up test because the zero-count condition is met; its cost and timing are not stated, and it does not change today’s booking."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_366"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated_budget_usd": 68
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_109"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_109"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-04-07"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_109"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_58",
+     "ad_61"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_109"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_109"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Commit to ad_61 in US Eastern": 67,
+  "Unallocated budget": 68
+ },
+ "seconds": 12.35
+}

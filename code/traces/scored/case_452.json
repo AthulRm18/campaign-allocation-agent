@@ -1,0 +1,446 @@
+{
+ "case_id": "case_452",
+ "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would showing the correct parlour name first reduce location errors? Placement approval requires the shipped creative to use Parbhani participating parlour wording and storefront creative. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+ "as_of": "2026-05-21",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_71",
+    "scope_id": "scope_1296",
+    "allocation_usd": 150.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 150.0,
+  "rejected": [
+   {
+    "ad_id": "ad_73",
+    "scope_id": "scope_1298",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1296": 0.0,
+   "scope_1297": 150.0,
+   "scope_1298": 0.0
+  },
+  "fill_log": [
+   "fund ad_71@scope_1296 $150 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:58:49Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_452",
+    "input_tokens": 5784,
+    "cached_tokens": 3864,
+    "output_tokens": 692,
+    "reasoning_tokens": 448,
+    "finish_reason": "stop",
+    "latency_s": 4.93,
+    "cost_usd": 0.000577
+   },
+   "response": {
+    "analysis": "The placement review requires Parbhani-specific participating-parlour wording and storefront creative. ad_72 matches both and its Parbhani scope is eligible; ad_71’s image shows a different address, while ad_73’s scope is ineligible. Fund only the compliant pair. The question also asks whether leading with the correct parlour name could reduce location errors, so propose a one-element test without inventing test pricing or timing.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_71@scope_1296"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:58:57Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_452",
+    "input_tokens": 6199,
+    "cached_tokens": 5781,
+    "output_tokens": 1522,
+    "reasoning_tokens": 678,
+    "finish_reason": "stop",
+    "latency_s": 8.26,
+    "cost_usd": 0.000861
+   },
+   "response": {
+    "analysis": "Fund the only eligible ad whose served creative meets the Parbhani placement review: ad_72. Its confirmed purchase cost is $5.09 and its invalid-code rate is 8%, within the 10% ceiling. The question also asks whether leading with the correct location could reduce errors, so propose a one-element test; there is no stated test quote.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_71@scope_1296"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_72",
+       "element": "opening copy",
+       "proposed_change": "Lead with the specific location: “Vidya Nagar, Nandkheda Road, Parbhani: visit a participating Amul parlour to see the scoops and treats available in store.” Keep the storefront and its location address visible in the image.",
+       "reference": "The image shows the Amul parlour kiosk and the address “VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401.”",
+       "reason": "ad_72 has 96 verified purchases at $5.09 each and an 8% invalid campaign code rate, below the 10% limit. Testing the location-first opening can determine whether it improves location accuracy without losing purchase efficiency.",
+       "source_id": "ad_72"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "current Parbhani opening",
+        "Vidya Nagar, Nandkheda Road, Parbhani first"
+       ],
+       "varied": [
+        "Order of location information in the opening copy"
+       ],
+       "held_fixed": [
+        "Parbhani audience and market",
+        "Storefront image and visible address",
+        "Remaining copy, CTA, offer, placement, and equal media spend per arm"
+       ],
+       "decision_rule": "Switch to the location-first opening if, after both arms settle, its cost per verified eligible in-store purchase is lower and its invalid campaign code rate is at or below 10%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_4749",
+       "detail": "ad_72 recorded 96 confirmed qualifying purchases."
+      },
+      {
+       "source_id": "secondary-report_2285",
+       "detail": "ad_72 had 24 invalid codes among 300 directions taps, an 8% confirmed rate against the 10% ceiling."
+      },
+      {
+       "source_id": "ad_72",
+       "detail": "The served copy names a participating Amul parlour in Parbhani; its image shows the Amul parlour kiosk and the Vidya Nagar, Nandkheda Road address."
+      },
+      {
+       "source_id": "scope_1297",
+       "detail": "The Parbhani Facebook-feed iOS audience is eligible and has a $150 scope cap."
+      },
+      {
+       "source_id": "scope_1298",
+       "detail": "The Nashik Android scope is marked ineligible."
+      }
+     ],
+     "answer": {
+      "funded_ad": "ad_72",
+      "funded_market": "Parbhani",
+      "allocation_usd": 150,
+      "cost_per_verified_purchase_usd": 5.09,
+      "verified_purchases": 96,
+      "invalid_campaign_code_rate_pct": 8,
+      "invalid_campaign_code_limit_pct": 10,
+      "unallocated_budget_usd": 0
+     },
+     "rationale": "Use ad_72 for Parbhani: it matches the participating-parlour wording and shows the Parbhani storefront and address. It delivered 96 verified purchases at $5.09 each, with an 8% invalid-code rate against the 10% ceiling. Keep the kiosk and Vidya Nagar, Nandkheda Road address visible; test whether leading with that location lowers invalid codes while maintaining purchase efficiency."
+    }
+   }
+  },
+  {
+   "turn": 2,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:59:02Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_452",
+    "input_tokens": 7101,
+    "cached_tokens": 6196,
+    "output_tokens": 914,
+    "reasoning_tokens": 86,
+    "finish_reason": "stop",
+    "latency_s": 4.75,
+    "cost_usd": 0.000609
+   },
+   "response": {
+    "analysis": "Fund ad_72 in eligible Parbhani: it meets the placement requirement with participating-parlour copy and a Parbhani storefront image. Correct the creative recommendation’s reference by quoting the image text exactly. The proposed test changes only the order of the location information in the opening copy; no test price or timing is provided.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_71@scope_1296"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_72",
+       "element": "opening copy",
+       "proposed_change": "Lead with the specific location: “Vidya Nagar, Nandkheda Road, Parbhani: visit a participating Amul parlour to see the scoops and treats available in store.” Keep the storefront and its location address visible in the image.",
+       "reference": "The image shows an Amul parlour kiosk; its on-image address reads “VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401.”",
+       "reason": "ad_72 recorded 96 verified purchases at $5.09 each and an 8% invalid campaign code rate, below the 10% limit. Test whether a location-first opening improves location accuracy while maintaining purchase efficiency.",
+       "source_id": "ad_72"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "current Parbhani opening",
+        "Vidya Nagar, Nandkheda Road, Parbhani first"
+       ],
+       "varied": [
+        "Order of location information in the opening copy"
+       ],
+       "held_fixed": [
+        "Parbhani audience and market",
+        "Storefront image and visible address",
+        "Remaining copy, CTA, offer, placement, and equal media spend per arm"
+       ],
+       "decision_rule": "Switch to the location-first opening if, after both arms settle, its cost per verified eligible in-store purchase is lower and its invalid campaign code rate is at or below 10%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_4749",
+       "detail": "ad_72 recorded 96 confirmed qualifying purchases."
+      },
+      {
+       "source_id": "secondary-report_2285",
+       "detail": "ad_72 had 24 invalid codes among 300 directions taps, an 8% confirmed rate against the 10% ceiling."
+      },
+      {
+       "source_id": "ad_72",
+       "detail": "The served copy names a participating Amul parlour in Parbhani; its image shows the Amul parlour kiosk and carries the Vidya Nagar, Nandkheda Road, Parbhani address."
+      },
+      {
+       "source_id": "scope_1297",
+       "detail": "The Parbhani Facebook-feed iOS audience is eligible and has a $150 scope cap."
+      },
+      {
+       "source_id": "scope_1298",
+       "detail": "The Nashik Android scope is marked ineligible."
+      }
+     ],
+     "answer": {
+      "funded_ad": "ad_72",
+      "funded_market": "Parbhani",
+      "allocation_usd": 150,
+      "cost_per_verified_purchase_usd": 5.09,
+      "verified_purchases": 96,
+      "invalid_campaign_code_rate_pct": 8,
+      "invalid_campaign_code_limit_pct": 10,
+      "unallocated_budget_usd": 0
+     },
+     "rationale": "Use ad_72 for Parbhani: it meets the participating-parlour wording requirement and shows the Parbhani storefront and address. It delivered 96 verified purchases at $5.09 each, with an 8% invalid-code rate against the 10% ceiling. Keep the kiosk and its address visible; test whether leading with the location lowers invalid codes while maintaining purchase efficiency."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "repair_request": [
+  "reference quotes \"VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA\" but that line is not in ad_72's copy or on-media text; quote it verbatim or describe the image detail"
+ ],
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_71@scope_1296"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_1297"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_452"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_452"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-05-21"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_452"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_71",
+     "ad_72",
+     "ad_73"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_452"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_452"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_71@scope_1296"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_71@scope_1296"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_71@scope_1296"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "funded_ad": "ad_72",
+  "funded_market": "Parbhani",
+  "allocation_usd": 150,
+  "cost_per_verified_purchase_usd": 5.09,
+  "verified_purchases": 96,
+  "invalid_campaign_code_rate_pct": 8,
+  "invalid_campaign_code_limit_pct": 10,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 17.97
+}

@@ -1,0 +1,281 @@
+{
+ "case_id": "case_482",
+ "question": "The client asks whether to revise the next creative after a disappointing launch for fulfilled paid featured-drink orders. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_102 only if the current cohort has a settled count of zero. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+ "as_of": "2026-07-22",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_101",
+    "scope_id": "scope_574",
+    "allocation_usd": 67.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 68.0,
+  "budget_usd": 135.0,
+  "rejected": [
+   {
+    "ad_id": "ad_102",
+    "scope_id": "scope_574",
+    "reason": "primary metric unavailable (no qualifying outcomes)"
+   },
+   {
+    "ad_id": "ad_102",
+    "scope_id": "scope_575",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_574": 68.0,
+   "scope_575": 0.0
+  },
+  "fill_log": [
+   "fund ad_101@scope_574 $67 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:59:54Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_482",
+    "input_tokens": 5876,
+    "cached_tokens": 3864,
+    "output_tokens": 786,
+    "reasoning_tokens": 68,
+    "finish_reason": "stop",
+    "latency_s": 10.69,
+    "cost_usd": 0.006135
+   },
+   "response": {
+    "analysis": "Commit the supported Los Angeles allocation and leave the balance unallocated. Ad_102's settled zero qualifying orders triggers the requested follow-up test, but its placed orders are not qualifying outcomes. No current test price or timing is supplied.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_102",
+       "element": "secondary image",
+       "proposed_change": "Replace the small marbled-tea close-up with a close-up of the cocoa-dusted silky cap; keep the main drink image unchanged.",
+       "reference": "The smaller polaroid shows a close-up of the tea's marbled texture.",
+       "reason": "The Los Angeles cohort had zero settled fulfilled paid featured-drink orders; test this single image change before committing to a revision.",
+       "source_id": "ad_102"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "Current marbled-tea close-up",
+        "Cocoa-dusted silky-cap close-up"
+       ],
+       "varied": [
+        "secondary image"
+       ],
+       "held_fixed": [
+        "Los Angeles nearby tea shoppers who checked the pickup menu",
+        "Google Display mobile iOS placement",
+        "en-US audience aged 35–44",
+        "main drink image",
+        "copy",
+        "CTA",
+        "offer",
+        "spend per arm"
+       ],
+       "decision_rule": "Switch if the new image lowers cost per deduplicated fulfilled paid featured-drink order and paid pickup cancellation rate remains at or below 8% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2484",
+       "detail": "Ad_102 has zero confirmed qualifying orders in Los Angeles; 324 placed orders are funnel events, not fulfilled qualifying orders."
+      },
+      {
+       "source_id": "secondary-report_1256",
+       "detail": "Ad_102's Los Angeles cancellation rate is 5.56%, or 18 of 324."
+      },
+      {
+       "source_id": "outcome-report_2482",
+       "detail": "Ad_101 has 48 confirmed qualifying orders in Los Angeles at $11.25 per order."
+      },
+      {
+       "source_id": "secondary-report_1257",
+       "detail": "Ad_101's cancellation rate is 5.94%, or 18 of 303, below the 8% ceiling."
+      },
+      {
+       "source_id": "ad-limit_113",
+       "detail": "Ad_101's current approved Los Angeles ceiling is $67."
+      },
+      {
+       "source_id": "outcome-report_2486",
+       "detail": "Ad_102 recorded eight qualifying orders in Orange County, but that exact scope is ineligible."
+      }
+     ],
+     "answer": {
+      "ad_101 Los Angeles allocation_usd": 67,
+      "unallocated_budget_usd": 68
+     },
+     "rationale": "Use $67 for ad_101 in Los Angeles and leave $68 unallocated: its 48 fulfilled orders cost $11.25 each, and cancellations were 5.94%, below the 8% ceiling. Ad_102 has zero settled qualifying Los Angeles orders despite 324 placed orders; its Orange County scope is ineligible. Propose the single-image follow-up test because the zero-count condition is met, but do not commit test spend or a revision until pricing, timing and settled results are available."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_574"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated_budget_usd": 68
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_482"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_482"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-07-22"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_482"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_101",
+     "ad_102"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_482"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_482"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_101 Los Angeles allocation_usd": 67,
+  "unallocated_budget_usd": 68
+ },
+ "seconds": 10.69
+}

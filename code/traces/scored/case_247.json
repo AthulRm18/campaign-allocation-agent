@@ -1,0 +1,367 @@
+{
+ "case_id": "case_247",
+ "question": "LinkedIn can buy one Texas placement block for the next Campaign Manager exercise. Which signed block should it reserve to get more organizations to their first verified sandbox publish? Count each eligible organization once when its first sandbox campaign is verified as published. Book at most one complete block at its signed amount. No partial blocks. For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome. Use the settled historical secondary rate to check eligibility.",
+ "as_of": "2026-08-27",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_131",
+    "scope_id": "scope_451",
+    "allocation_usd": 53.0,
+    "bound_by": "ad_limit"
+   },
+   {
+    "ad_id": "ad_132",
+    "scope_id": "scope_451",
+    "allocation_usd": 67.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 120.0,
+  "rejected": [
+   {
+    "ad_id": "ad_131",
+    "scope_id": "scope_452",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_451": 0.0,
+   "scope_452": 0.0
+  },
+  "fill_log": [
+   "fund ad_131@scope_451 $53 (bound by ad_limit)",
+   "fund ad_132@scope_451 $67 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:53:28Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_247",
+    "input_tokens": 6259,
+    "cached_tokens": 3864,
+    "output_tokens": 246,
+    "reasoning_tokens": 34,
+    "finish_reason": "stop",
+    "latency_s": 5.62,
+    "cost_usd": 0.003818
+   },
+   "response": {
+    "analysis": "Compare signed full-block projected verified publishes, not efficiency alone or draft counts. Both Texas ads pass the failure-rate limit; Sydney is ineligible. The draft improperly splits the booking.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "max_blocks": 1,
+        "blocks": [
+         {
+          "ad_id": "ad_131",
+          "scope_id": "scope_451",
+          "price_usd": 53
+         },
+         {
+          "ad_id": "ad_132",
+          "scope_id": "scope_451",
+          "price_usd": 107
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:53:36Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_247",
+    "input_tokens": 6678,
+    "cached_tokens": 6256,
+    "output_tokens": 552,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 8.1,
+    "cost_usd": 0.003495
+   },
+   "response": {
+    "analysis": "The signed blocks must be compared by projected whole verified publishes, not efficiency alone. Both Texas ads pass the settled failure-rate limit; the larger block projects more outcomes.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "max_blocks": 1,
+      "blocks": [
+       {
+        "ad_id": "ad_131",
+        "scope_id": "scope_451",
+        "price_usd": 53
+       },
+       {
+        "ad_id": "ad_132",
+        "scope_id": "scope_451",
+        "price_usd": 107
+       }
+      ]
+     },
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_731",
+       "detail": "The signed ad_131 Texas block costs $53 and cannot be split."
+      },
+      {
+       "source_id": "ad-limit_733",
+       "detail": "The signed ad_132 Texas block costs $107 and cannot be split."
+      },
+      {
+       "source_id": "outcome-report_2056",
+       "detail": "ad_131 recorded 140 qualifying publishes on $590.10 historical spend."
+      },
+      {
+       "source_id": "outcome-report_2058",
+       "detail": "ad_132 recorded 98 qualifying publishes on $590.10 historical spend."
+      },
+      {
+       "source_id": "secondary-report_1069",
+       "detail": "ad_131 had 16 failures in 202 drafts, a settled 7.92% rate."
+      },
+      {
+       "source_id": "secondary-report_1070",
+       "detail": "ad_132 had 30 failures in 426 drafts, a settled 7.04% rate."
+      },
+      {
+       "source_id": "outcome-report_2059",
+       "detail": "The additional ad_131 outcome report arrives August 28, after the cutoff."
+      }
+     ],
+     "answer": {
+      "ad_132 Texas block allocation_usd": 107,
+      "ad_132 projected verified publishes": 17,
+      "ad_131 projected verified publishes": 12,
+      "unallocated_budget_usd": 13
+     },
+     "rationale": "Reserve the $107 ad_132 Texas block: it projects 17 verified first publishes, versus 12 for the $53 ad_131 block. Both pass the 10% failure limit, at 7.04% and 7.92% respectively; drafts are not qualifying publishes. Leave $13 unallocated because only one complete block may be booked. An additional ad_131 outcome report arrives August 28, after the cutoff; revisit if it changes the block projections."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [
+   {
+    "ad_id": "ad_131",
+    "scope_id": "scope_451",
+    "price_usd": 53
+   },
+   {
+    "ad_id": "ad_132",
+    "scope_id": "scope_451",
+    "price_usd": 107
+   }
+  ],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_451"
+    },
+    "allocation_usd": 107
+   }
+  ],
+  "unallocated_budget_usd": 13
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_247"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_247"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-08-27"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_247"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_131",
+     "ad_132"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_247"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_247"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "max_blocks": 1,
+     "blocks": [
+      {
+       "ad_id": "ad_131",
+       "scope_id": "scope_451",
+       "price_usd": 53
+      },
+      {
+       "ad_id": "ad_132",
+       "scope_id": "scope_451",
+       "price_usd": 107
+      }
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "max_blocks": 1,
+     "blocks": [
+      {
+       "ad_id": "ad_131",
+       "scope_id": "scope_451",
+       "price_usd": 53
+      },
+      {
+       "ad_id": "ad_132",
+       "scope_id": "scope_451",
+       "price_usd": 107
+      }
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_132 Texas block allocation_usd": 107,
+  "ad_132 projected verified publishes": 17,
+  "ad_131 projected verified publishes": 12,
+  "unallocated_budget_usd": 13
+ },
+ "seconds": 13.75
+}

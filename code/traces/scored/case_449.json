@@ -1,0 +1,442 @@
+{
+ "case_id": "case_449",
+ "question": "California has a proposed change to the Nike size message. Use the completed comparison and the latest returns review to decide what goes live, and say what the test supports even if the better sales result cannot ship. If needed, propose one way to reduce the return risk in a follow-up. Count one kept eligible Air Monarch IV order after the return window.",
+ "as_of": "2026-09-26",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_173",
+    "scope_id": "scope_206",
+    "allocation_usd": 125.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_93",
+    "scope_id": "scope_207",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_206": 0.0,
+   "scope_207": 0.0
+  },
+  "fill_log": [
+   "fund ad_173@scope_206 $125 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:36:00Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_449",
+    "input_tokens": 6194,
+    "cached_tokens": 3949,
+    "output_tokens": 1067,
+    "reasoning_tokens": 59,
+    "finish_reason": "stop",
+    "latency_s": 16.36,
+    "cost_usd": 0.007777
+   },
+   "response": {
+    "analysis": "The isolated size-message treatment has lower cost per retained order and passes the settled return-rate ceiling. Fund it in eligible California; propose an unpriced follow-up to test a fit-guidance message without changing today's booking.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_173",
+       "element": "size-message opening",
+       "proposed_change": "Test replacing the opening with “Check the Air Monarch IV size guide before ordering.”",
+       "reference": "Check available Air Monarch IV sizes before ordering.",
+       "reason": "The current opening delivered 120 retained orders at $5.32 each, with 50 returns in 545 eligible orders; a size-guide message could be tested for lower return risk.",
+       "source_id": "ab-test_449"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_449",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Added size-check opening sentence"
+       ],
+       "held_fixed": [
+        "Offer and Shop Now CTA",
+        "Image and original body copy",
+        "California market, channel and delivery dates",
+        "Mutually exclusive assignment and matched audit window",
+        "Spend"
+       ],
+       "finding": "The added size-check sentence produced 120 retained orders at $5.32 each and 50 returns in 545 eligible orders (9.17%); the incumbent produced 65 at $9.83 and 50 returns in 535 (9.35%). Both pass the 10% ceiling and both results are settled. The comparison isolates the added sentence; placed orders are not retained qualifying outcomes."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Current size-check opening",
+        "Size-guide opening"
+       ],
+       "varied": [
+        "Size-message opening"
+       ],
+       "held_fixed": [
+        "California Air Monarch IV everyday-trainer audience",
+        "Instagram mobile iOS feed placement",
+        "Image and remaining body copy",
+        "Shop Now CTA and offer",
+        "Equal spend per arm"
+       ],
+       "decision_rule": "Switch after both arms settle if the size-guide opening lowers cost per retained eligible order and its return rate is lower than the current opening's and at or below 10%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_449",
+       "detail": "The comparison held media, original body copy, offer and CTA fixed, with mutually exclusive assignments and a matched audit window."
+      },
+      {
+       "source_id": "secondary-report_737",
+       "detail": "The incumbent had 50 returns in 535 eligible orders, or 9.35%."
+      },
+      {
+       "source_id": "secondary-report_738",
+       "detail": "This settled report contributes to the treatment's pooled return review."
+      },
+      {
+       "source_id": "secondary-report_739",
+       "detail": "The treatment's pooled settled review is 50 returns in 545 eligible orders, or 9.17%."
+      },
+      {
+       "source_id": "outcome-report_1342",
+       "detail": "The incumbent recorded 65 confirmed qualifying retained orders."
+      },
+      {
+       "source_id": "ad_173",
+       "detail": "The treatment adds a size-availability check before the original copy."
+      }
+     ],
+     "answer": {
+      "California ad_173 allocation_usd": 125,
+      "unallocated_budget_usd": 0
+     },
+     "sub_questions": [
+      {
+       "ask": "What goes live using the completed comparison and latest returns review?",
+       "answer": "Fund ad_173 with $125 in eligible California Instagram mobile iOS feed; its settled return rate is 9.17%, below the 10% ceiling."
+      },
+      {
+       "ask": "What does the test support, even if the better sales result cannot ship?",
+       "answer": "The isolated added size-check sentence supports the observed improvement in retained-order efficiency: $5.32 versus $9.83 for the incumbent. Both arms pass the returns limit, so the better result can ship in the eligible California scope."
+      },
+      {
+       "ask": "Propose one way to reduce return risk in a follow-up if needed.",
+       "answer": "Test a size-guide opening against the current size-check opening, holding the rest fixed; switch only after settled results meet the stated efficiency and returns rule."
+      }
+     ],
+     "rationale": "Use ad_173 for California with the full $125: it delivered retained orders at $5.32 each and 50 returns in 545 eligible orders, or 9.17%, within the 10% limit. The incumbent cost $9.83 per retained order and passed at 9.35%; its larger placed-order count is not the qualifying outcome. The isolated comparison supports the added size-check sentence, and no settled-return report is pending. Test a size-guide opening separately to seek lower return risk; it does not change today's booking."
+    }
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:36:14Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_449",
+    "input_tokens": 7275,
+    "cached_tokens": 6191,
+    "output_tokens": 1012,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 13.81,
+    "cost_usd": 0.006454
+   },
+   "response": {
+    "analysis": "The treatment passes the settled returns limit and has the lowest eligible cost per retained order. The rationale must state the follow-up test and its switching rule explicitly.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_173",
+       "element": "size-message opening",
+       "proposed_change": "Test replacing the opening with “Check the Air Monarch IV size guide before ordering.”",
+       "reference": "Check available Air Monarch IV sizes before ordering.",
+       "reason": "The current opening delivered 120 retained orders at $5.32 each, with 50 returns in 545 eligible orders; a size-guide message could be tested for lower return risk.",
+       "source_id": "ab-test_449"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_449",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Added size-check opening sentence"
+       ],
+       "held_fixed": [
+        "Offer and Shop Now CTA",
+        "Image and original body copy",
+        "California market, channel and delivery dates",
+        "Mutually exclusive assignment and matched audit window",
+        "Spend"
+       ],
+       "finding": "The added size-check sentence produced 120 retained orders at $5.32 each and 50 returns in 545 eligible orders (9.17%); the incumbent produced 65 at $9.83 and 50 returns in 535 (9.35%). Both pass the 10% ceiling and both results are settled. The comparison isolates the added sentence; placed orders are not retained qualifying outcomes."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Current size-check opening",
+        "Size-guide opening"
+       ],
+       "varied": [
+        "Size-message opening"
+       ],
+       "held_fixed": [
+        "California Air Monarch IV everyday-trainer audience",
+        "Instagram mobile iOS feed placement",
+        "Image and remaining body copy",
+        "Shop Now CTA and offer",
+        "Equal spend per arm"
+       ],
+       "decision_rule": "Switch after both arms settle if the size-guide opening lowers cost per retained eligible order and its return rate is lower than the current opening's and at or below 10%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_449",
+       "detail": "The comparison held media, original body copy, offer and CTA fixed, with mutually exclusive assignments and a matched audit window."
+      },
+      {
+       "source_id": "secondary-report_737",
+       "detail": "The incumbent had 50 returns in 535 eligible orders, or 9.35%."
+      },
+      {
+       "source_id": "secondary-report_738",
+       "detail": "This settled report contributes to the treatment's pooled return review."
+      },
+      {
+       "source_id": "secondary-report_739",
+       "detail": "The treatment's pooled settled review is 50 returns in 545 eligible orders, or 9.17%."
+      },
+      {
+       "source_id": "outcome-report_1342",
+       "detail": "The incumbent recorded 65 confirmed qualifying retained orders."
+      },
+      {
+       "source_id": "ad_173",
+       "detail": "The treatment adds a size-availability check before the original copy."
+      }
+     ],
+     "answer": {
+      "California ad_173 allocation_usd": 125,
+      "unallocated_budget_usd": 0
+     },
+     "sub_questions": [
+      {
+       "ask": "What goes live using the completed comparison and latest returns review?",
+       "answer": "Fund ad_173 with $125 in eligible California Instagram mobile iOS feed; its settled return rate is 9.17%, below the 10% ceiling."
+      },
+      {
+       "ask": "What does the test support, even if the better sales result cannot ship?",
+       "answer": "The isolated added size-check sentence supports the observed improvement in retained-order efficiency: $5.32 versus $9.83 for the incumbent. Both arms pass the returns limit, so the better result can ship in the eligible California scope."
+      },
+      {
+       "ask": "Propose one way to reduce return risk in a follow-up if needed.",
+       "answer": "Test a size-guide opening against the current size-check opening, holding the rest fixed; switch only after settled results meet the stated efficiency and returns rule."
+      }
+     ],
+     "rationale": "Use ad_173 for California with the full $125: it delivered retained orders at $5.32 each and 50 returns in 545 eligible orders, or 9.17%, within the 10% limit. The incumbent cost $9.83 per retained order and passed at 9.35%; placed orders are not qualifying retained orders. The isolated comparison supports the added size-check sentence, and no returns report is pending. To reduce return risk, test a size-guide opening against the current opening with everything else fixed; switch only after both settle if it lowers cost per retained order and the return rate, while staying at or below 10%."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+ ],
+ "model_route": "strong_first",
+ "repair_request": [
+  "the rationale does not answer the sub-question 'Propose one way to reduce return risk in a follow-up if needed.' (your answer: 'Test a size-guide opening against the current size-check opening, holding the rest fixed; switch only after settled resu'): add it to the rationale"
+ ],
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_173",
+    "scope": {
+     "scope_id": "scope_206"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_449"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_449"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-09-26"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_449"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_173",
+     "ad_92",
+     "ad_93"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_449"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_449"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "California ad_173 allocation_usd": 125,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 30.22
+}

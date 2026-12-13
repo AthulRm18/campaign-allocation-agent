@@ -1,0 +1,250 @@
+{
+ "case_id": "case_542",
+ "question": "Which creative earns the next $140 when the client is optimizing for first completed assigned test-mode checkouts and caps the live-mode misrouting rate at 2%? Credit the merchant’s first completed checkout on the assigned Payment Link in test mode.",
+ "as_of": "2026-10-25",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_108",
+    "scope_id": "scope_606",
+    "allocation_usd": 140.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 140.0,
+  "rejected": [
+   {
+    "ad_id": "ad_107",
+    "scope_id": "scope_606",
+    "reason": "secondary 3.00% fails <= 2% limit"
+   },
+   {
+    "ad_id": "ad_107",
+    "scope_id": "scope_607",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_606": null,
+   "scope_607": 0.0
+  },
+  "fill_log": [
+   "fund ad_108@scope_606 $140 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:01:10Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_542",
+    "input_tokens": 6442,
+    "cached_tokens": 3864,
+    "output_tokens": 758,
+    "reasoning_tokens": 189,
+    "finish_reason": "stop",
+    "latency_s": 4.77,
+    "cost_usd": 0.000675
+   },
+   "response": {
+    "analysis": "Fund the eligible creative with the lowest cost per qualifying first completed assigned test-mode checkout among ads meeting the settled live-mode misrouting cap. ad_108 passes at 0.0% and ad_107 fails at 3.0%; checkout starts are funnel events, not qualifying outcomes. US Pacific is ineligible. The question asks which existing creative to fund, not for a creative edit or test.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2595",
+       "detail": "ad_108 recorded 84 confirmed qualifying first completed assigned test-mode checkouts on $432.54 spend, or $5.15 per checkout."
+      },
+      {
+       "source_id": "secondary-report_1307",
+       "detail": "ad_108's settled live-mode misrouting rate was 0/405 = 0.0%, meeting the <=2% limit."
+      },
+      {
+       "source_id": "outcome-report_2593",
+       "detail": "ad_107 recorded 114 confirmed qualifying checkouts on $432.54 spend, or $3.79 per checkout."
+      },
+      {
+       "source_id": "secondary-report_1306",
+       "detail": "ad_107's settled live-mode misrouting rate was 9/300 = 3.0%, above the <=2% limit."
+      },
+      {
+       "source_id": "ad_108",
+       "detail": "The served video shows a payment page form being filled out at 00:09.500–00:13.500, followed by the “Create link” button being clicked at 00:13.500–00:15.500."
+      }
+     ],
+     "answer": {
+      "allocation_usd": 140,
+      "ad_id": "ad_108",
+      "cost_per_qualifying_checkout_usd": 5.15,
+      "live_mode_misrouting_rate_pct": 0.0
+     },
+     "rationale": "Use ad_108 in US Eastern for the next $140. It costs $5.15 per confirmed first completed assigned test-mode checkout and its live-mode misrouting rate is 0/405, or 0.0%, within the 2% cap. ad_107 is cheaper at $3.79 per checkout but fails the cap at 9/300, or 3.0%; its 330 checkout starts do not count as completed outcomes. US Pacific is not eligible."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_606"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_542"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_542"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-10-25"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_542"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_107",
+     "ad_108"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_542"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_542"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "allocation_usd": 140,
+  "ad_id": "ad_108",
+  "cost_per_qualifying_checkout_usd": 5.15,
+  "live_mode_misrouting_rate_pct": 0.0
+ },
+ "seconds": 4.78
+}

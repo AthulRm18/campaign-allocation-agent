@@ -1,0 +1,316 @@
+{
+ "case_id": "case_200",
+ "question": "Review the A/B report for fulfilled first grocery orders. Can the team apply the proposed creative edit in Atlanta before the next flight? Count one paid and fulfilled first grocery order per eligible customer.",
+ "as_of": "2026-07-04",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_81",
+    "scope_id": "scope_200",
+    "allocation_usd": 160.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 160.0,
+  "rejected": [
+   {
+    "ad_id": "ad_170",
+    "scope_id": "scope_200",
+    "reason": "secondary metric pending (settles 2026-07-09)"
+   },
+   {
+    "ad_id": "ad_82",
+    "scope_id": "scope_201",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_200": 0.0,
+   "scope_201": 0.0
+  },
+  "fill_log": [
+   "fund ad_81@scope_200 $160 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:33:49Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_200",
+    "input_tokens": 6754,
+    "cached_tokens": 3949,
+    "output_tokens": 1023,
+    "reasoning_tokens": 54,
+    "finish_reason": "stop",
+    "latency_s": 15.61,
+    "cost_usd": 0.008117
+   },
+   "response": {
+    "analysis": "Fund the settled Atlanta control; the cheaper copy treatment has a pending substitution rate due after the decision deadline. The randomized comparison isolates the opening line. Chicago is ineligible. A proposed follow-up test is unpriced and cannot change today's booking.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_81",
+       "element": "opening line of copy",
+       "proposed_change": "Test adding “Check grocery delivery for your ZIP code before building a basket.” before the existing body copy; do not apply it to the flight until the substitution result passes.",
+       "reference": "“Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.”",
+       "reason": "The edited arm delivered 132 fulfilled first orders at $5.99 each versus 78 at $10.13 for the control, but its substitution rate is pending.",
+       "source_id": "ab-test_200"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_200",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Added ZIP-code delivery opening line"
+       ],
+       "held_fixed": [
+        "Atlanta new Amazon Grocery customers checking ZIP-code delivery",
+        "Instagram feed placement",
+        "delivery dates",
+        "video asset",
+        "offer",
+        "original body copy",
+        "Shop Now CTA",
+        "$790.32 spend per arm"
+       ],
+       "finding": "The edited arm produced 132 fulfilled first orders at $5.99 each, but its substitution rate is pending until July 9 and cannot pass today. The control produced 78 at $10.13 each and passed at 8.85% substitutions, 60 of 678, against the 10% ceiling. The comparison isolates the added opening line."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Current opening",
+        "ZIP-code delivery line first"
+       ],
+       "varied": [
+        "Opening line of copy"
+       ],
+       "held_fixed": [
+        "Atlanta new Amazon Grocery customers checking ZIP-code delivery",
+        "original body copy",
+        "Shop Now CTA",
+        "offer",
+        "Instagram feed placement",
+        "video asset",
+        "equal spend per arm"
+       ],
+       "decision_rule": "Switch to the ZIP-code opening if it lowers cost per fulfilled eligible first grocery order and its settled substitution rate is at or below 10% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_200",
+       "detail": "The randomized arms differed by the added opening line while audience, placement, asset, offer, original copy, CTA, dates and spend were held fixed."
+      },
+      {
+       "source_id": "secondary-report_727",
+       "detail": "The Atlanta control had 60 substitutions in 678, or 8.85%."
+      },
+      {
+       "source_id": "secondary-report_728",
+       "detail": "The edited arm's substitution rate is pending and settles July 9."
+      },
+      {
+       "source_id": "outcome-report_1324",
+       "detail": "The control recorded 78 confirmed qualifying orders."
+      },
+      {
+       "source_id": "outcome-report_1326",
+       "detail": "The edited arm recorded 132 confirmed qualifying orders."
+      },
+      {
+       "source_id": "delivery_636",
+       "detail": "The Chicago result belongs to an ineligible scope."
+      }
+     ],
+     "answer": {
+      "Atlanta control allocation USD": 160,
+      "Unallocated budget USD": 0
+     },
+     "sub_questions": [
+      {
+       "ask": "Review the A/B report for fulfilled first grocery orders.",
+       "answer": "The edited opening reduced cost per qualifying order from $10.13 for 78 orders to $5.99 for 132; the control passed the substitution ceiling, while the edit's rate is pending."
+      },
+      {
+       "ask": "Can the team apply the proposed creative edit in Atlanta before the next flight?",
+       "answer": "No. Fund ad_81 with $160; the edit's substitution report settles July 9, after the July 8 deadline. Reconsider it if the settled rate is at or below 10%."
+      }
+     ],
+     "rationale": "Use ad_81 for Atlanta with the full $160. The edited opening produced 132 fulfilled first orders at $5.99 each versus 78 at $10.13 for the control, but its substitution rate is pending until July 9, after the July 8 decision deadline. The control passes at 8.85% against the 10% ceiling; reconsider the edit if its settled rate also passes. Chicago is not eligible, and the proposed follow-up test has no stated price or timing."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_200"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_200"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_200"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-07-04"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_200"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_170",
+     "ad_81",
+     "ad_82"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_200"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_200"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Atlanta control allocation USD": 160,
+  "Unallocated budget USD": 0
+ },
+ "seconds": 15.65
+}

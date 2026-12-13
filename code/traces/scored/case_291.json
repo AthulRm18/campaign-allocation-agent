@@ -1,0 +1,402 @@
+{
+ "case_id": "case_291",
+ "question": "A Hershey’s Northeast retail partner has approved one Creme Bar placement. Use the signed basket contribution, offer credit and media cost to choose which version to reserve, while protecting the featured bar substitution rate. Count one paid and fulfilled order if it retains a featured Creme Bar after returns and substitutions. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+ "as_of": "2026-05-07",
+ "draft_plan": {
+  "allocations": [],
+  "unallocated_budget_usd": 160.0,
+  "budget_usd": 160.0,
+  "rejected": [
+   {
+    "ad_id": "ad_127",
+    "scope_id": "scope_475",
+    "reason": "primary metric unavailable (no qualifying outcomes)"
+   },
+   {
+    "ad_id": "ad_128",
+    "scope_id": "scope_475",
+    "reason": "primary metric unavailable (no qualifying outcomes)"
+   },
+   {
+    "ad_id": "ad_127",
+    "scope_id": "scope_476",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_475": 160.0,
+   "scope_476": 0.0
+  },
+  "fill_log": []
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:54:32Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_291",
+    "input_tokens": 6961,
+    "cached_tokens": 3864,
+    "output_tokens": 282,
+    "reasoning_tokens": 26,
+    "finish_reason": "stop",
+    "latency_s": 5.75,
+    "cost_usd": 0.0047
+   },
+   "response": {
+    "analysis": "Choose one full-budget Northeast reservation using signed per-order contributions, whole projected retained orders, and settled substitution rates. The higher historical order volume does not determine the winner; Toronto is ineligible and next-cycle terms are not approved.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "max_blocks": 1,
+        "require_positive_net": true,
+        "unit_values": {
+         "ad_127": 5.2,
+         "ad_128": 7.55
+        },
+        "blocks": [
+         {
+          "ad_id": "ad_127",
+          "scope_id": "scope_475",
+          "price_usd": 160,
+          "unit_value_usd": 5.2
+         },
+         {
+          "ad_id": "ad_128",
+          "scope_id": "scope_475",
+          "price_usd": 160,
+          "unit_value_usd": 7.55
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:54:41Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_291",
+    "input_tokens": 7491,
+    "cached_tokens": 6958,
+    "output_tokens": 680,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 9.59,
+    "cost_usd": 0.004281
+   },
+   "response": {
+    "analysis": "The signed full-budget alternatives both pass the substitution limit, but ad_128 produces higher projected net value. The May 8 report and next-cycle finance revision cannot affect this booking.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "max_blocks": 1,
+      "require_positive_net": true,
+      "unit_values": {
+       "ad_127": 5.2,
+       "ad_128": 7.55
+      },
+      "blocks": [
+       {
+        "ad_id": "ad_127",
+        "scope_id": "scope_475",
+        "price_usd": 160,
+        "unit_value_usd": 5.2
+       },
+       {
+        "ad_id": "ad_128",
+        "scope_id": "scope_475",
+        "price_usd": 160,
+        "unit_value_usd": 7.55
+       }
+      ]
+     },
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2143",
+       "detail": "ad_127 recorded 308 qualifying retained orders on $1,059.52 historical spend."
+      },
+      {
+       "source_id": "outcome-report_2145",
+       "detail": "ad_128 recorded 242 qualifying retained orders on $1,059.52 historical spend."
+      },
+      {
+       "source_id": "secondary-report_1106",
+       "detail": "ad_127 had 75 substitutions in 975 orders, or 7.69%."
+      },
+      {
+       "source_id": "secondary-report_1107",
+       "detail": "ad_128 had 55 substitutions in 737 orders, or 7.46%."
+      },
+      {
+       "source_id": "ad-limit_761",
+       "detail": "The signed ad_127 reservation costs $160 and contributes $5.20 per qualifying order before incentive."
+      },
+      {
+       "source_id": "ad-limit_763",
+       "detail": "The signed ad_128 reservation costs $160 and contributes $7.55 per qualifying order before incentive."
+      },
+      {
+       "source_id": "ad-limit_762",
+       "detail": "The $7.45 contribution revision is effective May 8 and is not approved for this booking."
+      },
+      {
+       "source_id": "outcome-report_2146",
+       "detail": "The ad_127 outcome report is reported May 8, after the cutoff."
+      }
+     ],
+     "answer": {
+      "ad_127 projected whole qualifying outcomes": 46,
+      "ad_127 projected net value_usd": 49.3,
+      "ad_128 projected whole qualifying outcomes": 36,
+      "ad_128 projected net value_usd": 88.4,
+      "ad_128 Northeast reservation_usd": 160,
+      "unallocated budget_usd": 0
+     },
+     "rationale": "Reserve ad_128 for $160 in the eligible Northeast placement: 36 projected retained orders yield $88.40 net after the $0.65 per-order incentive and media cost, with substitutions at 7.46%, below the 10% limit. Ad_127 also passes at 7.69% and projects 46 orders, but its lower signed contribution yields only $49.30 net. Ad_127’s additional outcome report lands May 8, and its next-cycle contribution revision is not approved for this booking; neither changes today’s reservation."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {
+   "ad_127": 5.2,
+   "ad_128": 7.55
+  },
+  "budget_override": null,
+  "blocks": [
+   {
+    "ad_id": "ad_127",
+    "scope_id": "scope_475",
+    "price_usd": 160,
+    "unit_value_usd": 5.2
+   },
+   {
+    "ad_id": "ad_128",
+    "scope_id": "scope_475",
+    "price_usd": 160,
+    "unit_value_usd": 7.55
+   }
+  ],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_475"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_291"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_291"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-05-07"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_291"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_127",
+     "ad_128"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_291"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_291"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "max_blocks": 1,
+     "require_positive_net": true,
+     "unit_values": {
+      "ad_127": 5.2,
+      "ad_128": 7.55
+     },
+     "blocks": [
+      {
+       "ad_id": "ad_127",
+       "scope_id": "scope_475",
+       "price_usd": 160,
+       "unit_value_usd": 5.2
+      },
+      {
+       "ad_id": "ad_128",
+       "scope_id": "scope_475",
+       "price_usd": 160,
+       "unit_value_usd": 7.55
+      }
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "max_blocks": 1,
+     "require_positive_net": true,
+     "unit_values": {
+      "ad_127": 5.2,
+      "ad_128": 7.55
+     },
+     "blocks": [
+      {
+       "ad_id": "ad_127",
+       "scope_id": "scope_475",
+       "price_usd": 160,
+       "unit_value_usd": 5.2
+      },
+      {
+       "ad_id": "ad_128",
+       "scope_id": "scope_475",
+       "price_usd": 160,
+       "unit_value_usd": 7.55
+      }
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_127 projected whole qualifying outcomes": 46,
+  "ad_127 projected net value_usd": 49.3,
+  "ad_128 projected whole qualifying outcomes": 36,
+  "ad_128 projected net value_usd": 88.4,
+  "ad_128 Northeast reservation_usd": 160,
+  "unallocated budget_usd": 0
+ },
+ "seconds": 15.36
+}

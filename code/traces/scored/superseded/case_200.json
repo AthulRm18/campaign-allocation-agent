@@ -1,0 +1,410 @@
+{
+ "case_id": "case_200",
+ "question": "Review the A/B report for fulfilled first grocery orders. Can the team apply the proposed creative edit in Atlanta before the next flight? Count one paid and fulfilled first grocery order per eligible customer.",
+ "as_of": "2026-07-04",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_81",
+    "scope_id": "scope_200",
+    "allocation_usd": 160.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 160.0,
+  "rejected": [
+   {
+    "ad_id": "ad_170",
+    "scope_id": "scope_200",
+    "reason": "secondary metric pending (settles 2026-07-09)"
+   },
+   {
+    "ad_id": "ad_82",
+    "scope_id": "scope_201",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_200": 0.0,
+   "scope_201": 0.0
+  },
+  "fill_log": [
+   "fund ad_81@scope_200 $160 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:51:08Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_200",
+    "input_tokens": 6597,
+    "cached_tokens": 3864,
+    "output_tokens": 1145,
+    "reasoning_tokens": 261,
+    "finish_reason": "stop",
+    "latency_s": 7.23,
+    "cost_usd": 0.000884
+   },
+   "response": {
+    "analysis": "The request asks whether to adopt the Atlanta A/B treatment before the next flight, using fulfilled first grocery orders as the outcome and a substitution-rate ceiling of 10%. The treatment is cheaper, but its secondary report is pending until after the decision deadline, so it cannot pass today’s funding rule. Cart starts are funnel events, not qualifying outcomes.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_170",
+       "element": "opening copy line",
+       "proposed_change": "Open with “Check grocery delivery for your ZIP code before building a basket.”",
+       "reference": "Check grocery delivery for your ZIP code before building a basket.",
+       "reason": "The treatment produced 132 fulfilled first orders at $5.99 each versus 78 at $10.13 for the control. Do not apply it to the next flight until its substitution rate settles and is confirmed at or below 10%.",
+       "source_id": "ad_170"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_200",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Opening copy line: control opens “Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP…”; treatment opens “Check grocery delivery for your ZIP code before building a basket.”"
+       ],
+       "held_fixed": [
+        "Atlanta audience eligibility",
+        "Instagram feed placement and platform",
+        "Delivery date",
+        "Media asset",
+        "Offer",
+        "Original body copy",
+        "CTA label",
+        "Total spend per arm"
+       ],
+       "finding": "Treatment (arm_02) spent $790.32 and delivered 132 confirmed fulfilled first orders at $5.99 each; its substitution rate is pending, with the report due 2026-07-09, so it does not pass the <=10% limit today. Control (arm_01) spent $790.32 and delivered 78 confirmed fulfilled first orders at $10.13 each; its confirmed substitution rate was 8.85% (60/678), which passes. The test isolates the opening copy line; 730 and 738 cart starts are funnel counts, not qualifying outcomes."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_200",
+       "detail": "The randomized Atlanta arms ran on the same date with the same audience, placement, media asset, offer, body copy, CTA, and spend; the opening copy line differed."
+      },
+      {
+       "source_id": "outcome-report_1324",
+       "detail": "The control recorded 78 confirmed qualifying fulfilled first grocery orders."
+      },
+      {
+       "source_id": "outcome-report_1326",
+       "detail": "The treatment recorded 132 confirmed qualifying fulfilled first grocery orders."
+      },
+      {
+       "source_id": "secondary-report_727",
+       "detail": "The control substitution rate was confirmed at 8.85% (60/678), within the 10% ceiling."
+      },
+      {
+       "source_id": "secondary-report_728",
+       "detail": "The treatment substitution-rate report was pending at cutoff and scheduled to settle 2026-07-09."
+      }
+     ],
+     "answer": {
+      "control_cost_per_fulfilled_first_order_usd": 10.13,
+      "control_qualifying_orders": 78,
+      "treatment_cost_per_fulfilled_first_order_usd": 5.99,
+      "treatment_qualifying_orders": 132,
+      "control_substitution_rate_pct": 8.85,
+      "treatment_secondary_report_due": "2026-07-09"
+     },
+     "rationale": "Use the Atlanta control for the next flight; its 78 fulfilled first orders cost $10.13 each and its 8.85% substitution rate passes the 10% ceiling. The proposed opening line was cheaper at $5.99 per order across 132 orders, but its substitution report is pending until July 9, after the July 8 decision deadline. Revisit the edit once that report settles and confirms a rate at or below 10%."
+    }
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:52:12Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_200",
+    "input_tokens": 7511,
+    "cached_tokens": 6594,
+    "output_tokens": 1383,
+    "reasoning_tokens": 296,
+    "finish_reason": "stop",
+    "latency_s": 9.89,
+    "cost_usd": 0.000849
+   },
+   "response": {
+    "analysis": "The question asks whether to apply the Atlanta opening-copy edit before the next flight and calls for a proposed test. The treatment improved cost per fulfilled first order, but its substitution report is pending until after the decision deadline and cannot pass today’s secondary-metric gate. Cart starts are not qualifying outcomes. Include a one-element proposed test with no invented price or dates.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_170",
+       "element": "opening copy line",
+       "proposed_change": "Use “Check grocery delivery for your ZIP code before building a basket.” as the treatment opening; compare it with the current “Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP…” opening.",
+       "reference": "Check grocery delivery for your ZIP code before building a basket.",
+       "reason": "The treatment yielded 132 fulfilled first orders at $5.99 each versus the control’s 78 at $10.13 each, but the treatment substitution rate is still pending and must settle at or below 10% to pass.",
+       "source_id": "ad_170"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_200",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Opening copy line: control opens “Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP…”; treatment opens “Check grocery delivery for your ZIP code before building a basket.”"
+       ],
+       "held_fixed": [
+        "Atlanta audience eligibility",
+        "Instagram feed placement and platform",
+        "Delivery date",
+        "Media asset",
+        "Offer",
+        "Original body copy",
+        "CTA label",
+        "Total spend per arm"
+       ],
+       "finding": "Treatment (arm_02) spent $790.32 and delivered 132 confirmed fulfilled first orders at $5.99 each; its substitution rate is pending, with the report due 2026-07-09, so it does not pass the <=10% limit today. Control (arm_01) spent $790.32 and delivered 78 confirmed fulfilled first orders at $10.13 each; its confirmed substitution rate was 8.85% (60/678), which passes. The test isolates the opening copy line; cart starts are funnel counts, not qualifying outcomes."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "current opening: “Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP…”",
+        "order-ahead opening: “Check grocery delivery for your ZIP code before building a basket.”"
+       ],
+       "varied": [
+        "Opening copy line only"
+       ],
+       "held_fixed": [
+        "Atlanta audience: New Amazon Grocery customers checking ZIP-code delivery",
+        "Instagram feed placement and platform",
+        "Offer",
+        "Remaining body copy",
+        "CTA: Shop Now",
+        "Same media asset",
+        "Equal spend per arm"
+       ],
+       "decision_rule": "Switch to the order-ahead opening if it lowers cost per fulfilled first grocery order and its settled substitution rate is at or below 10% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_200",
+       "detail": "The randomized Atlanta arms ran on the same date with the same audience, placement, media asset, offer, body copy, CTA, and spend; the opening copy line differed."
+      },
+      {
+       "source_id": "outcome-report_1324",
+       "detail": "The control recorded 78 confirmed qualifying fulfilled first grocery orders."
+      },
+      {
+       "source_id": "outcome-report_1326",
+       "detail": "The treatment recorded 132 confirmed qualifying fulfilled first grocery orders."
+      },
+      {
+       "source_id": "secondary-report_727",
+       "detail": "The control substitution rate was confirmed at 8.85% (60/678), within the 10% ceiling."
+      },
+      {
+       "source_id": "secondary-report_728",
+       "detail": "The treatment substitution-rate report was pending at cutoff and scheduled to settle 2026-07-09."
+      }
+     ],
+     "answer": {
+      "control_cost_per_fulfilled_first_order_usd": 10.13,
+      "control_qualifying_orders": 78,
+      "treatment_cost_per_fulfilled_first_order_usd": 5.99,
+      "treatment_qualifying_orders": 132,
+      "control_substitution_rate_pct": 8.85,
+      "treatment_secondary_report_due": "2026-07-09"
+     },
+     "rationale": "Use the Atlanta control for the next flight; its 78 fulfilled first orders cost $10.13 each and its 8.85% substitution rate passes the 10% ceiling. The proposed opening was cheaper at $5.99 per order across 132 orders, but its substitution report is pending until July 9, after the July 8 decision deadline. Test the opening line against the current one, holding the audience, placement, offer, remaining copy, CTA, media, and equal arm spend fixed; switch only if the settled treatment lowers cost per order and meets the substitution limit."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "repair_request": [
+  "the question asks for a proposed test but comparisons has no status=proposed entry"
+ ],
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_200"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_200"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_200"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-07-04"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_200"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_170",
+     "ad_81",
+     "ad_82"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_200"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_200"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "control_cost_per_fulfilled_first_order_usd": 10.13,
+  "control_qualifying_orders": 78,
+  "treatment_cost_per_fulfilled_first_order_usd": 5.99,
+  "treatment_qualifying_orders": 132,
+  "control_substitution_rate_pct": 8.85,
+  "treatment_secondary_report_due": "2026-07-09"
+ },
+ "seconds": 71.46
+}

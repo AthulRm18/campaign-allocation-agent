@@ -1,0 +1,343 @@
+{
+ "case_id": "case_304",
+ "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would putting actual sku availability before the collection message help? Placement approval requires the shipped creative to use QuietComfort Coastal Collection headphones creative. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+ "as_of": "2026-06-19",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_123",
+    "scope_id": "scope_1227",
+    "allocation_usd": 155.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 155.0,
+  "rejected": [
+   {
+    "ad_id": "ad_126",
+    "scope_id": "scope_1228",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1227": 0.0,
+   "scope_1228": 0.0
+  },
+  "fill_log": [
+   "fund ad_123@scope_1227 $155 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:54:45Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_304",
+    "input_tokens": 5714,
+    "cached_tokens": 3864,
+    "output_tokens": 366,
+    "reasoning_tokens": 156,
+    "finish_reason": "stop",
+    "latency_s": 3.3,
+    "cost_usd": 0.000407
+   },
+   "response": {
+    "analysis": "The placement requirement excludes ad_123: its image shows Sport Open Earbuds, not QuietComfort Coastal Collection headphones. ad_124 is the eligible New York ad with the matching headphones video; Massachusetts is ineligible. Recommend keeping the headphones and collection message visible from the opening, and test moving actual SKU availability ahead of the collection message as a single-element sequencing change. No test quote is stated.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_ads": [
+         "ad_123"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:54:52Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_304",
+    "input_tokens": 6095,
+    "cached_tokens": 5711,
+    "output_tokens": 1286,
+    "reasoning_tokens": 472,
+    "finish_reason": "stop",
+    "latency_s": 7.28,
+    "cost_usd": 0.000739
+   },
+   "response": {
+    "analysis": "Fund the eligible ad whose served video matches the placement requirement. Its settled return rate passes the 8% ceiling, and it has confirmed qualifying orders and positive net value. Exclude the Sport Open Earbuds image and the ineligible Massachusetts scope. Recommend a one-element test of SKU-availability-first sequencing; no test quote is provided.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_ads": [
+       "ad_123"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_124",
+       "element": "video opening",
+       "proposed_change": "Test opening with the featured SKU and live availability first: “QuietComfort Headphones (2nd Gen): [current availability].” Follow with the Coastal Collection message; use availability text only when verified by current stock.",
+       "reference": "00:00-00:01.500 | product lineup of light blue headphones and earbuds from the Bose Coastal Limited-Edition Collection on a blue background",
+       "reason": "The existing video already shows the collection lineup immediately, and ad_124 recorded 84 qualifying orders with a 4.84% return rate, below the 8% ceiling. Test whether leading with SKU availability improves net value while preserving compliant collection imagery.",
+       "source_id": "ad_124"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "current collection-first opening",
+        "SKU-availability-first opening"
+       ],
+       "varied": [
+        "Opening message order: collection message first versus featured SKU availability first"
+       ],
+       "held_fixed": [
+        "New York audience and market",
+        "Copy other than the opening message order",
+        "CTA",
+        "Offer",
+        "Facebook feed placement",
+        "Spend per arm"
+       ],
+       "decision_rule": "Switch to SKU-availability-first if it improves net value per qualifying retained eligible Coastal Collection order outcome, with the settled coastal_collection_return_rate at or below 8%, after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_4546",
+       "detail": "Ad_124 had 84 confirmed qualifying retained eligible Coastal Collection orders."
+      },
+      {
+       "source_id": "secondary-report_2204",
+       "detail": "Ad_124 had 15 returns among 310 orders, a confirmed 4.84% return rate against the 8% ceiling."
+      },
+      {
+       "source_id": "ad_124",
+       "detail": "The served video is the QuietComfort Coastal Collection headphones creative; its copy names QuietComfort Headphones (2nd Gen) and the limited-edition Coastal Collection."
+      },
+      {
+       "source_id": "scope_1227",
+       "detail": "New York Facebook Feed, mobile iOS, en-US, age 55+ is eligible with a $155 scope cap."
+      },
+      {
+       "source_id": "scope_1228",
+       "detail": "The Massachusetts scope is marked ineligible."
+      },
+      {
+       "source_id": "ad_123",
+       "detail": "The image shows Bose Sport Open Earbuds, not the required QuietComfort Coastal Collection headphones creative."
+      }
+     ],
+     "answer": {
+      "funded_ad": "ad_124",
+      "market": "New York",
+      "allocation_usd": 155,
+      "confirmed_qualifying_orders": 84,
+      "return_rate_pct": 4.84,
+      "return_limit_pct": 8,
+      "historical_net_value_usd": 3132.78
+     },
+     "rationale": "Use ad_124 in New York for $155. Its QuietComfort Coastal Collection video recorded 84 qualifying orders and a 4.84% return rate, below the 8% limit. The Sport Open Earbuds image does not meet the placement review, and Massachusetts is ineligible. Test leading with verified SKU availability before the collection message; the test does not change today’s booking."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [
+   "ad_123"
+  ],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1227"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_304"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_304"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-06-19"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_304"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_123",
+     "ad_124",
+     "ad_126"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_304"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_304"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_ads": [
+      "ad_123"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_ads": [
+      "ad_123"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "funded_ad": "ad_124",
+  "market": "New York",
+  "allocation_usd": 155,
+  "confirmed_qualifying_orders": 84,
+  "return_rate_pct": 4.84,
+  "return_limit_pct": 8,
+  "historical_net_value_usd": 3132.78
+ },
+ "seconds": 10.6
+}

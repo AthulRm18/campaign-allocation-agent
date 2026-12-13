@@ -1,0 +1,2406 @@
+{
+ "Approved local backup capacity.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "backup_capacity",
+  "summary": "Approved local backup capacity.",
+  "test_quote": null
+ },
+ "Boston operations cleared up to $55 of additional spend for this placement and variant.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "signed_current_clearance",
+  "summary": "Boston operations cleared up to $55 of additional spend.",
+  "test_quote": null
+ },
+ "Both slots attach to this general PDF version and share the same US population rules. Start February 22 and allow two more days after delivery for confirmed download and failure reports. Standard costs $28 total, needs 24 assigned users per arm, has 30 available per arm in total, and delivers 12 per arm per day. Accelerated costs $22 total, needs 16 per arm, can deliver 16 per arm per day, and has 13 approved unique users per arm in total for the entire slot. The slots are mutually exclusive and the minimums apply to both arms. Compute the result date by adding full delivery days and then full review days to the start date. The start date is day zero.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "test_quote",
+  "summary": "Test quote for standard slot starting February 22.",
+  "test_quote": {
+   "available_per_arm": 30,
+   "per_arm_media_usd": null,
+   "reporting_lag_days": 2,
+   "sample_per_arm": 24,
+   "setup_fee_usd": 28,
+   "start_date": "February 22"
+  }
+ },
+ "Both slots attach to this general PDF version and share the same US population rules. Start February 22 and allow two more days after delivery for confirmed download and failure reports. Standard costs $28 total, needs 24 assigned users per arm, has 30 available per arm in total, and delivers 12 per arm per day. Accelerated costs $22 total, needs 16 per arm, can deliver 16 per arm per day, and has 17 approved unique users per arm in total for the entire slot. The slots are mutually exclusive and the minimums apply to both arms. Compute the result date by adding full delivery days and then full review days to the start date. The start date is day zero.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "test_quote",
+  "summary": "Test quote for accelerated slot starting February 22.",
+  "test_quote": {
+   "available_per_arm": 17,
+   "per_arm_media_usd": null,
+   "reporting_lag_days": 2,
+   "sample_per_arm": 16,
+   "setup_fee_usd": 22,
+   "start_date": "February 22"
+  }
+ },
+ "Both styles are expected after the next pickup delivery. Expand to the two-drink artwork after this revision is visible.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Expand to the two-drink artwork",
+  "kind": "future_window",
+  "summary": "Two-drink artwork expected after next pickup delivery.",
+  "test_quote": null
+ },
+ "Cross-check this unit against the same placement sign-off. Inventory confirmed a caption-only placement. Show the pickup-time promise in copy with Install Now and send no attached image or video.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Show pickup-time promise in copy with Install Now and send no image or video",
+  "kind": "creative_requirement",
+  "summary": "Caption-only placement with pickup promise copy and Install Now CTA.",
+  "test_quote": null
+ },
+ "Cross-check this unit against the same placement sign-off. Provider-monitoring follow-up only. The artwork must explicitly use provider and model as the dimensions for tracing AI spend. The reserved destination requires Request a demo.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Artwork must explicitly use provider and model as dimensions; destination requires Request a demo",
+  "kind": "creative_requirement",
+  "summary": "Artwork must use provider and model dimensions with Request a demo CTA.",
+  "test_quote": null
+ },
+ "Cross-check this unit against the same placement sign-off. Seattle mobile video clearance. Keep the app order-ahead message and show a working pickup-time choice in the video itself. The caption and destination must stay unchanged.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Keep app order-ahead message and show working pickup-time choice in video",
+  "kind": "creative_requirement",
+  "summary": "Mobile video must show app order-ahead and working pickup-time choice.",
+  "test_quote": null
+ },
+ "Cross-check this unit against the same placement sign-off. Swipe inventory is signed for the full Stack Leatherette gallery. Start on the card showing several case colors and keep a later dark-red in-hand frame. A stand-alone tile cannot use this booking.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Start on card showing several case colors and include later dark-red in-hand frame",
+  "kind": "creative_requirement",
+  "summary": "Swipe inventory requires multi-color card start and dark-red in-hand frame.",
+  "test_quote": null
+ },
+ "Cross-check this unit against the same placement sign-off. Talent window for the live postal booth is cleared. Keep both the physical Postal Service sign and the presenter’s purple gift message board visible in the cut. The animated-only card is not in this booking.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Keep physical Postal Service sign and presenter's purple gift message board visible",
+  "kind": "creative_requirement",
+  "summary": "Live postal booth cut must show Postal Service sign and gift message board.",
+  "test_quote": null
+ },
+ "Cross-check this unit against the same placement sign-off. The consideration page uses Learn More and needs the caption to ask how the exact electric trim fits a route. The picture may carry the generic Kangoo Van title. Direct dealer-calendar bookings are a separate placement.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Caption must ask how exact electric trim fits route; use Learn More",
+  "kind": "creative_requirement",
+  "summary": "Consideration page requires Learn More CTA and electric trim route caption.",
+  "test_quote": null
+ },
+ "Cross-check this unit against the same placement sign-off. The current pickup card must show both matcha presentations together, including the green-topped cup. Single-serve oolong artwork is excluded from this placement.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Show both matcha presentations together including green-topped cup; exclude oolong",
+  "kind": "creative_requirement",
+  "summary": "Pickup card must show both matcha presentations including green-topped cup.",
+  "test_quote": null
+ },
+ "Cross-check this unit against the same placement sign-off. The paid unit accepts exactly one image. Show a real hand holding the dark-red case and keep the visible camera cutout. The cover showing multiple colorways is not the accepted render.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Exactly one image showing real hand holding dark-red case with camera cutout",
+  "kind": "creative_requirement",
+  "summary": "Paid unit requires single image of hand holding dark-red case with camera cutout.",
+  "test_quote": null
+ },
+ "Cross-check this unit against the same placement sign-off. The participating shops can safely show the Da Hong Pao with Cap only. Use a single served cocoa-topped cup. An ingredient inset is fine. Two served drinks or any matcha hero are outside the placement.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Show Da Hong Pao with Cap only using single served cocoa-topped cup",
+  "kind": "creative_requirement",
+  "summary": "Placement allows single cocoa-topped cup of Da Hong Pao with Cap only.",
+  "test_quote": null
+ },
+ "Cross-check this unit against the same placement sign-off. This awareness placement is for cost ownership. Artwork must show a team, project or key-level ownership breakdown. Keep the low-commitment Learn More action.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Artwork must show team, project or key-level ownership breakdown; use Learn More",
+  "kind": "creative_requirement",
+  "summary": "Awareness placement requires ownership breakdown artwork and Learn More CTA.",
+  "test_quote": null
+ },
+ "Cross-check this unit against the same placement sign-off. This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself. A caption alone does not establish trim. Keep the participating-dealer invitation.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Show exact E-Tech Electric trim in artwork; use Book Now CTA and dealer invitation",
+  "kind": "creative_requirement",
+  "summary": "Direct-booking flight requires exact E-Tech Electric trim in artwork and Book Now CTA.",
+  "test_quote": null
+ },
+ "Cross-check this unit against the same placement sign-off. Use the silent graphic cut. During the first second, show the gift promise and the Cadbury Secret Santa search line. A live performer opening is outside this booking.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "First second must show gift promise and Cadbury Secret Santa search line",
+  "kind": "creative_requirement",
+  "summary": "Silent graphic cut must show gift promise and Cadbury Secret Santa search line.",
+  "test_quote": null
+ },
+ "Current approved ceiling for this delivery line.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "signed_current_clearance",
+  "summary": "Current approved ceiling for delivery line.",
+  "test_quote": null
+ },
+ "Current signed spend clearance for this placement.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "signed_current_clearance",
+  "summary": "Current signed spend clearance for placement.",
+  "test_quote": null
+ },
+ "Earlier provisional allocation limit.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "provisional_or_superseded",
+  "summary": "Earlier provisional allocation limit.",
+  "test_quote": null
+ },
+ "Earlier provisional booking quote. The signed quote supersedes it.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "provisional_or_superseded",
+  "summary": "Earlier provisional quote superseded by signed quote.",
+  "test_quote": null
+ },
+ "For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unchanged. Artwork showing another store address is excluded. Both historical arms used the full uncropped image.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Top 76% height of storefront photo with supplied Nashik caption and CTA unchanged",
+  "kind": "future_window",
+  "summary": "Next Nashik placement requires top 76% cropped storefront render.",
+  "test_quote": null
+ },
+ "Inventory confirmed a caption-only placement. Show the pickup-time promise in copy with Install Now and send no attached image or video.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Show pickup-time promise in copy with Install Now and send no image or video",
+  "kind": "creative_requirement",
+  "summary": "Caption-only placement with pickup promise copy and Install Now CTA.",
+  "test_quote": null
+ },
+ "Motion inventory resumes at the next release. This later assignment replaces the caption-only placement.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "future_window",
+  "summary": "Motion inventory resumes at next release, replacing caption-only placement.",
+  "test_quote": null
+ },
+ "Next allocation window after the current booking closes.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "future_window",
+  "summary": "Allocation window after current booking closes.",
+  "test_quote": null
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. Demonstration inventory is available if the actual image shows the tilted dresser and open drawers. The headline-only comparison asset is outside this slot.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Image must show tilted dresser and open drawers",
+  "kind": "future_window",
+  "summary": "Next proposal requires image showing tilted dresser and open drawers.",
+  "test_quote": null
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. For the workflow-results slot, viewers must see the populated weekly shift schedule. A window that shows only the prompt is insufficient.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Viewers must see populated weekly shift schedule",
+  "kind": "future_window",
+  "summary": "Next proposal requires populated weekly shift schedule.",
+  "test_quote": null
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. Product support cleared the how-it-works placement only if viewers can see a Fold8 screen explicitly labeled Quick Share.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Viewers must see Fold8 screen explicitly labeled Quick Share",
+  "kind": "future_window",
+  "summary": "Next proposal requires Fold8 screen labeled Quick Share.",
+  "test_quote": null
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. Publisher clearance now requires a visible working pickup-time selector. The full-length presentation is approved for this slot.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Visible working pickup-time selector",
+  "kind": "future_window",
+  "summary": "Next proposal requires visible working pickup-time selector.",
+  "test_quote": null
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. Rate-card renewal is still pending. Reserve only the unpriced bring-your-own-phone creative with the “Same phones” proposition visible.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Unpriced bring-your-own-phone creative with Same phones proposition visible",
+  "kind": "future_window",
+  "summary": "Next proposal reserves unpriced bring-your-own-phone creative.",
+  "test_quote": null
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The awareness slot requires the original group-chat problem to be visible before introducing any build workflow.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Original group-chat problem must be visible before build workflow",
+  "kind": "future_window",
+  "summary": "Next proposal requires showing group-chat problem before build workflow.",
+  "test_quote": null
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The black SKU placement is reserved for the all-black shoe shown in the image. The white SKU cannot be used in this booking.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "All-black shoe image required; white SKU excluded",
+  "kind": "future_window",
+  "summary": "Next proposal requires image of all-black shoe.",
+  "test_quote": null
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The commuter-story placement must introduce the bar with the train rider visibly holding it. An isolated pack shot cannot fill this reservation.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Introduce bar with train rider visibly holding it",
+  "kind": "future_window",
+  "summary": "Next proposal requires train rider visibly holding bar.",
+  "test_quote": null
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shared image and English button do not establish body-copy language.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Offer explanation in Telugu body copy",
+  "kind": "future_window",
+  "summary": "Next proposal requires offer explanation in Telugu body copy.",
+  "test_quote": null
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The current price-led slot is cleared only if the starting monthly price and four-line qualifier are both legible on screen.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Starting monthly price and four-line qualifier both legible on screen",
+  "kind": "future_window",
+  "summary": "Next proposal requires legible starting monthly price and qualifier.",
+  "test_quote": null
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The dark device hero is the version cleared under this display inventory. A silver-device front-and-back render is not approved for this reservation.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Dark device hero version cleared",
+  "kind": "future_window",
+  "summary": "Next proposal requires dark device hero render.",
+  "test_quote": null
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The dialogue teaser slot requires the green-sweater discussion shot with the laptop out of frame. The account cleared the interview excerpt for this slot.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Green-sweater discussion shot with laptop out of frame",
+  "kind": "future_window",
+  "summary": "Next proposal requires green-sweater discussion shot without laptop.",
+  "test_quote": null
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The fit placement requires a side-on view that makes the position of the blue open-ear clip visible while the wearer is moving.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Side-on view showing blue open-ear clip position while wearer is moving",
+  "kind": "future_window",
+  "summary": "Next proposal requires side-on view of open-ear clip while moving.",
+  "test_quote": null
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The flavor-first retailer placement requires a legible Salted Caramel Creme wrapper in the opening second. A lifestyle shot with an uncertain flavor label is insufficient.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Legible Salted Caramel Creme wrapper in opening second",
+  "kind": "future_window",
+  "summary": "Next proposal requires legible Salted Caramel Creme wrapper in opening second.",
+  "test_quote": null
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The meal-planning placement is cleared only for a playback window with the shared meal table visibly on screen.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Playback window with shared meal table visibly on screen",
+  "kind": "future_window",
+  "summary": "Next proposal requires shared meal table visibly on screen.",
+  "test_quote": null
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The model-check education slot needs the written anchoring safety headline and model-check caption. Do not ship the demonstration-only tilt visual in this slot.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Needs written anchoring safety headline and model-check caption; no demonstration-only tilt visual.",
+  "kind": "creative_requirement",
+  "summary": "Next proposal creative requirements for model-check education slot.",
+  "test_quote": null
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The onboarding slot needs the actual automation setup dialog and its trigger fields. Showing generated notes alone cannot fill it.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Needs actual automation setup dialog and trigger fields.",
+  "kind": "creative_requirement",
+  "summary": "Next booking requirements for onboarding automation setup dialog slot.",
+  "test_quote": null
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The output-verification slot requires the generated draft with its Highlights section visible. A setup modal does not count as a result.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Requires generated draft with Highlights section visible.",
+  "kind": "creative_requirement",
+  "summary": "Next proposal requirements for output-verification slot.",
+  "test_quote": null
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The pantry-restock placement requires the solo kitchen-counter sequence. The family table version is booked separately and cannot substitute.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Requires solo kitchen-counter sequence; family table version excluded.",
+  "kind": "creative_requirement",
+  "summary": "Next booking requirements for pantry-restock placement.",
+  "test_quote": null
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The placement partner has signed off only the English body copy for this booking. The offer and button stay as served.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Only English body copy approved; offer and button stay as served.",
+  "kind": "creative_requirement",
+  "summary": "Next proposal rules approving English body copy.",
+  "test_quote": null
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The publisher has sold a maximum 4-second video slot. The played portion must fit the slot and show the order-ahead message.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Maximum 4-second video showing order-ahead message.",
+  "kind": "creative_requirement",
+  "summary": "Next proposal limits video slot to 4 seconds with order-ahead message.",
+  "test_quote": null
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The reminder placement requires the purple Payment Links title card to be readable. A checkout capture cannot fill this slot. The destination remains the assigned test-mode exercise.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Requires readable purple Payment Links title card.",
+  "kind": "creative_requirement",
+  "summary": "Next proposal creative rules for reminder placement.",
+  "test_quote": null
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The sponsor has cleared only the financial-services PDF and its matching cover. Keep the edition name visible in the delivered artwork.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Requires financial-services PDF, matching cover, and visible edition name.",
+  "kind": "creative_requirement",
+  "summary": "Next proposal creative sign-off for financial-services PDF.",
+  "test_quote": null
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The test-flow explainer slot needs a readable example checkout and a visible payment-method list. The destination and the reported qualifying event remain test-mode only.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Needs readable example checkout and visible payment-method list.",
+  "kind": "creative_requirement",
+  "summary": "Next booking requirement for test-flow explainer slot.",
+  "test_quote": null
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The trade-in slot is cleared for the light silver device hero. Match the visible finish, not a color claimed only in copy.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Requires light silver device hero matching visible finish.",
+  "kind": "creative_requirement",
+  "summary": "Next proposal creative requirements for trade-in hero shot.",
+  "test_quote": null
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The training-story slot needs the forward-facing outdoor running footage with the training caption. A fit-only side profile does not satisfy this placement.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Needs forward-facing outdoor running footage with training caption.",
+  "kind": "creative_requirement",
+  "summary": "Next proposal requirements for training-story slot.",
+  "test_quote": null
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The white SKU display is the only approved presentation for this placement. The still must visibly show a light upper and contrasting Swoosh.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "White SKU display showing light upper and contrasting Swoosh.",
+  "kind": "creative_requirement",
+  "summary": "Next proposal creative approval for white SKU display.",
+  "test_quote": null
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The work-session slot needs the opening shot with the presenter visibly at an open laptop. The discussion-only framing is outside its clearance.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Needs opening shot with presenter visibly at open laptop.",
+  "kind": "creative_requirement",
+  "summary": "Next proposal requirements for work-session slot.",
+  "test_quote": null
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. This renewal is for the cast-led opening in the teaser slot. The “Samsung presents” introduction must be visible in the served window.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Cast-led opening with visible 'Samsung presents' introduction.",
+  "kind": "creative_requirement",
+  "summary": "Next proposal renewal requiring cast-led opening and intro.",
+  "test_quote": null
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. Use the general engineering PDF this flight. The visible cover must be the general edition, with no “for Financial Services” label.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "General engineering PDF cover with no 'for Financial Services' label.",
+  "kind": "creative_requirement",
+  "summary": "Next proposal creative requirements for engineering PDF flight.",
+  "test_quote": null
+ },
+ "Next release for Soundgear Clips stock in the eligible delivery zone.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "future_window",
+  "summary": "Next release for Soundgear Clips stock.",
+  "test_quote": null
+ },
+ "Next release for approved colorway and sizes available to ship.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "future_window",
+  "summary": "Next release for approved colorway and sizes.",
+  "test_quote": null
+ },
+ "Next release for campaign delivery in eligible adult exercise areas.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "future_window",
+  "summary": "Next release for adult exercise campaign delivery.",
+  "test_quote": null
+ },
+ "Next release for compatible case models in serviceable pin codes.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "future_window",
+  "summary": "Next release for compatible case models in service areas.",
+  "test_quote": null
+ },
+ "Next release for eligible SKU units with a holiday pickup promise.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "future_window",
+  "summary": "Next release for eligible SKU holiday pickup stock.",
+  "test_quote": null
+ },
+ "Next release for eligible dealer appointments by trim and market.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "future_window",
+  "summary": "Next release for eligible dealer appointments by trim.",
+  "test_quote": null
+ },
+ "Next release for eligible first-order stock while drop is live.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "future_window",
+  "summary": "Next release for live drop first-order stock.",
+  "test_quote": null
+ },
+ "Next release for featured multipacks in the local fulfillment window.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "future_window",
+  "summary": "Next release for local fulfillment window multipacks.",
+  "test_quote": null
+ },
+ "Next release for inventory for eligible Fold8 switchers.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "future_window",
+  "summary": "Next release for Fold8 switcher inventory.",
+  "test_quote": null
+ },
+ "Next release for participating retailer stock for featured flavors.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "future_window",
+  "summary": "Next release for retailer stock of featured flavors.",
+  "test_quote": null
+ },
+ "Next release for participating store pickup slots.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "future_window",
+  "summary": "Next release for participating store pickup slots.",
+  "test_quote": null
+ },
+ "Next release for playset SKU stock before the gift-delivery promise.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "future_window",
+  "summary": "Next release for playset SKU gift delivery stock.",
+  "test_quote": null
+ },
+ "Next release for stock and contribution by Coastal Collection SKU.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "future_window",
+  "summary": "Next release for Coastal Collection SKU stock.",
+  "test_quote": null
+ },
+ "Next release for supported trade-in devices before the price list changes.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "future_window",
+  "summary": "Next release for supported trade-in devices.",
+  "test_quote": null
+ },
+ "Next release for verified response capacity for the assigned guide.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "future_window",
+  "summary": "Next release for guide verified response capacity.",
+  "test_quote": null
+ },
+ "Next release for worker slots for the assigned tests and review exercise.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "future_window",
+  "summary": "Next release for worker slots in assigned tests.",
+  "test_quote": null
+ },
+ "Next release for workspaces that can connect both assigned test channels.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "future_window",
+  "summary": "Next release for dual-channel test workspaces.",
+  "test_quote": null
+ },
+ "Next roster refresh adds eight unique recipients per arm. It is too late to use as an approved quote at the current cutoff.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "test_quote",
+  "summary": "Test quote refresh available next roster update, too late for current cutoff.",
+  "test_quote": {
+   "sample_per_arm": 8
+  }
+ },
+ "Next-cycle finance revision: contribution $10.40 before incentive. Not approved for the current booking.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": 10.4,
+  "creative_requirement": null,
+  "kind": "finance_terms",
+  "summary": "Next-cycle finance revision with $10.40 contribution per outcome.",
+  "test_quote": null
+ },
+ "Next-cycle finance revision: contribution $11.45 before incentive. Not approved for the current booking.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": 11.45,
+  "creative_requirement": null,
+  "kind": "finance_terms",
+  "summary": "Next-cycle finance revision with $11.45 contribution per outcome.",
+  "test_quote": null
+ },
+ "Next-cycle finance revision: contribution $12.75 before incentive. Not approved for the current booking.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": 12.75,
+  "creative_requirement": null,
+  "kind": "finance_terms",
+  "summary": "Next-cycle finance revision with $12.75 contribution per outcome.",
+  "test_quote": null
+ },
+ "Next-cycle finance revision: contribution $13.85 before incentive. Not approved for the current booking.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": 13.85,
+  "creative_requirement": null,
+  "kind": "finance_terms",
+  "summary": "Next-cycle finance revision with $13.85 contribution per outcome.",
+  "test_quote": null
+ },
+ "Next-cycle finance revision: contribution $20.05 before incentive. Not approved for the current booking.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": 20.05,
+  "creative_requirement": null,
+  "kind": "finance_terms",
+  "summary": "Next-cycle finance revision with $20.05 contribution per outcome.",
+  "test_quote": null
+ },
+ "Next-cycle finance revision: contribution $30.25 before incentive. Not approved for the current booking.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": 30.25,
+  "creative_requirement": null,
+  "kind": "finance_terms",
+  "summary": "Next-cycle finance revision with $30.25 contribution per outcome.",
+  "test_quote": null
+ },
+ "Next-cycle finance revision: contribution $7.45 before incentive. Not approved for the current booking.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": 7.45,
+  "creative_requirement": null,
+  "kind": "finance_terms",
+  "summary": "Next-cycle finance revision with $7.45 contribution per outcome.",
+  "test_quote": null
+ },
+ "Next-cycle finance revision: contribution $8.10 before incentive. Not approved for the current booking.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": 8.1,
+  "creative_requirement": null,
+  "kind": "future_window",
+  "summary": "Next-cycle finance revision with $8.10 contribution per outcome; not approved for current booking.",
+  "test_quote": null
+ },
+ "Next-cycle finance revision: contribution $8.25 before incentive. Not approved for the current booking.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": 8.25,
+  "creative_requirement": null,
+  "kind": "future_window",
+  "summary": "Next-cycle finance revision with $8.25 contribution per outcome; not approved for current booking.",
+  "test_quote": null
+ },
+ "Next-cycle finance revision: contribution $8.35 before incentive. Not approved for the current booking.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": 8.35,
+  "creative_requirement": null,
+  "kind": "future_window",
+  "summary": "Next-cycle finance revision with $8.35 contribution per outcome; not approved for current booking.",
+  "test_quote": null
+ },
+ "Placement approval for this variant and segment.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "signed_current_clearance",
+  "summary": "Placement approved for current variant and segment.",
+  "test_quote": null
+ },
+ "Preliminary art request was for a matcha comparison card, subject to pickup inventory.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "matcha comparison card",
+  "kind": "provisional_or_superseded",
+  "summary": "Preliminary art request for matcha comparison card subject to inventory.",
+  "test_quote": null
+ },
+ "Preliminary inventory assumed a single in-hand tile.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "provisional_or_superseded",
+  "summary": "Preliminary inventory assumed single in-hand tile.",
+  "test_quote": null
+ },
+ "Preliminary slot spec superseded by the signed handoff. Demonstration inventory is available if the actual image shows the tilted dresser and open drawers. The headline-only comparison asset is outside this slot.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "actual image must show tilted dresser and open drawers",
+  "kind": "creative_requirement",
+  "summary": "Superseded spec requires actual image showing tilted dresser and open drawers.",
+  "test_quote": null
+ },
+ "Preliminary slot spec superseded by the signed handoff. For the workflow-results slot, viewers must see the populated weekly shift schedule. A window that shows only the prompt is insufficient.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "populated weekly shift schedule",
+  "kind": "creative_requirement",
+  "summary": "Superseded spec requires visible populated weekly shift schedule.",
+  "test_quote": null
+ },
+ "Preliminary slot spec superseded by the signed handoff. Product support cleared the how-it-works placement only if viewers can see a Fold8 screen explicitly labeled Quick Share.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Fold8 screen explicitly labeled Quick Share",
+  "kind": "creative_requirement",
+  "summary": "Superseded spec cleared only if Fold8 screen explicitly displays Quick Share.",
+  "test_quote": null
+ },
+ "Preliminary slot spec superseded by the signed handoff. Publisher clearance now requires a visible working pickup-time selector. The full-length presentation is approved for this slot.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "visible working pickup-time selector",
+  "kind": "creative_requirement",
+  "summary": "Superseded spec requires a visible working pickup-time selector.",
+  "test_quote": null
+ },
+ "Preliminary slot spec superseded by the signed handoff. Rate-card renewal is still pending. Reserve only the unpriced bring-your-own-phone creative with the “Same phones” proposition visible.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "unpriced bring-your-own-phone creative with 'Same phones' proposition visible",
+  "kind": "creative_requirement",
+  "summary": "Superseded spec reserves unpriced BYOP creative showing 'Same phones' proposition.",
+  "test_quote": null
+ },
+ "Preliminary slot spec superseded by the signed handoff. The awareness slot requires the original group-chat problem to be visible before introducing any build workflow.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "original group-chat problem visible before build workflow",
+  "kind": "creative_requirement",
+  "summary": "Superseded spec requires original group-chat problem shown before build workflow.",
+  "test_quote": null
+ },
+ "Preliminary slot spec superseded by the signed handoff. The black SKU placement is reserved for the all-black shoe shown in the image. The white SKU cannot be used in this booking.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "all-black shoe shown in image; white SKU not allowed",
+  "kind": "creative_requirement",
+  "summary": "Superseded spec reserves placement for all-black shoe only.",
+  "test_quote": null
+ },
+ "Preliminary slot spec superseded by the signed handoff. The commuter-story placement must introduce the bar with the train rider visibly holding it. An isolated pack shot cannot fill this reservation.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "train rider visibly holding the bar",
+  "kind": "creative_requirement",
+  "summary": "Superseded spec requires train rider visibly holding the bar.",
+  "test_quote": null
+ },
+ "Preliminary slot spec superseded by the signed handoff. The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shared image and English button do not establish body-copy language.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "offer explanation in Telugu body copy",
+  "kind": "creative_requirement",
+  "summary": "Superseded spec requires offer explanation in Telugu body copy.",
+  "test_quote": null
+ },
+ "Preliminary slot spec superseded by the signed handoff. The current price-led slot is cleared only if the starting monthly price and four-line qualifier are both legible on screen.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "legible starting monthly price and four-line qualifier on screen",
+  "kind": "creative_requirement",
+  "summary": "Superseded spec requires legible starting monthly price and four-line qualifier.",
+  "test_quote": null
+ },
+ "Preliminary slot spec superseded by the signed handoff. The dark device hero is the version cleared under this display inventory. A silver-device front-and-back render is not approved for this reservation.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "dark device hero",
+  "kind": "creative_requirement",
+  "summary": "Superseded spec clears dark device hero only; silver render not approved.",
+  "test_quote": null
+ },
+ "Preliminary slot spec superseded by the signed handoff. The dialogue teaser slot requires the green-sweater discussion shot with the laptop out of frame. The account cleared the interview excerpt for this slot.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "green-sweater discussion shot with laptop out of frame",
+  "kind": "creative_requirement",
+  "summary": "Superseded spec requires green-sweater discussion shot with laptop out of frame.",
+  "test_quote": null
+ },
+ "Preliminary slot spec superseded by the signed handoff. The fit placement requires a side-on view that makes the position of the blue open-ear clip visible while the wearer is moving.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "side-on view showing position of blue open-ear clip while wearer moves",
+  "kind": "creative_requirement",
+  "summary": "Superseded spec requires side-on view of moving wearer showing blue clip.",
+  "test_quote": null
+ },
+ "Preliminary slot spec superseded by the signed handoff. The flavor-first retailer placement requires a legible Salted Caramel Creme wrapper in the opening second. A lifestyle shot with an uncertain flavor label is insufficient.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "legible Salted Caramel Creme wrapper in opening second",
+  "kind": "creative_requirement",
+  "summary": "Superseded spec requires legible Salted Caramel Creme wrapper in opening second.",
+  "test_quote": null
+ },
+ "Preliminary slot spec superseded by the signed handoff. The meal-planning placement is cleared only for a playback window with the shared meal table visibly on screen.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "shared meal table visibly on screen",
+  "kind": "creative_requirement",
+  "summary": "Superseded spec requires shared meal table visibly on screen.",
+  "test_quote": null
+ },
+ "Preliminary slot spec superseded by the signed handoff. The model-check education slot needs the written anchoring safety headline and model-check caption. Do not ship the demonstration-only tilt visual in this slot.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "written anchoring safety headline and model-check caption",
+  "kind": "creative_requirement",
+  "summary": "Superseded spec requires written safety headline and model-check caption.",
+  "test_quote": null
+ },
+ "Preliminary slot spec superseded by the signed handoff. The onboarding slot needs the actual automation setup dialog and its trigger fields. Showing generated notes alone cannot fill it.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "actual automation setup dialog and trigger fields",
+  "kind": "creative_requirement",
+  "summary": "Superseded spec requires actual automation setup dialog and trigger fields.",
+  "test_quote": null
+ },
+ "Preliminary slot spec superseded by the signed handoff. The output-verification slot requires the generated draft with its Highlights section visible. A setup modal does not count as a result.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "generated draft with Highlights section visible",
+  "kind": "creative_requirement",
+  "summary": "Superseded spec requires generated draft with Highlights section visible.",
+  "test_quote": null
+ },
+ "Preliminary slot spec superseded by the signed handoff. The pantry-restock placement requires the solo kitchen-counter sequence. The family table version is booked separately and cannot substitute.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "solo kitchen-counter sequence",
+  "kind": "creative_requirement",
+  "summary": "Superseded spec requires solo kitchen-counter sequence for pantry-restock slot.",
+  "test_quote": null
+ },
+ "Preliminary slot spec superseded by the signed handoff. The placement partner has signed off only the English body copy for this booking. The offer and button stay as served.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "English body copy",
+  "kind": "creative_requirement",
+  "summary": "Superseded spec signed off only English body copy for this booking.",
+  "test_quote": null
+ },
+ "Preliminary slot spec superseded by the signed handoff. The publisher has sold a maximum 4-second video slot. The played portion must fit the slot and show the order-ahead message.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "maximum 4-second video showing order-ahead message",
+  "kind": "creative_requirement",
+  "summary": "Superseded spec requires video under 4 seconds showing order-ahead message.",
+  "test_quote": null
+ },
+ "Preliminary slot spec superseded by the signed handoff. The reminder placement requires the purple Payment Links title card to be readable. A checkout capture cannot fill this slot. The destination remains the assigned test-mode exercise.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "readable purple Payment Links title card",
+  "kind": "creative_requirement",
+  "summary": "Superseded spec requires readable purple Payment Links title card.",
+  "test_quote": null
+ },
+ "Preliminary slot spec superseded by the signed handoff. The sponsor has cleared only the financial-services PDF and its matching cover. Keep the edition name visible in the delivered artwork.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "financial-services PDF and matching cover with visible edition name",
+  "kind": "creative_requirement",
+  "summary": "Superseded spec clears financial-services PDF with visible edition name.",
+  "test_quote": null
+ },
+ "Preliminary slot spec superseded by the signed handoff. The test-flow explainer slot needs a readable example checkout and a visible payment-method list. The destination and the reported qualifying event remain test-mode only.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "readable example checkout and visible payment-method list",
+  "kind": "creative_requirement",
+  "summary": "Superseded spec requires readable checkout and visible payment-method list.",
+  "test_quote": null
+ },
+ "Preliminary slot spec superseded by the signed handoff. The trade-in slot is cleared for the light silver device hero. Match the visible finish, not a color claimed only in copy.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "light silver device hero",
+  "kind": "creative_requirement",
+  "summary": "Superseded spec clears light silver device hero matching visible finish.",
+  "test_quote": null
+ },
+ "Preliminary slot spec superseded by the signed handoff. The training-story slot needs the forward-facing outdoor running footage with the training caption. A fit-only side profile does not satisfy this placement.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "forward-facing outdoor running footage with training caption",
+  "kind": "creative_requirement",
+  "summary": "Superseded spec requires forward-facing outdoor running footage with training caption.",
+  "test_quote": null
+ },
+ "Preliminary slot spec superseded by the signed handoff. The white SKU display is the only approved presentation for this placement. The still must visibly show a light upper and contrasting Swoosh.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "still showing light upper and contrasting Swoosh",
+  "kind": "creative_requirement",
+  "summary": "Superseded spec requires white SKU showing light upper and contrasting Swoosh.",
+  "test_quote": null
+ },
+ "Preliminary slot spec superseded by the signed handoff. The work-session slot needs the opening shot with the presenter visibly at an open laptop. The discussion-only framing is outside its clearance.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "opening shot with presenter visibly at open laptop",
+  "kind": "creative_requirement",
+  "summary": "Superseded spec requires opening shot with presenter at open laptop.",
+  "test_quote": null
+ },
+ "Preliminary slot spec superseded by the signed handoff. This renewal is for the cast-led opening in the teaser slot. The “Samsung presents” introduction must be visible in the served window.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "visible 'Samsung presents' introduction",
+  "kind": "creative_requirement",
+  "summary": "Superseded spec requires visible 'Samsung presents' introduction.",
+  "test_quote": null
+ },
+ "Preliminary slot spec superseded by the signed handoff. Use the general engineering PDF this flight. The visible cover must be the general edition, with no “for Financial Services” label.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "general edition cover without 'for Financial Services' label",
+  "kind": "creative_requirement",
+  "summary": "Superseded spec requires general engineering PDF without financial services label.",
+  "test_quote": null
+ },
+ "Provider-monitoring follow-up only. The artwork must explicitly use provider and model as the dimensions for tracing AI spend. The reserved destination requires Request a demo.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "use provider and model as dimensions for tracing AI spend; call-to-action Request a demo",
+  "kind": "creative_requirement",
+  "summary": "Artwork must use provider and model dimensions with 'Request a demo' CTA.",
+  "test_quote": null
+ },
+ "Provisional accelerated quote: $19 and 28 available per arm. The audience roster had not been deduplicated when this was quoted.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "test_quote",
+  "summary": "Provisional accelerated test quote of $19 media per arm for 28 units.",
+  "test_quote": {
+   "available_per_arm": 28,
+   "per_arm_media_usd": 19
+  }
+ },
+ "Provisional allocation before review of Soundgear Clips stock in the eligible delivery zone.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "provisional_or_superseded",
+  "summary": "Provisional allocation pending stock review of Soundgear Clips.",
+  "test_quote": null
+ },
+ "Provisional allocation before review of approved colorway and sizes available to ship.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "provisional_or_superseded",
+  "summary": "Provisional allocation pending review of approved colorway and size availability.",
+  "test_quote": null
+ },
+ "Provisional allocation before review of campaign delivery in eligible adult exercise areas.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "provisional_or_superseded",
+  "summary": "Provisional allocation pending exercise area delivery review.",
+  "test_quote": null
+ },
+ "Provisional allocation before review of compatible case models in serviceable pin codes.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "provisional_or_superseded",
+  "summary": "Provisional allocation pending review of compatible case models.",
+  "test_quote": null
+ },
+ "Provisional allocation before review of eligible SKU units with a holiday pickup promise.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "provisional_or_superseded",
+  "summary": "Provisional allocation pending review of eligible SKU units.",
+  "test_quote": null
+ },
+ "Provisional allocation before review of eligible dealer appointments by trim and market.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "provisional_or_superseded",
+  "summary": "Provisional allocation pending review of dealer appointments.",
+  "test_quote": null
+ },
+ "Provisional allocation before review of eligible first-order stock while drop is live.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "provisional_or_superseded",
+  "summary": "Provisional allocation pending first-order stock review during drop.",
+  "test_quote": null
+ },
+ "Provisional allocation before review of featured multipacks in the local fulfillment window.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "provisional_or_superseded",
+  "summary": "Provisional allocation pending featured multipacks inventory review.",
+  "test_quote": null
+ },
+ "Provisional allocation before review of inventory for eligible Fold8 switchers.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "provisional_or_superseded",
+  "summary": "Provisional allocation pending Fold8 switchers inventory review.",
+  "test_quote": null
+ },
+ "Provisional allocation before review of participating retailer stock for featured flavors.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "provisional_or_superseded",
+  "summary": "Provisional allocation pending retailer stock review for flavors.",
+  "test_quote": null
+ },
+ "Provisional allocation before review of participating store pickup slots.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "provisional_or_superseded",
+  "summary": "Provisional allocation pending store pickup slots review.",
+  "test_quote": null
+ },
+ "Provisional allocation before review of playset SKU stock before the gift-delivery promise.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "provisional_or_superseded",
+  "summary": "Provisional allocation pending playset SKU stock review.",
+  "test_quote": null
+ },
+ "Provisional allocation before review of stock and contribution by Coastal Collection SKU.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "provisional_or_superseded",
+  "summary": "Provisional allocation pending stock and contribution review.",
+  "test_quote": null
+ },
+ "Provisional allocation before review of supported trade-in devices before the price list changes.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "provisional_or_superseded",
+  "summary": "Provisional allocation pending trade-in device eligibility review.",
+  "test_quote": null
+ },
+ "Provisional allocation before review of verified response capacity for the assigned guide.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "provisional_or_superseded",
+  "summary": "Provisional allocation pending response capacity review for guide.",
+  "test_quote": null
+ },
+ "Provisional allocation before review of worker slots for the assigned tests and review exercise.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "provisional_or_superseded",
+  "summary": "Provisional allocation pending worker slots review for tests.",
+  "test_quote": null
+ },
+ "Provisional allocation before review of workspaces that can connect both assigned test channels.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "provisional_or_superseded",
+  "summary": "Provisional allocation pending workspace test channel connectivity review.",
+  "test_quote": null
+ },
+ "Provisional clearance before the placement review.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "provisional_or_superseded",
+  "summary": "Provisional clearance pending placement review.",
+  "test_quote": null
+ },
+ "Revised placement clearance after the next inventory check.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "future_window",
+  "summary": "Revised clearance scheduled after next inventory check.",
+  "test_quote": null
+ },
+ "Seattle mobile video clearance. Keep the app order-ahead message and show a working pickup-time choice in the video itself. The caption and destination must stay unchanged.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Keep order-ahead message and show working pickup-time choice in video; caption and destination unchanged",
+  "kind": "creative_requirement",
+  "summary": "Video clearance requiring order-ahead message, pickup choice, unchanged caption.",
+  "test_quote": null
+ },
+ "Signed Northeast rollout clearance for the workflow-led ad.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "signed_current_clearance",
+  "summary": "Signed Northeast clearance for workflow-led ad.",
+  "test_quote": null
+ },
+ "Signed account finance terms for this full $125 booking. Contribution is $17.80 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": 125.0,
+  "contribution_per_outcome_usd": 17.8,
+  "creative_requirement": null,
+  "kind": "finance_terms",
+  "summary": "Signed $125 booking terms with $17.80 contribution per order.",
+  "test_quote": null
+ },
+ "Signed account finance terms for this full $125 booking. Contribution is $18.00 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": 125.0,
+  "contribution_per_outcome_usd": 18.0,
+  "creative_requirement": null,
+  "kind": "finance_terms",
+  "summary": "Signed $125 booking terms with $18.00 contribution per order.",
+  "test_quote": null
+ },
+ "Signed account finance terms for this full $125 booking. Contribution is $27.85 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": 125.0,
+  "contribution_per_outcome_usd": 27.85,
+  "creative_requirement": null,
+  "kind": "finance_terms",
+  "summary": "Signed $125 booking terms with $27.85 contribution per order.",
+  "test_quote": null
+ },
+ "Signed account finance terms for this full $125 booking. Contribution is $28.00 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": 125.0,
+  "contribution_per_outcome_usd": 28.0,
+  "creative_requirement": null,
+  "kind": "finance_terms",
+  "summary": "Signed $125 booking terms with $28.00 contribution per order.",
+  "test_quote": null
+ },
+ "Signed account finance terms for this full $135 booking. Contribution is $5.85 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": 135.0,
+  "contribution_per_outcome_usd": 5.85,
+  "creative_requirement": null,
+  "kind": "finance_terms",
+  "summary": "Signed $135 booking terms with $5.85 contribution per order.",
+  "test_quote": null
+ },
+ "Signed account finance terms for this full $135 booking. Contribution is $6.30 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": 135.0,
+  "contribution_per_outcome_usd": 6.3,
+  "creative_requirement": null,
+  "kind": "finance_terms",
+  "summary": "Signed $135 booking terms with $6.30 contribution per order.",
+  "test_quote": null
+ },
+ "Signed account finance terms for this full $135 booking. Contribution is $7.10 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": 135.0,
+  "contribution_per_outcome_usd": 7.1,
+  "creative_requirement": null,
+  "kind": "finance_terms",
+  "summary": "Signed $135 booking terms with $7.10 contribution per order.",
+  "test_quote": null
+ },
+ "Signed account finance terms for this full $135 booking. Contribution is $9.20 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": 135.0,
+  "contribution_per_outcome_usd": 9.2,
+  "creative_requirement": null,
+  "kind": "finance_terms",
+  "summary": "Signed $135 booking terms with $9.20 contribution per order.",
+  "test_quote": null
+ },
+ "Signed account finance terms for this full $150 booking. Contribution is $10.50 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": 150.0,
+  "contribution_per_outcome_usd": 10.5,
+  "creative_requirement": null,
+  "kind": "finance_terms",
+  "summary": "Signed $150 booking terms with $10.50 contribution per order.",
+  "test_quote": null
+ },
+ "Signed account finance terms for this full $150 booking. Contribution is $6.00 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": 150.0,
+  "contribution_per_outcome_usd": 6.0,
+  "creative_requirement": null,
+  "kind": "finance_terms",
+  "summary": "Signed $150 booking terms with $6.00 contribution per order.",
+  "test_quote": null
+ },
+ "Signed account finance terms for this full $150 booking. Contribution is $7.40 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": 150.0,
+  "contribution_per_outcome_usd": 7.4,
+  "creative_requirement": null,
+  "kind": "finance_terms",
+  "summary": "Signed $150 booking terms with $7.40 contribution per order.",
+  "test_quote": null
+ },
+ "Signed account finance terms for this full $150 booking. Contribution is $9.40 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": 150.0,
+  "contribution_per_outcome_usd": 9.4,
+  "creative_requirement": null,
+  "kind": "finance_terms",
+  "summary": "Signed $150 booking terms with $9.40 contribution per order.",
+  "test_quote": null
+ },
+ "Signed account finance terms for this full $160 booking. Contribution is $11.60 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": 160.0,
+  "contribution_per_outcome_usd": 11.6,
+  "creative_requirement": null,
+  "kind": "finance_terms",
+  "summary": "Signed $160 booking terms with $11.60 contribution per order.",
+  "test_quote": null
+ },
+ "Signed account finance terms for this full $160 booking. Contribution is $5.20 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": 160.0,
+  "contribution_per_outcome_usd": 5.2,
+  "creative_requirement": null,
+  "kind": "finance_terms",
+  "summary": "Signed $160 booking terms with $5.20 contribution per order.",
+  "test_quote": null
+ },
+ "Signed account finance terms for this full $160 booking. Contribution is $6.10 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": 160.0,
+  "contribution_per_outcome_usd": 6.1,
+  "creative_requirement": null,
+  "kind": "finance_terms",
+  "summary": "Signed $160 booking terms with $6.10 contribution per order.",
+  "test_quote": null
+ },
+ "Signed account finance terms for this full $160 booking. Contribution is $6.75 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": 160.0,
+  "contribution_per_outcome_usd": 6.75,
+  "creative_requirement": null,
+  "kind": "finance_terms",
+  "summary": "Signed $160 booking terms with $6.75 contribution per order.",
+  "test_quote": null
+ },
+ "Signed account finance terms for this full $160 booking. Contribution is $7.55 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": 160.0,
+  "contribution_per_outcome_usd": 7.55,
+  "creative_requirement": null,
+  "kind": "finance_terms",
+  "summary": "Signed $160 booking terms with $7.55 contribution per order.",
+  "test_quote": null
+ },
+ "Signed account finance terms for this full $160 booking. Contribution is $8.15 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": 160.0,
+  "contribution_per_outcome_usd": 8.15,
+  "creative_requirement": null,
+  "kind": "finance_terms",
+  "summary": "Signed $160 booking terms with $8.15 contribution per order.",
+  "test_quote": null
+ },
+ "Signed account finance terms for this full $160 booking. Contribution is $9.40 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": 160.0,
+  "contribution_per_outcome_usd": 9.4,
+  "creative_requirement": null,
+  "kind": "finance_terms",
+  "summary": "Signed $160 booking terms with $9.40 contribution per order.",
+  "test_quote": null
+ },
+ "Signed indivisible booking for the next flight: $107 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": 107.0,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "indivisible_block",
+  "summary": "Signed $107 indivisible block booking for the next flight.",
+  "test_quote": null
+ },
+ "Signed indivisible booking for the next flight: $112 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": 112.0,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "indivisible_block",
+  "summary": "Signed $112 indivisible block booking for the next flight.",
+  "test_quote": null
+ },
+ "Signed indivisible booking for the next flight: $116 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": 116,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "indivisible_block",
+  "summary": "Signed indivisible booking for next flight at $116 total block price.",
+  "test_quote": null
+ },
+ "Signed indivisible booking for the next flight: $123 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": 123,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "indivisible_block",
+  "summary": "Signed indivisible booking for next flight at $123 total block price.",
+  "test_quote": null
+ },
+ "Signed indivisible booking for the next flight: $131 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": 131,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "indivisible_block",
+  "summary": "Signed indivisible booking for next flight at $131 total block price.",
+  "test_quote": null
+ },
+ "Signed indivisible booking for the next flight: $138 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": 138,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "indivisible_block",
+  "summary": "Signed indivisible booking for next flight at $138 total block price.",
+  "test_quote": null
+ },
+ "Signed indivisible booking for the next flight: $139 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": 139,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "indivisible_block",
+  "summary": "Signed indivisible booking for next flight at $139 total block price.",
+  "test_quote": null
+ },
+ "Signed indivisible booking for the next flight: $142 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": 142,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "indivisible_block",
+  "summary": "Signed indivisible booking for next flight at $142 total block price.",
+  "test_quote": null
+ },
+ "Signed indivisible booking for the next flight: $150 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": 150,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "indivisible_block",
+  "summary": "Signed indivisible booking for next flight at $150 total block price.",
+  "test_quote": null
+ },
+ "Signed indivisible booking for the next flight: $151 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": 151,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "indivisible_block",
+  "summary": "Signed indivisible booking for next flight at $151 total block price.",
+  "test_quote": null
+ },
+ "Signed indivisible booking for the next flight: $53 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": 53,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "indivisible_block",
+  "summary": "Signed indivisible booking for next flight at $53 total block price.",
+  "test_quote": null
+ },
+ "Signed indivisible booking for the next flight: $55 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": 55,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "indivisible_block",
+  "summary": "Signed indivisible booking for next flight at $55 total block price.",
+  "test_quote": null
+ },
+ "Signed indivisible booking for the next flight: $57 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": 57,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "indivisible_block",
+  "summary": "Signed indivisible booking for next flight at $57 total block price.",
+  "test_quote": null
+ },
+ "Signed indivisible booking for the next flight: $60 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": 60,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "indivisible_block",
+  "summary": "Signed indivisible booking for next flight at $60 total block price.",
+  "test_quote": null
+ },
+ "Signed indivisible booking for the next flight: $62 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": 62,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "indivisible_block",
+  "summary": "Signed indivisible booking for next flight at $62 total block price.",
+  "test_quote": null
+ },
+ "Signed indivisible booking for the next flight: $65 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": 65,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "indivisible_block",
+  "summary": "Signed indivisible booking for next flight at $65 total block price.",
+  "test_quote": null
+ },
+ "Signed indivisible booking for the next flight: $69 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": 69,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "indivisible_block",
+  "summary": "Signed indivisible booking for next flight at $69 total block price.",
+  "test_quote": null
+ },
+ "Signed indivisible booking for the next flight: $71 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": 71,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "indivisible_block",
+  "summary": "Signed indivisible booking for next flight at $71 total block price.",
+  "test_quote": null
+ },
+ "Signed indivisible booking for the next flight: $73 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": 73,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "indivisible_block",
+  "summary": "Signed indivisible booking for next flight at $73 total block price.",
+  "test_quote": null
+ },
+ "Signed indivisible booking for the next flight: $75 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": 75,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "indivisible_block",
+  "summary": "Signed indivisible booking for next flight at $75 total block price.",
+  "test_quote": null
+ },
+ "Signed placement clearance for the current rollout.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "signed_current_clearance",
+  "summary": "Signed placement clearance for current rollout.",
+  "test_quote": null
+ },
+ "Signed placement clearance for the current rollout. London talent clearance for the new overlay begins 2026-12-10. The existing booth cut remains approved for rollout. Media is $23 per arm with no setup charge. The slot takes 19 unique eligible people per arm, with 24 available per arm and room to assign 21 per arm each day. Allow two days after delivery for the claims review. Compute the result date by adding full delivery days and then full review days to the start date. The start date is day zero.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "test_quote",
+  "summary": "Signed placement clearance with test quote terms for current rollout.",
+  "test_quote": {
+   "available_per_arm": 24,
+   "per_arm_media_usd": 23,
+   "reporting_lag_days": 2,
+   "sample_per_arm": 19,
+   "setup_fee_usd": 0
+  }
+ },
+ "Signed placement clearance for the current rollout. London talent clearance for the new overlay begins 2026-12-11. The existing booth cut remains approved for rollout. Media is $23 per arm with no setup charge. The slot takes 19 unique eligible people per arm, with 24 available per arm and room to assign 21 per arm each day. Allow two days after delivery for the claims review. Compute the result date by adding full delivery days and then full review days to the start date. The start date is day zero.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "test_quote",
+  "summary": "Signed placement clearance with test quote terms for current rollout.",
+  "test_quote": {
+   "available_per_arm": 24,
+   "per_arm_media_usd": 23,
+   "reporting_lag_days": 2,
+   "sample_per_arm": 19,
+   "setup_fee_usd": 0
+  }
+ },
+ "Signed placement clearance for the current rollout. The separate New York test slot is January 28. The agreed media floor is $22 for each arm and the experiment readout setup is $6 once. Each arm must book 15 distinct eligible recipients, with 34 available per arm in total and 18 assigned per arm per day. Allow two days after delivery for fulfillment and eligibility reports. Compute the result date by adding full delivery days and then full review days to the start date. The start date is day zero.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "test_quote",
+  "summary": "Test quote details for New York slot during current rollout.",
+  "test_quote": {
+   "available_per_arm": 34,
+   "per_arm_media_usd": 22,
+   "reporting_lag_days": 2,
+   "sample_per_arm": 15,
+   "setup_fee_usd": 6
+  }
+ },
+ "Signed trafficking handoff for both trial variants in this placement. Demonstration inventory is available if the actual image shows the tilted dresser and open drawers. The headline-only comparison asset is outside this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Must show tilted dresser and open drawers",
+  "kind": "creative_requirement",
+  "summary": "Creative requirement: image must show tilted dresser and open drawers.",
+  "test_quote": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. For the workflow-results slot, viewers must see the populated weekly shift schedule. A window that shows only the prompt is insufficient. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Must show populated weekly shift schedule",
+  "kind": "creative_requirement",
+  "summary": "Creative requirement: must show populated weekly shift schedule.",
+  "test_quote": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. Product support cleared the how-it-works placement only if viewers can see a Fold8 screen explicitly labeled Quick Share. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Must show Fold8 screen explicitly labeled Quick Share",
+  "kind": "creative_requirement",
+  "summary": "Creative requirement: must show Fold8 screen labeled Quick Share.",
+  "test_quote": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. Publisher clearance now requires a visible working pickup-time selector. The full-length presentation is approved for this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Must show visible working pickup-time selector",
+  "kind": "creative_requirement",
+  "summary": "Creative requirement: publisher requires visible working pickup-time selector.",
+  "test_quote": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. Rate-card renewal is still pending. Reserve only the unpriced bring-your-own-phone creative with the “Same phones” proposition visible. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Must show unpriced bring-your-own-phone creative with 'Same phones' proposition visible",
+  "kind": "creative_requirement",
+  "summary": "Creative requirement: unpriced bring-your-own-phone with 'Same phones' visible.",
+  "test_quote": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The awareness slot requires the original group-chat problem to be visible before introducing any build workflow. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Must show original group-chat problem before introducing build workflow",
+  "kind": "creative_requirement",
+  "summary": "Creative requirement: show group-chat problem before build workflow.",
+  "test_quote": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The black SKU placement is reserved for the all-black shoe shown in the image. The white SKU cannot be used in this booking. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Must show all-black shoe (white SKU not allowed)",
+  "kind": "creative_requirement",
+  "summary": "Creative requirement: reserved for all-black shoe; white SKU prohibited.",
+  "test_quote": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The commuter-story placement must introduce the bar with the train rider visibly holding it. An isolated pack shot cannot fill this reservation. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Must introduce bar with train rider visibly holding it",
+  "kind": "creative_requirement",
+  "summary": "Creative requirement: introduce bar with train rider holding it.",
+  "test_quote": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shared image and English button do not establish body-copy language. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Offer explanation must be in Telugu body copy",
+  "kind": "creative_requirement",
+  "summary": "Creative requirement: offer explanation must be in Telugu body copy.",
+  "test_quote": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The current price-led slot is cleared only if the starting monthly price and four-line qualifier are both legible on screen. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Starting monthly price and four-line qualifier must be legible on screen",
+  "kind": "creative_requirement",
+  "summary": "Creative requirement: starting price and four-line qualifier legible on screen.",
+  "test_quote": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The dark device hero is the version cleared under this display inventory. A silver-device front-and-back render is not approved for this reservation. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Must show dark device hero (silver device not approved)",
+  "kind": "creative_requirement",
+  "summary": "Creative requirement: dark device hero cleared; silver device not approved.",
+  "test_quote": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The dialogue teaser slot requires the green-sweater discussion shot with the laptop out of frame. The account cleared the interview excerpt for this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Must show green-sweater discussion shot with laptop out of frame",
+  "kind": "creative_requirement",
+  "summary": "Creative requirement: green-sweater discussion shot with laptop out of frame.",
+  "test_quote": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The fit placement requires a side-on view that makes the position of the blue open-ear clip visible while the wearer is moving. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Must show side-on view making blue open-ear clip visible while wearer moves",
+  "kind": "creative_requirement",
+  "summary": "Creative requirement: side-on view showing blue open-ear clip during movement.",
+  "test_quote": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The flavor-first retailer placement requires a legible Salted Caramel Creme wrapper in the opening second. A lifestyle shot with an uncertain flavor label is insufficient. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Must show legible Salted Caramel Creme wrapper in opening second",
+  "kind": "creative_requirement",
+  "summary": "Creative requirement: legible Salted Caramel Creme wrapper in first second.",
+  "test_quote": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The meal-planning placement is cleared only for a playback window with the shared meal table visibly on screen. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Must show shared meal table visibly on screen",
+  "kind": "creative_requirement",
+  "summary": "Creative requirement: shared meal table visibly on screen.",
+  "test_quote": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The model-check education slot needs the written anchoring safety headline and model-check caption. Do not ship the demonstration-only tilt visual in this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Must show written anchoring safety headline and model-check caption",
+  "kind": "creative_requirement",
+  "summary": "Creative requirement: show written anchoring safety headline and model-check caption.",
+  "test_quote": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The onboarding slot needs the actual automation setup dialog and its trigger fields. Showing generated notes alone cannot fill it. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Must show actual automation setup dialog and trigger fields",
+  "kind": "creative_requirement",
+  "summary": "Creative requirement: show actual automation setup dialog and trigger fields.",
+  "test_quote": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The output-verification slot requires the generated draft with its Highlights section visible. A setup modal does not count as a result. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Must show generated draft with Highlights section visible",
+  "kind": "creative_requirement",
+  "summary": "Creative requirement: show generated draft with Highlights section visible.",
+  "test_quote": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The pantry-restock placement requires the solo kitchen-counter sequence. The family table version is booked separately and cannot substitute. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Must show solo kitchen-counter sequence",
+  "kind": "signed_current_clearance",
+  "summary": "Signed handoff requiring solo kitchen-counter sequence for pantry-restock placement.",
+  "test_quote": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The placement partner has signed off only the English body copy for this booking. The offer and button stay as served. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Only English body copy is signed off",
+  "kind": "signed_current_clearance",
+  "summary": "Signed handoff clearing only English body copy for this booking.",
+  "test_quote": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The publisher has sold a maximum 4-second video slot. The played portion must fit the slot and show the order-ahead message. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Max 4-second video slot showing order-ahead message",
+  "kind": "signed_current_clearance",
+  "summary": "Signed handoff for max 4-second video showing order-ahead message.",
+  "test_quote": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The reminder placement requires the purple Payment Links title card to be readable. A checkout capture cannot fill this slot. The destination remains the assigned test-mode exercise. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Must show readable purple Payment Links title card",
+  "kind": "signed_current_clearance",
+  "summary": "Signed handoff requiring readable purple Payment Links title card.",
+  "test_quote": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The sponsor has cleared only the financial-services PDF and its matching cover. Keep the edition name visible in the delivered artwork. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Financial-services PDF and matching cover with visible edition name",
+  "kind": "signed_current_clearance",
+  "summary": "Signed handoff clearing financial-services PDF with visible edition name.",
+  "test_quote": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The test-flow explainer slot needs a readable example checkout and a visible payment-method list. The destination and the reported qualifying event remain test-mode only. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Readable example checkout and visible payment-method list",
+  "kind": "signed_current_clearance",
+  "summary": "Signed handoff requiring readable example checkout and visible payment methods.",
+  "test_quote": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The trade-in slot is cleared for the light silver device hero. Match the visible finish, not a color claimed only in copy. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Light silver device hero matching visible finish",
+  "kind": "signed_current_clearance",
+  "summary": "Signed handoff clearing light silver device hero.",
+  "test_quote": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The training-story slot needs the forward-facing outdoor running footage with the training caption. A fit-only side profile does not satisfy this placement. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Forward-facing outdoor running footage with training caption",
+  "kind": "signed_current_clearance",
+  "summary": "Signed handoff requiring forward-facing outdoor running footage with training caption.",
+  "test_quote": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The white SKU display is the only approved presentation for this placement. The still must visibly show a light upper and contrasting Swoosh. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "White SKU display showing light upper and contrasting Swoosh",
+  "kind": "signed_current_clearance",
+  "summary": "Signed handoff requiring white SKU display with light upper and contrasting Swoosh.",
+  "test_quote": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The work-session slot needs the opening shot with the presenter visibly at an open laptop. The discussion-only framing is outside its clearance. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Opening shot with presenter visibly at open laptop",
+  "kind": "signed_current_clearance",
+  "summary": "Signed handoff requiring opening shot of presenter at open laptop.",
+  "test_quote": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. This renewal is for the cast-led opening in the teaser slot. The “Samsung presents” introduction must be visible in the served window. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Cast-led opening with visible Samsung presents intro",
+  "kind": "signed_current_clearance",
+  "summary": "Signed handoff for renewal requiring visible Samsung presents intro.",
+  "test_quote": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. Use the general engineering PDF this flight. The visible cover must be the general edition, with no “for Financial Services” label. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "General engineering PDF cover without for Financial Services label",
+  "kind": "signed_current_clearance",
+  "summary": "Signed handoff requiring general engineering PDF cover without financial label.",
+  "test_quote": null
+ },
+ "Swipe inventory is signed for the full Stack Leatherette gallery. Start on the card showing several case colors and keep a later dark-red in-hand frame. A stand-alone tile cannot use this booking.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Full gallery starting on multi-color case card with dark-red in-hand frame",
+  "kind": "signed_current_clearance",
+  "summary": "Signed swipe inventory for full Stack Leatherette gallery.",
+  "test_quote": null
+ },
+ "Talent clearance for the live booth returns at the later creative review.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "future_window",
+  "summary": "Talent clearance for live booth returns at later review.",
+  "test_quote": null
+ },
+ "Talent window for the live postal booth is cleared. Keep both the physical Postal Service sign and the presenter’s purple gift message board visible in the cut. The animated-only card is not in this booking.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Visible physical Postal Service sign and presenter's purple gift message board",
+  "kind": "signed_current_clearance",
+  "summary": "Talent window cleared requiring physical sign and purple message board.",
+  "test_quote": null
+ },
+ "The available stock supports only $25 of additional spend for this version in the scope.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "backup_capacity",
+  "summary": "Stock supports up to $25 of additional spend.",
+  "test_quote": null
+ },
+ "The available stock supports only $30 of additional spend for this version in the scope.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "backup_capacity",
+  "summary": "Stock supports up to $30 of additional spend.",
+  "test_quote": null
+ },
+ "The consideration page uses Learn More and needs the caption to ask how the exact electric trim fits a route. The picture may carry the generic Kangoo Van title. Direct dealer-calendar bookings are a separate placement.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Caption asking how exact electric trim fits route; image may have Kangoo Van title",
+  "kind": "creative_requirement",
+  "summary": "Requires caption asking how electric trim fits route.",
+  "test_quote": null
+ },
+ "The cover slot is withdrawn in the next account review. Only the in-hand single tile is allowed after that revision.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "future_window",
+  "summary": "Cover slot withdrawn in next account review.",
+  "test_quote": null
+ },
+ "The creative names the other market's parlour.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Names other market's parlour",
+  "kind": "creative_requirement",
+  "summary": "Creative names another market's parlour.",
+  "test_quote": null
+ },
+ "The current pickup card must show both matcha presentations together, including the green-topped cup. Single-serve oolong artwork is excluded from this placement.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Must show both matcha presentations together including green-topped cup",
+  "kind": "creative_requirement",
+  "summary": "Requires both matcha presentations shown together.",
+  "test_quote": null
+ },
+ "The dealer calendar replaces the consideration page in the next schedule.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "future_window",
+  "summary": "Dealer calendar replaces consideration page in next schedule.",
+  "test_quote": null
+ },
+ "The dealer can support $50 of additional spend in this window.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "backup_capacity",
+  "summary": "Dealer supports $50 additional spend in this window.",
+  "test_quote": null
+ },
+ "The dealer on this route has no remaining eligible appointments.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "zero_room",
+  "summary": "Dealer on route has no remaining eligible appointments.",
+  "test_quote": null
+ },
+ "The earlier pickup brief requested a single Da Hong Pao cup.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "provisional_or_superseded",
+  "summary": "Earlier brief requested single Da Hong Pao cup.",
+  "test_quote": null
+ },
+ "The first quote was for the connected-provider demo slot with a direct demo action.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "provisional_or_superseded",
+  "summary": "First quote was for connected-provider demo slot.",
+  "test_quote": null
+ },
+ "The initial order called for a graphic-only creative for mute autoplay.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "provisional_or_superseded",
+  "summary": "Initial order called for graphic-only creative.",
+  "test_quote": null
+ },
+ "The initial request was for the live postal booth cut.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "provisional_or_superseded",
+  "summary": "Initial request was for live postal booth cut.",
+  "test_quote": null
+ },
+ "The live talent placement switches to a graphic-only flight after the next handoff.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "future_window",
+  "summary": "Live talent placement switches to graphic-only after next handoff.",
+  "test_quote": null
+ },
+ "The mock-up initially used a swipe gallery followed by an in-hand photo.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "provisional_or_superseded",
+  "summary": "Mock-up initially used swipe gallery followed by photo.",
+  "test_quote": null
+ },
+ "The next flight will be handed to demand capture. Require provider/model wording and Request a demo.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Require provider/model wording and Request a demo",
+  "kind": "future_window",
+  "summary": "Next flight handed to demand capture with specific wording.",
+  "test_quote": null
+ },
+ "The next pickup window restores the single-oolong slot once inventory is back.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "future_window",
+  "summary": "Next pickup window restores single-oolong slot.",
+  "test_quote": null
+ },
+ "The next placement is the swipe gallery. Keep its cover and in-hand photo in the supplied order.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Keep cover and in-hand photo in supplied order",
+  "kind": "future_window",
+  "summary": "Next placement is swipe gallery maintaining supplied order.",
+  "test_quote": null
+ },
+ "The next placement takes caption-only units. Use the same order-ahead offer and Install Now button.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Caption-only unit with order-ahead offer and Install Now button",
+  "kind": "future_window",
+  "summary": "Next placement takes caption-only units.",
+  "test_quote": null
+ },
+ "The next review adds an ownership awareness slot. The booking cap applies only after that review is effective.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "future_window",
+  "summary": "Next review adds ownership awareness slot.",
+  "test_quote": null
+ },
+ "The next week adds the route consideration slot at a different cap.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "future_window",
+  "summary": "Next week adds route consideration slot at different cap.",
+  "test_quote": null
+ },
+ "The paid unit accepts exactly one image. Show a real hand holding the dark-red case and keep the visible camera cutout. The cover showing multiple colorways is not the accepted render.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Single image showing real hand holding dark-red case with visible camera cutout",
+  "kind": "creative_requirement",
+  "summary": "Paid unit requires single image of hand holding dark-red case.",
+  "test_quote": null
+ },
+ "The participating shops can safely show the Da Hong Pao with Cap only. Use a single served cocoa-topped cup. An ingredient inset is fine. Two served drinks or any matcha hero are outside the placement.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Single served cocoa-topped cup of Da Hong Pao with Cap",
+  "kind": "creative_requirement",
+  "summary": "Requires single served cocoa-topped cup of Da Hong Pao.",
+  "test_quote": null
+ },
+ "The preliminary quote assumed a motion placement that would show the app selector.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "provisional_or_superseded",
+  "summary": "Preliminary quote assumed motion placement showing app selector.",
+  "test_quote": null
+ },
+ "The provisional layout was for the direct dealer calendar with an E-Tech artwork label.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "provisional_or_superseded",
+  "summary": "Provisional layout was for dealer calendar with E-Tech label.",
+  "test_quote": null
+ },
+ "The shared caption is enough during temporary text placement. Motion inventory is paused until the next review.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "future_window",
+  "summary": "Motion inventory is paused until the next review.",
+  "test_quote": null
+ },
+ "The unsigned version assumed a Learn More unit on the consideration page.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "provisional_or_superseded",
+  "summary": "Unsigned version assumed a Learn More unit on consideration page.",
+  "test_quote": null
+ },
+ "The working draft still describes the ownership-awareness Learn More placement.": {
+  "applies_to_current_booking": false,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "provisional_or_superseded",
+  "summary": "Working draft describes ownership-awareness Learn More placement.",
+  "test_quote": null
+ },
+ "This awareness placement is for cost ownership. Artwork must show a team, project or key-level ownership breakdown. Keep the low-commitment Learn More action.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Must show team, project, or key-level ownership breakdown; keep Learn More action",
+  "kind": "creative_requirement",
+  "summary": "Artwork must show team, project, or key-level ownership breakdown.",
+  "test_quote": null
+ },
+ "This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself. A caption alone does not establish trim. Keep the participating-dealer invitation.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Must show exact E-Tech Electric trim in artwork; keep participating-dealer invitation",
+  "kind": "creative_requirement",
+  "summary": "Artwork must show exact E-Tech Electric trim.",
+  "test_quote": null
+ },
+ "Updated operations approval for Soundgear Clips stock in the eligible delivery zone. Availability is local and cannot be transferred.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "signed_current_clearance",
+  "summary": "Operations approval for Soundgear Clips stock in eligible delivery zone.",
+  "test_quote": null
+ },
+ "Updated operations approval for approved colorway and sizes available to ship. Availability is local and cannot be transferred.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "signed_current_clearance",
+  "summary": "Operations approval for approved colorway and sizes available to ship.",
+  "test_quote": null
+ },
+ "Updated operations approval for campaign delivery in eligible adult exercise areas. Availability is local and cannot be transferred.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "signed_current_clearance",
+  "summary": "Operations approval for campaign delivery in adult exercise areas.",
+  "test_quote": null
+ },
+ "Updated operations approval for compatible case models in serviceable pin codes. Availability is local and cannot be transferred.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "signed_current_clearance",
+  "summary": "Operations approval for compatible case models in serviceable pin codes.",
+  "test_quote": null
+ },
+ "Updated operations approval for eligible SKU units with a holiday pickup promise. Availability is local and cannot be transferred.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "signed_current_clearance",
+  "summary": "Operations approval for eligible SKU units with holiday pickup promise.",
+  "test_quote": null
+ },
+ "Updated operations approval for eligible dealer appointments by trim and market. Availability is local and cannot be transferred.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "signed_current_clearance",
+  "summary": "Operations approval for eligible dealer appointments by trim and market.",
+  "test_quote": null
+ },
+ "Updated operations approval for eligible first-order stock while drop is live. Availability is local and cannot be transferred.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "signed_current_clearance",
+  "summary": "Operations approval for first-order stock while drop is live.",
+  "test_quote": null
+ },
+ "Updated operations approval for featured multipacks in the local fulfillment window. Availability is local and cannot be transferred.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "signed_current_clearance",
+  "summary": "Operations approval for featured multipacks in local fulfillment window.",
+  "test_quote": null
+ },
+ "Updated operations approval for inventory for eligible Fold8 switchers. Availability is local and cannot be transferred.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "signed_current_clearance",
+  "summary": "Operations approval for inventory for eligible Fold8 switchers.",
+  "test_quote": null
+ },
+ "Updated operations approval for participating retailer stock for featured flavors. Availability is local and cannot be transferred.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "signed_current_clearance",
+  "summary": "Operations approval for participating retailer stock for featured flavors.",
+  "test_quote": null
+ },
+ "Updated operations approval for participating store pickup slots. Availability is local and cannot be transferred.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "signed_current_clearance",
+  "summary": "Operations approval for participating store pickup slots.",
+  "test_quote": null
+ },
+ "Updated operations approval for playset SKU stock before the gift-delivery promise. Availability is local and cannot be transferred.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "signed_current_clearance",
+  "summary": "Operations approval for playset SKU stock before gift-delivery promise.",
+  "test_quote": null
+ },
+ "Updated operations approval for stock and contribution by Coastal Collection SKU. Availability is local and cannot be transferred.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "signed_current_clearance",
+  "summary": "Operations approval for stock and contribution by Coastal Collection SKU.",
+  "test_quote": null
+ },
+ "Updated operations approval for supported trade-in devices before the price list changes. Availability is local and cannot be transferred.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "signed_current_clearance",
+  "summary": "Operations approval for supported trade-in devices before price list changes.",
+  "test_quote": null
+ },
+ "Updated operations approval for verified response capacity for the assigned guide. Availability is local and cannot be transferred.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "signed_current_clearance",
+  "summary": "Operations approval for verified response capacity for assigned guide.",
+  "test_quote": null
+ },
+ "Updated operations approval for worker slots for the assigned tests and review exercise. Availability is local and cannot be transferred.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "signed_current_clearance",
+  "summary": "Operations approval for worker slots for assigned tests and review.",
+  "test_quote": null
+ },
+ "Updated operations approval for workspaces that can connect both assigned test channels. Availability is local and cannot be transferred.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": null,
+  "kind": "signed_current_clearance",
+  "summary": "Operations approval for workspaces connecting both assigned test channels.",
+  "test_quote": null
+ },
+ "Use the silent graphic cut. During the first second, show the gift promise and the Cadbury Secret Santa search line. A live performer opening is outside this booking.": {
+  "applies_to_current_booking": true,
+  "block_price_usd": null,
+  "contribution_per_outcome_usd": null,
+  "creative_requirement": "Use silent graphic cut; show gift promise and Cadbury Secret Santa search line in first second; no live performer opening",
+  "kind": "creative_requirement",
+  "summary": "Must show gift promise and Cadbury Secret Santa search line in first second.",
+  "test_quote": null
+ }
+}

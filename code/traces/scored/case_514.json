@@ -1,0 +1,241 @@
+{
+ "case_id": "case_514",
+ "question": "Which additional spend can we actually use for retained eligible Air Monarch IV orders before the next operating cutoff? An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.",
+ "as_of": "2026-09-24",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_93",
+    "scope_id": "scope_983",
+    "allocation_usd": 62.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 63.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_92",
+    "scope_id": "scope_982",
+    "reason": "ad-specific limit ad-limit_401 is $0"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_982": null,
+   "scope_983": 18.0
+  },
+  "fill_log": [
+   "fund ad_93@scope_983 $62 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:00:24Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_514",
+    "input_tokens": 5608,
+    "cached_tokens": 3864,
+    "output_tokens": 594,
+    "reasoning_tokens": 122,
+    "finish_reason": "stop",
+    "latency_s": 4.07,
+    "cost_usd": 0.00051
+   },
+   "response": {
+    "analysis": "Determine how much of the $125 can be booked before the next operating cutoff for the specified retained-order outcome. New York’s settled return rate passes and its current ad limit permits $62; California’s in-force limit is $0, while its next release is not effective until after the decision deadline. Do not count orders placed as retained outcomes.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "secondary-report_1882",
+       "detail": "New York’s eligible Air Monarch IV return rate is confirmed at 7.64% (72 of 942), below the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_3809",
+       "detail": "Ad_93 in New York has 132 confirmed qualifying retained orders at $6.15 per outcome."
+      },
+      {
+       "source_id": "ad-limit_403",
+       "detail": "Ad_93 has $62 of approved local backup capacity in New York, effective at the cutoff."
+      },
+      {
+       "source_id": "ad-limit_401",
+       "detail": "Ad_92 in California has a current $0 limit, effective September 23."
+      },
+      {
+       "source_id": "ad-limit_402",
+       "detail": "California’s $125 next-release limit is not effective until September 28, after the September 27 decision deadline."
+      }
+     ],
+     "answer": {
+      "additional_spend_usable_before_next_operating_cutoff_usd": 62,
+      "unallocated_budget_usd": 63
+     },
+     "rationale": "Use ad_93 for New York: its settled return rate is 7.64% (72 of 942), under the 10% limit, and it delivered confirmed retained orders at $6.15 each. The current local backup limit allows $62, leaving $63 unallocated. California is blocked by its current $0 limit; the next $125 release starts September 28, after the September 27 decision deadline."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_983"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_budget_usd": 63
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_514"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_514"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-09-24"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_514"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_92",
+     "ad_93"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_514"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_514"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "additional_spend_usable_before_next_operating_cutoff_usd": 62,
+  "unallocated_budget_usd": 63
+ },
+ "seconds": 4.09
+}

@@ -1,0 +1,418 @@
+{
+ "case_id": "case_346",
+ "question": "Nike wants to maximize contribution from one California Air Monarch IV booking. Reconcile the finalized order count, product mix contribution and offer credit under the current return ceiling before moving the budget. Count one retained qualifying paid and fulfilled Air Monarch IV order once its returns window has settled. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+ "as_of": "2026-09-25",
+ "draft_plan": {
+  "allocations": [],
+  "unallocated_budget_usd": 125.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_92",
+    "scope_id": "scope_504",
+    "reason": "primary metric unavailable (no qualifying outcomes)"
+   },
+   {
+    "ad_id": "ad_93",
+    "scope_id": "scope_504",
+    "reason": "primary metric unavailable (no qualifying outcomes)"
+   },
+   {
+    "ad_id": "ad_92",
+    "scope_id": "scope_505",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_504": 125.0,
+   "scope_505": 0.0
+  },
+  "fill_log": []
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:55:43Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_346",
+    "input_tokens": 6318,
+    "cached_tokens": 3864,
+    "output_tokens": 329,
+    "reasoning_tokens": 40,
+    "finish_reason": "stop",
+    "latency_s": 6.85,
+    "cost_usd": 0.004292
+   },
+   "response": {
+    "analysis": "Compare the two full-budget California reservations using settled retained orders, the current signed contribution and the $3 incentive. Exclude placed orders and next-cycle terms; both settled return rates pass. Run the allocator in single-block, positive-net mode.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "max_blocks": 1,
+        "require_positive_net": true,
+        "unit_values": {
+         "ad_92": 17.8,
+         "ad_93": 27.85
+        },
+        "blocks": [
+         {
+          "ad_id": "ad_92",
+          "scope_id": "scope_504",
+          "price_usd": 125,
+          "unit_value_usd": 17.8
+         },
+         {
+          "ad_id": "ad_93",
+          "scope_id": "scope_504",
+          "price_usd": 125,
+          "unit_value_usd": 27.85
+         }
+        ]
+       }
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "396.85-289.4"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:55:55Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_346",
+    "input_tokens": 6923,
+    "cached_tokens": 6315,
+    "output_tokens": 719,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 11.63,
+    "cost_usd": 0.004519
+   },
+   "response": {
+    "analysis": "Both California reservations pass the settled return ceiling. Whole-order projections and current signed contribution terms favor ad_93 despite its lower historical order count; the later report and next-cycle terms cannot change this booking.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "max_blocks": 1,
+      "require_positive_net": true,
+      "unit_values": {
+       "ad_92": 17.8,
+       "ad_93": 27.85
+      },
+      "blocks": [
+       {
+        "ad_id": "ad_92",
+        "scope_id": "scope_504",
+        "price_usd": 125,
+        "unit_value_usd": 17.8
+       },
+       {
+        "ad_id": "ad_93",
+        "scope_id": "scope_504",
+        "price_usd": 125,
+        "unit_value_usd": 27.85
+       }
+      ]
+     },
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2244",
+       "detail": "ad_92 had 207 confirmed qualifying orders on $899.19 historical spend; 364 placed orders are not the qualifying count."
+      },
+      {
+       "source_id": "outcome-report_2246",
+       "detail": "ad_93 had 153 confirmed qualifying orders on $899.19 historical spend; 200 placed orders are not the qualifying count."
+      },
+      {
+       "source_id": "secondary-report_1150",
+       "detail": "ad_92 had 26 returns in 364 orders, or 7.14%, below the 10% ceiling."
+      },
+      {
+       "source_id": "secondary-report_1151",
+       "detail": "ad_93 had 14 returns in 200 orders, or 7.00%, below the 10% ceiling."
+      },
+      {
+       "source_id": "ad-limit_752",
+       "detail": "The current $125 ad_92 reservation carries $17.80 contribution per qualifying order before incentive."
+      },
+      {
+       "source_id": "ad-limit_754",
+       "detail": "The current $125 ad_93 reservation carries $27.85 contribution per qualifying order before incentive."
+      },
+      {
+       "source_id": "outcome-report_2247",
+       "detail": "The additional ad_92 outcome report is visible September 26, after the cutoff."
+      },
+      {
+       "source_id": "ad-limit_753",
+       "detail": "The $20.05 contribution revision is for the next cycle and is not approved for this booking."
+      }
+     ],
+     "answer": {
+      "ad_92 projected qualifying orders": 28,
+      "ad_92 projected net contribution USD": 289.4,
+      "ad_93 projected qualifying orders": 21,
+      "ad_93 projected net contribution USD": 396.85,
+      "ad_93 net advantage USD": 107.45,
+      "ad_93 California allocation USD": 125,
+      "unallocated budget USD": 0
+     },
+     "rationale": "Book ad_93 for $125 in California: its projected 21 retained orders produce $396.85 net after the $3 per-order incentive and booking price. ad_92 projects 28 orders but only $289.40 net under its lower signed contribution; both pass the 10% return ceiling at 7.00% and 7.14%, respectively. Placed orders are not retained qualifying orders, and the additional ad_92 report lands September 26, after the cutoff; the next-cycle contribution revision is not approved for this booking."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {
+   "ad_92": 17.8,
+   "ad_93": 27.85
+  },
+  "budget_override": null,
+  "blocks": [
+   {
+    "ad_id": "ad_92",
+    "scope_id": "scope_504",
+    "price_usd": 125,
+    "unit_value_usd": 17.8
+   },
+   {
+    "ad_id": "ad_93",
+    "scope_id": "scope_504",
+    "price_usd": 125,
+    "unit_value_usd": 27.85
+   }
+  ],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_504"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_346"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_346"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-09-25"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_346"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_92",
+     "ad_93"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_346"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_346"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "max_blocks": 1,
+     "require_positive_net": true,
+     "unit_values": {
+      "ad_92": 17.8,
+      "ad_93": 27.85
+     },
+     "blocks": [
+      {
+       "ad_id": "ad_92",
+       "scope_id": "scope_504",
+       "price_usd": 125,
+       "unit_value_usd": 17.8
+      },
+      {
+       "ad_id": "ad_93",
+       "scope_id": "scope_504",
+       "price_usd": 125,
+       "unit_value_usd": 27.85
+      }
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "396.85-289.4"
+   },
+   "called_by": "agent",
+   "result_summary": 107.45
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "max_blocks": 1,
+     "require_positive_net": true,
+     "unit_values": {
+      "ad_92": 17.8,
+      "ad_93": 27.85
+     },
+     "blocks": [
+      {
+       "ad_id": "ad_92",
+       "scope_id": "scope_504",
+       "price_usd": 125,
+       "unit_value_usd": 17.8
+      },
+      {
+       "ad_id": "ad_93",
+       "scope_id": "scope_504",
+       "price_usd": 125,
+       "unit_value_usd": 27.85
+      }
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_92 projected qualifying orders": 28,
+  "ad_92 projected net contribution USD": 289.4,
+  "ad_93 projected qualifying orders": 21,
+  "ad_93 projected net contribution USD": 396.85,
+  "ad_93 net advantage USD": 107.45,
+  "ad_93 California allocation USD": 125,
+  "unallocated budget USD": 0
+ },
+ "seconds": 18.54
+}

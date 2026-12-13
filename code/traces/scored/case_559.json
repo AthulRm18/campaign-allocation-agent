@@ -1,0 +1,240 @@
+{
+ "case_id": "case_559",
+ "question": "Can we commit the last $125 today? The client needs net contribution from retained eligible playsets and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+ "as_of": "2026-12-16",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_51",
+    "scope_id": "scope_622",
+    "allocation_usd": 62.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 63.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_50",
+    "scope_id": "scope_622",
+    "reason": "primary outcome pending"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_622": 63.0
+  },
+  "fill_log": [
+   "fund ad_51@scope_622 $62 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:01:30Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_559",
+    "input_tokens": 6406,
+    "cached_tokens": 3864,
+    "output_tokens": 621,
+    "reasoning_tokens": 142,
+    "finish_reason": "stop",
+    "latency_s": 5.01,
+    "cost_usd": 0.000603
+   },
+   "response": {
+    "analysis": "Decide whether the full $125 can be committed by the deadline. Fund only confirmed retained eligible-playset orders, require at least 11 outcomes, and enforce the settled late-delivery ceiling and current ad limit. Ad_50's outcomes are pending until after the deadline, so its 99 placed orders cannot qualify today.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2650",
+       "detail": "Ad_51 has 13 confirmed qualifying retained eligible-playset orders, meeting the 11-outcome minimum."
+      },
+      {
+       "source_id": "secondary-report_1332",
+       "detail": "Ad_51's late-gift-delivery rate is 5.68% (5 of 88), below the 8% ceiling."
+      },
+      {
+       "source_id": "ad-limit_121",
+       "detail": "Ad_51's current approved spend ceiling in Northeast is $62, effective 2026-12-15."
+      },
+      {
+       "source_id": "outcome-report_2651",
+       "detail": "Ad_50's qualifying outcomes are pending at cutoff; its later report is due 2026-12-21, after the booking deadline."
+      }
+     ],
+     "answer": {
+      "funded_today_usd": 62,
+      "unallocated_budget_usd": 63,
+      "ad_51_confirmed_qualifying_outcomes": 13,
+      "ad_51_net_contribution_usd": 222.94
+     },
+     "rationale": "Use ad_51 for Northeast, up to its current $62 limit; it has 13 confirmed retained orders and $222.94 net contribution, and its 5.68% late-delivery rate passes the 8% ceiling. Leave $63 unallocated because no other option is confirmed and eligible today. Ad_50's 99 placed orders are not qualifying outcomes; its outcome report arrives December 21, after the booking deadline."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_622"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_budget_usd": 63
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_559"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_559"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_559"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_50",
+     "ad_51"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_559"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_559"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "funded_today_usd": 62,
+  "unallocated_budget_usd": 63,
+  "ad_51_confirmed_qualifying_outcomes": 13,
+  "ad_51_net_contribution_usd": 222.94
+ },
+ "seconds": 5.01
+}

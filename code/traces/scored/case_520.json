@@ -1,0 +1,363 @@
+{
+ "case_id": "case_520",
+ "question": "Starbucks needs to turn one Seattle placement booking into as many fulfilled first orders as possible. Check the booked amounts and the seven-day uninstall rate before committing. Count one first paid, fulfilled app order at a participating store per attributed new install. Book at most one complete block at its signed amount. No partial blocks. For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome. Use the settled historical secondary rate to check eligibility.",
+ "as_of": "2026-06-04",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_12",
+    "scope_id": "scope_596",
+    "allocation_usd": 60.0,
+    "bound_by": "ad_limit"
+   },
+   {
+    "ad_id": "ad_13",
+    "scope_id": "scope_596",
+    "allocation_usd": 70.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 130.0,
+  "rejected": [
+   {
+    "ad_id": "ad_13",
+    "scope_id": "scope_597",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_596": null,
+   "scope_597": 0.0
+  },
+  "fill_log": [
+   "fund ad_12@scope_596 $60 (bound by ad_limit)",
+   "fund ad_13@scope_596 $70 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:00:33Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_520",
+    "input_tokens": 6235,
+    "cached_tokens": 3864,
+    "output_tokens": 233,
+    "reasoning_tokens": 26,
+    "finish_reason": "stop",
+    "latency_s": 4.47,
+    "cost_usd": 0.003729
+   },
+   "response": {
+    "analysis": "The single-block rule overrides the draft's split allocation. Both Seattle ads pass the settled uninstall limit; compare their rounded block projections, not historical efficiency alone.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "max_blocks": 1,
+        "blocks": [
+         {
+          "ad_id": "ad_12",
+          "scope_id": "scope_596",
+          "price_usd": 60
+         },
+         {
+          "ad_id": "ad_13",
+          "scope_id": "scope_596",
+          "price_usd": 123
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:00:40Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_520",
+    "input_tokens": 6649,
+    "cached_tokens": 6232,
+    "output_tokens": 512,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 7.53,
+    "cost_usd": 0.003289
+   },
+   "response": {
+    "analysis": "The signed blocks produce 13 versus 8 projected fulfilled orders, and both Seattle ads pass the settled uninstall limit. Only one full block may be booked.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "max_blocks": 1,
+      "blocks": [
+       {
+        "ad_id": "ad_12",
+        "scope_id": "scope_596",
+        "price_usd": 60
+       },
+       {
+        "ad_id": "ad_13",
+        "scope_id": "scope_596",
+        "price_usd": 123
+       }
+      ]
+     },
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_1221",
+       "detail": "Seattle ad_13 spent $811.30 for 91 qualifying fulfilled first orders."
+      },
+      {
+       "source_id": "secondary-report_1290",
+       "detail": "Seattle ad_13 had 63 uninstalls among 798 installs, or 7.89%."
+      },
+      {
+       "source_id": "delivery_1222",
+       "detail": "Seattle ad_12 spent $811.30 for 119 qualifying fulfilled first orders."
+      },
+      {
+       "source_id": "secondary-report_1291",
+       "detail": "Seattle ad_12 had 35 uninstalls among 490 installs, or 7.14%."
+      },
+      {
+       "source_id": "ad-limit_724",
+       "detail": "The signed ad_13 Seattle block costs $123 and cannot be purchased partially."
+      },
+      {
+       "source_id": "ad-limit_722",
+       "detail": "The signed ad_12 Seattle block costs $60 and cannot be purchased partially; it supersedes the provisional quote."
+      }
+     ],
+     "answer": {
+      "ad_13 Seattle booking USD": 123,
+      "ad_13 projected fulfilled first orders": 13,
+      "ad_12 projected fulfilled first orders": 8,
+      "unallocated budget USD": 7
+     },
+     "rationale": "Book the complete $123 ad_13 Seattle block and leave $7 unallocated: it projects 13 fulfilled first orders, versus 8 for the $60 ad_12 block. Both pass the 10% seven-day uninstall ceiling: ad_13 at 7.89% and ad_12 at 7.14%. Installs are not qualifying orders, and Vancouver is ineligible."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [
+   {
+    "ad_id": "ad_12",
+    "scope_id": "scope_596",
+    "price_usd": 60
+   },
+   {
+    "ad_id": "ad_13",
+    "scope_id": "scope_596",
+    "price_usd": 123
+   }
+  ],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_596"
+    },
+    "allocation_usd": 123
+   }
+  ],
+  "unallocated_budget_usd": 7
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_520"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_520"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-06-04"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_520"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_12",
+     "ad_13"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_520"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_520"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "max_blocks": 1,
+     "blocks": [
+      {
+       "ad_id": "ad_12",
+       "scope_id": "scope_596",
+       "price_usd": 60
+      },
+      {
+       "ad_id": "ad_13",
+       "scope_id": "scope_596",
+       "price_usd": 123
+      }
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "max_blocks": 1,
+     "blocks": [
+      {
+       "ad_id": "ad_12",
+       "scope_id": "scope_596",
+       "price_usd": 60
+      },
+      {
+       "ad_id": "ad_13",
+       "scope_id": "scope_596",
+       "price_usd": 123
+      }
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_13 Seattle booking USD": 123,
+  "ad_13 projected fulfilled first orders": 13,
+  "ad_12 projected fulfilled first orders": 8,
+  "unallocated budget USD": 7
+ },
+ "seconds": 12.01
+}

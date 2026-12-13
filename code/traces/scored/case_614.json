@@ -1,0 +1,337 @@
+{
+ "case_id": "case_614",
+ "question": "A Secret Santa placement has opened in Greater London. Use the live production sign-off and the actual footage to decide which current cut can run. Explain what you would keep in a shorter version. Count only eligible gift claims confirmed for dispatch.",
+ "as_of": "2026-12-11",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_21",
+    "scope_id": "scope_1373",
+    "allocation_usd": 116.0,
+    "bound_by": "ad_limit"
+   },
+   {
+    "ad_id": "ad_23",
+    "scope_id": "scope_1373",
+    "allocation_usd": 19.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 135.0,
+  "rejected": [
+   {
+    "ad_id": "ad_18",
+    "scope_id": "scope_1374",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1373": 0.0,
+   "scope_1374": 0.0
+  },
+  "fill_log": [
+   "fund ad_21@scope_1373 $116 (bound by ad_limit)",
+   "fund ad_23@scope_1373 $19 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:37:36Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_614",
+    "input_tokens": 8298,
+    "cached_tokens": 3949,
+    "output_tokens": 247,
+    "reasoning_tokens": 62,
+    "finish_reason": "stop",
+    "latency_s": 6.0,
+    "cost_usd": 0.005781
+   },
+   "response": {
+    "analysis": "Exclude the animated cut under the current live-booth clearance and rerun the allocation. Both London cuts have 144 confirmed claims at $5.35 each; their rejection rates differ. Preserve the physical sign and message board in the shorter cut.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_23@scope_1373"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:37:48Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_614",
+    "input_tokens": 8667,
+    "cached_tokens": 8295,
+    "output_tokens": 785,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 11.73,
+    "cost_usd": 0.004712
+   },
+   "response": {
+    "analysis": "The live cut satisfies the current sign-off; the animated cut does not. Both London ads recorded 144 confirmed claims at $5.35 each and passed the rejection-rate limit. The live cut’s $116 cap leaves $19 unallocated.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_23@scope_1373"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_21",
+       "element": "shorter video cut",
+       "proposed_change": "Retain the live booth’s physical Postal Service sign and the presenter holding the purple “Send a free gift secretly” board; shorten the blind-opening and closing footage.",
+       "reference": "00:01-00:04",
+       "reason": "The board appears in this window, while the physical sign is visible from 00:00.000 to 00:05.500. The 00:03.3–00:04.8 segment recorded 220 CTA clicks and 91.64% retention; clicks are not confirmed claims.",
+       "source_id": "video-segment_465"
+      }
+     ],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_680",
+       "detail": "The current live-booth clearance requires the physical Postal Service sign and purple message board; ad_21 is capped at $116."
+      },
+      {
+       "source_id": "ad-limit_683",
+       "detail": "The same sign and board are required for ad_23; the animated-only card is not in this booking."
+      },
+      {
+       "source_id": "delivery_2363",
+       "detail": "ad_21 spent $770.24 for 144 confirmed claims, or $5.35 per claim."
+      },
+      {
+       "source_id": "secondary-report_2374",
+       "detail": "ad_21 had 24 rejected claims out of 480 starts, a 5.0% rate."
+      },
+      {
+       "source_id": "delivery_2364",
+       "detail": "ad_23 spent $770.24 for 144 confirmed claims, or $5.35 per claim."
+      },
+      {
+       "source_id": "secondary-report_2375",
+       "detail": "ad_23 had 16 rejected claims out of 352 starts, a 4.55% rate."
+      },
+      {
+       "source_id": "ad-limit_684",
+       "detail": "The graphic-only switch is dated December 12 and was not published at the December 11 cutoff."
+      }
+     ],
+     "answer": {
+      "ad_21 allocation_usd": 116,
+      "unallocated_budget_usd": 19
+     },
+     "sub_questions": [
+      {
+       "ask": "Which current cut can run in Greater London under the live sign-off?",
+       "answer": "Fund ad_21 for $116; leave $19 unallocated. ad_23 is animated-only and does not meet the sign-off."
+      },
+      {
+       "ask": "What should a shorter version keep?",
+       "answer": "Keep the physical Postal Service sign and the presenter’s purple gift message board, shortening the blind-opening and closing footage."
+      }
+     ],
+     "rationale": "Use ad_21 for Greater London and leave $19 unallocated under its $116 limit. Both London cuts produced 144 confirmed dispatch claims at $5.35 each and passed the 8% rejection limit: ad_21 at 5.0% and ad_23 at 4.55%. The animated ad_23 cannot run under the current sign-off because it lacks the physical sign and presenter’s board; the graphic-only handoff is dated December 12, after the cutoff. For a shorter ad_21, retain the booth sign and the board shown at 00:01-00:04, and trim the blind-opening and closing footage."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "independent judge FAIL (The plan selects the correct compliant cut and shorter-version elements, but it includes materially incorrect ad_23 performance metrics.): "
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_23@scope_1373"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_1373"
+    },
+    "allocation_usd": 116
+   }
+  ],
+  "unallocated_budget_usd": 19
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_614"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_614"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-11"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_614"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_18",
+     "ad_21",
+     "ad_23"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_614"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_614"
+   },
+   "called_by": "suggest",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_23@scope_1373"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_23@scope_1373"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "2 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_21 allocation_usd": 116,
+  "unallocated_budget_usd": 19
+ },
+ "seconds": 17.78
+}

@@ -1,0 +1,234 @@
+{
+ "case_id": "case_81",
+ "question": "Can we commit the last $155 today? The client needs net contribution from retained Coastal Collection orders and wants a plan before the booking deadline. Require at least 10 confirmed outcomes before funding an unproven option. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+ "as_of": "2026-06-17",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_123",
+    "scope_id": "scope_355",
+    "allocation_usd": 155.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 155.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_355": 0.0
+  },
+  "fill_log": [
+   "fund ad_123@scope_355 $155 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:44:42Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_81",
+    "input_tokens": 5447,
+    "cached_tokens": 3864,
+    "output_tokens": 883,
+    "reasoning_tokens": 429,
+    "finish_reason": "stop",
+    "latency_s": 6.78,
+    "cost_usd": 0.000638
+   },
+   "response": {
+    "analysis": "The client asks whether the full $155 can be booked today for retained, fulfilled Coastal Collection orders. Both campaign ads have at least 10 confirmed qualifying outcomes and settled return rates under the 8% ceiling; ad_123 has the stronger net value. Do not count order-placement funnel totals as retained outcomes.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_1720",
+       "detail": "ad_123 recorded 21 confirmed qualifying retained eligible Coastal Collection orders."
+      },
+      {
+       "source_id": "secondary-report_922",
+       "detail": "ad_123's confirmed return rate was 4/72, or 5.56%, below the 8% ceiling."
+      },
+      {
+       "source_id": "outcome-report_1718",
+       "detail": "ad_124 recorded 12 confirmed qualifying retained eligible Coastal Collection orders."
+      },
+      {
+       "source_id": "secondary-report_923",
+       "detail": "ad_124's confirmed return rate was 6/103, or 5.83%, below the 8% ceiling."
+      },
+      {
+       "source_id": "ad-limit_75",
+       "detail": "ad_124's current approved spend ceiling is $77."
+      }
+     ],
+     "answer": {
+      "allocation_usd_ad_123_New_York": 155,
+      "unallocated_budget_usd": 0
+     },
+     "rationale": "Commit the full $155 to ad_123 in New York. It has 21 confirmed retained orders and a 5.56% return rate against the 8% ceiling; its recorded net value is $785.86 on $96.14 spend. Ad_124 also clears the outcome minimum and return limit, but recorded net value is lower at $407.86 on the same spend and its current ceiling is $77. Order-placement totals are funnel events, not qualifying outcomes."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_355"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_81"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_81"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-06-17"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_81"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_123",
+     "ad_124"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_81"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_81"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "allocation_usd_ad_123_New_York": 155,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 6.8
+}

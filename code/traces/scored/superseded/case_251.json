@@ -1,0 +1,409 @@
+{
+ "case_id": "case_251",
+ "question": "Review the A/B report for retained orders containing a featured Creme Bar. Can the team apply the proposed creative edit in Northeast before the next flight? Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+ "as_of": "2026-05-08",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_183",
+    "scope_id": "scope_235",
+    "allocation_usd": 160.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 160.0,
+  "rejected": [
+   {
+    "ad_id": "ad_128",
+    "scope_id": "scope_236",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_235": 0.0,
+   "scope_236": 0.0
+  },
+  "fill_log": [
+   "fund ad_183@scope_235 $160 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:53:45Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_251",
+    "input_tokens": 6729,
+    "cached_tokens": 3864,
+    "output_tokens": 778,
+    "reasoning_tokens": 42,
+    "finish_reason": "stop",
+    "latency_s": 10.5,
+    "cost_usd": 0.006948
+   },
+   "response": {
+    "analysis": "The Northeast randomized test isolates an added caption opening. Both arms pass the substitution ceiling; the edited ad produces more qualifying retained orders despite fewer orders placed. The draft allocation is eligible and needs no changes.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_127",
+       "element": "caption opening line",
+       "proposed_change": "Add “Look for the Affogato Creme Bar in your retailer’s current stock.” before the existing caption, as tested in ad_183.",
+       "reference": "“Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.”",
+       "reason": "The edited arm delivered 161 retained orders at $3.70 each versus 98 at $6.09 for the control; both passed the 10% substitution limit.",
+       "source_id": "ab-test_251"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_251",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Added caption opening line"
+       ],
+       "held_fixed": [
+        "Northeast audience eligibility",
+        "Facebook feed placement",
+        "delivery dates",
+        "video asset",
+        "offer",
+        "original body copy",
+        "Shop Now CTA",
+        "$596.40 spend per arm"
+       ],
+       "finding": "The edited arm produced 161 retained orders at $3.70 each and 35 substitutions in 399 orders (8.77%); the control produced 98 at $6.09 each and 40 substitutions in 455 orders (8.79%). Both pass the 10% ceiling and both outcomes and secondary metrics are confirmed. The added opening line is the isolated change. Placed orders were 440 and 489 respectively, but placed orders are not the qualifying outcome."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_251",
+       "detail": "The randomized Northeast arms differed by an added opening line, with audience, placement, media, offer, original copy, CTA, dates and spend held fixed."
+      },
+      {
+       "source_id": "outcome-report_1430",
+       "detail": "The control recorded 98 confirmed retained orders."
+      },
+      {
+       "source_id": "outcome-report_1432",
+       "detail": "The edited arm recorded 161 confirmed retained orders."
+      },
+      {
+       "source_id": "secondary-report_784",
+       "detail": "The control had 40 substitutions in 455 orders, or 8.79%."
+      },
+      {
+       "source_id": "secondary-report_785",
+       "detail": "The edited arm had 35 substitutions in 399 orders, or 8.77%."
+      },
+      {
+       "source_id": "scope_236",
+       "detail": "The Midwest placement is not eligible."
+      }
+     ],
+     "answer": {
+      "Northeast allocation to ad_183, USD": 160,
+      "Unallocated budget, USD": 0
+     },
+     "rationale": "Apply the tested opening line and fund ad_183 with $160 in Northeast before the next flight. It delivered 161 retained orders at $3.70 each versus 98 at $6.09 for the control, and both substitution rates passed the 10% limit. Orders placed do not count unless they retain a featured Creme Bar after returns and substitutions; the cheaper Midwest result cannot be booked because its placement is ineligible."
+    }
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:53:58Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_251",
+    "input_tokens": 7496,
+    "cached_tokens": 6726,
+    "output_tokens": 1026,
+    "reasoning_tokens": 44,
+    "finish_reason": "stop",
+    "latency_s": 13.22,
+    "cost_usd": 0.006236
+   },
+   "response": {
+    "analysis": "The Northeast test isolates an added caption opening, and both arms pass the substitution ceiling. Fund the winning ad and propose a separate one-element follow-up test; no test price or timing is stated.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_127",
+       "element": "caption opening line",
+       "proposed_change": "Add “Look for the Affogato Creme Bar in your retailer’s current stock.” before the existing caption, as tested in ad_183.",
+       "reference": "“Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.”",
+       "reason": "The edited arm delivered 161 retained orders at $3.70 each versus 98 at $6.09 for the control; both passed the 10% substitution limit.",
+       "source_id": "ab-test_251"
+      },
+      {
+       "ad_variant_id": "ad_183",
+       "element": "caption opening line",
+       "proposed_change": "Test replacing the current opening with “Check your retailer’s current stock for an Affogato Creme Bar.”",
+       "reference": "“Look for the Affogato Creme Bar in your retailer’s current stock.”",
+       "reason": "The current opening was part of the winning arm, which delivered 161 retained orders at $3.70 each with an 8.77% substitution rate; the alternative wording is unproven.",
+       "source_id": "ab-test_251"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_251",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Added caption opening line"
+       ],
+       "held_fixed": [
+        "Northeast audience eligibility",
+        "Facebook feed placement",
+        "delivery dates",
+        "video asset",
+        "offer",
+        "original body copy",
+        "Shop Now CTA",
+        "$596.40 spend per arm"
+       ],
+       "finding": "The edited arm produced 161 retained orders at $3.70 each and 35 substitutions in 399 orders (8.77%); the control produced 98 at $6.09 each and 40 substitutions in 455 orders (8.79%). Both pass the 10% ceiling, and both outcomes and secondary metrics are confirmed. The added opening line is the isolated change. Placed orders were 440 and 489 respectively, but placed orders are not the qualifying outcome."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Current stock-focused opening",
+        "Alternative stock-check opening"
+       ],
+       "varied": [
+        "Caption opening line"
+       ],
+       "held_fixed": [
+        "Northeast Creme Bar shopper audience",
+        "Facebook mobile iOS feed placement",
+        "video asset",
+        "original body copy",
+        "Shop Now CTA",
+        "offer",
+        "equal spend per arm"
+       ],
+       "decision_rule": "Switch to the alternative opening only if it lowers cost per retained order containing a featured Creme Bar and its featured-bar substitution rate is at or below 10% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_251",
+       "detail": "The randomized Northeast arms differed by an added opening line, with audience, placement, media, offer, original copy, CTA, dates and spend held fixed."
+      },
+      {
+       "source_id": "outcome-report_1430",
+       "detail": "The control recorded 98 confirmed retained orders."
+      },
+      {
+       "source_id": "outcome-report_1432",
+       "detail": "The edited arm recorded 161 confirmed retained orders."
+      },
+      {
+       "source_id": "secondary-report_784",
+       "detail": "The control had 40 substitutions in 455 orders, or 8.79%."
+      },
+      {
+       "source_id": "secondary-report_785",
+       "detail": "The edited arm had 35 substitutions in 399 orders, or 8.77%."
+      },
+      {
+       "source_id": "scope_236",
+       "detail": "The Midwest placement is not eligible."
+      }
+     ],
+     "answer": {
+      "Northeast allocation to ad_183, USD": 160,
+      "Unallocated budget, USD": 0
+     },
+     "rationale": "Apply the tested opening line and fund ad_183 with $160 in Northeast before the next flight. It delivered 161 retained orders at $3.70 each versus 98 at $6.09 for the control, and both substitution rates passed the 10% limit. Orders placed do not count unless they retain a featured Creme Bar after returns and substitutions; the cheaper Midwest result cannot be booked because its placement is ineligible. A follow-up opening-line test would not change today’s booking; no test price or timing is stated."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "repair_request": [
+  "the question asks for a proposed test but comparisons has no status=proposed entry"
+ ],
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_183",
+    "scope": {
+     "scope_id": "scope_235"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_251"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_251"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-05-08"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_251"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_127",
+     "ad_128",
+     "ad_183"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_251"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_251"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Northeast allocation to ad_183, USD": 160,
+  "Unallocated budget, USD": 0
+ },
+ "seconds": 23.73
+}

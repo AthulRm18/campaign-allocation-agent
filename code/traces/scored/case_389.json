@@ -1,0 +1,250 @@
+{
+ "case_id": "case_389",
+ "question": "Sales signed off on a minimum share of relevant companies in the booking sample. Which Northeast Ramp ad should get the next budget at the lowest cost per attended qualifying demo? Each eligible company counts once after attendance. The audited rate must be at least 75%. Divide audited bookings from companies with at least two supported AI providers and an attending budget owner identified at booking by all audited demo bookings. This booking audit includes people who later did not attend.",
+ "as_of": "2026-01-15",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_54",
+    "scope_id": "scope_527",
+    "allocation_usd": 130.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 130.0,
+  "rejected": [
+   {
+    "ad_id": "ad_55",
+    "scope_id": "scope_527",
+    "reason": "secondary 72.00% fails >= 75% limit"
+   },
+   {
+    "ad_id": "ad_54",
+    "scope_id": "scope_528",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_527": 0.0,
+   "scope_528": 0.0
+  },
+  "fill_log": [
+   "fund ad_54@scope_527 $130 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:56:54Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_389",
+    "input_tokens": 5610,
+    "cached_tokens": 3864,
+    "output_tokens": 600,
+    "reasoning_tokens": 119,
+    "finish_reason": "stop",
+    "latency_s": 5.53,
+    "cost_usd": 0.000513
+   },
+   "response": {
+    "analysis": "Fund the eligible Northeast option with the lowest cost per attended qualifying demo among ads that pass the audited-company-share floor. The audit is based on booked demos, including people who did not attend; clicks and bookings are not the primary outcome. The draft allocation already applies the 75% threshold and eligible-scope rule.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "secondary-report_2509",
+       "detail": "ad_54's audited target-company share is 60 of 80 booked demos, or 75%, meeting the >=75% limit."
+      },
+      {
+       "source_id": "outcome-report_2327",
+       "detail": "ad_54 has 45 confirmed attended qualifying demos at $4.17 per outcome."
+      },
+      {
+       "source_id": "secondary-report_2510",
+       "detail": "ad_55's audited share is 72 of 100 booked demos, or 72%, below the 75% limit."
+      },
+      {
+       "source_id": "outcome-report_2326",
+       "detail": "ad_55 has 57 confirmed attended qualifying demos at $3.29 per outcome, but does not pass the audited-share requirement."
+      }
+     ],
+     "answer": {
+      "funded_ad": "ad_54",
+      "market": "Northeast",
+      "allocation_usd": 130,
+      "cost_per_attended_qualifying_demo_usd": 4.17,
+      "confirmed_attended_qualifying_demos": 45,
+      "audited_target_company_share_pct": 75
+     },
+     "rationale": "Use ad_54 for Northeast. Its audited share is exactly 75% (60 of 80 booked demos), meeting the minimum, and it delivered 45 attended qualifying demos at $4.17 each. Ad_55 is cheaper at $3.29 per demo but its audited share is 72% (72 of 100), so it fails the booking requirement."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_527"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_389"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_389"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-01-15"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_389"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_54",
+     "ad_55"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_389"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_389"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "funded_ad": "ad_54",
+  "market": "Northeast",
+  "allocation_usd": 130,
+  "cost_per_attended_qualifying_demo_usd": 4.17,
+  "confirmed_attended_qualifying_demos": 45,
+  "audited_target_company_share_pct": 75
+ },
+ "seconds": 5.56
+}

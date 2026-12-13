@@ -1,0 +1,264 @@
+{
+ "case_id": "case_266",
+ "question": "The latest performance deck credits one creative for attended qualified demos. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count one attended Token Spend Management demo per qualifying company.",
+ "as_of": "2026-01-14",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_54",
+    "scope_id": "scope_810",
+    "allocation_usd": 65.0,
+    "bound_by": "scope_cap"
+   },
+   {
+    "ad_id": "ad_55",
+    "scope_id": "scope_811",
+    "allocation_usd": 35.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 30.0,
+  "budget_usd": 130.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_810": 0.0,
+   "scope_811": 0.0
+  },
+  "fill_log": [
+   "fund ad_54@scope_810 $65 (bound by scope_cap)",
+   "skip ad_55@scope_810: no room ({'budget': 65.0, 'scope_cap': 0.0, 'ad_limit': 65.0})",
+   "fund ad_55@scope_811 $35 (bound by scope_cap)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:54:03Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_266",
+    "input_tokens": 5822,
+    "cached_tokens": 3864,
+    "output_tokens": 784,
+    "reasoning_tokens": 177,
+    "finish_reason": "stop",
+    "latency_s": 4.66,
+    "cost_usd": 0.000626
+   },
+   "response": {
+    "analysis": "Fund the confirmed campaign ads in approved markets, ranking eligible pairs by cost per attended qualified demo while enforcing the settled no-show ceiling and scope/ad limits. The delivery-level reports show both ads pass the 20% limit. The available approved scope room totals $100, leaving $30 unallocated; booked demos are funnel activity, not the qualifying attended-demo outcome.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_3283",
+       "detail": "ad_54 in the Northeast recorded 52 confirmed attended qualified demos; spend was $365.16, or $7.02 per outcome."
+      },
+      {
+       "source_id": "secondary-report_1629",
+       "detail": "ad_54's confirmed no-show rate was 46/256 (17.97%), within the 20% ceiling."
+      },
+      {
+       "source_id": "outcome-report_3287",
+       "detail": "ad_55 on the West Coast recorded 16 confirmed attended qualified demos; spend was $388, or $24.25 per outcome."
+      },
+      {
+       "source_id": "secondary-report_1631",
+       "detail": "ad_55's confirmed West Coast no-show rate was 51/288 (17.71%), within the 20% ceiling."
+      },
+      {
+       "source_id": "ad-limit_240",
+       "detail": "ad_54 has a current $65 Northeast limit."
+      },
+      {
+       "source_id": "ad-limit_241",
+       "detail": "ad_55 has a current $65 Northeast limit; the draft allocation is constrained by the Northeast scope cap."
+      },
+      {
+       "source_id": "ad_54",
+       "detail": "The ad copy opens: “Need to know which teams own your AI spend?”"
+      },
+      {
+       "source_id": "ad_55",
+       "detail": "The ad copy opens: “Give Finance a clearer view of connected AI spend across supported providers with Ramp Token Spend Management.”"
+      }
+     ],
+     "answer": {
+      "Northeast allocation to ad_54 (USD)": 65,
+      "West Coast allocation to ad_55 (USD)": 35,
+      "Unallocated budget (USD)": 30
+     },
+     "rationale": "Use ad_54 in the Northeast for $65 and ad_55 on the West Coast for $35; both delivery-level no-show rates pass the 20% ceiling. The Northeast ad_54 costs $7.02 per attended qualified demo, versus $13.04 for ad_55 there, so ad_54 takes that market’s $65 room first. The West Coast has $35 of room, and the remaining $30 stays unallocated because approved scope room is exhausted."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_810"
+    },
+    "allocation_usd": 65
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_811"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 30
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_266"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_266"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-01-14"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_266"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_54",
+     "ad_55"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_266"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_266"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Northeast allocation to ad_54 (USD)": 65,
+  "West Coast allocation to ad_55 (USD)": 35,
+  "Unallocated budget (USD)": 30
+ },
+ "seconds": 4.69
+}

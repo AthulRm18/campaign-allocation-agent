@@ -1,0 +1,267 @@
+{
+ "case_id": "case_273",
+ "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for net contribution from retained eligible playsets? Use delivery_2128 as the reference extract for this review. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+ "as_of": "2026-12-20",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_50",
+    "scope_id": "scope_1199",
+    "allocation_usd": 125.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_50",
+    "scope_id": "scope_1198",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_51",
+    "scope_id": "scope_1200",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1198": 0.0,
+   "scope_1199": 0.0,
+   "scope_1200": 0.0
+  },
+  "fill_log": [
+   "fund ad_50@scope_1199 $125 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:54:12Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_273",
+    "input_tokens": 7227,
+    "cached_tokens": 3864,
+    "output_tokens": 829,
+    "reasoning_tokens": 210,
+    "finish_reason": "stop",
+    "latency_s": 5.45,
+    "cost_usd": 0.000789
+   },
+   "response": {
+    "analysis": "The client asks whether delivery_2128 is a valid benchmark and how to allocate $125 for net contribution from retained eligible playset orders. It is an ineligible Northeast/iOS delivery with only non-authoritative funnel reports, not qualifying orders. The eligible Northeast/iOS scope has settled order and late-delivery results for ad_50; ad_51’s reported scope is ineligible.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_2128",
+       "detail": "The reference extract is from Northeast/Facebook/mobile/iOS/en-US/18+, which is ineligible; its reports count engaged sessions and landing-page sessions, not retained eligible playset orders."
+      },
+      {
+       "source_id": "outcome-report_4470",
+       "detail": "Reports 15,552 landing-page sessions as a dashboard denominator; it is a funnel measure and the final day is incomplete."
+      },
+      {
+       "source_id": "outcome-report_4469",
+       "detail": "Reports 512 engaged sessions; the report is non-authoritative and the final day is a partial export."
+      },
+      {
+       "source_id": "outcome-report_4463",
+       "detail": "Ad_50 in eligible Northeast scope has 288 confirmed qualifying outcomes."
+      },
+      {
+       "source_id": "secondary-report_2173",
+       "detail": "Ad_50 in eligible Northeast scope has 32 late deliveries among 720 orders, or 4.44%, below the 8% ceiling."
+      },
+      {
+       "source_id": "outcome-report_4465",
+       "detail": "Ad_51 has 224 confirmed qualifying outcomes in Northeast, but only in an ineligible scope."
+      },
+      {
+       "source_id": "secondary-report_2174",
+       "detail": "Ad_51’s Northeast late-gift delivery rate is 6.52%, but its scope is ineligible."
+      }
+     ],
+     "answer": {
+      "allocated_budget_usd": 125,
+      "ad_50_cost_per_qualifying_order_usd": 7.0733,
+      "ad_50_historical_net_value_usd": 5450.88,
+      "ad_50_late_gift_delivery_rate_pct": 4.44
+     },
+     "rationale": "Do not use delivery_2128 as a usable benchmark: it is from an ineligible Northeast/iOS scope and reports only funnel sessions, not retained eligible orders. Put the $125 into ad_50 in the eligible Northeast scope; its 288 qualifying orders cost $7.07 each, and its 4.44% late-delivery rate passes the 8% ceiling. Ad_51’s Northeast results are in an ineligible scope, so they do not support funding there."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1199"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_273"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_273"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_273"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_50",
+     "ad_51"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_273"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2128"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_273"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "allocated_budget_usd": 125,
+  "ad_50_cost_per_qualifying_order_usd": 7.0733,
+  "ad_50_historical_net_value_usd": 5450.88,
+  "ad_50_late_gift_delivery_rate_pct": 4.44
+ },
+ "seconds": 5.46
+}

@@ -1,0 +1,266 @@
+{
+ "case_id": "case_605",
+ "question": "The latest performance deck credits one creative for fulfilled featured multipack orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count each paid order for the featured multipack once it is fulfilled.",
+ "as_of": "2026-12-17",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_68",
+    "scope_id": "scope_1053",
+    "allocation_usd": 72.0,
+    "bound_by": "scope_cap"
+   },
+   {
+    "ad_id": "ad_68",
+    "scope_id": "scope_1054",
+    "allocation_usd": 35.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 38.0,
+  "budget_usd": 145.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_1053": 0.0,
+   "scope_1054": 0.0
+  },
+  "fill_log": [
+   "fund ad_68@scope_1053 $72 (bound by scope_cap)",
+   "skip ad_67@scope_1053: no room ({'budget': 73.0, 'scope_cap': 0.0, 'ad_limit': 72.0})",
+   "fund ad_68@scope_1054 $35 (bound by scope_cap)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:02:42Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_605",
+    "input_tokens": 6157,
+    "cached_tokens": 3864,
+    "output_tokens": 984,
+    "reasoning_tokens": 263,
+    "finish_reason": "stop",
+    "latency_s": 6.33,
+    "cost_usd": 0.00076
+   },
+   "response": {
+    "analysis": "Fund the existing version with the lowest cost per fulfilled featured multipack order, only in eligible markets with room. All three ad-scope options pass the 8% cancellation ceiling, but ad_68 is more efficient than ad_67 in Greater London. Count confirmed fulfilled orders, not retailer order starts; approved scope caps leave $38 unallocated.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_4032",
+       "detail": "ad_68 in Greater London recorded 224 confirmed fulfilled featured multipack orders from $1,060.36 spend, at $4.73 per outcome."
+      },
+      {
+       "source_id": "secondary-report_1987",
+       "detail": "ad_68 in Greater London had 42 stock-related cancellations among 770 order starts (5.45%), below the 8% limit."
+      },
+      {
+       "source_id": "outcome-report_4034",
+       "detail": "ad_68 in West Midlands recorded 98 confirmed fulfilled featured multipack orders from $1,126.58 spend, at $11.50 per outcome."
+      },
+      {
+       "source_id": "secondary-report_1988",
+       "detail": "ad_68 in West Midlands had 56 stock-related cancellations among 952 order starts (5.88%), below the 8% limit."
+      },
+      {
+       "source_id": "outcome-report_4030",
+       "detail": "ad_67 in Greater London recorded 140 confirmed fulfilled featured multipack orders from $1,060.36 spend, at $7.57 per outcome."
+      },
+      {
+       "source_id": "secondary-report_1986",
+       "detail": "ad_67 in Greater London had 28 stock-related cancellations among 602 order starts (4.65%), below the 8% limit."
+      },
+      {
+       "source_id": "ad-limit_467",
+       "detail": "ad_68 has a current Greater London placement approval and a $72 maximum spend."
+      },
+      {
+       "source_id": "MEDIA_2",
+       "detail": "The ad_68 served video shows Red Bull cans held by characters at 00:00.500–00:02; the Pink Edition and Red Bull Zero cans appear in a sleigh at 00:04–00:05.500."
+      }
+     ],
+     "answer": {
+      "Greater London ad_68 allocation USD": 72,
+      "West Midlands ad_68 allocation USD": 35,
+      "Total allocated USD": 107,
+      "Unallocated budget USD": 38
+     },
+     "rationale": "Use ad_68 in Greater London for $72 and West Midlands for $35. Its confirmed fulfilled-order cost is $4.73 in Greater London and $11.50 in West Midlands; both stock-related cancellation rates, 5.45% and 5.88%, pass the 8% ceiling. Ad_67 is also within the ceiling in Greater London but costs $7.57 per fulfilled order, so ad_68 wins there; the approved market room totals $107, leaving $38 unallocated. The ad_68 video shows Red Bull cans from 00:00.500–00:02 and a can reveal at 00:04–00:05.500."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1053"
+    },
+    "allocation_usd": 72
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1054"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 38
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_605"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_605"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-17"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_605"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_67",
+     "ad_68"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_605"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_605"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Greater London ad_68 allocation USD": 72,
+  "West Midlands ad_68 allocation USD": 35,
+  "Total allocated USD": 107,
+  "Unallocated budget USD": 38
+ },
+ "seconds": 6.33
+}

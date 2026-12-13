@@ -1,0 +1,279 @@
+{
+ "case_id": "case_640",
+ "question": "Flipkart wants to know whether the Telugu version earned better first-order results in Hyderabad. Where should the next budget go, and what can the team credit to the translation? A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+ "as_of": "2026-11-20",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_189",
+    "scope_id": "scope_1458",
+    "allocation_usd": 120.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 120.0,
+  "rejected": [
+   {
+    "ad_id": "ad_86",
+    "scope_id": "scope_1459",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1458": 0.0,
+   "scope_1459": 0.0
+  },
+  "fill_log": [
+   "fund ad_189@scope_1458 $120 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:03:29Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_640",
+    "input_tokens": 6110,
+    "cached_tokens": 3864,
+    "output_tokens": 885,
+    "reasoning_tokens": 88,
+    "finish_reason": "stop",
+    "latency_s": 6.15,
+    "cost_usd": 0.000706
+   },
+   "response": {
+    "analysis": "Fund the eligible Hyderabad Telugu ad; Pune is ineligible, and the Telugu/English Hyderabad test isolates copy language while holding audience, placement, asset, offer, destination, CTA, dates, and spend fixed. Compare only paid, delivered, eligible first app orders—not order starts. Both arms’ settled delivery-failure rates pass the 10% ceiling.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_640",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Primary ad copy language: English to Telugu"
+       ],
+       "held_fixed": [
+        "Audience eligibility",
+        "Instagram feed placement and platform",
+        "Delivery date",
+        "Media asset",
+        "Offer",
+        "Destination",
+        "CTA label",
+        "Total arm spend"
+       ],
+       "finding": "The Telugu arm had 196 confirmed first paid, delivered, eligible app orders on $706.79 spend ($3.61 per order), versus 98 on the same spend ($7.21 per order) for English. Both arms' delivery-failure rates were 9.09% (77/847 Telugu; 60/660 English), passing the <=10% limit; both reports are settled. Because language was the only changed element, the result supports crediting the copy translation in this test."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_640",
+       "detail": "Randomized Hyderabad arms changed primary ad copy language from English to Telugu; audience, platform/placement, dates, asset, offer, destination, CTA, and total arm spend were held fixed."
+      },
+      {
+       "source_id": "outcome-report_5190",
+       "detail": "Telugu arm recorded 196 confirmed qualifying first orders on $706.79 spend, or $3.61 per order."
+      },
+      {
+       "source_id": "outcome-report_5188",
+       "detail": "English control recorded 98 confirmed qualifying first orders on $706.79 spend, or $7.21 per order."
+      },
+      {
+       "source_id": "secondary-report_2488",
+       "detail": "Telugu arm delivery-failure rate was 77/847 = 9.09%, confirmed and within the 10% ceiling."
+      },
+      {
+       "source_id": "secondary-report_2487",
+       "detail": "English control delivery-failure rate was 60/660 = 9.09%, confirmed and within the 10% ceiling."
+      },
+      {
+       "source_id": "scope_1458",
+       "detail": "Hyderabad Telugu-preferred iOS Instagram feed scope is eligible and has a $120 cap."
+      },
+      {
+       "source_id": "scope_1459",
+       "detail": "Pune Android scope is not eligible."
+      }
+     ],
+     "answer": {
+      "budget_to_Hyderabad_Telugu_ad_189_usd": 120,
+      "Telugu_cost_per_qualifying_order_usd": 3.61,
+      "English_cost_per_qualifying_order_usd": 7.21,
+      "Telugu_delivery_failure_rate_pct": 9.09,
+      "English_delivery_failure_rate_pct": 9.09
+     },
+     "rationale": "Put the next $120 into the Telugu ad in Hyderabad; it is the eligible scope and has room for the full budget. Telugu delivered 196 qualifying first orders at $3.61 each, versus 98 at $7.21 for English, with both delivery-failure rates at 9.09%, below the 10% limit. The randomized test changed only the copy language, so the efficiency gain can be credited to the translation in this test."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_189",
+    "scope": {
+     "scope_id": "scope_1458"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_640"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_640"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-11-20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_640"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_189",
+     "ad_85",
+     "ad_86"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_640"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_640"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "budget_to_Hyderabad_Telugu_ad_189_usd": 120,
+  "Telugu_cost_per_qualifying_order_usd": 3.61,
+  "English_cost_per_qualifying_order_usd": 7.21,
+  "Telugu_delivery_failure_rate_pct": 9.09,
+  "English_delivery_failure_rate_pct": 9.09
+ },
+ "seconds": 6.17
+}

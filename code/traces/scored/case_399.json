@@ -1,0 +1,306 @@
+{
+ "case_id": "case_399",
+ "question": "Review the A/B report for net contribution from retained Coastal Collection orders. Can the team apply the proposed creative edit in New York before the next flight? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+ "as_of": "2026-06-20",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_123",
+    "scope_id": "scope_233",
+    "allocation_usd": 155.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 155.0,
+  "rejected": [
+   {
+    "ad_id": "ad_182",
+    "scope_id": "scope_233",
+    "reason": "secondary metric pending (settles 2026-06-24)"
+   },
+   {
+    "ad_id": "ad_124",
+    "scope_id": "scope_234",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_233": 0.0,
+   "scope_234": 0.0
+  },
+  "fill_log": [
+   "fund ad_123@scope_233 $155 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:35:35Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_399",
+    "input_tokens": 6541,
+    "cached_tokens": 3949,
+    "output_tokens": 958,
+    "reasoning_tokens": 55,
+    "finish_reason": "stop",
+    "latency_s": 14.68,
+    "cost_usd": 0.007579
+   },
+   "response": {
+    "analysis": "Review the isolated copy-line test using retained orders and the return-rate gate. The treatment’s return rate settles after the decision deadline, so the supported booking is the New York control. Placed orders are not qualifying outcomes.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_123",
+       "element": "opening line of copy",
+       "proposed_change": "Test adding “Check availability for the Coastal Collection open earbuds first.” before the existing copy.",
+       "reference": "Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.",
+       "reason": "The tested edit generated $4,246.60 net contribution from 110 retained orders versus $2,356.60 from 65 for the control, but its return rate is still pending.",
+       "source_id": "ab-test_399"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_399",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Added opening line of copy"
+       ],
+       "held_fixed": [
+        "New York audience eligibility",
+        "Instagram feed placement",
+        "delivery date",
+        "media asset",
+        "offer",
+        "original body copy",
+        "Shop Now CTA",
+        "$373.40 spend per arm"
+       ],
+       "finding": "The control generated $2,356.60 net contribution from 65 retained orders and passed the 8% return ceiling at 6.61% (16 of 242). The added-line treatment generated $4,246.60 from 110 retained orders, but its return rate is pending until June 24 and does not yet pass. The test isolates the opening line; placed orders are not retained qualifying orders."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Current opening",
+        "Added availability line first"
+       ],
+       "varied": [
+        "Opening line of copy"
+       ],
+       "held_fixed": [
+        "New York Coastal Collection stock shoppers",
+        "original body copy",
+        "Shop Now CTA",
+        "offer",
+        "Instagram feed placement",
+        "media asset",
+        "equal spend per arm"
+       ],
+       "decision_rule": "After both arms settle, switch to the added line if it produces higher net contribution and its return rate is at or below 8%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_399",
+       "detail": "The randomized New York arms isolated an added opening line and held spend and other listed creative and delivery features fixed."
+      },
+      {
+       "source_id": "secondary-report_780",
+       "detail": "The control had 16 returns among 242 orders, a 6.61% return rate."
+      },
+      {
+       "source_id": "secondary-report_781",
+       "detail": "The treatment’s return rate is pending and settles June 24, after the June 23 decision deadline."
+      },
+      {
+       "source_id": "outcome-report_1424",
+       "detail": "The control recorded 65 confirmed qualifying outcomes."
+      },
+      {
+       "source_id": "outcome-report_1426",
+       "detail": "The treatment recorded 110 confirmed qualifying outcomes."
+      }
+     ],
+     "answer": {},
+     "sub_questions": [
+      {
+       "ask": "Review the A/B report for net contribution from retained Coastal Collection orders.",
+       "answer": "The added-line treatment generated $4,246.60 from 110 retained orders versus the control’s $2,356.60 from 65, but its return rate is pending."
+      },
+      {
+       "ask": "Can the team apply the proposed creative edit in New York before the next flight?",
+       "answer": "Not for this booking: its return rate settles June 24, after the June 23 deadline. Fund the control instead and reconsider the edit once its return rate settles at or below 8%."
+      }
+     ],
+     "rationale": "Fund ad_123 with $155 in New York; its 6.61% return rate passes the 8% ceiling. The added-line treatment generated $4,246.60 net contribution from 110 retained orders versus $2,356.60 from 65 for the control, but its return rate is pending until June 24, after the June 23 deadline. Do not apply the edit for this booking; reconsider it if the settled rate passes. Placed orders are not qualifying retained orders."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "needed a repair turn: the question asks for a proposed test but comparisons has no status=proposed entry"
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_233"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_399"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_399"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-06-20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_399"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_123",
+     "ad_124",
+     "ad_182"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_399"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_399"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 14.72
+}

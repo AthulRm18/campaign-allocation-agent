@@ -1,0 +1,334 @@
+{
+ "case_id": "case_04",
+ "question": "Store ops needs a Seattle Starbucks booking today. One uninstall report will arrive tomorrow. Using only today's evidence, choose the pickup ad and check whether tomorrow's pending variant would beat it on cost per fulfilled order if that variant cleared the uninstall limit. Boston is closed for this buy. For this buy, a new customer counts once their first paid app order from an attributed install is fulfilled.",
+ "as_of": "2026-05-26",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_16",
+    "scope_id": "scope_69",
+    "allocation_usd": 81.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 84.0,
+  "budget_usd": 165.0,
+  "rejected": [
+   {
+    "ad_id": "ad_13",
+    "scope_id": "scope_04",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_14",
+    "scope_id": "scope_04",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_12",
+    "scope_id": "scope_04",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_15",
+    "scope_id": "scope_04",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_16",
+    "scope_id": "scope_04",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_12",
+    "scope_id": "scope_103",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_15",
+    "scope_id": "scope_103",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_14",
+    "scope_id": "scope_103",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_13",
+    "scope_id": "scope_103",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_16",
+    "scope_id": "scope_103",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_14",
+    "scope_id": "scope_32",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_13",
+    "scope_id": "scope_32",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_12",
+    "scope_id": "scope_32",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_16",
+    "scope_id": "scope_32",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_15",
+    "scope_id": "scope_32",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_14",
+    "scope_id": "scope_69",
+    "reason": "secondary 18.42% fails <= 14% limit"
+   },
+   {
+    "ad_id": "ad_15",
+    "scope_id": "scope_69",
+    "reason": "secondary metric pending (settles 2026-05-27)"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_04": 0.0,
+   "scope_32": 0.0,
+   "scope_69": 0.0,
+   "scope_103": 0.0
+  },
+  "fill_log": [
+   "fund ad_16@scope_69 $81 (bound by scope_cap)",
+   "skip ad_13@scope_69: no room ({'budget': 84.0, 'scope_cap': 0.0})",
+   "skip ad_12@scope_69: no room ({'budget': 84.0, 'scope_cap': 0.0})"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:42:01Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_04",
+    "input_tokens": 12494,
+    "cached_tokens": 0,
+    "output_tokens": 845,
+    "reasoning_tokens": 292,
+    "finish_reason": "stop",
+    "latency_s": 6.84,
+    "cost_usd": 0.001672
+   },
+   "response": {
+    "analysis": "Choose the best eligible Seattle new-customer pickup ad using settled uninstall evidence; Boston is closed. Compare the pending Seattle ad_15 conditionally on it passing the <=14% uninstall limit, using first fulfilled attributed app orders—not installs. The draft allocation already follows the eligible scope cap and leaves unsupported budget unallocated.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "scope_69",
+       "detail": "Seattle new eligible iPhone customers is eligible and has an $81 scope cap."
+      },
+      {
+       "source_id": "outcome-report_116",
+       "detail": "Seattle ad_16 recorded 11 qualifying first fulfilled attributed app orders on $55 spend; the pooled cost per outcome is $3.94."
+      },
+      {
+       "source_id": "secondary-report_65",
+       "detail": "Seattle ad_16's settled uninstall rate is 1/47, or 2.13%, below the 14% ceiling."
+      },
+      {
+       "source_id": "outcome-report_94",
+       "detail": "Seattle ad_15 recorded 13 qualifying first fulfilled attributed app orders on $76 spend; its cost per outcome is $5.85."
+      },
+      {
+       "source_id": "secondary-report_52",
+       "detail": "Seattle ad_15's uninstall report is pending until 2026-05-27, so it cannot qualify for today's booking."
+      }
+     ],
+     "answer": {
+      "Seattle ad_16 cost per fulfilled order (USD)": 3.94,
+      "Seattle ad_15 conditional cost per fulfilled order if its uninstall rate passes (USD)": 5.85,
+      "ad_15 cost disadvantage versus ad_16 (USD per fulfilled order)": 1.91,
+      "Seattle booking allocation (USD)": 81,
+      "unallocated budget (USD)": 84
+     },
+     "rationale": "Use ad_16 for Seattle pickup: it costs $3.94 per fulfilled order and its settled uninstall rate is 2.13% (1/47), within the 14% limit. If ad_15 clears the limit when its report arrives tomorrow, its $5.85 per order still loses on cost. The Seattle scope is capped at $81, so leave the remaining $84 unallocated; Boston is closed for this buy."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_16",
+    "scope": {
+     "scope_id": "scope_69"
+    },
+    "allocation_usd": 81
+   }
+  ],
+  "unallocated_budget_usd": 84
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_04"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_04"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-05-26"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "20 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_04"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_12",
+     "ad_13",
+     "ad_14",
+     "ad_15",
+     "ad_16"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "5 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 20
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 20
+   },
+   "called_by": "orchestrator",
+   "result_summary": "16 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_04"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_04"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 20
+   },
+   "called_by": "writer",
+   "result_summary": "16 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Seattle ad_16 cost per fulfilled order (USD)": 3.94,
+  "Seattle ad_15 conditional cost per fulfilled order if its uninstall rate passes (USD)": 5.85,
+  "ad_15 cost disadvantage versus ad_16 (USD per fulfilled order)": 1.91,
+  "Seattle booking allocation (USD)": 81,
+  "unallocated budget (USD)": 84
+ },
+ "seconds": 6.88
+}

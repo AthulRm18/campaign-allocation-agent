@@ -1,0 +1,293 @@
+{
+ "case_id": "case_275",
+ "question": "The Renault dealer group needs a brief for one new still-image ad for Greater London. What should a small-fleet owner see in the image, and what should the ad say? Review Renault’s existing ads and Ford Pro UK’s creative. Explain which detail is worth borrowing and how the idea might help bring buyers to an eligible Kangoo E-Tech test drive. Give your spend recommendation for the current ads separately. Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+ "as_of": "2026-04-26",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_76",
+    "scope_id": "scope_257",
+    "allocation_usd": 130.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 25.0,
+  "budget_usd": 155.0,
+  "rejected": [
+   {
+    "ad_id": "ad_75",
+    "scope_id": "scope_257",
+    "reason": "secondary 33.33% fails <= 18% limit"
+   },
+   {
+    "ad_id": "ad_76",
+    "scope_id": "scope_258",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_257": 0.0,
+   "scope_258": 0.0
+  },
+  "fill_log": [
+   "fund ad_76@scope_257 $130 (bound by scope_cap)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:34:31Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_275",
+    "input_tokens": 5875,
+    "cached_tokens": 3949,
+    "output_tokens": 1037,
+    "reasoning_tokens": 54,
+    "finish_reason": "stop",
+    "latency_s": 16.87,
+    "cost_usd": 0.007308
+   },
+   "response": {
+    "analysis": "The current plan funds the only eligible, passing ad up to London’s cap. The brief needs a new image, copy and CTA, but no Ford Pro UK creative or peer delivery is present to support a specific borrowing claim. Bookings are not attended drives.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "element": "still-image brief",
+       "proposed_change": "Show a white Kangoo E-Tech Electric parked at a London work site, with a small-fleet owner beside it. Use the headline “Could Kangoo E-Tech fit your workday?” and copy “Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer.” CTA: “Book Now.”",
+       "reference": "White Renault Kangoo E-Tech Electric parked on a street next to a blue brick building",
+       "reason": "Build on ad_76’s recognizable vehicle-in-a-street setting and direct dealer booking invitation. In eligible Greater London it produced 19 attended drives at $6.32 each, with 3 no-shows in 22 bookings. A work-site scene could make the vehicle’s relevance to fleet owners clearer, but that effect is untested.",
+       "source_id": "ad_76"
+      }
+     ],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "ad_76",
+       "detail": "The existing image shows a white Kangoo E-Tech Electric on a street; its copy invites small-fleet owners to book with a participating dealer."
+      },
+      {
+       "source_id": "outcome-report_1496",
+       "detail": "Ad_76 delivered 19 confirmed eligible attended drives in Greater London at $6.32 each."
+      },
+      {
+       "source_id": "secondary-report_817",
+       "detail": "Ad_76 had 3 no-shows in 22 bookings, a 13.64% rate."
+      },
+      {
+       "source_id": "outcome-report_1494",
+       "detail": "Ad_75 delivered 12 confirmed eligible attended drives in Greater London at $10 each."
+      },
+      {
+       "source_id": "secondary-report_816",
+       "detail": "Ad_75 had 6 no-shows in 18 bookings, a 33.33% rate."
+      },
+      {
+       "source_id": "scope_257",
+       "detail": "Greater London is eligible and capped at $130."
+      },
+      {
+       "source_id": "scope_258",
+       "detail": "West Midlands is not eligible."
+      }
+     ],
+     "answer": {
+      "ad_75_spend_usd": 0,
+      "ad_76_greater_london_spend_usd": 130,
+      "unallocated_usd": 25
+     },
+     "sub_questions": [
+      {
+       "ask": "What should a small-fleet owner see in the image, and what should the ad say?",
+       "answer": "Show the Kangoo E-Tech Electric at a London work site with a small-fleet owner. Ask “Could Kangoo E-Tech fit your workday?” and invite owners to book a dealer test drive, with a Book Now CTA."
+      },
+      {
+       "ask": "Review Renault’s existing ads and Ford Pro UK’s creative; explain which detail is worth borrowing and how the idea might bring buyers to an eligible drive.",
+       "answer": "Renault’s street setting and direct dealer-booking invitation are useful foundations. No Ford Pro UK creative was supplied, so a specific Ford detail cannot be verified or recommended for borrowing. The work-site context and direct CTA could make the offer relevant and lead owners to book; only one attended featured-trim drive per eligible business counts."
+      },
+      {
+       "ask": "Give the spend recommendation for the current ads separately.",
+       "answer": "Fund ad_76 with $130 in Greater London and ad_75 with $0. Leave $25 unallocated."
+      }
+     ],
+     "rationale": "Use ad_76 for $130 in Greater London; give ad_75 $0 and leave $25 unallocated because London’s cap is full. Ad_76 delivered 19 eligible attended drives at $6.32 each and a 13.64% no-show rate; ad_75 cost $10 per drive and missed the 18% limit at 33.33%. For the new still, show the Kangoo E-Tech at a London work site and invite small-fleet owners to book a dealer test drive; the setting and direct CTA may help connect the van to their workday. Renault’s street-scene detail is a useful starting point, but no Ford Pro UK creative was supplied, so no specific Ford detail can be verified for borrowing. Count only one attended featured-trim drive per eligible business, not bookings."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Review Ford Pro UK's creative and explain which specific detail is worth borrowing; the plan only says no Ford creative is supplied, without answering the requested borrowing recommendation beyond that limitation. | Give the spend recommendation for the current ads separately; the plan does not explicitly state a spend recommendation for ad_75 and ad_76 separately.",
+  "independent judge FAIL (The allocation and Renault performance reasoning are sound, but the plan fails to fully answer the Ford-detail and separate-current-ad-spend requests.): decision: The $130 allocation to ad_76 is eligible, within the $130 scope cap, within the $155 request budget, and satisfies the 18% no-show limit. However, the request asks for the current ads' spend recommendation separately; the plan gives only the ad_76 allocation and an unallocated balance, without explicitly stating the recommended spend for ad_75 or clearly presenting separate current-ad recommendations."
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_257"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 25
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_275"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_275"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-04-26"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_275"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_75",
+     "ad_76"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_275"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_275"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_75",
+     "ad_76"
+    ]
+   },
+   "called_by": "validator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_75_spend_usd": 0,
+  "ad_76_greater_london_spend_usd": 130,
+  "unallocated_usd": 25
+ },
+ "seconds": 16.92
+}

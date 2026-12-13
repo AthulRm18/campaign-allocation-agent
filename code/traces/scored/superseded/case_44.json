@@ -1,0 +1,405 @@
+{
+ "case_id": "case_44",
+ "question": "We can run one more $125 block for Barnes & Noble. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-12-15 are $22 per qualifying unit for ad_50 and $25 for ad_51. These amounts already reflect returns and offer credits. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+ "as_of": "2026-12-16",
+ "draft_plan": {
+  "allocations": [],
+  "unallocated_budget_usd": 125.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_50",
+    "scope_id": "scope_1380",
+    "reason": "primary metric unavailable (no qualifying outcomes)"
+   },
+   {
+    "ad_id": "ad_51",
+    "scope_id": "scope_1380",
+    "reason": "primary metric unavailable (no qualifying outcomes)"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1380": 125.0
+  },
+  "fill_log": []
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:43:35Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_44",
+    "input_tokens": 6309,
+    "cached_tokens": 3864,
+    "output_tokens": 436,
+    "reasoning_tokens": 139,
+    "finish_reason": "stop",
+    "latency_s": 3.61,
+    "cost_usd": 0.000501
+   },
+   "response": {
+    "analysis": "The request is to choose one indivisible $125 Barnes & Noble block for the Northeast, maximizing net contribution from retained eligible orders while meeting the settled late-delivery ceiling. Use only confirmed retained orders, not placed-order funnel counts; both ads meet the 8% limit. The allocator draft cannot value net contribution without the signed per-unit terms, so provide those terms and the one-block constraint.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "allowed_scopes": [
+         "scope_1380"
+        ],
+        "allowed_ads": [
+         "ad_50",
+         "ad_51"
+        ],
+        "max_blocks": 1,
+        "unit_values": {
+         "ad_50": 22,
+         "ad_51": 25
+        },
+        "blocks": [
+         {
+          "ad_id": "ad_50",
+          "scope_id": "scope_1380",
+          "price_usd": 125,
+          "unit_value_usd": 22
+         },
+         {
+          "ad_id": "ad_51",
+          "scope_id": "scope_1380",
+          "price_usd": 125,
+          "unit_value_usd": 25
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:43:40Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_44",
+    "input_tokens": 6894,
+    "cached_tokens": 6306,
+    "output_tokens": 839,
+    "reasoning_tokens": 287,
+    "finish_reason": "stop",
+    "latency_s": 5.17,
+    "cost_usd": 0.000541
+   },
+   "response": {
+    "analysis": "Choose the product with the higher projected net contribution from one $125 block, using signed value per retained eligible order. The allocator selects ad_50: its projected contribution exceeds ad_51's, and both settled late-delivery rates meet the 8% service limit. Placed-order funnel counts are not qualifying outcomes.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "allowed_scopes": [
+       "scope_1380"
+      ],
+      "allowed_ads": [
+       "ad_50",
+       "ad_51"
+      ],
+      "max_blocks": 1,
+      "unit_values": {
+       "ad_50": 22,
+       "ad_51": 25
+      },
+      "blocks": [
+       {
+        "ad_id": "ad_50",
+        "scope_id": "scope_1380",
+        "price_usd": 125,
+        "unit_value_usd": 22
+       },
+       {
+        "ad_id": "ad_51",
+        "scope_id": "scope_1380",
+        "price_usd": 125,
+        "unit_value_usd": 25
+       }
+      ]
+     },
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_4984",
+       "detail": "ad_50 has 200 confirmed retained eligible playset orders."
+      },
+      {
+       "source_id": "secondary-report_2385",
+       "detail": "ad_50's late-gift-delivery rate is 4.29%, below the 8% ceiling."
+      },
+      {
+       "source_id": "outcome-report_4986",
+       "detail": "ad_51 has 160 confirmed retained eligible playset orders."
+      },
+      {
+       "source_id": "secondary-report_2386",
+       "detail": "ad_51's late-gift-delivery rate is 4.84%, below the 8% ceiling."
+      }
+     ],
+     "answer": {
+      "lead_product": "Cozy Cottage playset (ad_50)",
+      "ad_50_projected_net_contribution_usd": 579,
+      "ad_51_projected_net_contribution_usd": 500,
+      "net_contribution_advantage_usd": 79
+     },
+     "rationale": "Use the Cozy Cottage playset ad for the Northeast Barnes & Noble block. At $125, ad_50 projects 32 retained eligible orders and $579 net contribution using the signed $22 per-unit value; ad_51 projects 25 orders and $500 using $25 per unit. Both meet the 8% late-delivery limit, at 4.29% and 4.84%, respectively; the placed-order funnel counts are not qualifying retained orders."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": [
+   "scope_1380"
+  ],
+  "allowed_ads": [
+   "ad_50",
+   "ad_51"
+  ],
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {
+   "ad_50": 22,
+   "ad_51": 25
+  },
+  "budget_override": null,
+  "blocks": [
+   {
+    "ad_id": "ad_50",
+    "scope_id": "scope_1380",
+    "price_usd": 125,
+    "unit_value_usd": 22
+   },
+   {
+    "ad_id": "ad_51",
+    "scope_id": "scope_1380",
+    "price_usd": 125,
+    "unit_value_usd": 25
+   }
+  ],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1380"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_44"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_44"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_44"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_50",
+     "ad_51"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_44"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_44"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "allowed_scopes": [
+      "scope_1380"
+     ],
+     "allowed_ads": [
+      "ad_50",
+      "ad_51"
+     ],
+     "max_blocks": 1,
+     "unit_values": {
+      "ad_50": 22,
+      "ad_51": 25
+     },
+     "blocks": [
+      {
+       "ad_id": "ad_50",
+       "scope_id": "scope_1380",
+       "price_usd": 125,
+       "unit_value_usd": 22
+      },
+      {
+       "ad_id": "ad_51",
+       "scope_id": "scope_1380",
+       "price_usd": 125,
+       "unit_value_usd": 25
+      }
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "allowed_scopes": [
+      "scope_1380"
+     ],
+     "allowed_ads": [
+      "ad_50",
+      "ad_51"
+     ],
+     "max_blocks": 1,
+     "unit_values": {
+      "ad_50": 22,
+      "ad_51": 25
+     },
+     "blocks": [
+      {
+       "ad_id": "ad_50",
+       "scope_id": "scope_1380",
+       "price_usd": 125,
+       "unit_value_usd": 22
+      },
+      {
+       "ad_id": "ad_51",
+       "scope_id": "scope_1380",
+       "price_usd": 125,
+       "unit_value_usd": 25
+      }
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "lead_product": "Cozy Cottage playset (ad_50)",
+  "ad_50_projected_net_contribution_usd": 579,
+  "ad_51_projected_net_contribution_usd": 500,
+  "net_contribution_advantage_usd": 79
+ },
+ "seconds": 8.81
+}

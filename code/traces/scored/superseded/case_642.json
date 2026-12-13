@@ -1,0 +1,333 @@
+{
+ "case_id": "case_642",
+ "question": "Stripe must commit today’s budget for the US Eastern Payment Link rollout. Both English and Spanish arms used the same video. Find the latest routing audit for the Spanish delivery. It covers a fixed 100-checkout cohort: 98 have been adjudicated and two are unresolved. The reconciler confirmed that each unresolved checkout can add at most one misroute and that the denominator stays 100. The audit handoff records 0 misroutes among the 98 adjudicated checkouts. Require the Spanish variant’s worst-case rate to be at or below the 2% limit before spending today. For today’s authorization, assume no new reports after the request cutoff. Report the best- and worst-case rates, the most additional misroutes the option can tolerate, and what evidence would change your decision. Credit the merchant’s first completed checkout on the assigned Payment Link in test mode.",
+ "as_of": "2026-10-24",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_107",
+    "scope_id": "scope_1462",
+    "allocation_usd": 140.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 140.0,
+  "rejected": [
+   {
+    "ad_id": "ad_191",
+    "scope_id": "scope_1462",
+    "reason": "secondary metric pending (settles 2026-10-26)"
+   },
+   {
+    "ad_id": "ad_108",
+    "scope_id": "scope_1463",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1462": 0.0,
+   "scope_1463": 0.0
+  },
+  "fill_log": [
+   "fund ad_107@scope_1462 $140 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:03:38Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_642",
+    "input_tokens": 7284,
+    "cached_tokens": 3864,
+    "output_tokens": 1489,
+    "reasoning_tokens": 1262,
+    "finish_reason": "stop",
+    "latency_s": 11.84,
+    "cost_usd": 0.001125
+   },
+   "response": {
+    "analysis": "The question asks whether the Spanish US Eastern arm meets a worst-case 2% routing limit for today’s $140 booking, plus the best/worst rates, remaining tolerance, and decision-changing evidence. With 0 misroutes among 98 adjudicated and two unresolved in a fixed 100-checkout cohort, the bound is 0%–2%; the worst case meets the inclusive ceiling. The Spanish arm has 28 confirmed qualifying outcomes at $4.03 each; starts and clicks are not the success event.",
+    "tool_calls": [
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "0/100*100"
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "2/100*100"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:03:44Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_642",
+    "input_tokens": 7559,
+    "cached_tokens": 7281,
+    "output_tokens": 814,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 6.25,
+    "cost_usd": 0.000508
+   },
+   "response": {
+    "analysis": "The Spanish arm’s worst-case routing rate is exactly the inclusive 2% ceiling, so it passes today despite two unresolved checkouts. Fund the Spanish ad in eligible US Eastern; the English control is less efficient, while the Pacific scope is ineligible. The decision changes if a settled audit shows more than two total misroutes in the fixed cohort, or if a new report contradicts the stated bounds.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_642",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Primary ad copy language: English in control to Spanish in treatment"
+       ],
+       "held_fixed": [
+        "US Eastern Spanish-preferred audience",
+        "Facebook feed placement",
+        "delivery date",
+        "video asset",
+        "offer and destination",
+        "CTA label",
+        "total arm spend"
+       ],
+       "finding": "Spanish arm B delivered 28 confirmed qualifying checkouts at $4.03 each versus English arm A’s 14 at $8.05 each. English secondary was confirmed at 1/101 (0.99%), passing the 2% ceiling; Spanish audit has 0/98 adjudicated and two unresolved from a fixed 100-checkout cohort, so its best case is 0% and worst case 2%, which passes. The language change is isolated; the 301 versus 202 checkout starts are funnel counts, not qualifying outcomes. Under the request’s no-new-reports assumption, pending reports do not change today’s decision."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "secondary-report_2494",
+       "detail": "Spanish arm routing audit reports 0 misroutes among 98 adjudicated checkouts; two of the fixed 100-checkout cohort remain unresolved."
+      },
+      {
+       "source_id": "ab-test_642",
+       "detail": "The test varied primary ad copy language from English to Spanish while holding audience, platform/placement, delivery dates, video asset, offer, destination, CTA, and arm spend fixed."
+      },
+      {
+       "source_id": "outcome-report_5202",
+       "detail": "Spanish arm had 28 confirmed first completed assigned test-mode checkouts from $112.70 spend, a $4.03 cost per outcome."
+      },
+      {
+       "source_id": "secondary-report_2493",
+       "detail": "English control’s confirmed live-mode misrouting rate was 1/101, or 0.99%, meeting the 2% ceiling."
+      },
+      {
+       "source_id": "scope_1462",
+       "detail": "US Eastern Spanish-preferred Facebook feed desktop/web scope is eligible, with a $140 scope cap."
+      },
+      {
+       "source_id": "scope_1463",
+       "detail": "US Pacific English-language scope is ineligible."
+      }
+     ],
+     "answer": {
+      "best_case_misrouting_rate_pct": 0,
+      "worst_case_misrouting_rate_pct": 2,
+      "maximum_additional_misroutes_tolerated": 0,
+      "today_allocation_usd": 140,
+      "unallocated_budget_usd": 0
+     },
+     "rationale": "Use the Spanish ad for US Eastern Payment Link rollout: its worst-case routing rate is 2% (0–2 misroutes in 100), meeting the 2% ceiling, and it produced 28 confirmed first checkouts at $4.03 each. The English control cost $8.05 per checkout, while its settled routing rate was 0.99%; Spanish wins on the primary metric and passes even if both unresolved checkouts are misroutes. No more than two total misroutes are tolerable, so any evidence establishing a third would reverse the decision."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_1462"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_642"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_642"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-10-24"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_642"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_107",
+     "ad_108",
+     "ad_191"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_642"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_642"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "0/100*100"
+   },
+   "called_by": "agent",
+   "result_summary": 0.0
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "2/100*100"
+   },
+   "called_by": "agent",
+   "result_summary": 2.0
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "best_case_misrouting_rate_pct": 0,
+  "worst_case_misrouting_rate_pct": 2,
+  "maximum_additional_misroutes_tolerated": 0,
+  "today_allocation_usd": 140,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 18.12
+}

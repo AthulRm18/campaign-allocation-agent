@@ -1,0 +1,240 @@
+{
+ "case_id": "case_298",
+ "question": "Can we commit the last $150 today? The client needs retained eligible case orders and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+ "as_of": "2026-05-13",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_34",
+    "scope_id": "scope_477",
+    "allocation_usd": 75.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 75.0,
+  "budget_usd": 150.0,
+  "rejected": [
+   {
+    "ad_id": "ad_33",
+    "scope_id": "scope_477",
+    "reason": "primary outcome pending"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_477": null
+  },
+  "fill_log": [
+   "fund ad_34@scope_477 $75 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:54:39Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_298",
+    "input_tokens": 5564,
+    "cached_tokens": 3864,
+    "output_tokens": 644,
+    "reasoning_tokens": 187,
+    "finish_reason": "stop",
+    "latency_s": 4.08,
+    "cost_usd": 0.000531
+   },
+   "response": {
+    "analysis": "The client asks whether the full remaining $150 can be booked by the May 15 deadline. Only ad_34 has confirmed retained eligible orders at cutoff: 13, with an 8% return rate against a 10% ceiling, but its current limit is $75. ad_33’s outcomes are pending, so its 108 placed orders do not qualify; its report arrives after the deadline.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2151",
+       "detail": "ad_34 has 13 confirmed retained eligible case orders."
+      },
+      {
+       "source_id": "secondary-report_1110",
+       "detail": "ad_34 has 8 returns per 100 eligible orders, meeting the <=10% limit."
+      },
+      {
+       "source_id": "ad-limit_101",
+       "detail": "ad_34’s current approved spend ceiling is $75."
+      },
+      {
+       "source_id": "outcome-report_2152",
+       "detail": "ad_33’s qualifying outcomes are pending at the cutoff."
+      },
+      {
+       "source_id": "outcome-report_2153",
+       "detail": "ad_33’s later outcome report is dated 2026-05-16, after the 2026-05-15 booking deadline."
+      }
+     ],
+     "answer": {
+      "fundable_today_usd": 75,
+      "unallocated_budget_usd": 75
+     },
+     "rationale": "Commit $75 to ad_34 in Mumbai: it has 13 confirmed retained eligible orders at $8.90 each and an 8% return rate, below the 10% ceiling. Its current approved limit is $75, so the full $150 cannot be committed today. Hold the remaining $75; ad_33’s 108 placed orders are not confirmed retained outcomes, and its report arrives May 16, after the booking deadline."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_477"
+    },
+    "allocation_usd": 75
+   }
+  ],
+  "unallocated_budget_usd": 75
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_298"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_298"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-05-13"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_298"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_33",
+     "ad_34"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_298"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_298"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "fundable_today_usd": 75,
+  "unallocated_budget_usd": 75
+ },
+ "seconds": 4.09
+}

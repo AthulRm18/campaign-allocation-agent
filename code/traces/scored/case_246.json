@@ -1,0 +1,361 @@
+{
+ "case_id": "case_246",
+ "question": "The Northeast Cursor account is choosing which starter exercise promo can be booked. Check the portion viewers saw and the current production clearance. Interpret the existing experiment and propose one change the client could actually test. Count one first submitted review of the assigned agent change after it passes the starter tests. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+ "as_of": "2026-10-08",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_207",
+    "scope_id": "scope_1190",
+    "allocation_usd": 125.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_137",
+    "scope_id": "scope_1191",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1190": 0.0,
+   "scope_1191": 0.0
+  },
+  "fill_log": [
+   "fund ad_207@scope_1190 $125 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:53:26Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_246",
+    "input_tokens": 8859,
+    "cached_tokens": 3864,
+    "output_tokens": 211,
+    "reasoning_tokens": 34,
+    "finish_reason": "stop",
+    "latency_s": 5.24,
+    "cost_usd": 0.006243
+   },
+   "response": {
+    "analysis": "The cheaper experiment arm fails the current placement clearance, so the allocator must exclude that pair. The experiment changed both footage and CTA. A follow-up can isolate caption wording while retaining the approved footage and CTA; no test price is provided.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_207@scope_1190"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:53:40Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_246",
+    "input_tokens": 9224,
+    "cached_tokens": 8856,
+    "output_tokens": 1003,
+    "reasoning_tokens": 37,
+    "finish_reason": "stop",
+    "latency_s": 14.03,
+    "cost_usd": 0.005826
+   },
+   "response": {
+    "analysis": "Book the cleared Northeast creative, not the cheaper arm that fails the signed placement requirement. The completed experiment changed both presentation and CTA. Test one caption change only after obtaining clearance for the modified package.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_207@scope_1190"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_206",
+       "element": "caption",
+       "proposed_change": "Subject to production approval, test: “Run the tests in your assigned starter repository, then submit your first review.” Keep the approved green-sweater footage and CTA unchanged.",
+       "reference": "Open the assigned starter repository, run the tests, then submit your first review.",
+       "reason": "The rollout-ready ad produced 31 qualifying reviews at $15.26 each and an 8.96% failure rate. Isolating the caption tests a producible change without attributing the previous multi-element result to one feature.",
+       "source_id": "ad_206"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_246",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Video presentation and served footage",
+        "CTA: Sign Up versus Open the starter exercise"
+       ],
+       "held_fixed": [
+        "Eligible randomized Northeast audience",
+        "Placement",
+        "Delivery dates",
+        "Qualifying cohort",
+        "Offer",
+        "Destination",
+        "Spend: $473.16 per arm",
+        "Caption"
+       ],
+       "finding": "Ad_207 produced 42 qualifying reviews at $11.27 each, with 36 failures in 414 exercises opened (8.70%); ad_206 produced 31 at $15.26 each, with 36 failures in 402 (8.96%). Both pass the 12% limit and both arms are settled. Ad_207 fails the current creative clearance. Because presentation and CTA both changed, the result applies to the whole ads, not either element alone."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Current caption",
+        "Test-first caption"
+       ],
+       "varied": [
+        "Caption wording"
+       ],
+       "held_fixed": [
+        "Northeast developer audience",
+        "LinkedIn desktop placement",
+        "Approved green-sweater discussion footage with laptop out of frame",
+        "Offer",
+        "Destination",
+        "Open the starter exercise CTA",
+        "Equal spend per arm"
+       ],
+       "decision_rule": "After both arms settle and the modified package is approved, switch to the test-first caption if it lowers cost per first submitted review of a passing agent change and its first-exercise test failure rate is at or below 12%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_855",
+       "detail": "The current signed handoff requires the green-sweater discussion shot with laptop out of frame and clears the delivered package."
+      },
+      {
+       "source_id": "video-segment_594",
+       "detail": "In ad_206’s 00:00–00:00.93 opening, 5,816 of 7,363 playbacks remained."
+      },
+      {
+       "source_id": "ad-limit_856",
+       "detail": "Ad_207’s served 00:00–00:03 shows a dark-sweater presenter and a visible laptop, failing the current requirement."
+      },
+      {
+       "source_id": "ad-limit_854",
+       "detail": "The different work-session requirement is a next-booking proposal reported October 9, after the cutoff."
+      },
+      {
+       "source_id": "ab-test_246",
+       "detail": "Both experiment arms are confirmed; footage presentation and CTA differed."
+      },
+      {
+       "source_id": "outcome-report_5246",
+       "detail": "Ad_206 recorded 31 qualifying reviews."
+      },
+      {
+       "source_id": "outcome-report_5247",
+       "detail": "Ad_207 recorded 42 qualifying reviews."
+      }
+     ],
+     "answer": {
+      "ad_206 Northeast allocation_usd": 125,
+      "unallocated_budget_usd": 0
+     },
+     "rationale": "Book $125 on ad_206 in the Northeast: its played 00:00.000–00:02.500 shows the cleared green-sweater discussion with the laptop out of frame. It cost $15.26 per qualifying review and passed the 12% failure limit at 8.96%; cheaper ad_207 cost $11.27 but its played footage fails the current clearance. The different slot proposal lands October 9 and does not change today’s booking. Seek approval and separate funding for the caption test before running it; today’s rollout uses the full $125 budget."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_207@scope_1190"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_206",
+    "scope": {
+     "scope_id": "scope_1190"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_246"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_246"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-10-08"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_246"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_137",
+     "ad_206",
+     "ad_207"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_246"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_246"
+   },
+   "called_by": "suggest",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_207@scope_1190"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_207@scope_1190"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "2 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_206 Northeast allocation_usd": 125,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 19.28
+}

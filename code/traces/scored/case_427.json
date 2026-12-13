@@ -1,0 +1,276 @@
+{
+ "case_id": "case_427",
+ "question": "The account team credits a single creative edit for the improvement in first submitted reviews of passing agent changes. What can we claim and where could we repeat it? Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+ "as_of": "2026-10-09",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_185",
+    "scope_id": "scope_244",
+    "allocation_usd": 125.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_136",
+    "scope_id": "scope_245",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_244": 0.0,
+   "scope_245": 0.0
+  },
+  "fill_log": [
+   "fund ad_185@scope_244 $125 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:58:09Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_427",
+    "input_tokens": 6606,
+    "cached_tokens": 3864,
+    "output_tokens": 988,
+    "reasoning_tokens": 202,
+    "finish_reason": "stop",
+    "latency_s": 5.75,
+    "cost_usd": 0.000807
+   },
+   "response": {
+    "analysis": "The randomized Northeast test changed one element: an added opening line; audience, placement, dates, asset, offer, original body, CTA, and spend were held fixed. Both arms have confirmed qualifying reviews and pass the 12% failure-rate ceiling. Repeat only in eligible scopes: West Coast is ineligible, despite its lower reported cost per outcome.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_185",
+       "element": "opening line of the ad copy",
+       "proposed_change": "Keep the added opening line: “Run the starter tests before submitting your first agent-change review.”",
+       "reference": "Run the starter tests before submitting your first agent-change review.",
+       "reason": "In the randomized Northeast test, the version with this line produced 78 confirmed reviews at $2.72 each, versus 36 at $5.90 for control; both arms passed the 12% failure-rate limit.",
+       "source_id": "ad_185"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_427",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Added opening line: “Run the starter tests before submitting your first agent-change review.”"
+       ],
+       "held_fixed": [
+        "Audience eligibility",
+        "LinkedIn feed placement",
+        "Delivery date",
+        "Media asset",
+        "Offer",
+        "Original body copy",
+        "CTA label",
+        "Total arm spend"
+       ],
+       "finding": "Arm B (the added opening line) generated 78 confirmed qualifying reviews at $2.72 per review; its first-exercise test failure rate was 10.87% (30/276), passing the <=12% limit. Arm A generated 36 confirmed qualifying reviews at $5.90 per review; its rate was 10.68% (33/309), also passing. The test isolates the added opening line, so the improvement can be credited to that edit. No result is pending."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_427",
+       "detail": "Randomized Northeast test; both arms shared audience, placement, dates, asset, offer, original body, CTA, and spend, and the added opening line was the stated change."
+      },
+      {
+       "source_id": "outcome-report_1460",
+       "detail": "Treatment arm recorded 78 confirmed qualifying reviews."
+      },
+      {
+       "source_id": "secondary-report_800",
+       "detail": "Treatment arm's first-exercise test failure rate was 10.87% (30/276), confirmed and within the 12% ceiling."
+      },
+      {
+       "source_id": "outcome-report_1458",
+       "detail": "Control arm recorded 36 confirmed qualifying reviews."
+      },
+      {
+       "source_id": "secondary-report_799",
+       "detail": "Control arm's first-exercise test failure rate was 10.68% (33/309), confirmed and within the 12% ceiling."
+      },
+      {
+       "source_id": "scope_244",
+       "detail": "Northeast scope is eligible and has a $125 scope cap."
+      },
+      {
+       "source_id": "scope_245",
+       "detail": "West Coast scope is ineligible."
+      }
+     ],
+     "answer": {},
+     "rationale": "Repeat ad_185 in the Northeast: the added opening line was the sole tested edit, and the treatment delivered 78 first submitted reviews at $2.72 each versus 36 at $5.90 for control; both failure rates passed the 12% limit. West Coast is not eligible for this booking, despite ad_136's $1.94 cost per review. The current $125 budget fits the Northeast scope cap."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_185",
+    "scope": {
+     "scope_id": "scope_244"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_427"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_427"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-10-09"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_427"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_135",
+     "ad_136",
+     "ad_185"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_427"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_427"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 5.77
+}

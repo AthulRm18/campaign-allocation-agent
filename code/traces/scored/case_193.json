@@ -1,0 +1,296 @@
+{
+ "case_id": "case_193",
+ "question": "Can we use Gong cha Vietnam to set an engagement target for the next creative test? Which client spend still makes sense for fulfilled paid featured-drink orders? Use delivery_2078 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+ "as_of": "2026-07-26",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_102",
+    "scope_id": "scope_1164",
+    "allocation_usd": 135.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 135.0,
+  "rejected": [
+   {
+    "ad_id": "ad_102",
+    "scope_id": "scope_1163",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_101",
+    "scope_id": "scope_1165",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1163": 0.0,
+   "scope_1164": 0.0,
+   "scope_1165": 0.0
+  },
+  "fill_log": [
+   "fund ad_102@scope_1164 $135 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:50:43Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_193",
+    "input_tokens": 6366,
+    "cached_tokens": 3864,
+    "output_tokens": 1343,
+    "reasoning_tokens": 472,
+    "finish_reason": "stop",
+    "latency_s": 8.77,
+    "cost_usd": 0.00096
+   },
+   "response": {
+    "analysis": "The request asks whether Gong cha Vietnam can set an engagement target, what CHAGEE spend is still supportable for fulfilled paid orders, and for a peer-inspired creative idea. The pack contains no Gong cha Vietnam creative or results. Delivery_2078 reports clicks, not the requested fulfilled, deduplicated orders, and its scope is ineligible. The eligible Los Angeles option has confirmed order and cancellation results.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_102",
+       "element": "featured-drink image",
+       "proposed_change": "Test a crop that makes the smaller close-up of the drink’s marbled texture more prominent, while retaining the full drink image and existing copy.",
+       "reference": "The smaller polaroid shows a close-up of the tea’s marbled texture.",
+       "reason": "The pack has no Gong cha Vietnam creative to draw an idea from; this is a producible idea from the available CHAGEE creative. The current eligible ad has 152 confirmed fulfilled orders at $3.92 each and a 4.35% cancellation rate, within the 8% limit.",
+       "source_id": "ad_102"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "current featured-drink image",
+        "marbled-texture close-up more prominent"
+       ],
+       "varied": [
+        "image crop/emphasis"
+       ],
+       "held_fixed": [
+        "Los Angeles pickup audience",
+        "Facebook mobile iOS feed placement",
+        "existing copy",
+        "CTA",
+        "offer",
+        "spend per arm"
+       ],
+       "decision_rule": "Switch to the marbled-texture treatment only if it lowers cost per fulfilled paid featured-drink order and its settled paid-pickup cancellation rate remains at or below 8% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_2078",
+       "detail": "The referenced extract records 1,408 outbound clicks, but no qualifying fulfilled-order or cancellation report; its Los Angeles iOS scope is marked ineligible."
+      },
+      {
+       "source_id": "outcome-report_4360",
+       "detail": "Ad_102 in the eligible Los Angeles scope has 152 confirmed qualifying fulfilled orders."
+      },
+      {
+       "source_id": "secondary-report_2128",
+       "detail": "Ad_102 has 13 cancellations among 299 paid orders, a confirmed 4.35% rate against the 8% maximum."
+      },
+      {
+       "source_id": "scope_1164",
+       "detail": "The Los Angeles Facebook mobile iOS en-US 18+ scope is eligible and has a $135 cap."
+      },
+      {
+       "source_id": "ad_102",
+       "detail": "The available CHAGEE creative shows a smaller polaroid close-up of the tea’s marbled texture; no Gong cha Vietnam creative is included in the pack."
+      }
+     ],
+     "answer": {
+      "funded_ad": "ad_102",
+      "funded_market": "Los Angeles",
+      "spend_usd": 135,
+      "confirmed_fulfilled_orders_in_reference_performance": 152,
+      "cost_per_fulfilled_order_usd": 3.92,
+      "paid_pickup_cancellation_rate_pct": 4.35,
+      "cancellation_limit_pct": 8,
+      "delivery_2078_outbound_clicks_not_qualifying_orders": 1408
+     },
+     "rationale": "Use ad_102 in Los Angeles, up to the $135 scope cap: it has 152 confirmed fulfilled orders at $3.92 each and a 4.35% cancellation rate, below the 8% limit. Do not use delivery_2078’s 1,408 clicks as an engagement target for fulfilled orders; its scope is ineligible and it has no qualifying order report. Gong cha Vietnam evidence is absent, so it cannot set a target or support a peer-inspired idea; the proposed image treatment draws instead on the available CHAGEE creative."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_1164"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_193"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_193"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-07-26"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_193"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_101",
+     "ad_102"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_193"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2078"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_193"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "funded_ad": "ad_102",
+  "funded_market": "Los Angeles",
+  "spend_usd": 135,
+  "confirmed_fulfilled_orders_in_reference_performance": 152,
+  "cost_per_fulfilled_order_usd": 3.92,
+  "paid_pickup_cancellation_rate_pct": 4.35,
+  "cancellation_limit_pct": 8,
+  "delivery_2078_outbound_clicks_not_qualifying_orders": 1408
+ },
+ "seconds": 8.79
+}

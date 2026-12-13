@@ -1,0 +1,338 @@
+{
+ "case_id": "case_157",
+ "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Does moving the first-order cue earlier reduce low-intent installs? Placement approval requires the shipped creative to use first app order browsing wording and visual. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+ "as_of": "2026-10-16",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_97",
+    "scope_id": "scope_1141",
+    "allocation_usd": 130.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 130.0,
+  "rejected": [
+   {
+    "ad_id": "ad_99",
+    "scope_id": "scope_1142",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1141": 0.0,
+   "scope_1142": 0.0
+  },
+  "fill_log": [
+   "fund ad_97@scope_1141 $130 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:33:00Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_157",
+    "input_tokens": 5727,
+    "cached_tokens": 3949,
+    "output_tokens": 326,
+    "reasoning_tokens": 100,
+    "finish_reason": "stop",
+    "latency_s": 9.12,
+    "cost_usd": 0.003605
+   },
+   "response": {
+    "analysis": "The placement requires both first-order browsing copy and a suitable visual. Ad 97 lacks the phone visual, so exclude it in Colorado and rerun the allocator. Ad 98 passes the settled uninstall limit; no isolated test establishes whether moving the cue earlier reduces low-intent installs.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_97@scope_1141"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:33:11Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_157",
+    "input_tokens": 6101,
+    "cached_tokens": 5724,
+    "output_tokens": 737,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 10.93,
+    "cost_usd": 0.004348
+   },
+   "response": {
+    "analysis": "Fund the compliant Colorado ad. The two observed ads have equal cost per fulfilled first order and both pass the uninstall ceiling, but their creative differences do not isolate cue timing.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_97@scope_1141"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_98",
+       "element": "placement copy and image",
+       "proposed_change": "Keep the first-app-order browsing sentence and the image of the woman holding a smartphone visible.",
+       "reference": "“Open the app to browse what’s available and place your first app order.”; woman holding a smartphone in purple lighting",
+       "reason": "The placement requires first app order browsing wording and visual; the ad produced 114 fulfilled first orders at $4.50 each and a 7.02% uninstall rate.",
+       "source_id": "ad_98"
+      }
+     ],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "ad_97",
+       "detail": "The image shows two models in a room, rather than the phone visual required for this placement."
+      },
+      {
+       "source_id": "ad_98",
+       "detail": "The copy mentions browsing and a first app order; the image shows a woman holding a smartphone."
+      },
+      {
+       "source_id": "outcome-report_4297",
+       "detail": "Ad 98 recorded 114 fulfilled first orders at $4.50 per order."
+      },
+      {
+       "source_id": "secondary-report_2102",
+       "detail": "Ad 98 had 24 seven-day uninstalls among 342 installs, or 7.02%."
+      },
+      {
+       "source_id": "outcome-report_4295",
+       "detail": "Ad 97 recorded 114 fulfilled first orders at $4.50 per order."
+      },
+      {
+       "source_id": "secondary-report_2101",
+       "detail": "Ad 97 had 24 seven-day uninstalls among 324 installs, or 7.41%."
+      },
+      {
+       "source_id": "ad_99",
+       "detail": "Ad 99 ran in the ineligible Texas scope."
+      }
+     ],
+     "answer": {
+      "ad_98 Colorado allocation_usd": 130,
+      "unallocated_budget_usd": 0
+     },
+     "sub_questions": [
+      {
+       "ask": "Which existing ad can we fund under the placement review, and what exactly should we keep visible?",
+       "answer": "Fund ad_98 with $130 in eligible Colorado. Keep its first-app-order browsing sentence and the woman holding a smartphone visible."
+      },
+      {
+       "ask": "Does moving the first-order cue earlier reduce low-intent installs?",
+       "answer": "Not established: the ads differ in more than cue timing and there is no isolated test. Ad_98 had a 7.02% seven-day uninstall rate versus 7.41% for ad_97; both passed the 10% ceiling."
+      }
+     ],
+     "rationale": "Use ad_98 for $130 in Colorado, keeping its first-app-order browsing sentence and smartphone image visible. It cost $4.50 per fulfilled first order, with 24 uninstalls in 342 installs, or 7.02%, below the 10% ceiling. Ad_97 also cost $4.50 and passed at 7.41%, but its two-model image lacks the required phone visual; Texas is ineligible. The lower uninstall rate does not establish that an earlier cue reduces low-intent installs because the creatives differ in more than timing."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "the final plan differs from the deterministic draft (draft funds ad_97@scope_1141 $130): confirm every added constraint is required by the request or a record"
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_97@scope_1141"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_1141"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_157"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_157"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-10-16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_157"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_97",
+     "ad_98",
+     "ad_99"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_157"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_157"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_97@scope_1141"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_97@scope_1141"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "drop_non_edit_creative",
+   "args": {
+    "proposed_change": "Keep the first-app-order browsing sentence and the image of the woman holding a smartphone visible."
+   },
+   "called_by": "writer",
+   "result_summary": "dropped"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_98 Colorado allocation_usd": 130,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 20.1
+}

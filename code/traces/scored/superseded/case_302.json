@@ -1,0 +1,432 @@
+{
+ "case_id": "case_302",
+ "question": "Review the A/B report for retained Soundgear Clips orders. Can the team apply the proposed creative edit in California before the next flight? Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+ "as_of": "2026-07-17",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_117",
+    "scope_id": "scope_229",
+    "allocation_usd": 150.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 150.0,
+  "rejected": [
+   {
+    "ad_id": "ad_181",
+    "scope_id": "scope_229",
+    "reason": "secondary metric pending (settles 2026-07-21)"
+   },
+   {
+    "ad_id": "ad_118",
+    "scope_id": "scope_230",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_229": 0.0,
+   "scope_230": 0.0
+  },
+  "fill_log": [
+   "fund ad_117@scope_229 $150 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:54:47Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_302",
+    "input_tokens": 7026,
+    "cached_tokens": 3864,
+    "output_tokens": 1236,
+    "reasoning_tokens": 237,
+    "finish_reason": "stop",
+    "latency_s": 6.95,
+    "cost_usd": 0.000973
+   },
+   "response": {
+    "analysis": "The client asks whether the California copy-opening edit can be adopted before the next flight, based on retained paid, fulfilled orders and the return-rate ceiling. The treatment improved cost per retained order, but its secondary rate is pending until after the decision deadline, so it does not pass today. Fund the eligible control; do not treat order-placed funnel counts as retained outcomes.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_181",
+       "element": "opening line of the copy",
+       "proposed_change": "Use the treatment opening, “See how the clip sits around your ear before choosing a pair.”",
+       "reference": "See how the clip sits around your ear before choosing a pair.",
+       "reason": "The treatment recorded 147 retained orders at $6.10 each versus the control’s 84 at $10.67, but its eligible return rate is pending and cannot yet meet the 10% ceiling.",
+       "source_id": "ad_181"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_302",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Added opening line to the existing ad copy: control opened “Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.”; treatment opened “See how the clip sits around your ear before choosing a pair.”"
+       ],
+       "held_fixed": [
+        "Audience eligibility",
+        "Instagram feed placement in California",
+        "Delivery date",
+        "Media asset",
+        "Offer",
+        "Original body copy",
+        "CTA label, Shop now",
+        "Total arm spend"
+       ],
+       "finding": "The treatment recorded 147 confirmed retained orders at $6.10 per order versus the control’s 84 at $10.67. The control’s eligible return rate was 9.32% (55/590), passing the <=10% limit; the treatment rate is pending, with a report due 2026-07-21, so it does not pass today. The opening-copy change was isolated and can be credited; the 744 and 642 order-placed counts are funnel counts, not retained outcomes."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_302",
+       "detail": "The randomized California Instagram feed test changed the opening copy and held audience, placement, dates, media asset, offer, original body copy, CTA, and arm spend fixed."
+      },
+      {
+       "source_id": "outcome-report_1412",
+       "detail": "Control ad_117 recorded 84 confirmed qualifying retained orders from $896.07 spend, or $10.67 per outcome."
+      },
+      {
+       "source_id": "outcome-report_1414",
+       "detail": "Treatment ad_181 recorded 147 confirmed qualifying retained orders from $896.07 spend, or $6.10 per outcome."
+      },
+      {
+       "source_id": "secondary-report_773",
+       "detail": "Control eligible return rate was confirmed at 9.32% (55/590), within the <=10% ceiling."
+      },
+      {
+       "source_id": "secondary-report_774",
+       "detail": "Treatment eligible return rate was pending at cutoff and was scheduled to settle 2026-07-21."
+      },
+      {
+       "source_id": "scope_229",
+       "detail": "California Instagram feed iOS scope for the specified audience and age band is eligible, with a $150 cap."
+      },
+      {
+       "source_id": "scope_230",
+       "detail": "Florida scope is ineligible and cannot be funded."
+      }
+     ],
+     "answer": {
+      "control_cost_per_retained_order_usd": 10.67,
+      "control_retained_orders": 84,
+      "control_return_rate_pct": 9.32,
+      "treatment_cost_per_retained_order_usd": 6.1,
+      "treatment_retained_orders": 147,
+      "treatment_return_rate_status": "Pending; report due 2026-07-21",
+      "california_control_allocation_usd": 150,
+      "unallocated_budget_usd": 0
+     },
+     "rationale": "Use ad_117 in California for the $150 booking: it produced 84 retained orders at $10.67 each and passed the return-rate ceiling at 9.32%. The proposed opening line was cheaper in the test—147 retained orders at $6.10 each—but its return rate is pending until 2026-07-21, after the 2026-07-20 decision deadline, so the edit cannot be cleared for this booking. Revisit it after the report lands if it meets the 10% ceiling."
+    }
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:54:54Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_302",
+    "input_tokens": 8056,
+    "cached_tokens": 7023,
+    "output_tokens": 1308,
+    "reasoning_tokens": 131,
+    "finish_reason": "stop",
+    "latency_s": 6.41,
+    "cost_usd": 0.000828
+   },
+   "response": {
+    "analysis": "The treatment’s retained-order cost improved, but its return rate was pending at cutoff, so it cannot be adopted for this booking. Keep the eligible control funded now and propose a one-element copy-opening test for a later flight, with the treatment eligible to replace the control only after both arms’ primary and secondary results settle. No test price or timing is stated, so omit a quote.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_181",
+       "element": "opening line of the copy",
+       "proposed_change": "Use the treatment opening, “See how the clip sits around your ear before choosing a pair.”",
+       "reference": "See how the clip sits around your ear before choosing a pair.",
+       "reason": "In the reported test, the treatment recorded 147 retained orders at $6.10 each versus the control’s 84 at $10.67, but its return rate is pending and cannot yet pass the 10% ceiling.",
+       "source_id": "ad_181"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_302",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Opening copy: control opens “Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.”; treatment adds “See how the clip sits around your ear before choosing a pair.”"
+       ],
+       "held_fixed": [
+        "Audience eligibility",
+        "Instagram feed placement in California",
+        "Delivery date",
+        "Media asset",
+        "Offer",
+        "Original body copy",
+        "CTA label, Shop now",
+        "Total arm spend"
+       ],
+       "finding": "The treatment recorded 147 confirmed retained orders at $6.10 per order versus the control’s 84 at $10.67. The control’s eligible return rate was 9.32% (55/590), passing the <=10% limit; the treatment rate was pending at cutoff and is scheduled to settle 2026-07-21, so it does not pass today. The isolated opening-copy change can be credited. Order-placed counts are funnel counts, not qualifying retained orders."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Current opening: “Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.”",
+        "Order-ahead opening: “See how the clip sits around your ear before choosing a pair.”"
+       ],
+       "varied": [
+        "Opening line of the copy"
+       ],
+       "held_fixed": [
+        "California audience: Shoppers comparing open-ear clips for daily use",
+        "Instagram feed placement on iOS",
+        "Original body copy after the opening line",
+        "Shop now CTA",
+        "Offer",
+        "Media asset",
+        "Spend per arm"
+       ],
+       "decision_rule": "Switch to the order-ahead opening only if, after both arms settle, it has a lower cost per retained eligible Soundgear Clips order and its eligible return rate is at or below 10%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_302",
+       "detail": "The randomized California Instagram feed test changed the opening copy and held audience, placement, dates, media asset, offer, original body copy, CTA, and arm spend fixed."
+      },
+      {
+       "source_id": "outcome-report_1412",
+       "detail": "Control ad_117 recorded 84 confirmed qualifying retained orders from $896.07 spend, or $10.67 per outcome."
+      },
+      {
+       "source_id": "outcome-report_1414",
+       "detail": "Treatment ad_181 recorded 147 confirmed qualifying retained orders from $896.07 spend, or $6.10 per outcome."
+      },
+      {
+       "source_id": "secondary-report_773",
+       "detail": "Control eligible return rate was confirmed at 9.32% (55/590), within the <=10% ceiling."
+      },
+      {
+       "source_id": "secondary-report_774",
+       "detail": "Treatment eligible return rate was pending at cutoff and scheduled to settle 2026-07-21."
+      },
+      {
+       "source_id": "scope_229",
+       "detail": "California Instagram feed iOS scope for the specified audience and age band is eligible, with a $150 cap."
+      },
+      {
+       "source_id": "scope_230",
+       "detail": "Florida scope is ineligible and cannot be funded."
+      }
+     ],
+     "answer": {
+      "control_cost_per_retained_order_usd": 10.67,
+      "control_retained_orders": 84,
+      "control_return_rate_pct": 9.32,
+      "treatment_cost_per_retained_order_usd": 6.1,
+      "treatment_retained_orders": 147,
+      "treatment_return_rate_status": "Pending; report due 2026-07-21",
+      "california_control_allocation_usd": 150,
+      "unallocated_budget_usd": 0
+     },
+     "rationale": "Use ad_117 in California for the $150 booking: it produced 84 retained orders at $10.67 each and passed the return-rate ceiling at 9.32%. The edited opening was cheaper in the test—147 retained orders at $6.10 each—but its return rate is pending until 2026-07-21, after the 2026-07-20 decision deadline, so it cannot be cleared for this booking. Retest the current opening against the order-ahead opening and switch only if the new result is cheaper per retained order and meets the 10% return-rate ceiling."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "repair_request": [
+  "the question asks for a proposed test but comparisons has no status=proposed entry"
+ ],
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_229"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_302"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_302"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-07-17"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_302"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_117",
+     "ad_118",
+     "ad_181"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_302"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_302"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "control_cost_per_retained_order_usd": 10.67,
+  "control_retained_orders": 84,
+  "control_return_rate_pct": 9.32,
+  "treatment_cost_per_retained_order_usd": 6.1,
+  "treatment_retained_orders": 147,
+  "treatment_return_rate_status": "Pending; report due 2026-07-21",
+  "california_control_allocation_usd": 150,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 13.39
+}

@@ -1,0 +1,241 @@
+{
+ "case_id": "case_617",
+ "question": "Which additional spend can we actually use for retained eligible Air Monarch IV orders before the next operating cutoff? An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.",
+ "as_of": "2026-09-24",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_92",
+    "scope_id": "scope_1066",
+    "allocation_usd": 125.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 125.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_1066": 0.0,
+   "scope_1067": 80.0
+  },
+  "fill_log": [
+   "fund ad_92@scope_1066 $125 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:02:56Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_617",
+    "input_tokens": 5594,
+    "cached_tokens": 3864,
+    "output_tokens": 545,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 4.12,
+    "cost_usd": 0.000484
+   },
+   "response": {
+    "analysis": "Determine additional spend usable before the next cutoff for retained, eligible Air Monarch IV orders. The confirmed secondary rates pass, but the in-force local ad limits and scope caps govern capacity; the future California release is not effective yet. The draft allocation uses $125 of the $125 budget, so clarify it represents available spend, not historical spend already consumed.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_4078",
+       "detail": "California ad_92 has 162 confirmed retained eligible Air Monarch IV orders; cost per qualifying outcome is $3.96."
+      },
+      {
+       "source_id": "secondary-report_2009",
+       "detail": "California return rate is 46/621 (7.41%), below the 10% ceiling."
+      },
+      {
+       "source_id": "ad-limit_470",
+       "detail": "California ad_92 has $125 in-force approved local capacity; it cannot be transferred."
+      },
+      {
+       "source_id": "ad-limit_472",
+       "detail": "New York ad_93 has $62 in-force approved backup capacity."
+      },
+      {
+       "source_id": "secondary-report_2010",
+       "detail": "New York return rate is 48/628 (7.64%), below the 10% ceiling."
+      },
+      {
+       "source_id": "ad-limit_471",
+       "detail": "California’s next-release limit is effective 2026-09-28, after the 2026-09-27 decision deadline."
+      }
+     ],
+     "answer": {
+      "additional_spend_before_next_operating_cutoff_usd": 125,
+      "retained_orders_at_historical_california_cost_per_outcome_estimate": 31.57,
+      "new_york_capacity_not_usable_with_remaining_budget_usd": 62
+     },
+     "rationale": "Use up to $125 on California ad_92 before the cutoff: its settled return rate is 7.41%, under the 10% ceiling, and its confirmed cost is $3.96 per retained order. New York ad_93 also passes at 7.64%, but its $62 local capacity cannot be used after the $125 budget is allocated to the more efficient California option. California’s next release starts September 28, after the September 27 deadline; the estimated 31.57 orders uses historical cost and is not guaranteed."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_1066"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_617"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_617"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-09-24"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_617"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_92",
+     "ad_93"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_617"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_617"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "additional_spend_before_next_operating_cutoff_usd": 125,
+  "retained_orders_at_historical_california_cost_per_outcome_estimate": 31.57,
+  "new_york_capacity_not_usable_with_remaining_budget_usd": 62
+ },
+ "seconds": 4.13
+}

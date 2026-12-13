@@ -1,0 +1,379 @@
+{
+ "case_id": "case_457",
+ "question": "Use the Nashik receipt pilot to reserve the next slot. The account team wants to reuse the opening. Reconcile the assignment audit, paid receipts and rejected codes, state what can be credited to the new opening line, and give a clean comparison if needed. Count one paid receipt-verified purchase per eligible campaign code. Check the signed storefront artwork clearance for the next booking and say what must be displayed if you fund either supplied caption.",
+ "as_of": "2026-05-22",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_167",
+    "scope_id": "scope_189",
+    "allocation_usd": 150.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 150.0,
+  "rejected": [
+   {
+    "ad_id": "ad_72",
+    "scope_id": "scope_190",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_189": 0.0,
+   "scope_190": 0.0
+  },
+  "fill_log": [
+   "fund ad_167@scope_189 $150 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:59:02Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_457",
+    "input_tokens": 7744,
+    "cached_tokens": 3864,
+    "output_tokens": 299,
+    "reasoning_tokens": 95,
+    "finish_reason": "stop",
+    "latency_s": 6.91,
+    "cost_usd": 0.005568
+   },
+   "response": {
+    "analysis": "Both Nashik ads pass the receipt and code-rate checks, but their served images fail the signed artwork clearance. The reconciled pilot isolates the added opening on the historical uncropped image; its effect on the required crop is not established.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_167@scope_189",
+         "ad_71@scope_189"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:59:19Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_457",
+    "input_tokens": 8100,
+    "cached_tokens": 7741,
+    "output_tokens": 1253,
+    "reasoning_tokens": 44,
+    "finish_reason": "stop",
+    "latency_s": 17.46,
+    "cost_usd": 0.007011
+   },
+   "response": {
+    "analysis": "The reconciled pilot isolates the added opening, but neither served Nashik creative meets the next booking’s artwork clearance. Hold the budget and compare the openings on the cleared crop.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_167@scope_189",
+       "ad_71@scope_189"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_167",
+       "element": "opening line",
+       "proposed_change": "For a clean comparison on the cleared crop, test adding “Visit the Panchvati parlour in Nashik for this campaign.” before the original body copy against the original body copy alone.",
+       "reference": "Visit the Panchvati parlour in Nashik for this campaign.",
+       "reason": "The historical treatment produced 81 verified purchases at $4.35 each versus 48 at $7.34 for the control, but both used the now-uncleared full image.",
+       "source_id": "ab-test_457"
+      },
+      {
+       "ad_variant_id": "ad_167",
+       "element": "storefront image crop",
+       "proposed_change": "Display only the top 76% of the storefront photo, excluding the other store’s address; retain the supplied Nashik caption and Learn more CTA unchanged for a booking.",
+       "reference": "Store address text on the bottom of the creative: 'PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARAHTRA-431136'",
+       "reason": "The signed clearance permits only the top 76% render; the served full image displays a Sambhajinagar address.",
+       "source_id": "ad-limit_706"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_457",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Added Nashik opening sentence"
+       ],
+       "held_fixed": [
+        "Nashik audience and market",
+        "Facebook mobile Android placement",
+        "Original body copy",
+        "Offer and Learn more CTA",
+        "Full uncropped image",
+        "Delivery dates and audit window",
+        "Spend",
+        "Mutually exclusive assignment roster"
+       ],
+       "finding": "The reconciled roster had one eligible assignment per subject, with the second treatment batch preassigned to disjoint subjects and distinct eligible event keys across the experiment. The original opening produced 48 verified purchases at $7.34 each and 30 invalid codes in 327, or 9.17%; the added opening produced 81 at $4.35 each and 27 invalid codes in 321, or 8.41%. Both pass the 10% ceiling and both reports are confirmed. The opening can be credited for the observed historical comparison, but its performance with the required cropped image is untested. Directions taps are not purchases."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Original opening on cleared crop",
+        "Added Nashik opening on cleared crop"
+       ],
+       "varied": [
+        "Opening sentence"
+       ],
+       "held_fixed": [
+        "Nashik nearby-parlour audience, ages 18–24, en-IN",
+        "Facebook feed, mobile Android placement",
+        "Top 76% storefront crop",
+        "Original body copy",
+        "Learn more CTA",
+        "Offer",
+        "Equal spend per arm"
+       ],
+       "decision_rule": "After both arms settle, switch to the added opening if it has a lower cost per verified eligible purchase and its invalid campaign code rate is at or below 10%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_457",
+       "detail": "The post-flight assignment audit reconciled mutually exclusive subjects and distinct eligible event keys; both arms spent $352.23."
+      },
+      {
+       "source_id": "outcome-report_1290",
+       "detail": "The control recorded 48 confirmed qualifying purchases."
+      },
+      {
+       "source_id": "outcome-report_1292",
+       "detail": "One of the treatment’s confirmed outcome reports contributes to its pooled 81 purchases."
+      },
+      {
+       "source_id": "outcome-report_1294",
+       "detail": "The second treatment outcome report contributes to its pooled 81 purchases."
+      },
+      {
+       "source_id": "secondary-report_710",
+       "detail": "The control had 30 invalid codes out of 327."
+      },
+      {
+       "source_id": "secondary-report_711",
+       "detail": "One treatment secondary report contributes to the pooled 27 invalid codes out of 321."
+      },
+      {
+       "source_id": "secondary-report_712",
+       "detail": "The second treatment secondary report contributes to the pooled 27 invalid codes out of 321."
+      },
+      {
+       "source_id": "ad-limit_706",
+       "detail": "The next Nashik placement permits only the top 76% storefront crop, with supplied caption and CTA unchanged; other-store addresses are excluded."
+      },
+      {
+       "source_id": "ad-limit_705",
+       "detail": "The same crop and caption requirements apply to ad_71."
+      },
+      {
+       "source_id": "delivery_620",
+       "detail": "The Parbhani result is in an ineligible scope."
+      }
+     ],
+     "answer": {
+      "unallocated_budget_usd": 150,
+      "control_verified_purchases": 48,
+      "treatment_verified_purchases": 81
+     },
+     "rationale": "Hold the $150 Nashik booking: both supplied images show a Sambhajinagar address and fail the signed clearance. The added opening delivered 81 verified purchases at $4.35 each versus 48 at $7.34, and both invalid-code rates passed the 10% limit; the audited comparison supports the opening’s historical effect. For either caption, display only the top 76% storefront crop, exclude the other address, and retain the supplied Nashik caption and CTA unchanged. Reassess the cleared render and compare openings on that crop before changing the plan."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_167@scope_189",
+   "ad_71@scope_189"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [],
+  "unallocated_budget_usd": 150
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_457"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_457"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-05-22"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_457"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_167",
+     "ad_71",
+     "ad_72"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_457"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_457"
+   },
+   "called_by": "suggest",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_167@scope_189",
+      "ad_71@scope_189"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_167@scope_189",
+      "ad_71@scope_189"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "unallocated_budget_usd": 150,
+  "control_verified_purchases": 48,
+  "treatment_verified_purchases": 81
+ },
+ "seconds": 24.4
+}

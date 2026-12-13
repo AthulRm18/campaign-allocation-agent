@@ -1,0 +1,358 @@
+{
+ "case_id": "case_71",
+ "question": "JBL has one California open-ear placement. Look at the framing of the actual clips against the latest inventory note. Which version can we buy, what did the completed trial establish, and how would you test a single creative edit next? Count an eligible Soundgear Clips order once it is paid, fulfilled, and kept through the return window. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+ "as_of": "2026-07-16",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_201",
+    "scope_id": "scope_1094",
+    "allocation_usd": 150.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 150.0,
+  "rejected": [
+   {
+    "ad_id": "ad_181",
+    "scope_id": "scope_1095",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1094": 0.0,
+   "scope_1095": 0.0
+  },
+  "fill_log": [
+   "fund ad_201@scope_1094 $150 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:44:21Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_71",
+    "input_tokens": 9188,
+    "cached_tokens": 3864,
+    "output_tokens": 329,
+    "reasoning_tokens": 129,
+    "finish_reason": "stop",
+    "latency_s": 8.49,
+    "cost_usd": 0.007162
+   },
+   "response": {
+    "analysis": "The cheaper arm fails the signed placement requirement in its actual playback window. Exclude that pair, fund the compliant arm, and compare the randomized trial as a playback-window test. Propose a single audio edit while preserving the approved visual cue and package.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_201@scope_1094"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:44:35Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_71",
+    "input_tokens": 9556,
+    "cached_tokens": 9185,
+    "output_tokens": 1026,
+    "reasoning_tokens": 53,
+    "finish_reason": "stop",
+    "latency_s": 13.99,
+    "cost_usd": 0.00596
+   },
+   "response": {
+    "analysis": "The cheaper trial arm fails the current signed placement requirement in its actual playback window. Fund the compliant arm and test one audio edit without changing the approved visual cue.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_201@scope_1094"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_200",
+       "element": "opening voiceover",
+       "proposed_change": "Test replacing the opening voiceover with: “Get ready for a 5K with JBL Soundgear Clips.” Keep the running footage and training caption unchanged.",
+       "reference": "00:00–00:04.500",
+       "reason": "The compliant opening retained 79.0% of playbacks across 00:00.4–00:01.68; test whether a product-specific voiceover improves retained-order cost without changing the approved visual cue.",
+       "source_id": "video-segment_555"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_71",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Served playback window: opening training-story footage and caption versus later running footage without the training caption"
+       ],
+       "held_fixed": [
+        "Randomized eligible audience and qualifying cohort",
+        "California Instagram placement",
+        "Delivery dates",
+        "Offer and destination",
+        "Spend",
+        "Catalog copy, CTA and source video"
+       ],
+       "finding": "Arm 01, ad_200, produced 51 retained orders at $13.45 each, with 20 returns in 300 orders placed (6.67%). Arm 02, ad_201, produced 69 retained orders at $9.94 each, with 20 returns in 315 orders placed (6.35%). Both pass the 10% return limit and both reports are settled. The later playback was cheaper, but fails the current placement requirement. Footage and on-screen caption changed together, so the result cannot be credited to either element alone."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Current opening voiceover",
+        "Product-specific opening voiceover"
+       ],
+       "varied": [
+        "Opening voiceover"
+       ],
+       "held_fixed": [
+        "California open-ear earbud shoppers for calls, ages 45–54, en-US",
+        "Instagram feed on iOS mobile",
+        "Forward-facing running footage and training caption",
+        "Catalog copy",
+        "Shop now CTA",
+        "Offer and destination",
+        "Spend per arm"
+       ],
+       "decision_rule": "After both arms settle, switch if the product-specific voiceover lowers cost per retained eligible order and its eligible return rate is at or below 10%, subject to placement approval."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_819",
+       "detail": "The signed current handoff requires forward-facing outdoor running footage with the training caption."
+      },
+      {
+       "source_id": "ad-limit_820",
+       "detail": "The same signed requirement applies to ad_201; its served window lacks the training caption."
+      },
+      {
+       "source_id": "delivery_1978",
+       "detail": "The served window was 00:00.4–00:04.4, showing forward-facing running and the training caption."
+      },
+      {
+       "source_id": "delivery_1979",
+       "detail": "The served window was 00:31.7–00:35.8, showing running without the training caption."
+      },
+      {
+       "source_id": "ab-test_71",
+       "detail": "The owner-signed randomized trial held audience, placement, dates, offer and destination fixed; both arms spent $685.71."
+      },
+      {
+       "source_id": "ad-limit_818",
+       "detail": "The different side-profile requirement is a next-booking proposal reported July 17, after the cutoff."
+      },
+      {
+       "source_id": "scope_1095",
+       "detail": "The Florida placement is not eligible."
+      }
+     ],
+     "answer": {
+      "ad_200 California allocation_usd": 150,
+      "unallocated_budget_usd": 0
+     },
+     "rationale": "Use ad_200 for the $150 California booking: its 00:00.4–00:04.4 running footage carries the required training caption, and it cost $13.45 per retained order with a 6.67% return rate. Cheaper ad_201 cost $9.94 per retained order but its 00:31.7–00:35.8 playback lacks that caption, so it cannot run in this slot. The side-profile proposal lands July 17 and does not govern today; test the voiceover separately after rollout, subject to approval and funding."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_201@scope_1094"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_200",
+    "scope": {
+     "scope_id": "scope_1094"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_71"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_71"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-07-16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_71"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_181",
+     "ad_200",
+     "ad_201"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_71"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_71"
+   },
+   "called_by": "suggest",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_201@scope_1094"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_201@scope_1094"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "2 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_200 California allocation_usd": 150,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 22.5
+}

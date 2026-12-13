@@ -1,0 +1,421 @@
+{
+ "case_id": "case_569",
+ "question": "We can run one more $125 block for Barnes & Noble. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-12-15 are $18 per qualifying unit for ad_50 and $25 for ad_51. These amounts already reflect returns and offer credits. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+ "as_of": "2026-12-16",
+ "draft_plan": {
+  "allocations": [],
+  "unallocated_budget_usd": 125.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_50",
+    "scope_id": "scope_1444",
+    "reason": "primary metric unavailable (no qualifying outcomes)"
+   },
+   {
+    "ad_id": "ad_51",
+    "scope_id": "scope_1444",
+    "reason": "primary metric unavailable (no qualifying outcomes)"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1444": 125.0
+  },
+  "fill_log": []
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:37:11Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_569",
+    "input_tokens": 6473,
+    "cached_tokens": 3949,
+    "output_tokens": 319,
+    "reasoning_tokens": 48,
+    "finish_reason": "stop",
+    "latency_s": 6.92,
+    "cost_usd": 0.004316
+   },
+   "response": {
+    "analysis": "Use the signed per-unit contributions to value confirmed retained orders; placed orders are not qualifying outcomes. Both ads pass the service limit. The draft lacks unit values, so rerun with the signed terms and compare projected contribution on the $125 booking.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "unit_values": {
+         "ad_50": 18,
+         "ad_51": 25
+        }
+       }
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "125*260/921.05*18-125"
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "125*208/921.05*25-125"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:37:20Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_569",
+    "input_tokens": 6965,
+    "cached_tokens": 6470,
+    "output_tokens": 524,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 9.18,
+    "cost_usd": 0.003439
+   },
+   "response": {
+    "analysis": "The signed values are required to rank net contribution. Both ads pass the service limit; Country Home produces higher projected net contribution on the $125 booking despite fewer retained orders.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "unit_values": {
+       "ad_50": 18,
+       "ad_51": 25
+      }
+     },
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_5144",
+       "detail": "Cozy Cottage recorded 260 confirmed qualifying retained orders on $921.05 spend."
+      },
+      {
+       "source_id": "outcome-report_5146",
+       "detail": "Country Home recorded 208 confirmed qualifying retained orders on $921.05 spend."
+      },
+      {
+       "source_id": "secondary-report_2465",
+       "detail": "Cozy Cottage had 36 late deliveries in 840 orders, or 4.29%."
+      },
+      {
+       "source_id": "secondary-report_2466",
+       "detail": "Country Home had 39 late deliveries in 806 orders, or 4.84%."
+      }
+     ],
+     "answer": {
+      "ad_51_allocation_usd": 125,
+      "ad_51_projected_net_contribution_usd": 580.72,
+      "ad_50_projected_net_contribution_usd": 510.14,
+      "unallocated_usd": 0
+     },
+     "sub_questions": [
+      {
+       "ask": "Which product should lead, using signed contribution per qualifying unit and preserving the service limit?",
+       "answer": "Fund the $125 Northeast block with ad_51, Country Home. Its projected net contribution is $580.72 versus $510.14 for ad_50, Cozy Cottage; both pass the 8% late-delivery limit."
+      }
+     ],
+     "rationale": "Use ad_51, Country Home, for the $125 Northeast block. At the observed retained-order yield and signed $25 per unit, its projected net contribution after spend is $580.72, versus $510.14 for Cozy Cottage at $18 per unit. Country Home's late-delivery rate is 4.84%, within the 8% limit; Cozy Cottage also passes at 4.29%. The 806 and 840 placed orders are not the qualifying retained-order counts."
+    }
+   }
+  },
+  {
+   "turn": 2,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:37:30Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_569",
+    "input_tokens": 7537,
+    "cached_tokens": 6962,
+    "output_tokens": 545,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 9.83,
+    "cost_usd": 0.003648
+   },
+   "response": {
+    "analysis": "Separate the product-selection ask from the signed-contribution calculation. Both ads pass the service limit; Country Home has higher projected net contribution on the $125 booking.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "unit_values": {
+       "ad_50": 18,
+       "ad_51": 25
+      }
+     },
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_5144",
+       "detail": "Cozy Cottage recorded 260 confirmed qualifying retained orders on $921.05 spend."
+      },
+      {
+       "source_id": "outcome-report_5146",
+       "detail": "Country Home recorded 208 confirmed qualifying retained orders on $921.05 spend."
+      },
+      {
+       "source_id": "secondary-report_2465",
+       "detail": "Cozy Cottage had 36 late deliveries in 840 orders, or 4.29%."
+      },
+      {
+       "source_id": "secondary-report_2466",
+       "detail": "Country Home had 39 late deliveries in 806 orders, or 4.84%."
+      }
+     ],
+     "answer": {
+      "ad_51_allocation_usd": 125,
+      "ad_51_projected_net_contribution_usd": 580.72,
+      "ad_50_projected_net_contribution_usd": 510.14,
+      "unallocated_usd": 0
+     },
+     "sub_questions": [
+      {
+       "ask": "Which product should lead while preserving the service limit?",
+       "answer": "Fund the $125 Northeast block with ad_51, Country Home. Its 4.84% late-delivery rate passes the 8% limit."
+      },
+      {
+       "ask": "Calculate value using the signed contribution per qualifying unit for each product.",
+       "answer": "At observed retained-order yields, projected net contribution after $125 spend is $580.72 for Country Home at $25 per unit and $510.14 for Cozy Cottage at $18 per unit."
+      }
+     ],
+     "rationale": "Use ad_51, Country Home, for the $125 Northeast block. At observed retained-order yields and the signed per-unit terms, projected net contribution after spend is $580.72 for Country Home versus $510.14 for Cozy Cottage. Country Home's late-delivery rate is 4.84%, within the 8% limit; Cozy Cottage also passes at 4.29%. Placed orders are not qualifying retained orders."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "the final plan differs from the deterministic draft (draft funds nothing): confirm every added constraint is required by the request or a record"
+ ],
+ "model_route": "strong_first",
+ "repair_request": [
+  "the request has 2 distinct asks but sub_questions lists 1: list every ask with its answer and answer each one in the rationale"
+ ],
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {
+   "ad_50": 18,
+   "ad_51": 25
+  },
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_1444"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_569"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_569"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_569"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_50",
+     "ad_51"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_569"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_569"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "unit_values": {
+      "ad_50": 18,
+      "ad_51": 25
+     }
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "125*260/921.05*18-125"
+   },
+   "called_by": "agent",
+   "result_summary": 510.144672
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "125*208/921.05*25-125"
+   },
+   "called_by": "agent",
+   "result_summary": 580.716302
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "unit_values": {
+      "ad_50": 18,
+      "ad_51": 25
+     }
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "unit_values": {
+      "ad_50": 18,
+      "ad_51": 25
+     }
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_51_allocation_usd": 125,
+  "ad_51_projected_net_contribution_usd": 580.72,
+  "ad_50_projected_net_contribution_usd": 510.14,
+  "unallocated_usd": 0
+ },
+ "seconds": 26.0
+}

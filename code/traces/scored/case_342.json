@@ -1,0 +1,263 @@
+{
+ "case_id": "case_342",
+ "question": "Where would the next spend be backed by the most efficient qualified delivery for fulfilled paid featured-drink orders? Explain which breakdown matters. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+ "as_of": "2026-07-25",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_101",
+    "scope_id": "scope_860",
+    "allocation_usd": 135.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 135.0,
+  "rejected": [
+   {
+    "ad_id": "ad_102",
+    "scope_id": "scope_859",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_101",
+    "scope_id": "scope_859",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_102",
+    "scope_id": "scope_861",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_101",
+    "scope_id": "scope_861",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_859": 0.0,
+   "scope_860": 0.0,
+   "scope_861": 0.0
+  },
+  "fill_log": [
+   "fund ad_101@scope_860 $135 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:55:39Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_342",
+    "input_tokens": 6358,
+    "cached_tokens": 3864,
+    "output_tokens": 781,
+    "reasoning_tokens": 153,
+    "finish_reason": "stop",
+    "latency_s": 6.48,
+    "cost_usd": 0.000679
+   },
+   "response": {
+    "analysis": "Fund the most efficient passing ad only in an eligible scope with spend room. Compare by exact audience, platform, device/OS, language, and age breakdown—not by market name or pooled Los Angeles results. Count confirmed fulfilled paid featured-drink orders, not the larger order-placed funnel counts. The Los Angeles mobile scope has no cap room; Orange County is ineligible.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_3435",
+       "detail": "In Los Angeles Facebook desktop/web, ad_101 recorded 152 confirmed qualifying fulfilled paid featured-drink orders from $1,006.48 spend, or $6.62 per outcome."
+      },
+      {
+       "source_id": "secondary-report_1702",
+       "detail": "Ad_101 in Los Angeles desktop had a confirmed 65/1,165 paid-pickup cancellation rate of 5.58%, passing the 8% ceiling."
+      },
+      {
+       "source_id": "outcome-report_3433",
+       "detail": "In Los Angeles Facebook desktop/web, ad_102 recorded 48 confirmed qualifying outcomes from $1,006.48 spend, or $20.97 per outcome."
+      },
+      {
+       "source_id": "secondary-report_1701",
+       "detail": "Ad_102 in Los Angeles desktop had a confirmed 24/464 cancellation rate of 5.17%, passing the 8% ceiling."
+      },
+      {
+       "source_id": "scope_860",
+       "detail": "Los Angeles Facebook desktop/web, ages 18–24, en-US is eligible with a $135 scope cap."
+      },
+      {
+       "source_id": "scope_859",
+       "detail": "Los Angeles Facebook mobile/iOS, ages 18–24, en-US is eligible but has a $0 scope cap."
+      },
+      {
+       "source_id": "scope_861",
+       "detail": "Orange County Facebook mobile/Android, ages 18–24, en-US is ineligible."
+      },
+      {
+       "source_id": "outcome-report_3431",
+       "detail": "In Los Angeles mobile, ad_101 had 56 qualifying outcomes; the 1,200 order-placed funnel count is not the success-event count."
+      }
+     ],
+     "answer": {},
+     "rationale": "Use ad_101 for Los Angeles Facebook desktop/web, ages 18–24, en-US: it delivered 152 confirmed fulfilled paid featured-drink orders at $6.62 each, and its 5.58% cancellation rate passes the 8% limit. Ad_102 in that same breakdown also passes at 5.17%, but costs $20.97 per qualifying order. The device/OS breakdown matters: Los Angeles mobile has no spend room and Orange County is ineligible; order-placed counts are funnel activity, not fulfilled paid orders."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_860"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_342"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_342"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-07-25"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_342"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_101",
+     "ad_102"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_342"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_342"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {},
+ "seconds": 6.51
+}

@@ -1,0 +1,260 @@
+{
+ "case_id": "case_261",
+ "question": "The latest performance deck credits one creative for verified eligible kit requests. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+ "as_of": "2026-01-28",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_05",
+    "scope_id": "scope_804",
+    "allocation_usd": 60.0,
+    "bound_by": "scope_cap"
+   },
+   {
+    "ad_id": "ad_05",
+    "scope_id": "scope_805",
+    "allocation_usd": 35.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 25.0,
+  "budget_usd": 120.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_804": 0.0,
+   "scope_805": 0.0
+  },
+  "fill_log": [
+   "fund ad_05@scope_804 $60 (bound by scope_cap)",
+   "skip ad_01@scope_804: no room ({'budget': 60.0, 'scope_cap': 0.0, 'ad_limit': 60.0})",
+   "fund ad_05@scope_805 $35 (bound by scope_cap)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:53:55Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_261",
+    "input_tokens": 5736,
+    "cached_tokens": 3864,
+    "output_tokens": 853,
+    "reasoning_tokens": 222,
+    "finish_reason": "stop",
+    "latency_s": 5.09,
+    "cost_usd": 0.000652
+   },
+   "response": {
+    "analysis": "Fund the best qualifying campaign ad in each eligible market, within scope and ad limits. ad_05 has the lowest cost per confirmed eligible kit request and passes the rejection-rate ceiling in both markets; ad_01 also passes in New York City but is less efficient. Do not count kit-request starts as outcomes. Cite the served image detail to identify the funded version.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_3264",
+       "detail": "ad_05 in New York City recorded 105 confirmed eligible kit requests from $328.35 spend, or $3.13 per request."
+      },
+      {
+       "source_id": "secondary-report_1621",
+       "detail": "ad_05 in New York City had 45 eligibility rejections among 480 starts (9.38%), below the 12% ceiling."
+      },
+      {
+       "source_id": "outcome-report_3266",
+       "detail": "ad_05 in Chicago recorded 60 confirmed eligible kit requests from $348.90 spend, or $5.81 per request."
+      },
+      {
+       "source_id": "secondary-report_1622",
+       "detail": "ad_05 in Chicago had 55 eligibility rejections among 565 starts (9.73%), below the 12% ceiling."
+      },
+      {
+       "source_id": "outcome-report_3262",
+       "detail": "ad_01 in New York City recorded 75 confirmed eligible kit requests from $328.35 spend, or $4.38 per request."
+      },
+      {
+       "source_id": "secondary-report_1620",
+       "detail": "ad_01 in New York City had 70 eligibility rejections among 740 starts (9.46%), below the 12% ceiling."
+      },
+      {
+       "source_id": "ad_05",
+       "detail": "The funded image shows a woman beside a white dresser with open drawers containing assorted items, against a plain grey background."
+      }
+     ],
+     "answer": {
+      "New York City allocation (USD)": 60,
+      "Chicago allocation (USD)": 35,
+      "Unallocated budget (USD)": 25
+     },
+     "rationale": "Use ad_05 in New York City for $60 and Chicago for $35, filling each market’s available room; its image shows a woman beside a white dresser with open drawers. It costs $3.13 per confirmed eligible request in New York City and $5.81 in Chicago, with rejection rates of 9.38% and 9.73%, both within the 12% limit. ad_01 also passes in New York City at $4.38 per request, but is less efficient; leave the remaining $25 unallocated because both market caps are reached. Kit-request starts are not qualifying outcomes."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_804"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_805"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 25
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_261"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_261"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-01-28"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_261"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_01",
+     "ad_05"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_261"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_261"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "New York City allocation (USD)": 60,
+  "Chicago allocation (USD)": 35,
+  "Unallocated budget (USD)": 25
+ },
+ "seconds": 5.11
+}

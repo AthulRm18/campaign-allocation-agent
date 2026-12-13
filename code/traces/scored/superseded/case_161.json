@@ -1,0 +1,423 @@
+{
+ "case_id": "case_161",
+ "question": "California has a proposed change to the Nike size message. Use the completed comparison and the latest returns review to decide what goes live, and say what the test supports even if the better sales result cannot ship. If needed, propose one way to reduce the return risk in a follow-up. Count one kept eligible Air Monarch IV order after the return window.",
+ "as_of": "2026-09-26",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_92",
+    "scope_id": "scope_208",
+    "allocation_usd": 125.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 125.0,
+  "rejected": [
+   {
+    "ad_id": "ad_173",
+    "scope_id": "scope_208",
+    "reason": "secondary 10.46% fails <= 10% limit"
+   },
+   {
+    "ad_id": "ad_93",
+    "scope_id": "scope_209",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_208": 0.0,
+   "scope_209": 0.0,
+   "scope_210": 0.0
+  },
+  "fill_log": [
+   "fund ad_92@scope_208 $125 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:49:02Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_161",
+    "input_tokens": 6127,
+    "cached_tokens": 3864,
+    "output_tokens": 1209,
+    "reasoning_tokens": 239,
+    "finish_reason": "stop",
+    "latency_s": 11.01,
+    "cost_usd": 0.000869
+   },
+   "response": {
+    "analysis": "The client needs a California booking decision based on the completed, settled A/B comparison and the latest return rates, plus a practical follow-up to reduce return risk. The added size-message line improved retained-order cost and count, but its return rate exceeds the 10% ceiling. New York is ineligible; placed-order funnel counts do not replace retained eligible orders.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_173",
+       "element": "size-message sentence",
+       "proposed_change": "Replace “Check available Air Monarch IV sizes before ordering.” with “Check the size guide and fit notes before ordering.”",
+       "reference": "Check available Air Monarch IV sizes before ordering.",
+       "reason": "The added-size-message arm had 113 retained eligible orders at $5.65 each, but its 10.46% return rate missed the 10% ceiling; the incumbent had a 9.35% rate. Make the follow-up message more explicit about checking fit before ordering, then verify settled returns before using it.",
+       "source_id": "ad_173"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_161",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Caption opening: arm_01 retained the incumbent first sentence; arm_02 added “Check available Air Monarch IV sizes before ordering.” before it."
+       ],
+       "held_fixed": [
+        "Offer and CTA",
+        "Same media and original body copy",
+        "California market and Instagram delivery",
+        "Delivery dates",
+        "Mutually exclusive deduplicated assignment roster and matched audit window"
+       ],
+       "finding": "Arm_02 was cheaper at $5.65 per retained eligible Air Monarch IV order (113 orders) than arm_01 at $9.83 (65 orders). Arm_02's confirmed 10.46% return rate (57/545) failed the <=10% limit; arm_01 passed at 9.35% (50/535). Both return reviews are settled, with no pending result reported. The test isolates the added opening sentence, so the sales improvement supports that message in the tested setup, but it does not support shipping it under the return-rate rule."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_161",
+       "detail": "The comparison changed the caption opening sentence and held the offer, CTA, media, market, channel, dates, assignment roster, and audit window fixed."
+      },
+      {
+       "source_id": "outcome-report_1350",
+       "detail": "The incumbent produced 65 confirmed retained eligible orders."
+      },
+      {
+       "source_id": "secondary-report_741",
+       "detail": "The incumbent return rate was 9.35% (50/535), meeting the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_1352",
+       "detail": "The added-size-message arm produced 113 confirmed retained eligible orders across its reported treatment deliveries."
+      },
+      {
+       "source_id": "secondary-report_2500",
+       "detail": "The added-size-message arm's latest return review reported 10.46% (57/545), above the 10% ceiling."
+      },
+      {
+       "source_id": "scope_208",
+       "detail": "California Instagram iOS, ages 18–24, is eligible and has a $125 scope cap."
+      },
+      {
+       "source_id": "scope_209",
+       "detail": "The New York scope is ineligible."
+      }
+     ],
+     "answer": {
+      "California booking ad": "ad_92",
+      "California booking amount USD": 125,
+      "Incumbent cost per retained eligible order USD": 9.83,
+      "Incumbent confirmed retained eligible orders": 65,
+      "Incumbent return rate percent": 9.35,
+      "Added-message cost per retained eligible order USD": 5.65,
+      "Added-message confirmed retained eligible orders": 113,
+      "Added-message return rate percent": 10.46
+     },
+     "rationale": "Use ad_92 in California for $125. The added size-message sentence produced more retained eligible orders at $5.65 each versus $9.83, but its settled 10.46% return rate misses the 10% ceiling; the incumbent passes at 9.35%. The comparison supports the added sentence’s sales result in the tested setup, not shipping it under the return rule; try clearer fit guidance in a follow-up and check settled returns before changing the live ad."
+    }
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:49:35Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_161",
+    "input_tokens": 7127,
+    "cached_tokens": 6124,
+    "output_tokens": 1253,
+    "reasoning_tokens": 168,
+    "finish_reason": "stop",
+    "latency_s": 6.93,
+    "cost_usd": 0.000788
+   },
+   "response": {
+    "analysis": "Book the California ad that passes the settled return-rate ceiling. The completed comparison shows the added size-message sentence improved retained-order cost and count but failed the secondary limit. Include a proposed one-element follow-up test of clearer fit guidance; no test quote or timing is stated, so leave it unpriced.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_173",
+       "element": "caption opening sentence",
+       "proposed_change": "For the follow-up treatment, use: “Check the size guide and fit notes before ordering.”",
+       "reference": "Check available Air Monarch IV sizes before ordering.",
+       "reason": "The tested size-message arm produced 113 retained eligible orders at $5.65 each, but its settled return rate was 10.46%, above the 10% ceiling. Test more explicit fit guidance before considering a live change.",
+       "source_id": "ad_173"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_161",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Caption opening: arm_01 retained the incumbent first sentence; arm_02 added “Check available Air Monarch IV sizes before ordering.” before it."
+       ],
+       "held_fixed": [
+        "Offer and CTA",
+        "Same media and original body copy",
+        "California market and Instagram placement",
+        "Delivery dates",
+        "Mutually exclusive deduplicated assignment roster and matched audit window"
+       ],
+       "finding": "Arm_02 was cheaper at $5.65 per retained eligible Air Monarch IV order (113 orders) than arm_01 at $9.83 (65 orders). Arm_02's settled return rate was 10.46% (57/545), failing the <=10% limit; arm_01 passed at 9.35% (50/535). The comparison isolates the added opening sentence, so the sales improvement supports that sentence in the tested setup, but the result does not support shipping it under the return-rate rule."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "current opening: “A trainer for days on and off the field.”",
+        "fit-guidance opening: “Check the size guide and fit notes before ordering.”"
+       ],
+       "varied": [
+        "Caption opening sentence only"
+       ],
+       "held_fixed": [
+        "California Instagram iOS audience, ages 18–24",
+        "Same media, remaining copy, CTA, offer, placement, and delivery window",
+        "Same spend per arm and comparable assignment and measurement window"
+       ],
+       "decision_rule": "Switch to the fit-guidance opening only if it lowers cost per retained eligible Air Monarch IV order versus the current opening and its settled eligible Air Monarch IV return rate is at or below 10% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_161",
+       "detail": "The completed comparison changed the caption opening sentence while holding offer, CTA, media, market, channel, delivery dates, assignment roster, and audit window fixed."
+      },
+      {
+       "source_id": "outcome-report_1350",
+       "detail": "The incumbent produced 65 confirmed retained eligible orders."
+      },
+      {
+       "source_id": "secondary-report_741",
+       "detail": "The incumbent return rate was 9.35% (50/535), meeting the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_1352",
+       "detail": "The added-size-message arm produced 113 confirmed retained eligible orders."
+      },
+      {
+       "source_id": "secondary-report_2500",
+       "detail": "The added-size-message arm's latest return review reported 10.46% (57/545), above the 10% ceiling."
+      },
+      {
+       "source_id": "scope_208",
+       "detail": "California Instagram iOS, ages 18–24, is eligible and has a $125 scope cap."
+      },
+      {
+       "source_id": "scope_209",
+       "detail": "The New York scope is ineligible."
+      }
+     ],
+     "answer": {
+      "California booking ad": "ad_92",
+      "California booking amount USD": 125,
+      "Incumbent cost per retained eligible order USD": 9.83,
+      "Incumbent confirmed retained eligible orders": 65,
+      "Incumbent return rate percent": 9.35,
+      "Added-message cost per retained eligible order USD": 5.65,
+      "Added-message confirmed retained eligible orders": 113,
+      "Added-message return rate percent": 10.46
+     },
+     "rationale": "Use ad_92 in California for $125. The added size-message sentence produced more retained eligible orders at $5.65 each versus $9.83, but its settled 10.46% return rate misses the 10% ceiling; the incumbent passes at 9.35%. The comparison supports the sales result for the added sentence, not shipping it under the return rule. Test clearer fit guidance against the current opening, changing only that sentence, and switch only if cost per retained order improves while returns stay at or below 10%."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "repair_request": [
+  "the question asks for a proposed test but comparisons has no status=proposed entry"
+ ],
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_208"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_161"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_161"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-09-26"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_161"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_173",
+     "ad_92",
+     "ad_93"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_161"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_161"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "California booking ad": "ad_92",
+  "California booking amount USD": 125,
+  "Incumbent cost per retained eligible order USD": 9.83,
+  "Incumbent confirmed retained eligible orders": 65,
+  "Incumbent return rate percent": 9.35,
+  "Added-message cost per retained eligible order USD": 5.65,
+  "Added-message confirmed retained eligible orders": 113,
+  "Added-message return rate percent": 10.46
+ },
+ "seconds": 44.0
+}

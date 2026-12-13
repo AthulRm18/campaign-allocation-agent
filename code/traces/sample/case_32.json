@@ -1,0 +1,342 @@
+{
+ "case_id": "case_32",
+ "question": "CHAGEE's designer says the single-cup framing caused the Los Angeles lift. Recover the observed difference in fulfilled pickups at equal spend from the finished test. Decide which still to use for the existing $40 and specify a follow-up that can isolate the framing claim. Use fulfilled orders for the advertised tiramisu drinks, with each paid pickup counted once.",
+ "as_of": "2026-07-12",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_102",
+    "scope_id": "scope_123",
+    "allocation_usd": 40.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 40.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_123": 0.0
+  },
+  "fill_log": [
+   "fund ad_102@scope_123 $40 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:42:50Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_32",
+    "input_tokens": 6058,
+    "cached_tokens": 3864,
+    "output_tokens": 320,
+    "reasoning_tokens": 143,
+    "finish_reason": "stop",
+    "latency_s": 3.49,
+    "cost_usd": 0.000418
+   },
+   "response": {
+    "analysis": "The client asks for the equal-spend fulfilled-order difference, which still to fund from the $40, and a follow-up test isolating single-cup framing. The finished test changed both cup composition and featured flavor, so it cannot attribute the result to framing alone. Use confirmed fulfilled paid orders, not the 100 order-placed funnel events; both arms pass the cancellation limit.",
+    "tool_calls": [
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "18-12"
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "(18-12)/12*100"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:42:57Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_32",
+    "input_tokens": 6307,
+    "cached_tokens": 6055,
+    "output_tokens": 1295,
+    "reasoning_tokens": 254,
+    "finish_reason": "stop",
+    "latency_s": 7.47,
+    "cost_usd": 0.000733
+   },
+   "response": {
+    "analysis": "The client asks for the equal-spend difference in fulfilled orders, which still to fund from the $40, and a follow-up that isolates single-cup framing. The finished test changed both cup composition and featured flavor, so it cannot attribute the result to framing alone. Use confirmed fulfilled paid orders, not the 100 order-placed funnel events; both arms pass the cancellation limit.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_102",
+       "element": "product framing",
+       "proposed_change": "For the treatment, show one featured tiramisu drink as the sole product in the frame; keep the featured flavor the same as the control.",
+       "reference": "two variations of the drink, one without a cap and one with a silky cap",
+       "reason": "The current ad_102 control produced 18 fulfilled orders at $2.00 each, compared with 12 at $3.00 each for the other still at equal $36 spend. A one-cup treatment with flavor held constant can test framing without repeating the finished test's flavor confound.",
+       "source_id": "ad_102"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_32",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "product image: cup composition and featured flavor both changed"
+       ],
+       "held_fixed": [
+        "audience",
+        "Facebook feed placement",
+        "caption",
+        "total arm spend ($36 each)",
+        "Los Angeles market"
+       ],
+       "finding": "At equal $36 spend, arm_01 (ad_102) had 18 fulfilled orders at $2.00 per order and a 2% cancellation rate (2/100); arm_02 (ad_101) had 12 fulfilled orders at $3.00 per order and a 3% cancellation rate (3/100). Both pass the <=8% cancellation limit. Arm_01 delivered 6 more fulfilled orders, a 50% increase over arm_02. Because both cup composition and featured flavor changed, the result applies to the whole ads as tested; it does not isolate single-cup framing. The 100 order-placed events per arm are funnel counts, not qualifying outcomes."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "current two-cup framing",
+        "single featured cup first"
+       ],
+       "varied": [
+        "product framing: show one featured cup instead of two"
+       ],
+       "held_fixed": [
+        "Los Angeles adults in participating shops’ pickup areas",
+        "Facebook feed placement",
+        "same featured flavor in both arms",
+        "same caption and CTA",
+        "same offer",
+        "same spend per arm"
+       ],
+       "decision_rule": "Switch to the single-cup framing if it lowers cost per fulfilled paid featured-tiramisu-drink order versus the current two-cup framing and its settled paid-pickup cancellation rate remains at or below 8% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_32",
+       "detail": "The finished randomized Los Angeles test held audience, placement, caption, and $36 spend per arm fixed; the product image changed in both cup composition and featured flavor."
+      },
+      {
+       "source_id": "outcome-report_1034",
+       "detail": "ad_102 recorded 18 confirmed fulfilled paid featured-drink orders."
+      },
+      {
+       "source_id": "outcome-report_1036",
+       "detail": "ad_101 recorded 12 confirmed fulfilled paid featured-drink orders."
+      },
+      {
+       "source_id": "secondary-report_578",
+       "detail": "ad_102's settled paid-pickup cancellation rate was 2/100 (2%), below the 8% ceiling."
+      },
+      {
+       "source_id": "secondary-report_579",
+       "detail": "ad_101's settled paid-pickup cancellation rate was 3/100 (3%), below the 8% ceiling."
+      },
+      {
+       "source_id": "ad_102",
+       "detail": "The still shows two variations of a matcha drink: one without a cap and one with a silky cap."
+      }
+     ],
+     "answer": {
+      "fulfilled_order_difference_at_equal_spend": 6,
+      "fulfilled_order_lift_vs_ad_101_pct": 50,
+      "funding_for_existing_budget": "$40 to ad_102 in Los Angeles"
+     },
+     "rationale": "Use ad_102 for Los Angeles; allocate the existing $40 to the still that produced 18 fulfilled orders at $2.00 each, versus 12 at $3.00 each for the other still at equal $36 spend. Both cancellation rates pass the 8% limit, but the finished test changed cup composition and featured flavor together, so it cannot prove single-cup framing caused the lift. Test one-cup versus two-cup framing with flavor and all other listed factors held fixed."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_123"
+    },
+    "allocation_usd": 40
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_32"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_32"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-07-12"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_32"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_101",
+     "ad_102"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_32"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_32"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "18-12"
+   },
+   "called_by": "agent",
+   "result_summary": 6
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "(18-12)/12*100"
+   },
+   "called_by": "agent",
+   "result_summary": 50.0
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "fulfilled_order_difference_at_equal_spend": 6,
+  "fulfilled_order_lift_vs_ad_101_pct": 50,
+  "funding_for_existing_budget": "$40 to ad_102 in Los Angeles"
+ },
+ "seconds": 10.99
+}

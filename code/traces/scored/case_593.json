@@ -1,0 +1,277 @@
+{
+ "case_id": "case_593",
+ "question": "Where would the next spend be backed by the most efficient qualified delivery for first verified assigned workflows after install? Explain which breakdown matters. Count the first assigned workflow after an attributed new install if its output matches the expected result.",
+ "as_of": "2026-11-14",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_139",
+    "scope_id": "scope_1041",
+    "allocation_usd": 130.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 130.0,
+  "rejected": [
+   {
+    "ad_id": "ad_139",
+    "scope_id": "scope_1042",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_140",
+    "scope_id": "scope_1042",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_139",
+    "scope_id": "scope_1043",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_140",
+    "scope_id": "scope_1043",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1041": 0.0,
+   "scope_1042": 0.0,
+   "scope_1043": 0.0
+  },
+  "fill_log": [
+   "fund ad_139@scope_1041 $130 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:02:15Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_593",
+    "input_tokens": 6839,
+    "cached_tokens": 3864,
+    "output_tokens": 666,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 4.99,
+    "cost_usd": 0.000669
+   },
+   "response": {
+    "analysis": "The request asks where eligible next spend has the lowest cost per first verified assigned workflow after an attributed new install. The key breakdown is exact eligible scope by audience, platform, OS, language and age, not the broad market or funnel installs. Only Northeast iOS Facebook is eligible; both ads meet the settled failure-rate ceiling, and ad_139 has the lower cost per qualifying outcome.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "scope_1041",
+       "detail": "Northeast Facebook mobile iOS, en-US, ages 25–34, for maintainers who opened the setup guide, is eligible and has a $130 scope cap."
+      },
+      {
+       "source_id": "scope_1042",
+       "detail": "Northeast Android is ineligible, despite its lower $3.18 cost per outcome for ad_140."
+      },
+      {
+       "source_id": "scope_1043",
+       "detail": "West Coast Facebook Android is ineligible, despite ad_140's $4.60 cost per outcome."
+      },
+      {
+       "source_id": "outcome-report_3982",
+       "detail": "Ad_139 in eligible Northeast iOS delivered 66 confirmed first verified assigned workflows at $3.76 each."
+      },
+      {
+       "source_id": "secondary-report_1962",
+       "detail": "Ad_139's workflow verification failure rate was 42/411 = 10.22%, meeting the <=12% ceiling."
+      },
+      {
+       "source_id": "outcome-report_3984",
+       "detail": "Ad_140 in eligible Northeast iOS delivered 42 confirmed qualifying workflows at $5.91 each."
+      },
+      {
+       "source_id": "secondary-report_1963",
+       "detail": "Ad_140's workflow verification failure rate was 39/402 = 9.7%, also meeting the <=12% ceiling."
+      }
+     ],
+     "answer": {
+      "recommended_market": "Northeast",
+      "recommended_exact_scope": "Facebook mobile, iOS, en-US, ages 25–34; maintainers who opened the Copilot app setup guide",
+      "recommended_ad": "ad_139",
+      "cost_per_qualifying_outcome_usd": 3.76,
+      "confirmed_qualifying_outcomes": 66,
+      "workflow_verification_failure_rate_pct": 10.22,
+      "budget_allocated_usd": 130,
+      "unallocated_budget_usd": 0
+     },
+     "rationale": "Use ad_139 for Northeast iOS Facebook pickup: it delivered 66 confirmed first verified workflows at $3.76 each, with a 10.22% workflow verification failure rate against the 12% ceiling. Ad_140 also passes at 9.7%, but costs $5.91 per workflow. Northeast Android and West Coast Android are ineligible, so their apparent delivery efficiency does not back this booking; the exact eligible audience and OS breakdown matters."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_1041"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_593"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_593"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-11-14"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_593"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_139",
+     "ad_140"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_593"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_593"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "recommended_market": "Northeast",
+  "recommended_exact_scope": "Facebook mobile, iOS, en-US, ages 25–34; maintainers who opened the Copilot app setup guide",
+  "recommended_ad": "ad_139",
+  "cost_per_qualifying_outcome_usd": 3.76,
+  "confirmed_qualifying_outcomes": 66,
+  "workflow_verification_failure_rate_pct": 10.22,
+  "budget_allocated_usd": 130,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 4.99
+}

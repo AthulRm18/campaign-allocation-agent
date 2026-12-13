@@ -1,0 +1,322 @@
+{
+ "case_id": "case_267",
+ "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the sizing guide show its audience more explicitly? Placement approval requires the shipped creative to use cost and capacity sizing guide message. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+ "as_of": "2026-08-21",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_46",
+    "scope_id": "scope_1194",
+    "allocation_usd": 120.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 120.0,
+  "rejected": [
+   {
+    "ad_id": "ad_49",
+    "scope_id": "scope_1195",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1194": 0.0,
+   "scope_1195": 0.0
+  },
+  "fill_log": [
+   "fund ad_46@scope_1194 $120 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:34:13Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_267",
+    "input_tokens": 5651,
+    "cached_tokens": 3949,
+    "output_tokens": 263,
+    "reasoning_tokens": 72,
+    "finish_reason": "stop",
+    "latency_s": 5.84,
+    "cost_usd": 0.003214
+   },
+   "response": {
+    "analysis": "The placement requires the cost-and-capacity sizing message, which ad_46 lacks and ad_47 contains. Exclude ad_46 only from the reviewed Northeast placement, then rerun the allocation. The audience wording can be made more explicit without changing today’s booking.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_46@scope_1194"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:34:24Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_267",
+    "input_tokens": 6023,
+    "cached_tokens": 5648,
+    "output_tokens": 668,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 11.56,
+    "cost_usd": 0.003997
+   },
+   "response": {
+    "analysis": "Ad_47 satisfies the sizing-message requirement and the delivery-rate limit. Ad_46 ties on cost but lacks the required message; the cheaper West Coast placement is ineligible. Recommend clearer audience wording as a future edit, not a change to the approved booking.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_46@scope_1194"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_47",
+       "element": "copy audience wording",
+       "proposed_change": "For a future version, use: “Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for infrastructure architects and engineering leaders.”",
+       "reference": "Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.",
+       "reason": "Names the intended audience more explicitly while retaining the required cost and capacity sizing message. The existing ad produced 45 confirmed downloads at $3.88 each.",
+       "source_id": "ad_47"
+      }
+     ],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "ad_47",
+       "detail": "The existing copy explicitly mentions cost and capacity considerations for the infrastructure team, with a Download CTA."
+      },
+      {
+       "source_id": "outcome-report_4453",
+       "detail": "Ad_47 recorded 45 confirmed guide downloads at $3.88 per download."
+      },
+      {
+       "source_id": "secondary-report_2168",
+       "detail": "Ad_47 had nine failed deliveries in 147 submissions, a 6.12% rate against the 8% ceiling."
+      },
+      {
+       "source_id": "ad_46",
+       "detail": "Its copy describes systems and infrastructure choices but does not include the required cost and capacity sizing message."
+      },
+      {
+       "source_id": "delivery_2121",
+       "detail": "Ad_49 ran in the ineligible West Coast scope and cost $3.13 per confirmed download."
+      }
+     ],
+     "answer": {
+      "ad_47 Northeast allocation_usd": 120,
+      "unallocated_budget_usd": 0
+     },
+     "sub_questions": [
+      {
+       "ask": "Which existing ad can we fund under the placement review, and what exactly should we keep visible?",
+       "answer": "Fund ad_47 for $120 in the eligible Northeast placement. Keep its cost and capacity sizing-guide message and Download CTA visible."
+      },
+      {
+       "ask": "Should the sizing guide show its audience more explicitly?",
+       "answer": "Yes. In a future version, name infrastructure architects and engineering leaders explicitly while retaining the cost and capacity message."
+      }
+     ],
+     "rationale": "Fund ad_47 for $120 in the Northeast, keeping its cost and capacity sizing-guide message and Download CTA visible. It delivered 45 confirmed downloads at $3.88 each, with nine failed deliveries in 147 submissions, or 6.12%, below the 8% limit. Ad_46 matches its cost but lacks the required message; the cheaper West Coast ad is ineligible for that exact placement. For a future version, name infrastructure architects and engineering leaders explicitly without removing the sizing message."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "the final plan differs from the deterministic draft (draft funds ad_46@scope_1194 $120): confirm every added constraint is required by the request or a record"
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_46@scope_1194"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_1194"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_267"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_267"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-08-21"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_267"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_46",
+     "ad_47",
+     "ad_49"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_267"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_267"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_46@scope_1194"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_46@scope_1194"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_47 Northeast allocation_usd": 120,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 17.45
+}

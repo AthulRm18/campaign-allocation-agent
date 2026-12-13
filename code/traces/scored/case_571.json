@@ -1,0 +1,276 @@
+{
+ "case_id": "case_571",
+ "question": "The client asks whether to revise the next creative after a disappointing launch for confirmed free-gift claims. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_21 only if the current cohort has a settled count of zero. A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+ "as_of": "2026-12-09",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_23",
+    "scope_id": "scope_628",
+    "allocation_usd": 67.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 68.0,
+  "budget_usd": 135.0,
+  "rejected": [
+   {
+    "ad_id": "ad_21",
+    "scope_id": "scope_628",
+    "reason": "primary metric unavailable (no qualifying outcomes)"
+   },
+   {
+    "ad_id": "ad_21",
+    "scope_id": "scope_629",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_628": null,
+   "scope_629": 0.0
+  },
+  "fill_log": [
+   "fund ad_23@scope_628 $67 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:01:47Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_571",
+    "input_tokens": 6056,
+    "cached_tokens": 3864,
+    "output_tokens": 751,
+    "reasoning_tokens": 63,
+    "finish_reason": "stop",
+    "latency_s": 10.36,
+    "cost_usd": 0.00614
+   },
+   "response": {
+    "analysis": "The settled London cohort has zero confirmed claims, triggering the conditional ad_21 test. Fund the passing alternative only to its approved ceiling; claim starts are not confirmations, and West Midlands is ineligible. No current test price or schedule is supplied.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_21",
+       "element": "video opening",
+       "proposed_change": "Test opening with the man holding the 'Send a free gift secretly' sign instead of the closed booth, leaving the rest of the ad unchanged.",
+       "reference": "00:00-00:00.500; 00:01-00:04",
+       "reason": "The settled Greater London cohort produced zero confirmed claims from $444.60 in spend, despite 670 claim starts; the opening is a test hypothesis, not a proven cause.",
+       "source_id": "ad_21"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "current closed-booth opening",
+        "free-gift sign shown first"
+       ],
+       "varied": [
+        "video opening"
+       ],
+       "held_fixed": [
+        "Greater London poster-map audience, Facebook mobile iOS, ages 25–34, en-GB",
+        "remaining video",
+        "copy",
+        "Learn More CTA",
+        "free-gift offer",
+        "placement",
+        "equal spend per arm"
+       ],
+       "decision_rule": "After both arms settle, switch to the revised opening if it lowers cost per confirmed eligible gift claim and its rejected eligible-area claim rate is at or below 8%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2674",
+       "detail": "ad_21 had zero confirmed eligible gift claims in Greater London."
+      },
+      {
+       "source_id": "secondary-report_1341",
+       "detail": "ad_21 had 40 rejected eligible-area claims among 670 starts, a settled 5.97% rate."
+      },
+      {
+       "source_id": "outcome-report_2672",
+       "detail": "ad_23 recorded 60 confirmed claims at $8.80 per claim in Greater London."
+      },
+      {
+       "source_id": "secondary-report_1342",
+       "detail": "ad_23 had 30 rejected eligible-area claims among 495 starts, a settled 6.06% rate."
+      },
+      {
+       "source_id": "ad-limit_123",
+       "detail": "The current approved ad_23 Greater London ceiling is $67."
+      }
+     ],
+     "answer": {
+      "ad_23 Greater London allocation USD": 67,
+      "unallocated budget USD": 68
+     },
+     "rationale": "Commit $67 to ad_23 in Greater London and leave $68 unallocated. It delivered 60 confirmed claims at $8.80 each, with a 6.06% rejection rate below the 8% limit; its approved ceiling prevents further spend. ad_21 had zero confirmed London claims, and its 670 starts are not confirmations; West Midlands is ineligible. The settled zero triggers a one-element opening test, but do not book it until pricing and timing are confirmed or change today's allocation before both arms settle."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_628"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated_budget_usd": 68
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_571"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_571"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-12-09"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_571"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_21",
+     "ad_23"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_571"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_571"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_23 Greater London allocation USD": 67,
+  "unallocated budget USD": 68
+ },
+ "seconds": 10.37
+}

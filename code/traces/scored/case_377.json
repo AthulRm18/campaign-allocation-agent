@@ -1,0 +1,370 @@
+{
+ "case_id": "case_377",
+ "question": "Can we use Dunkin’ to set an engagement target for the next creative test? Which client spend still makes sense for first fulfilled orders? Use delivery_2218 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+ "as_of": "2026-06-06",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_13",
+    "scope_id": "scope_1266",
+    "allocation_usd": 130.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 130.0,
+  "rejected": [
+   {
+    "ad_id": "ad_12",
+    "scope_id": "scope_1267",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1266": 0.0,
+   "scope_1267": 0.0
+  },
+  "fill_log": [
+   "fund ad_13@scope_1266 $130 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:35:05Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_377",
+    "input_tokens": 6474,
+    "cached_tokens": 3949,
+    "output_tokens": 218,
+    "reasoning_tokens": 82,
+    "finish_reason": "stop",
+    "latency_s": 6.47,
+    "cost_usd": 0.003812
+   },
+   "response": {
+    "analysis": "Use the peer extract to calculate an interaction-rate benchmark, not an order target. Fund the eligible Seattle ad with the lowest settled cost per fulfilled order, and translate the peer visual into a one-element test.",
+    "tool_calls": [
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "1296/37016*100"
+      }
+     },
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "555.2/80"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:35:21Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_377",
+    "input_tokens": 6693,
+    "cached_tokens": 6471,
+    "output_tokens": 1050,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 15.15,
+    "cost_usd": 0.005796
+   },
+   "response": {
+    "analysis": "Dunkin’s 3.50% interaction rate is a directional engagement benchmark, not a fulfilled-order target. The draft correctly funds Seattle video; Boston is ineligible. Propose a peer-inspired opening test without pricing or changing today’s booking.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_13",
+       "element": "video opening",
+       "proposed_change": "Test a close-up of a customer looking down at a Starbucks drink held in the foreground as the opening shot, retaining the existing opening text and the rest of the video.",
+       "reference": "Man looking down at a breakfast sandwich, with the sandwich and iced coffee held in the foreground.",
+       "reason": "Dunkin’s image generated 1,296 interactions from 37,016 impressions; its 3.50% interaction rate is a directional engagement benchmark, not proof that the shot drives fulfilled orders.",
+       "source_id": "ad_17"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "Current opening",
+        "Customer looking down at drink in foreground"
+       ],
+       "varied": [
+        "Opening shot"
+       ],
+       "held_fixed": [
+        "Seattle new iPhone customers checking the Starbucks Rewards offer",
+        "Facebook mobile feed, iOS, en-US, age 18+",
+        "Copy and opening text",
+        "Install Now CTA",
+        "Rewards offer",
+        "Rest of video",
+        "Equal spend per arm"
+       ],
+       "decision_rule": "Switch the opening if the treatment lowers cost per first fulfilled attributed app order and its seven-day uninstall rate is at or below 10% after both arms settle; use 3.50% interactions per impression as a directional engagement benchmark, not the primary decision metric."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_2218",
+       "detail": "The Dunkin’ Seattle Facebook extract recorded 1,296 interactions and 37,016 impressions."
+      },
+      {
+       "source_id": "outcome-report_4661",
+       "detail": "Interactions include clicks and reactions, measured from May 13 through May 26."
+      },
+      {
+       "source_id": "outcome-report_4662",
+       "detail": "The peer extract separately recorded 80 first fulfilled attributed app orders."
+      },
+      {
+       "source_id": "delivery_2215",
+       "detail": "Seattle ad_13 produced 320 qualifying orders at $4.42 each."
+      },
+      {
+       "source_id": "secondary-report_2245",
+       "detail": "Ad_13 had 39 seven-day uninstalls among 598 installs, or 6.52%."
+      },
+      {
+       "source_id": "delivery_2216",
+       "detail": "Seattle ad_12 produced 256 qualifying orders at $5.53 each."
+      },
+      {
+       "source_id": "secondary-report_2246",
+       "detail": "Ad_12 had 60 seven-day uninstalls among 780 installs, or 7.69%."
+      },
+      {
+       "source_id": "delivery_2217",
+       "detail": "Boston ad_12 cost $3.47 per qualifying order, but its exact scope is ineligible."
+      },
+      {
+       "source_id": "ad_17",
+       "detail": "The peer image shows a man looking down at a sandwich, with the sandwich and iced coffee in the foreground."
+      }
+     ],
+     "answer": {
+      "Dunkin interaction rate benchmark, percent of impressions": 3.5,
+      "Seattle ad_13 allocation USD": 130,
+      "Unallocated budget USD": 0
+     },
+     "sub_questions": [
+      {
+       "ask": "Can Dunkin’ set an engagement target for the next creative test?",
+       "answer": "Yes: use 3.50% interactions per impression as a directional benchmark, based on 1,296 interactions over 37,016 impressions. It includes clicks and reactions and is not a fulfilled-order target."
+      },
+      {
+       "ask": "Which client spend makes sense for first fulfilled orders?",
+       "answer": "Allocate $130 to ad_13 in eligible Seattle; leave Boston unfunded because its scope is ineligible."
+      },
+      {
+       "ask": "Suggest one idea from the peer creative and cite the detail that inspired it.",
+       "answer": "Test a close-up opening of a customer looking down at a Starbucks drink, inspired by the Dunkin’ image of a man looking down at a sandwich with food and coffee in the foreground."
+      }
+     ],
+     "rationale": "Use Dunkin’s 3.50% interactions per impression as a directional engagement benchmark, not as a fulfilled-order target: interactions include clicks and reactions. Fund ad_13 with $130 in Seattle; its 320 fulfilled orders cost $4.42 each and its 6.52% uninstall rate passes the 10% limit, while ad_12 costs $5.53 per order. Boston’s cheaper result cannot be booked because its exact scope is ineligible. For the next test, try a close-up of a customer looking down at a drink, inspired by the peer’s sandwich-and-coffee foreground; switch only after both arms settle and the order-cost and uninstall criteria pass."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Can Dunkin’ be used to set an engagement target for the next creative test, and if so, what target or benchmark should be used?",
+  "independent judge FAIL (The spend recommendation and peer-inspired creative idea are supported, but the plan fails to provide the requested Dunkin-based engagement target or a clear conclusion about how to set one.): decision: The $130 Seattle allocation to ad_13 is eligible, within the $130 scope cap and request budget, and follows the confirmed lower cost per first fulfilled order while meeting the uninstall limit. The creative recommendation is also actionable and properly framed as inspiration. However, the plan does not answer the requested Dunkin-based engagement-target decision, so the overall decision is incomplete."
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_1266"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_377"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_377"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-06-06"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_377"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_12",
+     "ad_13",
+     "ad_17"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_377"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2218"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_377"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "1296/37016*100"
+   },
+   "called_by": "agent",
+   "result_summary": 3.501189
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "555.2/80"
+   },
+   "called_by": "agent",
+   "result_summary": 6.94
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Dunkin interaction rate benchmark, percent of impressions": 3.5,
+  "Seattle ad_13 allocation USD": 130,
+  "Unallocated budget USD": 0
+ },
+ "seconds": 21.69
+}

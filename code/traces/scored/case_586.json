@@ -1,0 +1,361 @@
+{
+ "case_id": "case_586",
+ "question": "The Renault dealer group wants more attended test drives in Greater London. Which of the two fixed reservations yields the larger qualifying count while respecting the no-show ceiling? Credit an eligible business once it attends a test drive in the featured electric trim. Book at most one complete block at its signed amount. No partial blocks. For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome. Use the settled historical secondary rate to check eligibility.",
+ "as_of": "2026-04-24",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_76",
+    "scope_id": "scope_638",
+    "allocation_usd": 73.0,
+    "bound_by": "ad_limit"
+   },
+   {
+    "ad_id": "ad_75",
+    "scope_id": "scope_638",
+    "allocation_usd": 82.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 155.0,
+  "rejected": [
+   {
+    "ad_id": "ad_75",
+    "scope_id": "scope_639",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_638": null,
+   "scope_639": 0.0
+  },
+  "fill_log": [
+   "fund ad_76@scope_638 $73 (bound by ad_limit)",
+   "fund ad_75@scope_638 $82 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:02:03Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_586",
+    "input_tokens": 6229,
+    "cached_tokens": 3864,
+    "output_tokens": 257,
+    "reasoning_tokens": 42,
+    "finish_reason": "stop",
+    "latency_s": 5.25,
+    "cost_usd": 0.003843
+   },
+   "response": {
+    "analysis": "Compare the two complete signed reservations by their floored projected attended test drives, not bookings or efficiency alone. Both settled no-show rates pass; Lyon is ineligible.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "max_blocks": 1,
+        "blocks": [
+         {
+          "ad_id": "ad_75",
+          "scope_id": "scope_638",
+          "price_usd": 139
+         },
+         {
+          "ad_id": "ad_76",
+          "scope_id": "scope_638",
+          "price_usd": 73
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:02:11Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_586",
+    "input_tokens": 6645,
+    "cached_tokens": 6226,
+    "output_tokens": 499,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 7.51,
+    "cost_usd": 0.003225
+   },
+   "response": {
+    "analysis": "The signed full-block projection favors ad_75, although ad_76 is more efficient per dollar. Both pass the settled no-show ceiling; the unused budget cannot buy a partial block.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "max_blocks": 1,
+      "blocks": [
+       {
+        "ad_id": "ad_75",
+        "scope_id": "scope_638",
+        "price_usd": 139
+       },
+       {
+        "ad_id": "ad_76",
+        "scope_id": "scope_638",
+        "price_usd": 73
+       }
+      ]
+     },
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_1287",
+       "detail": "Greater London ad_75 spent $454.80 for 96 qualifying attended test drives."
+      },
+      {
+       "source_id": "delivery_1288",
+       "detail": "Greater London ad_76 spent $454.80 for 120 qualifying attended test drives."
+      },
+      {
+       "source_id": "secondary-report_1356",
+       "detail": "Ad_75 had 65 no-shows in 415 bookings, a settled 15.66% rate."
+      },
+      {
+       "source_id": "secondary-report_1357",
+       "detail": "Ad_76 had 60 no-shows in 392 bookings, a settled 15.31% rate."
+      },
+      {
+       "source_id": "ad-limit_728",
+       "detail": "The signed ad_75 block costs $139 and cannot be split."
+      },
+      {
+       "source_id": "ad-limit_730",
+       "detail": "The signed ad_76 block costs $73 and cannot be split."
+      }
+     ],
+     "answer": {
+      "ad_75 projected qualifying attended test drives": 29,
+      "ad_76 projected qualifying attended test drives": 19,
+      "unallocated budget usd": 16
+     },
+     "rationale": "Book the complete $139 ad_75 block for Greater London: it projects 29 qualifying attended test drives, versus 19 for the $73 ad_76 block. Both pass the 18% no-show ceiling at 15.66% and 15.31%, respectively. Bookings are not qualifying outcomes, and the remaining $16 stays unallocated because partial blocks are not permitted."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [
+   {
+    "ad_id": "ad_75",
+    "scope_id": "scope_638",
+    "price_usd": 139
+   },
+   {
+    "ad_id": "ad_76",
+    "scope_id": "scope_638",
+    "price_usd": 73
+   }
+  ],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_638"
+    },
+    "allocation_usd": 139
+   }
+  ],
+  "unallocated_budget_usd": 16
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_586"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_586"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-04-24"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_586"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_75",
+     "ad_76"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_586"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_586"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "max_blocks": 1,
+     "blocks": [
+      {
+       "ad_id": "ad_75",
+       "scope_id": "scope_638",
+       "price_usd": 139
+      },
+      {
+       "ad_id": "ad_76",
+       "scope_id": "scope_638",
+       "price_usd": 73
+      }
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "max_blocks": 1,
+     "blocks": [
+      {
+       "ad_id": "ad_75",
+       "scope_id": "scope_638",
+       "price_usd": 139
+      },
+      {
+       "ad_id": "ad_76",
+       "scope_id": "scope_638",
+       "price_usd": 73
+      }
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_75 projected qualifying attended test drives": 29,
+  "ad_76 projected qualifying attended test drives": 19,
+  "unallocated budget usd": 16
+ },
+ "seconds": 12.78
+}

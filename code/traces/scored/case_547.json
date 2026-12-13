@@ -1,0 +1,265 @@
+{
+ "case_id": "case_547",
+ "question": "Where would the next spend be backed by the most efficient qualified delivery for net contribution from retained Coastal Collection orders? Explain which breakdown matters. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+ "as_of": "2026-06-20",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_124",
+    "scope_id": "scope_1011",
+    "allocation_usd": 155.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 155.0,
+  "rejected": [
+   {
+    "ad_id": "ad_123",
+    "scope_id": "scope_1010",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_124",
+    "scope_id": "scope_1010",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_123",
+    "scope_id": "scope_1012",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_124",
+    "scope_id": "scope_1012",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1010": 0.0,
+   "scope_1011": 0.0,
+   "scope_1012": 0.0
+  },
+  "fill_log": [
+   "fund ad_124@scope_1011 $155 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:01:19Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_547",
+    "input_tokens": 6300,
+    "cached_tokens": 3864,
+    "output_tokens": 816,
+    "reasoning_tokens": 228,
+    "finish_reason": "stop",
+    "latency_s": 7.24,
+    "cost_usd": 0.00069
+   },
+   "response": {
+    "analysis": "The question asks where to put the $155 based on net contribution from confirmed retained eligible orders. Compare exact eligible audience/platform/device/OS scopes, not market totals; order placements are funnel counts, not qualifying outcomes. New York desktop/web is the only scope with spend room, and ad_124 has the strongest confirmed net value and retained-order count there.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "scope_1011",
+       "detail": "New York Facebook Feed for the saved-color audience on desktop/web is eligible and has a $155 scope cap."
+      },
+      {
+       "source_id": "outcome-report_3899",
+       "detail": "ad_124 in New York desktop/web had 208 confirmed qualifying retained orders on $673.28 spend, with net value of $8,062.72."
+      },
+      {
+       "source_id": "secondary-report_1924",
+       "detail": "ad_124 in New York desktop/web had a confirmed 5.0% Coastal Collection return rate, within the 8% ceiling."
+      },
+      {
+       "source_id": "outcome-report_3897",
+       "detail": "ad_123 in the same New York desktop/web scope had 104 confirmed qualifying retained orders on $673.28 spend, with net value of $3,694.72."
+      },
+      {
+       "source_id": "scope_1010",
+       "detail": "The New York mobile/iOS scope has a $0 cap, so its performance cannot support today's booking."
+      },
+      {
+       "source_id": "scope_1012",
+       "detail": "The Massachusetts mobile/Android scope is ineligible."
+      }
+     ],
+     "answer": {
+      "allocation_usd": 155,
+      "ad_124_confirmed_retained_orders_in_New_York_desktop_web": 208,
+      "ad_124_historical_net_value_usd_in_New_York_desktop_web": 8062.72,
+      "ad_124_return_rate_pct_in_New_York_desktop_web": 5.0
+     },
+     "rationale": "Put the $155 into ad_124 for New York desktop/web. It delivered 208 confirmed retained orders and $8,062.72 net value on $673.28 historical spend, with a 5.0% return rate against the 8% ceiling; ad_123 had 104 qualifying orders in that same breakdown. The mobile New York scope has no spend room, and Massachusetts is ineligible, so market-level totals would mislead; placed orders are not the retained-order success event."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1011"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_547"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_547"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-06-20"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_547"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_123",
+     "ad_124"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_547"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_547"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "allocation_usd": 155,
+  "ad_124_confirmed_retained_orders_in_New_York_desktop_web": 208,
+  "ad_124_historical_net_value_usd_in_New_York_desktop_web": 8062.72,
+  "ad_124_return_rate_pct_in_New_York_desktop_web": 5.0
+ },
+ "seconds": 7.25
+}

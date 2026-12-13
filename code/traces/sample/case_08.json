@@ -1,0 +1,380 @@
+{
+ "case_id": "case_08",
+ "question": "Mumbai has one Stack Leatherette buy left before the stock refresh. Select the funded variant, then stress-test its reviewed return rate by counting one additional return in the same cohort. Explain what that would mean for release approval and show where the unused dollars sit today. Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+ "as_of": "2026-05-07",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_36",
+    "scope_id": "scope_119",
+    "allocation_usd": 82.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 49.0,
+  "budget_usd": 131.0,
+  "rejected": [
+   {
+    "ad_id": "ad_33",
+    "scope_id": "scope_05",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_32",
+    "scope_id": "scope_05",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_36",
+    "scope_id": "scope_05",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_34",
+    "scope_id": "scope_05",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_35",
+    "scope_id": "scope_05",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_32",
+    "scope_id": "scope_119",
+    "reason": "secondary metric pending (settles 2026-05-08)"
+   },
+   {
+    "ad_id": "ad_35",
+    "scope_id": "scope_119",
+    "reason": "secondary 20.00% fails <= 9% limit"
+   },
+   {
+    "ad_id": "ad_33",
+    "scope_id": "scope_119",
+    "reason": "secondary 9.09% fails <= 9% limit"
+   },
+   {
+    "ad_id": "ad_34",
+    "scope_id": "scope_119",
+    "reason": "secondary 11.11% fails <= 9% limit"
+   },
+   {
+    "ad_id": "ad_33",
+    "scope_id": "scope_24",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_35",
+    "scope_id": "scope_24",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_34",
+    "scope_id": "scope_24",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_32",
+    "scope_id": "scope_24",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_36",
+    "scope_id": "scope_24",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_33",
+    "scope_id": "scope_51",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_32",
+    "scope_id": "scope_51",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_35",
+    "scope_id": "scope_51",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_36",
+    "scope_id": "scope_51",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_34",
+    "scope_id": "scope_51",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_05": 0.0,
+   "scope_24": 0.0,
+   "scope_51": 0.0,
+   "scope_119": 0.0
+  },
+  "fill_log": [
+   "fund ad_36@scope_119 $82 (bound by scope_cap)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:42:07Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_08",
+    "input_tokens": 11327,
+    "cached_tokens": 3864,
+    "output_tokens": 253,
+    "reasoning_tokens": 107,
+    "finish_reason": "stop",
+    "latency_s": 3.18,
+    "cost_usd": 0.000911
+   },
+   "response": {
+    "analysis": "Select the eligible Mumbai Facebook feed variant, using only paid, fulfilled, return-settled orders as outcomes. The draft funds ad_36: 15 retained orders from 16 eligible orders, with one return (6.25%), at $3.40 per retained order. Adding one return makes the stress-case rate 2/16, which must be compared with the 9% release limit; $49 remains unallocated.",
+    "tool_calls": [
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "2/16*100"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:42:11Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_08",
+    "input_tokens": 11519,
+    "cached_tokens": 11324,
+    "output_tokens": 522,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 4.26,
+    "cost_usd": 0.000394
+   },
+   "response": {
+    "analysis": "The eligible Mumbai Facebook feed choice is ad_36, with 15 paid, fulfilled, return-settled orders kept and one return among 16 eligible orders. Its observed 6.25% return rate passes the 9% limit; adding one return makes the stress-case rate 12.5%, which fails release approval. The $49 balance is unallocated because the eligible scope is capped at $82 and no other Mumbai scope is eligible.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "secondary-report_131",
+       "detail": "ad_36 in eligible Mumbai Facebook feed has one compatible-case return among 16 eligible orders: 6.25%, confirmed and within the 9% maximum."
+      },
+      {
+       "source_id": "outcome-report_236",
+       "detail": "ad_36 in eligible Mumbai Facebook feed has 15 confirmed qualifying retained orders, at $3.40 per outcome on $51 spend."
+      },
+      {
+       "source_id": "scope_119",
+       "detail": "Mumbai Facebook feed is eligible with an $82 scope cap; the draft allocates $82."
+      },
+      {
+       "source_id": "request",
+       "detail": "The booking budget is $131 and the secondary limit is a maximum compatible-case return rate of 9%."
+      }
+     ],
+     "answer": {
+      "funded_variant": "ad_36",
+      "funded_scope": "Mumbai Facebook feed",
+      "observed_return_rate_pct": 6.25,
+      "stress_test_return_rate_pct": 12.5,
+      "stress_test_release_approval": "Fails: 12.5% exceeds the 9% limit.",
+      "unallocated_budget_usd": 49
+     },
+     "rationale": "Use ad_36 in Mumbai Facebook feed: it delivered 15 retained eligible orders at $3.40 each, with one return in 16 (6.25%), below the 9% limit. One additional return would make the rate 2 in 16 (12.5%), failing release approval. The Mumbai scope is capped at $82, leaving $49 of the $131 booking unallocated; the other Mumbai placement is ineligible."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_36",
+    "scope": {
+     "scope_id": "scope_119"
+    },
+    "allocation_usd": 82
+   }
+  ],
+  "unallocated_budget_usd": 49
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_08"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_08"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-05-07"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "20 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_08"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_32",
+     "ad_33",
+     "ad_34",
+     "ad_35",
+     "ad_36"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "5 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 20
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 20
+   },
+   "called_by": "orchestrator",
+   "result_summary": "8 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_08"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_08"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "2/16*100"
+   },
+   "called_by": "agent",
+   "result_summary": 12.5
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 20
+   },
+   "called_by": "writer",
+   "result_summary": "8 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "funded_variant": "ad_36",
+  "funded_scope": "Mumbai Facebook feed",
+  "observed_return_rate_pct": 6.25,
+  "stress_test_return_rate_pct": 12.5,
+  "stress_test_release_approval": "Fails: 12.5% exceeds the 9% limit.",
+  "unallocated_budget_usd": 49
+ },
+ "seconds": 7.46
+}

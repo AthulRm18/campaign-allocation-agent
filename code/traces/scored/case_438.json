@@ -1,0 +1,299 @@
+{
+ "case_id": "case_438",
+ "question": "The account team credits a single creative edit for the improvement in first verified two-channel cross-posts. What can we claim and where could we repeat it? A workspace counts once its first announcement is confirmed live on both assigned channels.",
+ "as_of": "2026-04-10",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_163",
+    "scope_id": "scope_179",
+    "allocation_usd": 135.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 135.0,
+  "rejected": [
+   {
+    "ad_id": "ad_61",
+    "scope_id": "scope_180",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_179": 0.0,
+   "scope_180": 0.0
+  },
+  "fill_log": [
+   "fund ad_163@scope_179 $135 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:58:28Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_438",
+    "input_tokens": 5793,
+    "cached_tokens": 3864,
+    "output_tokens": 1191,
+    "reasoning_tokens": 190,
+    "finish_reason": "stop",
+    "latency_s": 6.78,
+    "cost_usd": 0.000827
+   },
+   "response": {
+    "analysis": "The randomized Eastern comparison improved confirmed cross-post efficiency and met the failure-rate limit in both arms, but changed both the opening line and CTA, so it cannot establish that one creative edit caused the improvement. Repeat the winning whole ad only in the eligible Eastern scope today; Pacific is ineligible. The scheduled-announcement funnel counts are not qualifying outcomes.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_163",
+       "element": "opening line",
+       "proposed_change": "For a follow-up test, keep the current “Learn More” CTA and add this opening line to the existing copy: “Open the preview and check both publishing destinations.”",
+       "reference": "“Open the preview and check both publishing destinations.”",
+       "reason": "The tested treatment delivered 156 confirmed outcomes at $3.83 each with a 10.81% failure rate, versus 72 at $8.30 and 11.24% for control; however, the CTA also changed, so the opening line's independent effect is unknown.",
+       "source_id": "ab-test_438"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_438",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Added opening line: “Open the preview and check both publishing destinations.”",
+        "CTA changed from “Schedule a test post” to “Learn More”"
+       ],
+       "held_fixed": [
+        "Audience eligibility",
+        "Platform and placement",
+        "Delivery dates",
+        "Media asset",
+        "Offer",
+        "Original body copy",
+        "Total arm spend"
+       ],
+       "finding": "Arm B (ad_163) had 156 confirmed first cross-posts from $597.90 ($3.83 each) and a confirmed 10.81% two-channel publication failure rate (72/666), passing the <=12% limit. Arm A (ad_58) had 72 confirmed outcomes from $597.90 ($8.30 each) and an 11.24% rate (60/534), also passing. No secondary result is pending. Because both the opening line and CTA changed, the result applies to the whole ad as tested; it does not isolate a single creative edit."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Current ad_163 opening and Learn More CTA",
+        "Opening line “Open the preview and check both publishing destinations.” with the same Learn More CTA"
+       ],
+       "varied": [
+        "Opening line"
+       ],
+       "held_fixed": [
+        "US Eastern small marketing teams writing their first cross-post",
+        "Fanout workspace home prompt",
+        "Learn More CTA",
+        "Offer",
+        "All other copy and media",
+        "Equal spend per arm"
+       ],
+       "decision_rule": "Switch to the treatment if its cost per confirmed first two-channel cross-post is lower and its settled two-channel publication failure rate is <=12% after both arms settle."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ab-test_438",
+       "detail": "Randomized Eastern arms had equal $597.90 spend and held audience, placement, dates, media asset, offer, original body copy, and spend fixed, but changed both opening line and CTA."
+      },
+      {
+       "source_id": "outcome-report_1262",
+       "detail": "Ad_163 recorded 156 confirmed qualifying first cross-post outcomes."
+      },
+      {
+       "source_id": "secondary-report_695",
+       "detail": "Ad_163's confirmed two-channel publication failure rate was 72/666, or 10.81%, within the 12% ceiling."
+      },
+      {
+       "source_id": "outcome-report_1260",
+       "detail": "Ad_58 recorded 72 confirmed qualifying first cross-post outcomes."
+      },
+      {
+       "source_id": "secondary-report_694",
+       "detail": "Ad_58's confirmed two-channel publication failure rate was 60/534, or 11.24%, within the 12% ceiling."
+      }
+     ],
+     "answer": {
+      "funding_market": "US Eastern",
+      "funding_ad": "ad_163",
+      "allocation_usd": 135,
+      "unallocated_budget_usd": 0,
+      "US_Pacific_eligibility": "ineligible"
+     },
+     "rationale": "Use ad_163 in US Eastern; the $135 booking is within the eligible scope, while US Pacific is ineligible. The treatment cost $3.83 per confirmed cross-post versus $8.30 for control, and both settled failure rates passed the 12% limit. The test changed both the opening line and CTA, so credit the whole ad—not a single edit; isolate the opening line in a follow-up test."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_163",
+    "scope": {
+     "scope_id": "scope_179"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_438"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_438"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-04-10"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_438"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_163",
+     "ad_58",
+     "ad_61"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_438"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_438"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "funding_market": "US Eastern",
+  "funding_ad": "ad_163",
+  "allocation_usd": 135,
+  "unallocated_budget_usd": 0,
+  "US_Pacific_eligibility": "ineligible"
+ },
+ "seconds": 6.79
+}

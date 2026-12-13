@@ -1,0 +1,361 @@
+{
+ "case_id": "case_91",
+ "question": "Fanout wants first-time workspaces to publish to both channels. Recommend a text-only A/B test for the workspace prompt. Use the mature evidence to fund the approved rollout placements in US Eastern and US Pacific up to their applicable caps. Assess a separate test slot in US Eastern using the balance after those rollout allocations. A useful comparison requires at least $24 of media per arm. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+ "as_of": "2026-04-07",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_58",
+    "scope_id": "scope_313",
+    "allocation_usd": 83.0,
+    "bound_by": "ad_limit"
+   },
+   {
+    "ad_id": "ad_61",
+    "scope_id": "scope_314",
+    "allocation_usd": 64.0,
+    "bound_by": "scope_cap"
+   }
+  ],
+  "unallocated_budget_usd": 27.0,
+  "budget_usd": 174.0,
+  "rejected": [
+   {
+    "ad_id": "ad_61",
+    "scope_id": "scope_313",
+    "reason": "secondary 14.75% fails <= 12% limit"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_313": 18.0,
+   "scope_314": 0.0
+  },
+  "fill_log": [
+   "fund ad_58@scope_313 $83 (bound by ad_limit)",
+   "fund ad_61@scope_314 $64 (bound by scope_cap)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:45:20Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_91",
+    "input_tokens": 5534,
+    "cached_tokens": 3864,
+    "output_tokens": 177,
+    "reasoning_tokens": 59,
+    "finish_reason": "stop",
+    "latency_s": 7.89,
+    "cost_usd": 0.002748
+   },
+   "response": {
+    "analysis": "Fund the two passing rollout placements at their current caps. The Eastern alternative fails the secondary limit. A text-only test needs at least $24 per arm, but only $27 remains; no test schedule or review date is stated.",
+    "tool_calls": [
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "24*2-27"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:45:36Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_91",
+    "input_tokens": 5683,
+    "cached_tokens": 5531,
+    "output_tokens": 892,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 16.0,
+    "cost_usd": 0.004889
+   },
+   "response": {
+    "analysis": "The current rollout caps leave $27. The requested two-arm test needs at least $48, a $21 shortfall; no test timing terms are stated. Change only the opening destination text, not the checklist.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_58",
+       "element": "second line of prompt copy",
+       "proposed_change": "Test replacing “Open on the calendar” with “Open on the scheduled post preview”; keep the rest of the prompt unchanged.",
+       "reference": "Open on the calendar",
+       "reason": "The current Eastern prompt produced 26 confirmed cross-posts at $4.19 each and a 9.43% failure rate. The alternative Eastern ad was cheaper but failed the 12% limit and also changed the checklist, so it does not isolate the opening text.",
+       "source_id": "ad_58"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "Current: open on the calendar",
+        "Treatment: open on the scheduled post preview"
+       ],
+       "varied": [
+        "Second line specifying the opening destination"
+       ],
+       "held_fixed": [
+        "US Eastern eligible small marketing workspaces",
+        "Fanout desktop web workspace prompt",
+        "en-US, age 18+",
+        "Schedule a test post headline and CTA",
+        "Offer",
+        "No scheduling checklist",
+        "Equal media spend per arm, at least $24 per arm"
+       ],
+       "decision_rule": "Switch to the preview text if it lowers cost per first confirmed two-channel cross-post and its settled two-channel publication failure rate is at or below 12% after both arms settle.",
+       "test_quote": {
+        "per_arm_media_usd": 24,
+        "arms": 2,
+        "source_id": "case_91"
+       }
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_49",
+       "detail": "The signed current Eastern rollout clearance for ad_58 is $83."
+      },
+      {
+       "source_id": "outcome-report_1577",
+       "detail": "Eastern ad_58 produced 26 confirmed cross-posts at $4.19 each."
+      },
+      {
+       "source_id": "secondary-report_858",
+       "detail": "Eastern ad_58 had 5 failures in 53 scheduled announcements, or 9.43%."
+      },
+      {
+       "source_id": "outcome-report_1581",
+       "detail": "Eastern ad_61 produced 33 confirmed cross-posts at $3.30 each."
+      },
+      {
+       "source_id": "secondary-report_860",
+       "detail": "Eastern ad_61 had 9 failures in 61 scheduled announcements, or 14.75%, above the 12% limit."
+      },
+      {
+       "source_id": "outcome-report_1579",
+       "detail": "Pacific ad_61 produced 20 confirmed cross-posts at $5.45 each."
+      },
+      {
+       "source_id": "secondary-report_859",
+       "detail": "Pacific ad_61 had 5 failures in 50 scheduled announcements, or 10%."
+      },
+      {
+       "source_id": "case_91",
+       "detail": "The test requires at least $24 of media per arm; the decision deadline is April 10."
+      }
+     ],
+     "answer": {
+      "US Eastern ad_58 rollout allocation USD": 83,
+      "US Pacific ad_61 rollout allocation USD": 64,
+      "Unallocated balance USD": 27,
+      "Minimum two-arm media cost USD": 48,
+      "Test media funding shortfall USD": 21
+     },
+     "rationale": "Use ad_58 in US Eastern for $83 and ad_61 in US Pacific for $64. Eastern ad_61 is cheaper at $3.30 per confirmed cross-post, but its 14.75% failure rate exceeds the 12% limit; scheduled announcements are not confirmed cross-posts. The $27 balance is $21 short of the test’s minimum media cost, so do not book it today. No test delivery or review timing is stated, so readiness by April 10 cannot be established."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_313"
+    },
+    "allocation_usd": 83
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_314"
+    },
+    "allocation_usd": 64
+   }
+  ],
+  "unallocated_budget_usd": 27
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_91"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_91"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-04-07"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_91"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_58",
+     "ad_61"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_91"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_91"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "24*2-27"
+   },
+   "called_by": "agent",
+   "result_summary": 21
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "test_feasibility",
+   "args": {
+    "quote": {
+     "per_arm_media_usd": 24,
+     "arms": 2,
+     "source_id": "case_91"
+    },
+    "available_usd": 27.0
+   },
+   "called_by": "writer",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "US Eastern ad_58 rollout allocation USD": 83,
+  "US Pacific ad_61 rollout allocation USD": 64,
+  "Unallocated balance USD": 27,
+  "Minimum two-arm media cost USD": 48,
+  "Test media funding shortfall USD": 21
+ },
+ "seconds": 23.91
+}

@@ -1,0 +1,252 @@
+{
+ "case_id": "case_94",
+ "question": "Where would the next spend be backed by the most efficient qualified delivery for receipt-verified eligible in-store purchases? Explain which breakdown matters. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+ "as_of": "2026-05-22",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_71",
+    "scope_id": "scope_692",
+    "allocation_usd": 150.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 150.0,
+  "rejected": [
+   {
+    "ad_id": "ad_72",
+    "scope_id": "scope_689",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_71",
+    "scope_id": "scope_691",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_689": 0.0,
+   "scope_690": 150.0,
+   "scope_691": 0.0,
+   "scope_692": 0.0
+  },
+  "fill_log": [
+   "fund ad_71@scope_692 $150 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:45:31Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_94",
+    "input_tokens": 5945,
+    "cached_tokens": 3864,
+    "output_tokens": 660,
+    "reasoning_tokens": 110,
+    "finish_reason": "stop",
+    "latency_s": 8.49,
+    "cost_usd": 0.000577
+   },
+   "response": {
+    "analysis": "Fund the most efficient eligible ad-scope pair, not the best-looking city or device aggregate. Only the exact desktop/web scopes are eligible; among them, Nashik ad_71 has the lower cost per receipt-verified purchase. Invalid-code rates pass in both eligible scopes. Directions taps are only the secondary-rate denominator, not qualifying purchases.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2891",
+       "detail": "Ad_71 in eligible Nashik desktop/web scope had 70 confirmed eligible paid purchases; pooled cost was $7.04 per purchase."
+      },
+      {
+       "source_id": "secondary-report_1442",
+       "detail": "Ad_71 in eligible Nashik desktop/web scope had 60 invalid codes among 765 direction taps, a 7.84% rate, passing the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_2887",
+       "detail": "Ad_72 in eligible Parbhani desktop/web scope had 40 confirmed eligible paid purchases; pooled cost was $12.32 per purchase."
+      },
+      {
+       "source_id": "secondary-report_1440",
+       "detail": "Ad_72 in eligible Parbhani desktop/web scope had 35 invalid codes among 430 direction taps, an 8.14% rate, passing the 10% ceiling."
+      }
+     ],
+     "answer": {
+      "recommended_market": "Nashik",
+      "recommended_ad": "ad_71",
+      "recommended_scope": "desktop/web, Facebook Feed, en-IN, ages 25-34",
+      "allocation_usd": 150,
+      "Nashik_cost_per_verified_purchase_usd": 7.04,
+      "Parbhani_cost_per_verified_purchase_usd": 12.32
+     },
+     "rationale": "Put the next $150 into ad_71 for Nashik desktop/web. It delivered verified purchases at $7.04 each, versus $12.32 for Parbhani’s eligible desktop/web option, and its 7.84% invalid-code rate passes the 10% limit. The exact audience, platform, OS, language, and age breakdown matters: the mobile scopes are ineligible, and city-level or direction-tap totals do not establish eligible receipt-verified purchases."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_692"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_94"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_94"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-05-22"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_94"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_71",
+     "ad_72"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_94"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_94"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "recommended_market": "Nashik",
+  "recommended_ad": "ad_71",
+  "recommended_scope": "desktop/web, Facebook Feed, en-IN, ages 25-34",
+  "allocation_usd": 150,
+  "Nashik_cost_per_verified_purchase_usd": 7.04,
+  "Parbhani_cost_per_verified_purchase_usd": 12.32
+ },
+ "seconds": 8.54
+}

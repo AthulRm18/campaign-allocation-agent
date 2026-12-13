@@ -1,0 +1,243 @@
+{
+ "case_id": "case_499",
+ "question": "Which additional spend can we actually use for retained Fold8 switcher orders before the next operating cutoff? Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+ "as_of": "2026-03-25",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_41",
+    "scope_id": "scope_970",
+    "allocation_usd": 160.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 160.0,
+  "rejected": [],
+  "remaining_scope_room": {
+   "scope_970": 0.0,
+   "scope_971": null
+  },
+  "fill_log": [
+   "fund ad_41@scope_970 $160 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:00:09Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_499",
+    "input_tokens": 6331,
+    "cached_tokens": 3864,
+    "output_tokens": 827,
+    "reasoning_tokens": 281,
+    "finish_reason": "stop",
+    "latency_s": 5.05,
+    "cost_usd": 0.000699
+   },
+   "response": {
+    "analysis": "Determine how much of the $160 budget can be booked for retained, paid-and-fulfilled Fold8 switcher orders by the March 28 cutoff. Use confirmed qualifying outcomes and settled return rates, not order-placement funnel counts. Current local limits and scope eligibility govern; the March 29 California release is too late for this booking.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_3765",
+       "detail": "California ad_41 has 273 confirmed retained eligible Fold8 switcher orders; cost per qualifying outcome is $4.44."
+      },
+      {
+       "source_id": "secondary-report_1861",
+       "detail": "California ad_41's settled eligible Fold8 return rate is 7.94% (65 of 819), below the 10% ceiling."
+      },
+      {
+       "source_id": "ad-limit_393",
+       "detail": "California ad_41 has $160 of local inventory clearance in force at the cutoff; availability cannot transfer."
+      },
+      {
+       "source_id": "ad-limit_395",
+       "detail": "Texas ad_42 has $80 of approved local backup capacity in force."
+      },
+      {
+       "source_id": "outcome-report_3767",
+       "detail": "Texas ad_42 has 195 confirmed retained eligible Fold8 switcher orders; cost per qualifying outcome is $6.22."
+      },
+      {
+       "source_id": "secondary-report_1862",
+       "detail": "Texas ad_42's settled eligible Fold8 return rate is 4.88% (26 of 533), below the 10% ceiling."
+      },
+      {
+       "source_id": "ad-limit_394",
+       "detail": "The next California inventory release becomes effective March 29, after the March 28 decision deadline."
+      }
+     ],
+     "answer": {
+      "additional_spend_usd": 160,
+      "market": "California"
+     },
+     "rationale": "Use the full $160 in California with ad_41 for retained Fold8 switcher orders. Its confirmed cost is $4.44 per order and its 7.94% return rate passes the 10% ceiling; Texas ad_42 also passes at 4.88%, but costs more at $6.22 per order, so it loses on efficiency. The $160 California clearance is local, and the next release arrives March 29, after this cutoff."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_970"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_499"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_499"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-03-25"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_499"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_41",
+     "ad_42"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_499"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_499"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "additional_spend_usd": 160,
+  "market": "California"
+ },
+ "seconds": 5.08
+}

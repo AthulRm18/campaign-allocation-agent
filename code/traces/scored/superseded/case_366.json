@@ -1,0 +1,329 @@
+{
+ "case_id": "case_366",
+ "question": "The client asks whether to revise the next creative after a disappointing launch for households with four active lines and completed ports. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_28 only if the current cohort has a settled count of zero. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+ "as_of": "2026-03-11",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_29",
+    "scope_id": "scope_517",
+    "allocation_usd": 72.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 73.0,
+  "budget_usd": 145.0,
+  "rejected": [
+   {
+    "ad_id": "ad_28",
+    "scope_id": "scope_517",
+    "reason": "primary outcome pending"
+   },
+   {
+    "ad_id": "ad_28",
+    "scope_id": "scope_518",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_517": null,
+   "scope_518": 0.0
+  },
+  "fill_log": [
+   "fund ad_29@scope_517 $72 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:56:16Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_366",
+    "input_tokens": 5972,
+    "cached_tokens": 3864,
+    "output_tokens": 547,
+    "reasoning_tokens": 47,
+    "finish_reason": "stop",
+    "latency_s": 8.93,
+    "cost_usd": 0.005036
+   },
+   "response": {
+    "analysis": "Fund the confirmed, eligible option up to its current ceiling. The ad_28 cohort is pending, not a settled zero, so the condition for a follow-up test is not met. Houston is ineligible.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2290",
+       "detail": "ad_29 recorded 60 qualifying households at $10.26 each in Dallas–Fort Worth."
+      },
+      {
+       "source_id": "secondary-report_1171",
+       "detail": "ad_29 had 40 transfer failures in 530 starts, or 7.55%."
+      },
+      {
+       "source_id": "ad-limit_106",
+       "detail": "The current approved ad_29 ceiling in Dallas–Fort Worth is $72."
+      },
+      {
+       "source_id": "outcome-report_2291",
+       "detail": "The ad_28 qualifying household count is pending."
+      },
+      {
+       "source_id": "outcome-report_2292",
+       "detail": "The later ad_28 outcome report is scheduled for March 16, after the decision deadline."
+      },
+      {
+       "source_id": "delivery_1101",
+       "detail": "ad_28 recorded 635 household switch starts; starts are not qualifying completed households."
+      },
+      {
+       "source_id": "ad_28",
+       "detail": "The current image shows four hands holding phones beneath the four-line offer."
+      }
+     ],
+     "answer": {
+      "Commit to ad_29 in Dallas–Fort Worth": 72,
+      "Unallocated budget": 73
+     },
+     "rationale": "Commit $72 to ad_29 in Dallas–Fort Worth and leave $73 unallocated: it delivered 60 qualifying households at $10.26 each, with a 7.55% transfer failure rate below the 10% limit. The ad_28 image shows four hands holding phones, but its qualifying count is pending; its 635 starts are not completed households. Do not revise or book the conditional follow-up test now: a settled zero is required, and the report lands March 16, after the March 15 deadline. Houston is ineligible for this booking."
+    }
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:56:25Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_366",
+    "input_tokens": 6503,
+    "cached_tokens": 5969,
+    "output_tokens": 530,
+    "reasoning_tokens": 33,
+    "finish_reason": "stop",
+    "latency_s": 9.05,
+    "cost_usd": 0.003482
+   },
+   "response": {
+    "analysis": "The requested test is conditional on a settled zero, but the current cohort is pending. Proposing it now would violate that condition; revisit when the report lands.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2290",
+       "detail": "ad_29 recorded 60 qualifying households at $10.26 each in Dallas–Fort Worth."
+      },
+      {
+       "source_id": "secondary-report_1171",
+       "detail": "ad_29 had 40 transfer failures in 530 starts, or 7.55%."
+      },
+      {
+       "source_id": "ad-limit_106",
+       "detail": "The current approved ad_29 ceiling in Dallas–Fort Worth is $72."
+      },
+      {
+       "source_id": "outcome-report_2291",
+       "detail": "The ad_28 qualifying household count is pending, not a settled zero."
+      },
+      {
+       "source_id": "outcome-report_2292",
+       "detail": "The later ad_28 outcome report is scheduled for March 16, after the decision deadline."
+      },
+      {
+       "source_id": "delivery_1101",
+       "detail": "ad_28 recorded 635 household switch starts; starts are not qualifying completed households."
+      },
+      {
+       "source_id": "ad_28",
+       "detail": "The current image shows four hands holding phones beneath the four-line offer."
+      }
+     ],
+     "answer": {
+      "Commit to ad_29 in Dallas–Fort Worth": 72,
+      "Unallocated budget": 73
+     },
+     "rationale": "Commit $72 to ad_29 in Dallas–Fort Worth and leave $73 unallocated: it delivered 60 qualifying households at $10.26 each, with a 7.55% transfer failure rate below the 10% limit. The ad_28 image shows four hands holding phones, but its qualifying count is pending; its 635 starts are not completed households. Do not propose the follow-up test now: it is permitted only if the cohort settles at zero, and the report lands March 16, after the March 15 deadline. Houston is ineligible for this booking."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "repair_request": [
+  "the question asks for a proposed test but comparisons has no status=proposed entry"
+ ],
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_517"
+    },
+    "allocation_usd": 72
+   }
+  ],
+  "unallocated_budget_usd": 73
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_366"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_366"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-03-11"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_366"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_28",
+     "ad_29"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_366"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_366"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Commit to ad_29 in Dallas–Fort Worth": 72,
+  "Unallocated budget": 73
+ },
+ "seconds": 18.05
+}

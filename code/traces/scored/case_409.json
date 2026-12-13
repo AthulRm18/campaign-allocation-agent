@@ -1,0 +1,419 @@
+{
+ "case_id": "case_409",
+ "question": "IKEA has a single New York wall-anchoring placement under review. Inspect the delivered safety artwork and apply the current trafficking note. State what the existing comparison supports and a next edit that can be tested inside the clearance. Count each eligible wall-anchoring kit request once after fulfillment confirms it. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+ "as_of": "2026-01-29",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_213",
+    "scope_id": "scope_1281",
+    "allocation_usd": 120.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 120.0,
+  "rejected": [
+   {
+    "ad_id": "ad_02",
+    "scope_id": "scope_1282",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1281": 0.0,
+   "scope_1282": 0.0
+  },
+  "fill_log": [
+   "fund ad_213@scope_1281 $120 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:57:42Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_409",
+    "input_tokens": 7731,
+    "cached_tokens": 3864,
+    "output_tokens": 393,
+    "reasoning_tokens": 37,
+    "finish_reason": "stop",
+    "latency_s": 7.12,
+    "cost_usd": 0.006025
+   },
+   "response": {
+    "analysis": "The cheaper tested ad fails the current signed visual requirement, so the compliant arm must receive the booking. Inspect the served images and delivery records to establish what changed and identify a single clearance-safe edit.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_213@scope_1281"
+        ]
+       }
+      }
+     },
+     {
+      "name": "get_delivery",
+      "args": {
+       "delivery_id": "delivery_2238"
+      }
+     },
+     {
+      "name": "get_delivery",
+      "args": {
+       "delivery_id": "delivery_2239"
+      }
+     },
+     {
+      "name": "inspect_media",
+      "args": {
+       "ad_id": "ad_212",
+       "question": "Describe the delivered image and any editable visual detail that can be tested while retaining the tilted dresser and open drawers."
+      }
+     },
+     {
+      "name": "inspect_media",
+      "args": {
+       "ad_id": "ad_213",
+       "question": "Describe the delivered image and on-image text for comparison with ad_212."
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:57:57Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_409",
+    "input_tokens": 9739,
+    "cached_tokens": 7728,
+    "output_tokens": 1073,
+    "reasoning_tokens": 65,
+    "finish_reason": "stop",
+    "latency_s": 14.42,
+    "cost_usd": 0.007762
+   },
+   "response": {
+    "analysis": "The served, cheaper ad fails the signed placement requirement. The compliant comparison arm can use the full budget; its follow-up test must retain the demonstration cue and await clearance.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_213@scope_1281"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_212",
+       "element": "image background color",
+       "proposed_change": "Test a pale blue background instead of grey, retaining the tilted dresser, all open drawers, woman, caption and CTA. Obtain clearance for the edited asset before serving.",
+       "reference": "Woman pointing beside a tilted white dresser with four open drawers against a grey background.",
+       "reason": "The existing compliant image produced 36 confirmed requests at $19.15 each and an eligible rejection rate of 9.8%; a background-only test preserves the required demonstration.",
+       "source_id": "ad_212"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_409",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Image presentation: safety-headline family scene with an upright closed dresser versus woman beside a tilted dresser with open drawers; composition and on-image text also differ."
+       ],
+       "held_fixed": [
+        "Randomized eligible audience and qualifying cohort",
+        "New York placement and delivery dates",
+        "Offer and destination",
+        "Caption and Learn More CTA",
+        "$689.43 spend per arm"
+       ],
+       "finding": "Arm 01, ad_213, produced 49 deduplicated confirmed requests at $14.07 each, with 42 rejections in 476 checks (8.82%). Arm 02, ad_212, produced 36 at $19.15 each, with 35 in 357 (9.8%). Both pass the 12% limit and both results are settled. Multiple visual elements changed, so the result supports the whole-ad comparison, not an isolated element; only ad_212 satisfies the current placement requirement."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Current grey background",
+        "Pale blue background"
+       ],
+       "varied": [
+        "Image background color"
+       ],
+       "held_fixed": [
+        "Tilted dresser with open drawers and other image elements",
+        "New York dresser-owner audience, Google Display mobile iOS, en-US, ages 45–54",
+        "Caption and Learn More CTA",
+        "Free kit offer and destination",
+        "Placement and equal spend per arm"
+       ],
+       "decision_rule": "After both arms settle, switch to the cleared blue-background asset if it lowers cost per confirmed eligible kit request and its kit eligibility rejection rate remains at or below 12%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_898",
+       "detail": "The signed current handoff requires the actual image to show a tilted dresser and open drawers."
+      },
+      {
+       "source_id": "ad-limit_897",
+       "detail": "The same current requirement applies to ad_213, whose served image shows an upright dresser with closed drawers."
+      },
+      {
+       "source_id": "ad-limit_896",
+       "detail": "A different slot proposal is reported and effective January 30, after the cutoff."
+      },
+      {
+       "source_id": "outcome-report_5260",
+       "detail": "The final attributed, deduplicated count for ad_213 is 49."
+      },
+      {
+       "source_id": "outcome-report_5261",
+       "detail": "The final attributed, deduplicated count for ad_212 is 36."
+      },
+      {
+       "source_id": "secondary-report_2266",
+       "detail": "Ad_213 had 42 rejections in 476 checks, or 8.82%."
+      },
+      {
+       "source_id": "secondary-report_2267",
+       "detail": "Ad_212 had 35 rejections in 357 checks, or 9.8%."
+      },
+      {
+       "source_id": "delivery_2239",
+       "detail": "Ad_212 had 153 request starts; starts are not confirmed eligible requests."
+      }
+     ],
+     "answer": {
+      "ad_212 New York City allocation_usd": 120,
+      "unallocated_budget_usd": 0
+     },
+     "rationale": "Fund ad_212 with $120 in New York: its image shows a tilted dresser with open drawers, and its 36 confirmed requests cost $19.15 each with 9.8% rejection, below the 12% limit. Cheaper ad_213 cost $14.07 per request but shows an upright dresser with closed drawers, so it cannot run in this slot. Count the final deduplicated fulfillment outcomes, not request starts; the different slot proposal lands January 30 and cannot change today’s booking. Test the background edit only after clearance, keeping the approved demonstration and package otherwise fixed."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_213@scope_1281"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_212",
+    "scope": {
+     "scope_id": "scope_1281"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_409"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_409"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-01-29"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_409"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_02",
+     "ad_212",
+     "ad_213"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_409"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_409"
+   },
+   "called_by": "suggest",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_213@scope_1281"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2238"
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2239"
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "inspect_media",
+   "args": {
+    "ad_id": "ad_212",
+    "question": "Describe the delivered image and any editable visual detail that can be tested while retaining the tilted dresser and open drawers."
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "inspect_media",
+   "args": {
+    "ad_id": "ad_213",
+    "question": "Describe the delivered image and on-image text for comparison with ad_212."
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_213@scope_1281"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_212 New York City allocation_usd": 120,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 21.55
+}

@@ -1,0 +1,271 @@
+{
+ "case_id": "case_340",
+ "question": "Where would the next spend be backed by the most efficient qualified delivery for verified first published working projects? Explain which breakdown matters. Count one first published project per builder after its URL and prescribed workflow are verified.",
+ "as_of": "2026-02-07",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_113",
+    "scope_id": "scope_854",
+    "allocation_usd": 145.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 145.0,
+  "rejected": [
+   {
+    "ad_id": "ad_113",
+    "scope_id": "scope_855",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_114",
+    "scope_id": "scope_855",
+    "reason": "scope has no spend room ($0 cap)"
+   },
+   {
+    "ad_id": "ad_113",
+    "scope_id": "scope_856",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_114",
+    "scope_id": "scope_856",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_854": 0.0,
+   "scope_855": 0.0,
+   "scope_856": 0.0
+  },
+  "fill_log": [
+   "fund ad_113@scope_854 $145 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:55:38Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_340",
+    "input_tokens": 6154,
+    "cached_tokens": 3864,
+    "output_tokens": 817,
+    "reasoning_tokens": 183,
+    "finish_reason": "stop",
+    "latency_s": 6.43,
+    "cost_usd": 0.000676
+   },
+   "response": {
+    "analysis": "Fund the eligible scope with room using confirmed cost per verified first published working project, subject to the settled verification-failure limit. The device/OS and exact audience-platform scope breakdown matters: the cheapest observed cell is desktop Northeast, but it has a $0 cap; West Coast Android is ineligible. Starter projects are funnel counts, not qualifying outcomes.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_3410",
+       "detail": "ad_113 in Northeast mobile iOS recorded 152 confirmed qualifying outcomes at $5.94 per outcome."
+      },
+      {
+       "source_id": "secondary-report_1690",
+       "detail": "ad_113 in Northeast mobile iOS had 32 verification failures among 496 starter projects, a confirmed 6.45%, meeting the <=10% limit."
+      },
+      {
+       "source_id": "outcome-report_3416",
+       "detail": "ad_114 in Northeast desktop web recorded 184 confirmed qualifying outcomes at $4.91 per outcome, the cheapest observed cell."
+      },
+      {
+       "source_id": "scope_855",
+       "detail": "Northeast desktop web is eligible but has a $0 scope cap, so it cannot receive this booking."
+      },
+      {
+       "source_id": "scope_856",
+       "detail": "West Coast Android is ineligible, despite observed delivery results."
+      },
+      {
+       "source_id": "outcome-report_3412",
+       "detail": "ad_114 in Northeast mobile iOS recorded 88 confirmed qualifying outcomes at $10.26 per outcome; its 840 starter-project count is not the qualifying outcome count."
+      },
+      {
+       "source_id": "scope_854",
+       "detail": "Northeast mobile iOS is eligible and has $145 of scope room."
+      }
+     ],
+     "answer": {
+      "allocation_ad_113_Northeast_mobile_iOS_usd": 145,
+      "ad_113_Northeast_mobile_iOS_cost_per_verified_project_usd": 5.94,
+      "ad_113_Northeast_mobile_iOS_confirmed_verified_projects": 152,
+      "ad_113_Northeast_mobile_iOS_verification_failure_rate_pct": 6.45,
+      "ad_114_Northeast_desktop_web_cost_per_verified_project_usd_blocked_by_scope_cap": 4.91
+     },
+     "rationale": "Put the $145 into ad_113 for Northeast mobile iOS: it delivered confirmed verified first projects at $5.94 each and its 6.45% verification-failure rate passes the 10% ceiling. The desktop breakdown looks cheaper at $4.91 per project, but Northeast desktop has no spend room; West Coast Android is ineligible. Use verified first published projects—not the larger starter-project counts—to compare efficiency."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_854"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_340"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_340"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-02-07"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_340"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_113",
+     "ad_114"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_340"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_340"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 6
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "allocation_ad_113_Northeast_mobile_iOS_usd": 145,
+  "ad_113_Northeast_mobile_iOS_cost_per_verified_project_usd": 5.94,
+  "ad_113_Northeast_mobile_iOS_confirmed_verified_projects": 152,
+  "ad_113_Northeast_mobile_iOS_verification_failure_rate_pct": 6.45,
+  "ad_114_Northeast_desktop_web_cost_per_verified_project_usd_blocked_by_scope_cap": 4.91
+ },
+ "seconds": 6.45
+}

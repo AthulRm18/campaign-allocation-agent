@@ -1,0 +1,370 @@
+{
+ "case_id": "case_127",
+ "question": "AT&T needs a Dallas–Fort Worth four-line placement after the inventory handoff. Compare what the two delivered cuts actually show, reconcile the account terms, and decide what to reserve. Explain the historical result and design a useful next test. Credit one household after four eligible lines are active and the required transfers finish within seven days of the ad click. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+ "as_of": "2026-03-13",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_197",
+    "scope_id": "scope_1122",
+    "allocation_usd": 145.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 145.0,
+  "rejected": [
+   {
+    "ad_id": "ad_151",
+    "scope_id": "scope_1123",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1122": 0.0,
+   "scope_1123": 0.0
+  },
+  "fill_log": [
+   "fund ad_197@scope_1122 $145 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:47:16Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_127",
+    "input_tokens": 8764,
+    "cached_tokens": 3864,
+    "output_tokens": 219,
+    "reasoning_tokens": 45,
+    "finish_reason": "stop",
+    "latency_s": 6.72,
+    "cost_usd": 0.006188
+   },
+   "response": {
+    "analysis": "The signed handoff excludes the cheaper priced playback. The historical experiment changed both playback and CTA, so it cannot isolate either; the follow-up should vary one element while preserving the approved cue.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "excluded_pairs": [
+         "ad_197@scope_1122"
+        ]
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:47:38Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_127",
+    "input_tokens": 9120,
+    "cached_tokens": 8761,
+    "output_tokens": 1061,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 22.62,
+    "cost_usd": 0.006102
+   },
+   "response": {
+    "analysis": "The signed handoff supersedes the preliminary price-led specification. The cheaper historical arm fails the current placement requirement, and its playback and CTA both differed. The follow-up isolates a visual change while retaining the approved proposition.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "excluded_pairs": [
+       "ad_197@scope_1122"
+      ]
+     },
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_196",
+       "element": "video opening background",
+       "proposed_change": "Test the existing blue background against an opening with the same three phones held in hand behind the unchanged “Same phones. New plan.” text; keep the rest of the delivered cut unchanged.",
+       "reference": "00:01.7–00:02.88",
+       "reason": "The current opening segment retained 79.0% of playbacks from start to end; the test can assess a visual change without removing the required unpriced proposition.",
+       "source_id": "video-segment_531"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "analyzed",
+       "comparison_id": "ab-test_127",
+       "arms": [
+        "arm_01",
+        "arm_02"
+       ],
+       "varied": [
+        "Played video window and presentation: unpriced Same phones versus priced four-line offer",
+        "CTA: Learn More versus Shop Now"
+       ],
+       "held_fixed": [
+        "Eligible randomized audience",
+        "Placement",
+        "Delivery dates and qualifying cohort",
+        "Offer",
+        "Destination",
+        "Spend: $599.76 per arm",
+        "Caption"
+       ],
+       "finding": "ad_196 produced 19 qualifying households at $31.57 each, with 25 transfer failures in 340 starts (7.35%); ad_197 produced 26 at $23.07 each, with 24 failures in 372 starts (6.45%). Both pass the 10% limit and both results are settled. Because playback and CTA both changed, the result applies to the whole ads, not either element alone."
+      },
+      {
+       "status": "proposed",
+       "arms": [
+        "Current blue-background opening",
+        "Three phones behind the unchanged Same phones opening text"
+       ],
+       "varied": [
+        "Opening background imagery"
+       ],
+       "held_fixed": [
+        "Dallas–Fort Worth iOS Instagram feed audience, ages 35–54, en-US",
+        "Unpriced Same phones proposition",
+        "Remaining video",
+        "Caption",
+        "Learn More CTA",
+        "Offer",
+        "Destination",
+        "Placement",
+        "Equal spend per arm"
+       ],
+       "decision_rule": "After both arms settle, switch to the phone-background opening if it lowers cost per qualifying household and its number-transfer failure rate is at or below 10%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "ad-limit_795",
+       "detail": "The signed current handoff requires the unpriced bring-your-own-phone creative with the Same phones proposition visible, using the delivered package."
+      },
+      {
+       "source_id": "ad-limit_796",
+       "detail": "The same signed requirement applies to ad_197; rate-card renewal is pending."
+      },
+      {
+       "source_id": "delivery_2018",
+       "detail": "The 00:01.7–00:05.4 playback shows Same phones. New plan. and phones without pricing."
+      },
+      {
+       "source_id": "delivery_2019",
+       "detail": "The 00:07.2–00:11.6 playback shows the $25-per-line four-line offer and not the Same phones proposition."
+      },
+      {
+       "source_id": "ad-limit_794",
+       "detail": "The different price-led proposal is reported and effective March 14, after the cutoff."
+      },
+      {
+       "source_id": "ab-test_127",
+       "detail": "Both randomized arms have confirmed outcomes and secondary reports; the delivery windows and CTAs differed."
+      },
+      {
+       "source_id": "outcome-report_5226",
+       "detail": "ad_196 recorded 19 qualifying households; its 340 switch starts are not completed household outcomes."
+      },
+      {
+       "source_id": "outcome-report_5227",
+       "detail": "ad_197 recorded 26 qualifying households; its 372 switch starts are not completed household outcomes."
+      },
+      {
+       "source_id": "delivery_2020",
+       "detail": "The Houston delivery is in an ineligible scope."
+      }
+     ],
+     "answer": {
+      "ad_196 Dallas–Fort Worth reservation_usd": 145,
+      "unallocated_budget_usd": 0
+     },
+     "rationale": "Reserve $145 for ad_196 in Dallas–Fort Worth: its 00:01.7–00:05.4 cut shows “Same phones. New plan.” without a price, as the signed handoff requires. It delivered 19 qualifying households at $31.57 each and a 7.35% transfer-failure rate, below the 10% limit. Cheaper ad_197 delivered 26 at $23.07 with 6.45% failures, but its played cut shows the priced offer without the required cue; the different price-led proposal lands March 14 and does not govern today. The proposed opening test requires separate funding because the reservation uses the full current budget; switch only after both arms settle and the treatment meets the stated decision rule."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [
+   "ad_197@scope_1122"
+  ],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_196",
+    "scope": {
+     "scope_id": "scope_1122"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_127"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_127"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-03-13"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_127"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "6 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_151",
+     "ad_196",
+     "ad_197"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_127"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_127"
+   },
+   "called_by": "suggest",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_197@scope_1122"
+     ]
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "excluded_pairs": [
+      "ad_197@scope_1122"
+     ]
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "2 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "ad_196 Dallas–Fort Worth reservation_usd": 145,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 29.39
+}

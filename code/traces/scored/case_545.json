@@ -1,0 +1,286 @@
+{
+ "case_id": "case_545",
+ "question": "Can we commit the last $130 today? The client needs fulfilled first app orders and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+ "as_of": "2026-10-14",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_98",
+    "scope_id": "scope_608",
+    "allocation_usd": 65.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 65.0,
+  "budget_usd": 130.0,
+  "rejected": [
+   {
+    "ad_id": "ad_97",
+    "scope_id": "scope_608",
+    "reason": "primary outcome pending"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_608": 65.0
+  },
+  "fill_log": [
+   "fund ad_98@scope_608 $65 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:01:13Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_545",
+    "input_tokens": 5346,
+    "cached_tokens": 3864,
+    "output_tokens": 261,
+    "reasoning_tokens": 63,
+    "finish_reason": "stop",
+    "latency_s": 3.03,
+    "cost_usd": 0.000317
+   },
+   "response": {
+    "analysis": "The client asks whether the remaining $130 can be committed by the deadline to fulfilled first app orders. Only Colorado is eligible; ad_98 has 11 confirmed qualifying orders and passes the 10% uninstall ceiling, but its current $65 ad limit leaves half the budget unsupported. ad_97's outcomes are pending at cutoff, so it cannot satisfy the nine-outcome minimum today.",
+    "tool_calls": [
+     {
+      "name": "run_allocator",
+      "args": {
+       "constraints": {
+        "min_outcomes": 9
+       }
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:01:16Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_545",
+    "input_tokens": 5686,
+    "cached_tokens": 5343,
+    "output_tokens": 444,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 3.45,
+    "cost_usd": 0.00031
+   },
+   "response": {
+    "analysis": "The allocation can fund only ad_98 in eligible Colorado: it has 11 confirmed fulfilled first app orders, exceeding the nine-outcome minimum, and its 7.95% uninstall rate passes the 10% ceiling. Its current limit is $65, so the other $65 cannot be committed today. ad_97's qualifying outcomes remain pending at cutoff; its later report is dated October 19, after the October 18 deadline.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {
+      "min_outcomes": 9
+     },
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2600",
+       "detail": "ad_98 has 11 confirmed fulfilled first app orders."
+      },
+      {
+       "source_id": "secondary-report_1310",
+       "detail": "ad_98's seven-day uninstall rate is 7/88, or 7.95%, below the 10% ceiling."
+      },
+      {
+       "source_id": "ad-limit_119",
+       "detail": "The in-force ceiling for ad_98 in Colorado is $65."
+      },
+      {
+       "source_id": "outcome-report_2601",
+       "detail": "ad_97's qualifying outcomes are pending at the cutoff; the later report is not visible until October 19."
+      }
+     ],
+     "answer": {
+      "funded_today_usd": 65,
+      "unallocated_usd": 65,
+      "ad_98_cost_per_fulfilled_first_app_order_usd": 10.79
+     },
+     "rationale": "Use ad_98 for Colorado, up to its $65 current limit. It produced 11 confirmed fulfilled first app orders at $10.79 each, and its 7.95% uninstall rate passes the 10% ceiling. Leave $65 unallocated: ad_97's qualifying outcomes are pending, with the next report arriving October 19, after the booking deadline."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": 9,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_608"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 65
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_545"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_545"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-10-14"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_545"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_97",
+     "ad_98"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_545"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_545"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "min_outcomes": 9
+    }
+   },
+   "called_by": "agent",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {
+     "min_outcomes": 9
+    }
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 2
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "funded_today_usd": 65,
+  "unallocated_usd": 65,
+  "ad_98_cost_per_fulfilled_first_app_order_usd": 10.79
+ },
+ "seconds": 6.5
+}

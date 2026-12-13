@@ -1,0 +1,251 @@
+{
+ "case_id": "case_46",
+ "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for first verified two-channel cross-posts? Use delivery_1963 as the reference extract for this review. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+ "as_of": "2026-04-11",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_58",
+    "scope_id": "scope_1082",
+    "allocation_usd": 135.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 135.0,
+  "rejected": [
+   {
+    "ad_id": "ad_58",
+    "scope_id": "scope_1081",
+    "reason": "scope not eligible"
+   },
+   {
+    "ad_id": "ad_61",
+    "scope_id": "scope_1083",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1081": 0.0,
+   "scope_1082": 0.0,
+   "scope_1083": 0.0
+  },
+  "fill_log": [
+   "fund ad_58@scope_1082 $135 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:43:36Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_46",
+    "input_tokens": 5698,
+    "cached_tokens": 3864,
+    "output_tokens": 593,
+    "reasoning_tokens": 158,
+    "finish_reason": "stop",
+    "latency_s": 4.35,
+    "cost_usd": 0.000519
+   },
+   "response": {
+    "analysis": "Assess whether delivery_1963 is a usable benchmark for the defined first-confirmed-two-channel outcome, then fund eligible scope(s) only if the settled secondary rate passes. The reference extract reports outbound clicks, not confirmed cross-posts, and its scope is ineligible; do not treat clicks as outcomes. The eligible Eastern ad_58 option has confirmed outcomes and a passing failure rate.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_1963",
+       "detail": "The reference extract is in an ineligible US Eastern scope and reports 1,415 outbound clicks, not confirmed first two-channel cross-posts; qualifying outcomes and the secondary metric are unavailable."
+      },
+      {
+       "source_id": "outcome-report_4120",
+       "detail": "Ad_58 in eligible US Eastern scope had 75 confirmed qualifying outcomes."
+      },
+      {
+       "source_id": "secondary-report_2029",
+       "detail": "Ad_58's settled two-channel publication failure rate was 25/240 = 10.42%, below the 12% ceiling."
+      },
+      {
+       "source_id": "delivery_1960",
+       "detail": "Ad_58 delivered in the eligible US Eastern scope."
+      }
+     ],
+     "answer": {
+      "allocation_ad_58_US_Eastern_usd": 135,
+      "unallocated_budget_usd": 0
+     },
+     "rationale": "Spend the $135 in US Eastern on ad_58. It produced 75 confirmed first cross-posts at $4.14 each, and its 10.42% failure rate passed the 12% ceiling. Delivery_1963 is not a usable benchmark: it is from an ineligible scope and its 1,415 outbound clicks are not confirmed cross-posts."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1082"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_46"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_46"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-04-11"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_46"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_58",
+     "ad_61"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_46"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_1963"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_46"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "allocation_ad_58_US_Eastern_usd": 135,
+  "unallocated_budget_usd": 0
+ },
+ "seconds": 4.37
+}

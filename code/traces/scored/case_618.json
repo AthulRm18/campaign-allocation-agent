@@ -1,0 +1,325 @@
+{
+ "case_id": "case_618",
+ "question": "How should we split $160 across the two approved markets for retained Fold8 switcher orders? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘would showing the exact workflow earlier change qualified orders?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+ "as_of": "2026-03-24",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_41",
+    "scope_id": "scope_1447",
+    "allocation_usd": 95.0,
+    "bound_by": "ad_limit"
+   },
+   {
+    "ad_id": "ad_42",
+    "scope_id": "scope_1448",
+    "allocation_usd": 65.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 160.0,
+  "rejected": [
+   {
+    "ad_id": "ad_45",
+    "scope_id": "scope_1447",
+    "reason": "secondary 15.00% fails <= 10% limit"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1447": null,
+   "scope_1448": 70.0
+  },
+  "fill_log": [
+   "fund ad_41@scope_1447 $95 (bound by ad_limit)",
+   "fund ad_42@scope_1448 $65 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T21:37:47Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_618",
+    "input_tokens": 6943,
+    "cached_tokens": 3949,
+    "output_tokens": 1075,
+    "reasoning_tokens": 58,
+    "finish_reason": "stop",
+    "latency_s": 14.34,
+    "cost_usd": 0.008566
+   },
+   "response": {
+    "analysis": "Allocate by retained-order cost among ads passing the return-rate ceiling, using current signed limits. The proposed workflow comparison is unapproved and cannot affect this booking. Count only paid, fulfilled Fold8 switcher orders retained through the return window, once per eligible household.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_41",
+       "element": "video opening",
+       "proposed_change": "Test opening with the phone-screen typing-indicator demonstration, rather than the current support-group opening.",
+       "reference": "00:10-00:11",
+       "reason": "The demonstration appears late in the existing video; the question is whether showing the workflow earlier improves qualified orders. The current ad produced 308 retained orders at $5.43 each with a 5.56% return rate.",
+       "source_id": "ad_41"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "Current support-group opening",
+        "Typing-indicator demonstration first"
+       ],
+       "varied": [
+        "Timing of the typing-indicator demonstration"
+       ],
+       "held_fixed": [
+        "California chat-preservation switcher audience, iOS, ages 35–44, en-US",
+        "Instagram Stories placement",
+        "Remaining creative content and copy",
+        "Learn More CTA",
+        "Offer",
+        "Equal media spend per arm"
+       ],
+       "decision_rule": "After both arms settle, switch if the earlier-workflow opening lowers cost per retained eligible Fold8 switcher order and its eligible Fold8 return rate is at or below 10%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_5154",
+       "detail": "California ad_41 recorded 308 confirmed retained orders at $5.43 each."
+      },
+      {
+       "source_id": "secondary-report_2470",
+       "detail": "California ad_41 had 28 returns among 504 eligible orders, a 5.56% return rate."
+      },
+      {
+       "source_id": "outcome-report_5156",
+       "detail": "Texas ad_42 recorded 210 confirmed retained orders at $7.96 each."
+      },
+      {
+       "source_id": "secondary-report_2471",
+       "detail": "Texas ad_42 had 70 returns among 1,050 eligible orders, a 6.67% return rate."
+      },
+      {
+       "source_id": "secondary-report_2472",
+       "detail": "California ad_45 had a 15% return rate, above the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_5158",
+       "detail": "California ad_45 recorded 420 confirmed retained orders at $3.98 each."
+      },
+      {
+       "source_id": "ad-limit_614",
+       "detail": "The current signed California ad_41 spend clearance is $95."
+      },
+      {
+       "source_id": "ad-limit_615",
+       "detail": "The current signed Texas ad_42 spend clearance is $90."
+      },
+      {
+       "source_id": "ad_41",
+       "detail": "The typing-indicator demonstration appears at 00:10-00:11."
+      }
+     ],
+     "answer": {
+      "California ad_41 allocation_usd": 95,
+      "Texas ad_42 allocation_usd": 65,
+      "unallocated_usd": 0
+     },
+     "sub_questions": [
+      {
+       "ask": "How should the $160 be split across the two approved markets?",
+       "answer": "Allocate $95 to California ad_41 and $65 to Texas ad_42."
+      },
+      {
+       "ask": "Should the proposed creative comparison affect today’s spend?",
+       "answer": "No. It is awaiting approval and has no settled result; no result date is stated."
+      },
+      {
+       "ask": "Recommend a comparison if it addresses whether showing the exact workflow earlier changes qualified orders.",
+       "answer": "Compare ad_41’s current opening with its typing-indicator demonstration shown first, holding the other test conditions fixed."
+      },
+      {
+       "ask": "How are qualifying orders counted?",
+       "answer": "Count one paid and fulfilled Fold8 switcher order per eligible household, kept through the return window after cancellations and returns settle."
+      }
+     ],
+     "rationale": "Use $95 for California ad_41 and $65 for Texas ad_42: they cost $5.43 and $7.96 per retained order and have return rates of 5.56% and 6.67%, both within the 10% ceiling. California ad_45 is cheaper at $3.98 but fails with 15% returns; the $95 signed clearance limits ad_41 today. Count one paid and fulfilled Fold8 switcher order per eligible household, kept through the return window after cancellations and returns settle. The comparison awaiting approval does not change today’s spend; test the typing-indicator demonstration first against the current opening and switch only after both arms settle if cost improves and returns remain within 10%. No result date is stated."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "rerun_notes": [
+  "independent judge: these asks in the request are not answered in the plan - answer each explicitly in the rationale: Explicitly confirm that outcomes are counted as one paid and fulfilled retained Fold8 switcher order per eligible household after cancellations and returns settle.",
+  "independent judge FAIL (The allocation, limits, metrics, and test recommendation are correct, but the plan does not explicitly answer the required eligible-household counting rule.): "
+ ],
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1447"
+    },
+    "allocation_usd": 95
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1448"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_618"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_618"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-03-24"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_618"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "4 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_41",
+     "ad_42",
+     "ad_45"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_618"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_618"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "California ad_41 allocation_usd": 95,
+  "Texas ad_42 allocation_usd": 65,
+  "unallocated_usd": 0
+ },
+ "seconds": 14.39
+}

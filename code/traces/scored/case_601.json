@@ -1,0 +1,322 @@
+{
+ "case_id": "case_601",
+ "question": "Can we use Dunkin’ to set an engagement target for the next creative test? Which client spend still makes sense for first fulfilled orders? Use delivery_2348 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+ "as_of": "2026-06-06",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_13",
+    "scope_id": "scope_1361",
+    "allocation_usd": 130.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 130.0,
+  "rejected": [
+   {
+    "ad_id": "ad_12",
+    "scope_id": "scope_1362",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_1361": 0.0,
+   "scope_1362": 0.0
+  },
+  "fill_log": [
+   "fund ad_13@scope_1361 $130 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:02:34Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_601",
+    "input_tokens": 6164,
+    "cached_tokens": 3864,
+    "output_tokens": 348,
+    "reasoning_tokens": 200,
+    "finish_reason": "stop",
+    "latency_s": 5.55,
+    "cost_usd": 0.000443
+   },
+   "response": {
+    "analysis": "The peer extract has 1,554 interactions on 32,242 impressions, so calculate its engagement rate, but it is a Dunkin’ peer delivery and cannot establish a directly comparable Starbucks target or first-order result. Fund only eligible Seattle client inventory for first fulfilled orders; Boston is ineligible. Suggest a Starbucks adaptation inspired by the peer’s visible meal-deal/product pairing, citing the image detail.",
+    "tool_calls": [
+     {
+      "name": "calculate",
+      "args": {
+       "expression": "1554/32242*100"
+      }
+     }
+    ],
+    "final": null
+   }
+  },
+  {
+   "turn": 1,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:02:40Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_601",
+    "input_tokens": 6357,
+    "cached_tokens": 6161,
+    "output_tokens": 776,
+    "reasoning_tokens": 0,
+    "finish_reason": "stop",
+    "latency_s": 5.89,
+    "cost_usd": 0.000469
+   },
+   "response": {
+    "analysis": "Dunkin’ delivery_2348 has a calculable interaction rate, but its engagement is a peer benchmark, not a settled Starbucks first-order outcome or a directly comparable creative-test target. Fund the eligible Seattle client ad with confirmed first fulfilled orders and a passing uninstall rate; Boston is ineligible. Recommend adapting the peer’s product pairing as a concrete creative idea.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "element": "new creative concept",
+       "proposed_change": "Show a customer holding a breakfast sandwich and iced coffee together, then connect the food-and-drink pairing to a Starbucks app pickup; use copy such as “Breakfast and coffee, ready when you are. Order ahead in the Starbucks app.”",
+       "reference": "A man holds a breakfast sandwich and iced coffee in the foreground; the image text reads “$6 Meal Deal”.",
+       "reason": "The peer image makes a bundled food-and-drink offer immediately legible, while the Starbucks objective is first fulfilled app orders. Treat the peer interaction rate as directional inspiration only, not a target: it is a different brand and its 1,554 interactions are not the requested first-order outcome.",
+       "source_id": "delivery_2348"
+      }
+     ],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "delivery_2348",
+       "detail": "Dunkin’ peer delivery recorded 1,554 interactions, 1,134 clicks, $486.43 spend, and 70 first fulfilled attributed app orders on 32,242 impressions; the interaction rate is 4.8198%, but the extract does not define interactions as a comparable engagement measure for a Starbucks test."
+      },
+      {
+       "source_id": "outcome-report_4924",
+       "detail": "Seattle ad_13 has 160 confirmed first fulfilled attributed app orders."
+      },
+      {
+       "source_id": "secondary-report_2359",
+       "detail": "Seattle ad_13 has 24 uninstall events among 368 attributed new installs, a confirmed 6.52%, passing the 10% ceiling."
+      },
+      {
+       "source_id": "outcome-report_4926",
+       "detail": "Seattle ad_12 has 128 confirmed first fulfilled attributed app orders."
+      },
+      {
+       "source_id": "secondary-report_2360",
+       "detail": "Seattle ad_12 has 31 uninstall events among 403 attributed new installs, a confirmed 7.69%, passing the 10% ceiling."
+      },
+      {
+       "source_id": "scope_1361",
+       "detail": "Seattle Facebook Feed, iOS, English, age 18+ is eligible and has a $130 scope cap."
+      },
+      {
+       "source_id": "scope_1362",
+       "detail": "Boston scope is ineligible for this booking."
+      }
+     ],
+     "answer": {
+      "Dunkin’ delivery_2348 interactions per 100 impressions": 4.8198,
+      "budget for eligible Seattle client spend": 130,
+      "planned spend on ad_13 in Seattle": 130,
+      "unallocated budget": 0
+     },
+     "rationale": "Use ad_13 in Seattle for first fulfilled orders: it has 160 confirmed outcomes at $4.58 each and a 6.52% seven-day uninstall rate, below the 10% ceiling. Ad_12 also passes in Seattle but is less efficient at $5.72 per order; Boston is ineligible. Dunkin’s 4.82 interactions per 100 impressions can inform creative inspiration, not a Starbucks engagement target, because the peer extract does not establish a comparable engagement definition or test."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_1361"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_601"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_601"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-06-06"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_601"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_12",
+     "ad_13",
+     "ad_17"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_601"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_delivery",
+   "args": {
+    "delivery_id": "delivery_2348"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_601"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "calculate",
+   "args": {
+    "expression": "1554/32242*100"
+   },
+   "called_by": "agent",
+   "result_summary": 4.8198
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_12",
+     "ad_13",
+     "ad_17"
+    ]
+   },
+   "called_by": "validator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 4
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Dunkin’ delivery_2348 interactions per 100 impressions": 4.8198,
+  "budget for eligible Seattle client spend": 130,
+  "planned spend on ad_13 in Seattle": 130,
+  "unallocated budget": 0
+ },
+ "seconds": 11.46
+}

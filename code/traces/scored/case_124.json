@@ -1,0 +1,275 @@
+{
+ "case_id": "case_124",
+ "question": "The client asks whether to revise the next creative after a disappointing launch for verified first published working projects. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_113 only if the current cohort has a settled count of zero. Count one first published project per builder after its URL and prescribed workflow are verified.",
+ "as_of": "2026-02-04",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_114",
+    "scope_id": "scope_381",
+    "allocation_usd": 72.0,
+    "bound_by": "ad_limit"
+   }
+  ],
+  "unallocated_budget_usd": 73.0,
+  "budget_usd": 145.0,
+  "rejected": [
+   {
+    "ad_id": "ad_113",
+    "scope_id": "scope_381",
+    "reason": "primary metric unavailable (no qualifying outcomes)"
+   },
+   {
+    "ad_id": "ad_113",
+    "scope_id": "scope_382",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_381": 73.0,
+   "scope_382": 0.0
+  },
+  "fill_log": [
+   "fund ad_114@scope_381 $72 (bound by ad_limit)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6.1-terra",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T17:47:11Z",
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "model_snapshot": "gpt-6.1-terra",
+    "tag": "agent_turn",
+    "case_id": "case_124",
+    "input_tokens": 5670,
+    "cached_tokens": 3864,
+    "output_tokens": 736,
+    "reasoning_tokens": 60,
+    "finish_reason": "stop",
+    "latency_s": 11.42,
+    "cost_usd": 0.005679
+   },
+   "response": {
+    "analysis": "The settled Northeast cohort for ad_113 has zero qualifying projects, triggering the follow-up test condition. Ad_114 is the only fundable option and has a $72 current ceiling. The test has no stated price or timing, so it cannot be committed today.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [
+      {
+       "ad_variant_id": "ad_113",
+       "element": "ad copy",
+       "proposed_change": "Test replacing the current copy with: \"Build your first Lovable project from the starter brief. Verify the required workflow, publish it, and check the URL.\"",
+       "reference": "Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.",
+       "reason": "The current Northeast cohort produced zero verified first published projects from 648 starter projects; the test would make the starting step explicit without changing the video.",
+       "source_id": "ad_113"
+      }
+     ],
+     "comparisons": [
+      {
+       "status": "proposed",
+       "arms": [
+        "Current ad_113 copy",
+        "Starter-brief-first copy"
+       ],
+       "varied": [
+        "Ad copy"
+       ],
+       "held_fixed": [
+        "Northeast new builders who opened the starter project",
+        "LinkedIn mobile feed on iOS, ages 25–34, en-US",
+        "Video",
+        "CTA",
+        "Offer",
+        "Spend per arm"
+       ],
+       "decision_rule": "After both arms settle, switch to the revised copy if it produces a lower cost per verified first published working project and its post-publish verification failure rate is at or below 10%."
+      }
+     ],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_1813",
+       "detail": "Ad_113 has a confirmed count of zero qualifying Northeast outcomes."
+      },
+      {
+       "source_id": "secondary-report_962",
+       "detail": "Ad_113's Northeast verification failure rate is 7.41%, or 48 of 648."
+      },
+      {
+       "source_id": "outcome-report_1811",
+       "detail": "Ad_114 has 50 confirmed qualifying Northeast outcomes at $9.10 per outcome."
+      },
+      {
+       "source_id": "secondary-report_963",
+       "detail": "Ad_114's Northeast verification failure rate is 7.48%, or 40 of 535."
+      },
+      {
+       "source_id": "ad-limit_83",
+       "detail": "Ad_114's current approved Northeast ceiling is $72."
+      }
+     ],
+     "answer": {
+      "Commit to ad_114 in Northeast, USD": 72,
+      "Unallocated budget, USD": 73
+     },
+     "rationale": "Commit $72 to ad_114 in the Northeast: it delivered 50 verified projects at $9.10 each and passed the 10% failure limit at 7.48%. Ad_113 has zero verified Northeast projects; its 648 starter projects are not qualifying outcomes, and the West Coast scope is ineligible. Recommend the copy test because the current cohort's zero is settled, but leave the remaining $73 unallocated until test pricing, timing and results are available."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "strong_first",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_381"
+    },
+    "allocation_usd": 72
+   }
+  ],
+  "unallocated_budget_usd": 73
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_124"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_124"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-02-04"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_124"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "1 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_113",
+     "ad_114"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_124"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_124"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "Commit to ad_114 in Northeast, USD": 72,
+  "Unallocated budget, USD": 73
+ },
+ "seconds": 11.45
+}

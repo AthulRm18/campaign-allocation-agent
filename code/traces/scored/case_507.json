@@ -1,0 +1,247 @@
+{
+ "case_id": "case_507",
+ "question": "Which creative earns the next $155 when the client is optimizing for first completed eligible trade-in estimates and caps the invalid estimate rate at 8%? Count the first completed trade-in estimate for a supported device and condition.",
+ "as_of": "2026-11-08",
+ "draft_plan": {
+  "allocations": [
+   {
+    "ad_id": "ad_37",
+    "scope_id": "scope_586",
+    "allocation_usd": 155.0,
+    "bound_by": "budget"
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "budget_usd": 155.0,
+  "rejected": [
+   {
+    "ad_id": "ad_37",
+    "scope_id": "scope_587",
+    "reason": "scope not eligible"
+   }
+  ],
+  "remaining_scope_room": {
+   "scope_586": 0.0,
+   "scope_587": 0.0
+  },
+  "fill_log": [
+   "fund ad_37@scope_586 $155 (bound by budget)"
+  ]
+ },
+ "llm_turns": [
+  {
+   "turn": 0,
+   "model": "gpt-6-luna",
+   "cached": false,
+   "usage": {
+    "ts": "2026-12-12T18:00:19Z",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "model_snapshot": "gpt-6-luna",
+    "tag": "agent_turn",
+    "case_id": "case_507",
+    "input_tokens": 5442,
+    "cached_tokens": 3864,
+    "output_tokens": 664,
+    "reasoning_tokens": 135,
+    "finish_reason": "stop",
+    "latency_s": 4.45,
+    "cost_usd": 0.000528
+   },
+   "response": {
+    "analysis": "Fund the next $155 for the eligible California placement. Compare confirmed first completed eligible trade-in estimates on cost per outcome, subject to invalid estimate rate ≤8%; ad_37 passes exactly at the cap and is more efficient than ad_38. New York is ineligible, and estimate starts do not count as outcomes.",
+    "tool_calls": [],
+    "final": {
+     "constraints": {},
+     "creative_recommendations": [],
+     "comparisons": [],
+     "evidence_notes": [
+      {
+       "source_id": "outcome-report_2523",
+       "detail": "ad_37 in California has 209 confirmed qualifying outcomes from $1,142.24 spend, or $5.47 per outcome."
+      },
+      {
+       "source_id": "secondary-report_1275",
+       "detail": "ad_37's settled invalid estimate rate is 88/1,100 = 8.0%, meeting the ≤8% limit."
+      },
+      {
+       "source_id": "outcome-report_2525",
+       "detail": "ad_38 in California has 154 confirmed qualifying outcomes from $1,142.24 spend, or $7.42 per outcome."
+      },
+      {
+       "source_id": "secondary-report_1276",
+       "detail": "ad_38's settled invalid estimate rate is 57/950 = 6.0%, also meeting the ≤8% limit."
+      },
+      {
+       "source_id": "delivery_1206",
+       "detail": "ad_37's served image shows a pair of dark smartphones side by side against a plain white background."
+      }
+     ],
+     "answer": {
+      "allocation_usd": 155,
+      "market": "California",
+      "ad_id": "ad_37",
+      "cost_per_qualifying_outcome_usd": 5.47,
+      "invalid_estimate_rate_pct": 8.0
+     },
+     "rationale": "Use ad_37 in California for the next $155. It costs $5.47 per first completed eligible trade-in estimate and its invalid estimate rate is 8.0%, exactly within the cap; ad_38 also passes at 6.0% but costs $7.42 per outcome. The served ad_37 image shows two dark smartphones side by side on a white background. New York is ineligible, and estimate starts do not count as completed qualifying outcomes."
+    }
+   }
+  }
+ ],
+ "status": "llm",
+ "model_route": "default",
+ "validation": [],
+ "final_constraints": {
+  "excluded_scopes": [],
+  "excluded_ads": [],
+  "excluded_pairs": [],
+  "allowed_scopes": null,
+  "allowed_ads": null,
+  "min_outcomes": null,
+  "shared_caps": [],
+  "scope_cap_overrides": {},
+  "ad_cap_overrides": {},
+  "unit_values": {},
+  "budget_override": null,
+  "blocks": [],
+  "max_blocks": 1,
+  "require_positive_net": true
+ },
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_586"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0
+ },
+ "tool_calls": [
+  {
+   "tool": "get_request",
+   "args": {
+    "case_id": "case_507"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_campaign_brief",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "list_scopes",
+   "args": {
+    "case_id": "case_507"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "query_performance",
+   "args": {
+    "as_of": "2026-11-08"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "3 items"
+  },
+  {
+   "tool": "get_ad_limits",
+   "args": {
+    "case_id": "case_507"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_creatives",
+   "args": {
+    "ads": [
+     "ad_37",
+     "ad_38"
+    ]
+   },
+   "called_by": "orchestrator",
+   "result_summary": "2 items"
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_507"
+   },
+   "called_by": "orchestrator",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "creative_compliance",
+   "args": {
+    "case_id": "case_507"
+   },
+   "called_by": "suggest",
+   "result_summary": "0 items"
+  },
+  {
+   "tool": "suggest_constraints",
+   "args": {},
+   "called_by": "orchestrator",
+   "result_summary": "none"
+  },
+  {
+   "tool": "run_allocator",
+   "args": {
+    "constraints": {}
+   },
+   "called_by": "orchestrator_final",
+   "result_summary": "ok"
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "deliveries": 3
+   },
+   "called_by": "writer",
+   "result_summary": "0 items"
+  }
+ ],
+ "extra_llm_usage": [],
+ "answer": {
+  "allocation_usd": 155,
+  "market": "California",
+  "ad_id": "ad_37",
+  "cost_per_qualifying_outcome_usd": 5.47,
+  "invalid_estimate_rate_pct": 8.0
+ },
+ "seconds": 4.46
+}
